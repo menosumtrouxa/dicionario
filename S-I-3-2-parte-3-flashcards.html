@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light" data-part="3">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flashcards · Parte III | Sociologia I</title>
+  <style>
+/* css/estilos.css */
+/* 01. Identidade editorial | Atlas Sociológico da Contemporaneidade */
+:root {
+  color-scheme: light;
+  --fundo: #f5f5f1; --papel: #fffefa; --texto: #252525; --secundario: #525b63;
+  --cabecalho: #1c2b3a; --azul: #376a99; --violeta: #655482; --verde: #456b52;
+  --bronze: #a87948; --borda: #d6dad7; --suave: #e9eeef; --acento: var(--azul);
+  --serif: Georgia, 'Times New Roman', serif; --sans: system-ui, -apple-system, sans-serif;
+  --largura: 1120px; --leitura: 78ch; --espaco: clamp(18px, 4vw, 48px);
+}
+html[data-theme='dark'] {
+  color-scheme: dark; --fundo: #18232d; --papel: #202e3a; --texto: #f3eee6;
+  --secundario: #c4ced4; --cabecalho: #111e2a; --azul: #8cbce8; --violeta: #c9b7ec;
+  --verde: #a7d1b1; --bronze: #dfb47b; --borda: #52606b; --suave: #2a3b49;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 110px; }
+body { margin: 0; color: var(--texto); background: var(--fundo); font: 1.08rem/1.8 var(--serif); }
+a { color: var(--acento); text-underline-offset: 3px; overflow-wrap: anywhere; }
+button, summary { font: inherit; cursor: pointer; }
+button { color: inherit; }
+:focus-visible { outline: 3px solid var(--bronze); outline-offset: 4px; }
+[hidden] { display: none !important; }
+.skip { position: absolute; left: 12px; top: -100px; padding: 10px; background: var(--papel); z-index: 100; }
+.skip:focus { top: 12px; }
+/* 02. Masthead e navegação por abas */
+.masthead { background: var(--cabecalho); color: #fffaf0; border-bottom: 5px solid var(--bronze); }
+.mast-inner { max-width: var(--largura); margin: auto; padding: 28px var(--espaco) 36px; }
+.brand-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid #ffffff40; }
+.brand { font: 700 .76rem/1.4 var(--sans); letter-spacing: .15em; text-transform: uppercase; }
+.tools { display: flex; gap: 8px; flex-wrap: wrap; }
+.tools button { background: transparent; border: 1px solid #ffffff70; border-radius: 3px; padding: 6px 12px; font: 600 .78rem var(--sans); }
+.eyebrow { font: 700 .76rem/1.5 var(--sans); text-transform: uppercase; letter-spacing: .12em; color: var(--acento); }
+.masthead .eyebrow { color: #e6c298; margin: 24px 0 10px; }
+h1 { margin: 0; font-size: clamp(2rem, 4.8vw, 3.7rem); line-height: 1.1; font-weight: 500; max-width: 25ch; letter-spacing: -.025em; }
+.subtitle { color: #d5e0e9; font-size: clamp(1rem, 2.2vw, 1.4rem); margin: 14px 0 0; }
+.nav-shell { position: sticky; top: 0; z-index: 20; background: var(--papel); box-shadow: 0 3px 12px #00000012; border-bottom: 1px solid var(--borda); }
+.tabs { max-width: var(--largura); margin: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tab { text-align: left; background: transparent; border: none; border-bottom: 4px solid transparent; padding: 14px clamp(8px, 2vw, 26px); font: 650 .9rem/1.35 var(--sans); min-height: 65px; }
+.tab small { display: block; color: var(--secundario); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 3px; }
+.tab[data-part='1'] { --tabcolor: var(--azul); }.tab[data-part='2'] { --tabcolor: var(--violeta); }.tab[data-part='3'] { --tabcolor: var(--verde); }
+.tab[aria-selected='true'] { color: var(--tabcolor); border-color: var(--tabcolor); background: var(--suave); }
+/* 03. Composição de capítulo */
+main { max-width: var(--largura); margin: auto; padding: 0 var(--espaco) 50px; }
+.panel[data-part='1'] { --acento: var(--azul); }.panel[data-part='2'] { --acento: var(--violeta); }.panel[data-part='3'] { --acento: var(--verde); }
+.chapter-head { margin: 36px 0 22px; border-left: 5px solid var(--acento); padding: 0 0 0 18px; }
+.chapter-head h2 { font-size: clamp(1.9rem, 3.6vw, 2.85rem); line-height: 1.15; margin: 6px 0 10px; font-weight: 500; }
+.chapter-head p { margin: 0; color: var(--secundario); }
+.chapter-layout { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 36px; align-items: start; }
+.prose { min-width: 0; }
+.prose p { max-width: var(--leitura); margin: 0 0 1em; }
+.toc { position: sticky; top: 95px; border-top: 3px solid var(--acento); padding: 14px 0; font: .87rem/1.5 var(--sans); }
+.toc a { display: block; padding: 9px 0; border-bottom: 1px solid var(--borda); text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.lesson-section { border-top: 1px solid var(--borda); margin: 34px 0; }
+.lesson-section > summary { list-style: none; display: flex; align-items: baseline; gap: 12px; padding: 20px 0 16px; }
+.lesson-section > summary::-webkit-details-marker { display: none; }
+.lesson-section > summary::before { content: '+'; color: var(--acento); font: 600 1.4rem var(--sans); }
+.lesson-section[open] > summary::before { content: '−'; }
+.lesson-section h3 { font: 600 clamp(1.35rem, 2.8vw, 1.85rem)/1.3 var(--serif); margin: 0; }
+h4 { font-size: 1.2rem; line-height: 1.35; color: var(--acento); margin: 26px 0 12px; }
+.intro { padding: 22px; background: var(--papel); border-left: 4px solid var(--bronze); margin: 24px 0; }
+.intro h3 { margin-top: 0; }
+.question { padding: 14px 18px; border-left: 3px solid var(--acento); background: var(--suave); }
+/* 04. Fotografias, documentos e gráficos */
+figure { margin: 24px 0; break-inside: avoid; }
+.photo img { display: block; width: 100%; height: auto; background: var(--suave); }
+.photo.portrait { max-width: 320px; margin: 20px auto; }
+.photo.hero img { max-height: 520px; object-fit: contain; background: var(--cabecalho); }
+figcaption, .source { font: .8rem/1.55 var(--sans); color: var(--secundario); margin-top: 9px; }
+.image-fallback { background: var(--suave); border: 1px solid var(--borda); padding: 20px; font: .9rem/1.6 var(--sans); }
+.table-wrap { overflow-x: auto; margin: 18px 0 22px; border: 1px solid var(--borda); }
+table { border-collapse: collapse; width: 100%; font: .9rem/1.55 var(--sans); background: var(--papel); }
+th, td { padding: 12px 14px; vertical-align: top; text-align: left; border-bottom: 1px solid var(--borda); }
+thead th { background: var(--suave); font-weight: 700; }
+tr:last-child td { border-bottom: 0; }
+.graph, .diagram, .document { padding: 20px; background: var(--papel); border-top: 3px solid var(--acento); border-bottom: 1px solid var(--borda); }
+.graph h4, .diagram h4, .document h4 { margin: 0 0 12px; }
+.bar-row { margin: 13px 0; font: .87rem/1.4 var(--sans); }
+.bar-label { display: flex; justify-content: space-between; gap: 10px; }
+.track { height: 13px; margin-top: 6px; background: var(--suave); }
+.fill { height: 100%; width: var(--value); background: var(--acento); }
+.group { padding-top: 15px; border-top: 1px solid var(--borda); margin-top: 15px; }
+.group strong { font: 700 .92rem var(--sans); }
+.flow { display: flex; align-items: stretch; gap: 8px; flex-wrap: wrap; font: .9rem/1.4 var(--sans); }
+.node { flex: 1 1 105px; min-width: 0; border: 1px solid var(--borda); padding: 12px; background: var(--suave); }
+.arrow { align-self: center; color: var(--acento); font-weight: bold; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+.metric { padding: 16px; background: var(--suave); font: .9rem/1.5 var(--sans); }
+.metric b { display: block; font: 600 clamp(1.8rem,4vw,2.7rem)/1.1 var(--serif); color: var(--acento); margin-bottom: 8px; }
+.timeline { border-left: 3px solid var(--acento); margin: 12px; padding-left: 20px; }
+.timeline time { font: 700 .85rem var(--sans); color: var(--acento); }
+/* 05. Flashcards, referências e rodapé */
+.flash { margin: 12px 0; background: var(--papel); border: 1px solid var(--borda); border-left: 4px solid var(--acento); box-shadow: 0 3px 10px #0000000a; }
+.flash summary { padding: 12px 16px; font: 650 .95rem/1.5 var(--sans); }
+.flash .answer { padding: 0 16px 12px; font-size: 1rem; }
+.flash .answer p { margin: 8px 0; }
+.chapter-controls { display: flex; justify-content: space-between; gap: 12px; margin-top: 25px; }
+.chapter-controls button, .small-button { background: var(--papel); border: 1px solid var(--borda); padding: 12px 16px; font: 650 .9rem/1.3 var(--sans); border-radius: 3px; }
+.references { margin-top: 40px; padding-top: 22px; border-top: 2px solid var(--borda); }
+.references summary { font: 700 1rem var(--sans); }
+.references p { font-size: .92rem; }
+footer { background: var(--cabecalho); color: #e5ebef; padding: 26px var(--espaco); font: .85rem/1.5 var(--sans); text-align: center; }
+footer a { color: #e6c298; }
+@media(max-width: 850px) { .chapter-layout { grid-template-columns: 1fr; gap: 0; } .toc { position: static; grid-row: 1; margin-bottom: 12px; } .toc details:not([open]) { display: block; } }
+@media(max-width: 520px) { body { font-size: 1.03rem; } .brand-row { align-items: flex-start; } .tab { font-size: .74rem; padding: 10px 7px; } .tab small { font-size: .63rem; } .grid2 { grid-template-columns: 1fr; } .graph,.diagram,.document { padding: 14px; } .chapter-controls button { padding: 10px; } th,td { padding: 9px; } }
+@media(prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+@media print { :root { --texto: #111; --fundo: #fff; --papel: #fff; --secundario: #444; --suave: #f2f2f2; } body { font-size: 10pt; } .nav-shell,.tools,.toc,.chapter-controls,.skip,footer { display: none !important; } .panel[hidden] { display: block !important; } .panel { break-before: page; } .panel:first-child { break-before: auto; } .chapter-layout { display: block; } .masthead { background: white; color: black; border: none; } .masthead .subtitle,.masthead .eyebrow { color: #333; } main { padding: 0; } details > summary { display: none; } details > *:not(summary) { display: block !important; } .photo img { max-height: 280px; object-fit: contain; } .table-wrap { overflow: visible; } table { font-size: 8pt; } h3,h4 { break-after: avoid; } }
+@media print { .lesson-section > summary, .references > summary, .flash > summary, .intro > summary { display: block !important; } .lesson-section > summary::before { content: none; } }
+
+/* 06. Revisão V2: leitura justificada, caixas suaves e mapas temáticos */
+.panel[data-part='1'] { --t1:#eaf1f8; --t2:#f3f6f8; --t3:#f7f2e8; }
+.panel[data-part='2'] { --t1:#f0ebf6; --t2:#f4f1f7; --t3:#eef0f4; }
+.panel[data-part='3'] { --t1:#e8f0e8; --t2:#f1f5ed; --t3:#f7f1e4; }
+html[data-theme='dark'] .panel[data-part='1'] { --t1:#253849; --t2:#26323f; --t3:#37352e; }
+html[data-theme='dark'] .panel[data-part='2'] { --t1:#332e47; --t2:#302c3a; --t3:#29343f; }
+html[data-theme='dark'] .panel[data-part='3'] { --t1:#293e36; --t2:#2b3834; --t3:#38372d; }
+.prose p, .answer p, .answer li { text-align: justify; hyphens: auto; overflow-wrap: break-word; }
+.text-box { margin: 16px 0; padding: clamp(15px, 2.5vw, 25px); border: 1px solid var(--borda); border-radius: 7px; }
+.text-box > p { max-width:none; }
+.text-box > p:last-child { margin-bottom:0; }
+.tone-1 { background:var(--t1,var(--suave)); }.tone-2 { background:var(--t2,var(--papel)); }.tone-3 { background:var(--t3,var(--fundo)); }
+.revised-flash { border-radius:7px; overflow:hidden; }
+.revised-flash summary { display:flex; align-items:center; flex-wrap:wrap; gap:9px; padding:15px; }
+.revised-flash summary .eyebrow { font-size:.7rem; }
+.revised-flash summary::after { content:'+'; margin-left:auto; color:var(--acento); font-size:1.3rem; }
+.revised-flash[open] summary::after { content:'−'; }
+.card-answer section { padding:12px 15px; border-radius:6px; margin:10px 0; background:var(--t1,var(--suave)); }
+.card-answer section.mechanism { background:var(--t2,var(--papel)); border:1px solid var(--borda); }
+.card-answer section.examples { background:transparent; padding:6px 0; }
+.card-answer h4 { margin:0 0 7px; font:700 .9rem/1.45 var(--sans); color:var(--acento); }
+.card-answer p { margin:0; max-width:none; }
+.card-answer ol { padding:0; list-style:none; counter-reset:examples; margin:0; }
+.card-answer li { counter-increment:examples; padding:13px 14px; margin:9px 0; background:var(--t3,var(--fundo)); border-left:3px solid var(--acento); border-radius:4px; }
+.card-answer li:nth-child(even) { background:var(--t2,var(--suave)); }
+.card-answer li::before { content:counter(examples, decimal-leading-zero) ' · '; font:700 .76rem var(--sans); color:var(--acento); }
+.card-sources ol { padding-left:25px; font: .85rem/1.6 var(--sans); }
+.card-sources li { margin:12px 0; }
+.chapter-map { margin-top:36px; padding:clamp(15px,3vw,28px); background:var(--papel); border:1px solid var(--borda); border-top:5px solid var(--acento); border-radius:8px; }
+.chapter-map h3 { font-size:1.65rem; margin:4px 0; }
+.map-canvas { --map-paper:var(--papel); display:grid; grid-template-columns:minmax(145px,.85fr) minmax(0,1.65fr); align-items:center; gap:25px; margin:22px 0; }
+.map-core { padding:20px 12px; border:2px solid var(--acento); background:var(--t1); border-radius:50% 50% 16px 16px; text-align:center; }
+.map-core strong { display:block; font:700 1.25rem/1.3 var(--serif); margin:10px 0; }
+.map-core span { display:block; font:.82rem/1.4 var(--sans); }
+.map-icon { width:45px;height:45px;color:var(--acento); flex-shrink:0; }
+.map-core .map-icon { width:78px;height:78px; }
+.map-branches { display:grid; gap:10px; position:relative; border-left:2px solid var(--acento); padding-left:18px; }
+.map-branches::before { content:''; position:absolute; top:50%; left:-27px; width:25px; border-top:2px solid var(--acento); }
+.map-branch { position:relative; display:grid; grid-template-columns:45px minmax(0,1fr); gap:1px 12px; align-items:center; padding:12px; background:var(--t2); border:1px solid var(--borda); border-radius:7px; text-decoration:none; color:var(--texto); }
+.map-branch:nth-child(even) { background:var(--t3); }
+.map-branch::before { content:''; position:absolute; top:50%; left:-19px; width:18px; border-top:2px solid var(--acento); }
+.map-branch .map-icon { grid-row:span 2; }
+.map-connector { font:.73rem/1.3 var(--sans); color:var(--secundario); }
+.map-branch strong { font:700 1rem/1.3 var(--serif); color:var(--acento); }
+.map-branch:hover { border-color:var(--acento); box-shadow:0 3px 10px #00000012; }
+.study-cta { display:flex; align-items:center; justify-content:space-between; gap:18px; margin:24px 0; padding:22px; border:1px solid var(--borda); background:var(--t1); border-radius:7px; }
+.study-cta h3 { margin:3px 0; line-height:1.25; }
+.study-cta p { margin:6px 0 0; }
+.study-button { display:inline-block; flex-shrink:0; background:var(--cabecalho); color:#fffaf0; text-decoration:none; border-radius:5px; padding:13px 16px; font:700 .87rem/1.4 var(--sans); }
+.study-button:hover { text-decoration:underline; }
+@media(max-width:600px) { .map-canvas { grid-template-columns:1fr; gap:22px; } .map-core { border-radius:12px; max-width:100%; } .map-branches { margin-left:8px; } .map-branches::before { top:-23px; left:-2px; height:23px; width:0; border-left:2px solid var(--acento); border-top:none; } .study-cta { align-items:stretch; flex-direction:column; }.study-button{text-align:center;} .prose p { hyphens:auto; } }
+@media print { .text-box,.card-answer section,.card-answer li,.map-core,.map-branch { background:#fff !important; } .chapter-map { break-inside:avoid; } .study-cta { display:none; } }
+
+/* 14. V3: chamada para o quiz de cada parte */
+.quiz-cta { background:var(--t2); }
+.quiz-cta .quiz-button { background:var(--acento); color:#fff; }
+html[data-theme='dark'] .quiz-cta .quiz-button { background:var(--cabecalho); color:#fffaf0; }
+
+</style>
+  <style>
+/* css/flashcards.css */
+/* 01. Paleta dos três baralhos do Atlas */
+html[data-part='1'] { --acento:var(--azul); --t1:#e8f1f8; --t2:#f2f6fa; --t3:#f8f2e9; }
+html[data-part='2'] { --acento:var(--violeta); --t1:#efe9f7; --t2:#f4f1f8; --t3:#eceff4; }
+html[data-part='3'] { --acento:var(--verde); --t1:#e7f0e8; --t2:#f2f6eb; --t3:#f7f0e2; }
+html[data-theme='dark'][data-part='1'] { --t1:#253849; --t2:#26323f; --t3:#37352e; }
+html[data-theme='dark'][data-part='2'] { --t1:#332e47; --t2:#302c3a; --t3:#29343f; }
+html[data-theme='dark'][data-part='3'] { --t1:#293e36; --t2:#2b3834; --t3:#38372d; }
+.study-main { padding-top:26px; }
+.deck-nav { display:flex; flex-wrap:wrap; gap:10px; padding:12px 0; font:600 .9rem/1.4 var(--sans); }
+.deck-nav a { padding:8px 12px; background:var(--papel); border:1px solid var(--borda); border-radius:4px; text-decoration:none; }
+.deck-nav a[aria-current] { background:var(--t1); border-color:var(--acento); }
+.study-lead { max-width:72ch; text-align:justify; }
+.deck-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin:24px 0; font:650 .9rem/1.4 var(--sans); }
+.deck-toolbar input { background:var(--papel); color:var(--texto); border:1px solid var(--borda); border-radius:5px; padding:11px; font:inherit; flex:1 1 220px; min-width:0; }
+#resultados { color:var(--secundario); }
+.study-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-items:start; gap:18px; }
+.study-card { color:var(--texto); background:var(--t1); border:1px solid var(--borda); border-radius:10px; min-width:0; }
+.study-card summary { min-height:200px; list-style:none; display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between; padding:22px 17px; gap:15px; }
+.study-card summary::-webkit-details-marker { display:none; }
+.card-number,.card-hint { font:650 .73rem/1.4 var(--sans); color:var(--secundario); }
+.study-card strong { font:600 clamp(1.15rem,2vw,1.55rem)/1.24 var(--serif); overflow-wrap:anywhere; }
+.study-card .answer { padding:0 12px 12px; }
+/* 02. Variações dos modelos editoriais: profundidade, arquivo, terminal, moldura */
+.study-card.soft,.revised-flash.soft { box-shadow:0 9px 22px #00000013; }
+.study-card.editorial,.revised-flash.editorial { background:var(--papel); border-top:5px solid var(--acento); border-bottom:3px double var(--acento); }
+.study-card.stack,.revised-flash.stack { background:var(--t3); box-shadow:4px 4px 0 var(--borda),8px 8px 0 var(--suave); }
+.study-card.glass,.revised-flash.glass { background:linear-gradient(140deg,var(--t2),var(--papel)); border:1px solid var(--acento); box-shadow:0 6px 15px #00000010; }
+.study-card.stitched,.revised-flash.stitched { background:var(--t3); border:2px dashed var(--acento); }
+.study-card.terminal,.revised-flash.terminal { background:var(--cabecalho); color:#fffaf0; border:2px solid var(--acento); }
+.study-card.terminal .card-number,.study-card.terminal .card-hint,.revised-flash.terminal .eyebrow { color:#e1c8f2; }
+.revised-flash.terminal .answer,.study-card.terminal .answer { color:var(--texto); background:var(--papel); }
+.study-card.terminal strong { font-family:ui-monospace,monospace; font-size:1.16rem; }
+.study-card.blueprint,.revised-flash.blueprint { background:repeating-linear-gradient(90deg,transparent 0 23px,#838c9920 24px),repeating-linear-gradient(0deg,var(--t1) 0 23px,#838c9920 24px); border:2px solid var(--acento); }
+.study-card.archive,.revised-flash.archive { background:var(--t3); border-radius:2px 16px 3px 3px; border-top:8px solid var(--bronze); }
+.study-card.offset,.revised-flash.offset { background:var(--t2); border:2px solid var(--acento); box-shadow:5px 5px 0 var(--acento); }
+.study-card.split,.revised-flash.split { background:linear-gradient(90deg,var(--t1) 0 74%,var(--t3) 74%); border-left:6px solid var(--acento); }
+.study-card.frame,.revised-flash.frame { background:var(--papel); outline:1px solid var(--acento); outline-offset:-6px; border:3px double var(--acento); }
+.study-card.wave,.revised-flash.wave { background:radial-gradient(ellipse at top right,var(--t3) 0 35%,var(--t1) 36% 65%,var(--papel) 66%); }
+.study-card:hover { transform:translateY(-3px); transition:transform .17s ease; }
+/* 03. Modal nativo: altura flexível, rolagem acessível, foco e navegação */
+#card-dialog { width:min(760px,calc(100% - 24px)); max-height:calc(100dvh - 26px); overflow:auto; padding:0; border:1px solid var(--borda); border-radius:12px; color:var(--texto); background:var(--papel); box-shadow:0 20px 70px #0007; }
+#card-dialog::backdrop { background:#101d2bbd; }
+.dialog-head { position:sticky; top:0; display:flex; align-items:flex-start; justify-content:space-between; gap:15px; padding:18px 22px; background:var(--papel); border-bottom:1px solid var(--borda); z-index:1; }
+.dialog-head h2 { margin:3px 0; font:600 clamp(1.4rem,3vw,2rem)/1.2 var(--serif); }
+#close-card { font:600 1.8rem/1 var(--sans); background:var(--t2); border:1px solid var(--borda); border-radius:5px; padding:6px 12px; }
+#dialog-body { padding:6px 22px 10px; }
+.dialog-nav { position:sticky; bottom:0; padding:12px 22px; display:flex; justify-content:space-between; gap:10px; background:var(--papel); border-top:1px solid var(--borda); }
+.dialog-nav button { background:var(--t1); border:1px solid var(--borda); border-radius:4px; padding:10px 13px; font:650 .9rem var(--sans); }
+.dialog-nav button:disabled { opacity:.5; cursor:default; }
+@media(max-width:900px) { .study-grid {grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media(max-width:420px) { .study-grid {grid-template-columns:1fr;} .study-card summary{min-height:145px;} .dialog-head,#dialog-body,.dialog-nav{padding-left:14px;padding-right:14px;} }
+@media print { .study-grid{display:block;} .study-card{margin:12px 0;break-inside:avoid;} .study-card summary{min-height:auto;padding:8px;} .deck-toolbar,.deck-nav,dialog{display:none!important;} }
+
+</style>
+  
+</head>
+<body class="flash-page" id="topo">
+<a class="skip" href="#cartoes">Ir aos flashcards</a>
+<!-- 01. Identidade editorial -->
+<header class="masthead"><div class="mast-inner">
+  <div class="brand-row"><div class="brand">Atlas Sociológico<br>da Contemporaneidade</div><div class="tools"><button id="theme-button" type="button" aria-pressed="false">Modo escuro</button></div></div>
+  <div class="eyebrow">Sociologia I · Aula 3.2 · Parte III</div>
+  <h1>Sociedade e natureza</h1><p class="subtitle">Flashcards · 7 conceitos · 14 exemplos reais</p>
+</div></header>
+<main id="cartoes" class="study-main">
+  <nav aria-label="Navegação da revisão" class="deck-nav"><a href="S-I-3-2.html#parte-3">← Voltar à parte III da aula</a><a href="S-I-3-2-parte-1-flashcards.html">Parte I</a><a href="S-I-3-2-parte-2-flashcards.html">Parte II</a><a href="S-I-3-2-parte-3-flashcards.html" aria-current="page">Parte III</a></nav>
+  <p class="study-lead">Formule sua própria definição antes de abrir o cartão. Compare sua resposta com a explicação sociológica e examine os dois casos documentados.</p>
+  <!-- 02. Busca e grade de cartões -->
+  <div class="deck-toolbar"><label for="busca">Buscar conceito</label><input id="busca" type="search" placeholder="Digite o nome do conceito…"><span id="resultados" aria-live="polite">7 cartões</span></div>
+  <div class="study-grid"><details class="study-card wave" data-card="12">
+  <summary><span class="card-number">12 / Conceito</span><strong>Produção social dos riscos</strong><span class="card-hint">Ver definição e exemplos ↗</span></summary>
+  <div class="answer card-answer">
+  <section class="definition"><h4>O que é?</h4><p>Processo pelo qual práticas, decisões e atividades socialmente organizadas produzem ou intensificam possibilidades de danos à existência humana e ao ambiente.</p></section>
+  <section class="mechanism"><h4>Como funciona?</h4><p>Segundo Ulrich Beck, a modernização pode solucionar problemas e simultaneamente produzir novos riscos. A organização das atividades econômicas e da infraestrutura interfere nas ameaças às quais as populações estão expostas.</p></section>
+  <section class="examples"><h4>Exemplos</h4><ol>
+    <li>Mariana (MG), 2015: o rompimento da barragem de Fundão lançou rejeitos de mineração na bacia do rio Doce. O desastre evidencia riscos produzidos por atividades industriais.</li>
+    <li>Terra Indígena Yanomami, 2024: pesquisa divulgada pela Fiocruz identificou contaminação por mercúrio em pessoas de aldeias do Alto Rio Mucajaí, evidenciando riscos ambientais e sanitários associados ao garimpo.</li>
+  </ol></section>
+</div>
+</details>
+<details class="study-card soft" data-card="13">
+  <summary><span class="card-number">13 / Conceito</span><strong>Vulnerabilidade socioambiental</strong><span class="card-hint">Ver definição e exemplos ↗</span></summary>
+  <div class="answer card-answer">
+  <section class="definition"><h4>O que é?</h4><p>Conjunto das condições sociais, econômicas e territoriais que tornam grupos mais suscetíveis aos danos ambientais e dificultam seu enfrentamento.</p></section>
+  <section class="mechanism"><h4>Como funciona?</h4><p>As populações possuem recursos desiguais para prevenir danos, proteger-se e recuperar suas condições de existência. Moradia, saneamento, renda e infraestrutura interferem nessas possibilidades.</p></section>
+  <section class="examples"><h4>Exemplos</h4><ol>
+    <li>Rio Grande do Sul, 2024: pesquisa do Ipea investigou pessoas em vulnerabilidade socioeconômica atingidas pelas enchentes. O desastre alcançou populações que já enfrentavam dificuldades materiais.</li>
+    <li>Rio Grande do Norte, 2025: a Codevasf informou a conclusão da implantação de 148 cisternas em sete municípios. O armazenamento de água amplia a capacidade de proteção diante da irregularidade das chuvas.</li>
+  </ol></section>
+</div>
+</details>
+<details class="study-card editorial" data-card="14">
+  <summary><span class="card-number">14 / Conceito</span><strong>Justiça ambiental</strong><span class="card-hint">Ver definição e exemplos ↗</span></summary>
+  <div class="answer card-answer">
+  <section class="definition"><h4>O que é?</h4><p>Conjunto de princípios e práticas destinados a enfrentar a distribuição socialmente injusta dos recursos naturais, dos danos ambientais e das possibilidades de proteção.</p></section>
+  <section class="mechanism"><h4>Como funciona?</h4><p>Investiga quem recebe benefícios e quem suporta prejuízos ambientais. Envolve também reconhecimento dos modos de vida, acesso à informação e participação das populações nas decisões sobre seus territórios.</p></section>
+  <section class="examples"><h4>Exemplos</h4><ol>
+    <li>Brasil, 2001: a Rede Brasileira de Justiça Ambiental aproximou organizações ambientalistas e movimentos populares, articulando proteção ambiental e justiça social.</li>
+    <li>Chapada do Apodi (RN), 2018: Pontes, Rigotto e Silva documentaram reivindicações de comunidades camponesas diante da implantação de um perímetro irrigado, incluindo saúde, proteção ambiental e continuidade dos modos de vida.</li>
+  </ol></section>
+</div>
+</details>
+<details class="study-card stack" data-card="15">
+  <summary><span class="card-number">15 / Conceito</span><strong>Racismo ambiental</strong><span class="card-hint">Ver definição e exemplos ↗</span></summary>
+  <div class="answer card-answer">
+  <section class="definition"><h4>O que é?</h4><p>Processo pelo qual hierarquias raciais produzem condições desiguais de exposição aos danos ambientais, de acesso aos recursos naturais e de proteção dos territórios.</p></section>
+  <section class="mechanism"><h4>Como funciona?</h4><p>Segregação territorial, expropriação de territórios tradicionais e distribuição racialmente desigual de investimentos podem reproduzir hierarquias. Sua identificação exige investigar a dimensão racial dos mecanismos envolvidos.</p></section>
+  <section class="examples"><h4>Exemplos</h4><ol>
+    <li>Brasil, Censo 2022: 83,5% das pessoas declaradas brancas viviam em domicílios com esgotamento por rede coletora, pluvial ou fossa séptica, ante 29,9% das declaradas indígenas. A diferença constitui evidência para investigar desigualdades ambientais, não prova isoladamente seus mecanismos causais.</li>
+    <li>Cabo Frio (RJ), dezembro de 2025: o MPF ajuizou ação sobre despejo de esgoto em território quilombola de Maria Joaquina, caracterizando a situação alegada como racismo ambiental. A ação não equivale a decisão judicial definitiva.</li>
+  </ol></section>
+</div>
+</details>
+<details class="study-card glass" data-card="16">
+  <summary><span class="card-number">16 / Conceito</span><strong>Justiça climática</strong><span class="card-hint">Ver definição e exemplos ↗</span></summary>
+  <div class="answer card-answer">
+  <section class="definition"><h4>O que é?</h4><p>Perspectiva que relaciona as mudanças climáticas às desigualdades de responsabilidade pela produção do problema, exposição aos danos e capacidade de adaptação.</p></section>
+  <section class="mechanism"><h4>Como funciona?</h4><p>Grupos e territórios contribuem de maneira diferente para as emissões e possuem recursos desiguais para se proteger. A justiça climática considera essas diferenças na distribuição das responsabilidades e das medidas de enfrentamento.</p></section>
+  <section class="examples"><h4>Exemplos</h4><ol>
+    <li>IPCC, 2022: os 10% dos domicílios com maiores emissões per capita respondiam por 34% a 45% das emissões domiciliares globais associadas ao consumo, enquanto os 50% com menores emissões respondiam por 13% a 15%. Isso evidencia responsabilidades desiguais.</li>
+    <li>Brasil, 2024: a Lei nº 14.904 estabeleceu diretrizes de adaptação climática, incluindo prioridade às regiões e setores mais vulneráveis. A norma reconhece a distribuição desigual dos riscos; não comprova sua implementação integral.</li>
+  </ol></section>
+</div>
+</details>
+<details class="study-card stitched" data-card="17">
+  <summary><span class="card-number">17 / Conceito</span><strong>Pertencimento territorial</strong><span class="card-hint">Ver definição e exemplos ↗</span></summary>
+  <div class="answer card-answer">
+  <section class="definition"><h4>O que é?</h4><p>Conjunto das relações materiais, afetivas, históricas e culturais que vinculam pessoas e coletividades aos territórios em que constituem sua existência.</p></section>
+  <section class="mechanism"><h4>Como funciona?</h4><p>O território pode reunir memórias, práticas sociais, conhecimentos e relações de ancestralidade. Sua transformação ou perda pode afetar a vida coletiva para além dos prejuízos econômicos.</p></section>
+  <section class="examples"><h4>Exemplos</h4><ol>
+    <li>Rio Watu: em entrevista de 2019 à Fundação Bienal, Ailton Krenak descreveu a degradação do rio Doce após o desastre de 2015 como luto coletivo por uma entidade ancestral de seu povo.</li>
+    <li>Acauã, Poço Branco (RN), 2024: a comunidade quilombola recebeu dois títulos de domínio territorial, beneficiando 64 famílias, segundo o MDA. A titulação reconhece direitos associados à continuidade das relações coletivas com a terra.</li>
+  </ol></section>
+</div>
+</details>
+<details class="study-card terminal" data-card="18">
+  <summary><span class="card-number">18 / Conceito</span><strong>Conflito socioambiental</strong><span class="card-hint">Ver definição e exemplos ↗</span></summary>
+  <div class="answer card-answer">
+  <section class="definition"><h4>O que é?</h4><p>Disputa entre grupos, instituições ou outros agentes sociais envolvendo usos de recursos naturais, territórios, riscos ambientais ou diferentes formas de existência.</p></section>
+  <section class="mechanism"><h4>Como funciona?</h4><p>Os agentes podem atribuir sentidos distintos aos territórios e possuir capacidades desiguais de decidir sobre eles. O conflito torna visíveis as divergências entre interesses, direitos e modos de vida.</p></section>
+  <section class="examples"><h4>Exemplos</h4><ol>
+    <li>Chapada do Apodi (RN), pesquisa de 2018: a implantação do Perímetro Irrigado Santa Cruz do Apodi suscitou reivindicações das comunidades camponesas sobre saúde, água e permanência no território, documentadas por Pontes, Rigotto e Silva.</li>
+    <li>Maria Joaquina, Cabo Frio (RJ), 2025: o MPF ajuizou ação para exigir que o município cessasse o despejo irregular de esgoto no Brejo da Flexeira, integrante do território quilombola. O conflito envolve infraestrutura sanitária, proteção ambiental e direitos territoriais.</li>
+  </ol></section>
+</div>
+</details></div>
+  <p id="sem-resultados" hidden>Nenhum conceito encontrado.</p>
+  <!-- 03. Fontes documentais externas aos versos -->
+  <details class="references card-sources" id="fontes-cartoes-3">
+  <summary>Fontes e documentação dos exemplos</summary>
+  <p>Os exemplos são acontecimentos, pesquisas ou práticas institucionais documentadas. A relação com os conceitos é uma interpretação didática. Datas identificam o contexto dos registros, não necessariamente a situação atual.</p>
+  <ol><li><strong>12. Produção social dos riscos</strong><br><a href="https://doi.org/10.1080/03085140600844902" target="_blank" rel="noopener noreferrer">Beck, 2006</a> · <a href="https://www.gov.br/ibama/pt-br/assuntos/notas/2020/rompimento-da-barragem-de-fundao-documentos-relacionados-ao-desastre-da-samarco-em-mariana-mg" target="_blank" rel="noopener noreferrer">Ibama, desastre de Fundão</a> · <a href="https://informe.ensp.fiocruz.br/secoes/noticia/45083/55050" target="_blank" rel="noopener noreferrer">Fiocruz, pesquisa Yanomami</a></li>
+<li><strong>13. Vulnerabilidade socioambiental</strong><br><a href="https://www.ipcc.ch/report/ar6/wg2/chapter/annex-ii/" target="_blank" rel="noopener noreferrer">IPCC, glossário</a> · <a href="https://repositorio.ipea.gov.br/entities/publication/b3b828ea-336f-414e-90d2-52912d236268" target="_blank" rel="noopener noreferrer">Ipea, enchentes de 2024</a> · <a href="https://www.gov.br/codevasf/pt-br/assuntos/noticias/2025/cisternas-levam-seguranca-hidrica-a-areas-rurais-de-sete-municipios-do-rn" target="_blank" rel="noopener noreferrer">Codevasf, cisternas no RN</a></li>
+<li><strong>14. Justiça ambiental</strong><br><a href="https://revistas.usp.br/eav/pt_BR/article/view/10469" target="_blank" rel="noopener noreferrer">Acselrad, 2010</a> · <a href="https://doi.org/10.1590/1413-81232018235.05022016" target="_blank" rel="noopener noreferrer">Pontes, Rigotto e Silva, 2018</a></li>
+<li><strong>15. Racismo ambiental</strong><br><a href="https://revistas.usp.br/eav/pt_BR/article/view/10469" target="_blank" rel="noopener noreferrer">Acselrad, 2010</a> · <a href="https://educa.ibge.gov.br/jovens/conheca-o-brasil/populacao/22064-caracteristicas-dos-domicilios-censo-2022" target="_blank" rel="noopener noreferrer">IBGE, Censo 2022</a> · <a href="https://www.mpf.mp.br/o-mpf/unidades/pr-rj/noticias/mpf-aciona-municipio-de-cabo-frio-rj-para-cessar-poluicao-em-brejo-na-comunidade-quilombola-de-maria-joaquina" target="_blank" rel="noopener noreferrer">MPF, 16/12/2025</a></li>
+<li><strong>16. Justiça climática</strong><br><a href="https://www.ipcc.ch/report/ar6/wg3/chapter/summary-for-policymakers/" target="_blank" rel="noopener noreferrer">IPCC, 2022, WG III, B.3.4</a> · <a href="https://legis.senado.gov.br/norma/38654012/publicacao/38654727" target="_blank" rel="noopener noreferrer">Lei nº 14.904/2024</a></li>
+<li><strong>17. Pertencimento territorial</strong><br><a href="https://bienal.org.br/entrevista-com-o-lider-indigena-ailton-krenak-realizada-para-a-publicacao-educativa-da-34a-bienal/" target="_blank" rel="noopener noreferrer">Krenak, entrevista, 2019</a> · <a href="https://www.gov.br/mda/pt-br/noticias/2024/09/rio-grande-do-norte-recebe-dois-titulos-de-dominio-beneficiando-64-familias-quilombolas/" target="_blank" rel="noopener noreferrer">MDA, títulos de Acauã, 2024</a> · <a href="https://www.gov.br/incra/pt-br/assuntos/governanca-fundiaria/quilombolas/" target="_blank" rel="noopener noreferrer">Incra, territórios quilombolas</a></li>
+<li><strong>18. Conflito socioambiental</strong><br><a href="https://revistas.usp.br/eav/pt_BR/article/view/10469" target="_blank" rel="noopener noreferrer">Acselrad, 2010</a> · <a href="https://doi.org/10.1590/1413-81232018235.05022016" target="_blank" rel="noopener noreferrer">Pontes, Rigotto e Silva, 2018</a> · <a href="https://www.mpf.mp.br/o-mpf/unidades/pr-rj/noticias/mpf-aciona-municipio-de-cabo-frio-rj-para-cessar-poluicao-em-brejo-na-comunidade-quilombola-de-maria-joaquina" target="_blank" rel="noopener noreferrer">MPF, 16/12/2025</a></li>
+</ol>
+</details>
+  <p><a href="S-I-3-2.html#parte-3">← Retornar à aula</a></p>
+</main>
+<!-- 04. Janela de leitura: conteúdo integral, navegação e foco -->
+<dialog id="card-dialog" aria-labelledby="dialog-title"><div class="dialog-head"><div><span id="dialog-count" class="eyebrow"></span><h2 id="dialog-title"></h2></div><button id="close-card" type="button" aria-label="Fechar flashcard">×</button></div><div id="dialog-body"></div><div class="dialog-nav"><button id="prev-card" type="button">← Anterior</button><button id="next-card" type="button">Próximo →</button></div></dialog>
+<footer>Atlas Sociológico da Contemporaneidade · Sociologia I · Aula 3.2</footer>
+
+<script>
+/* Flashcards do Atlas: busca, janela nativa, navegação por teclado e tema. */
+(() => {
+  'use strict';
+  const cards = Array.from(document.querySelectorAll('.study-card'));
+  const dialog = document.getElementById('card-dialog');
+  const search = document.getElementById('busca');
+  const title = document.getElementById('dialog-title');
+  const body = document.getElementById('dialog-body');
+  const close = document.getElementById('close-card');
+  const prev = document.getElementById('prev-card');
+  const next = document.getElementById('next-card');
+  const count = document.getElementById('dialog-count');
+  let active = null, opener = null;
+  const visible = () => cards.filter(card => !card.hidden);
+  const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  function filter() {
+    const q = normalize(search.value);
+    cards.forEach(card => card.hidden = !normalize(card.querySelector('summary strong').textContent).includes(q));
+    const n = visible().length;
+    document.getElementById('resultados').textContent = `${n} ${n === 1 ? 'cartão' : 'cartões'}`;
+    document.getElementById('sem-resultados').hidden = n > 0;
+  }
+  function render(card) {
+    active = card;
+    const group = visible();
+    const index = group.indexOf(card);
+    title.textContent = card.querySelector('summary strong').textContent;
+    count.textContent = `Flashcard ${card.dataset.card} · ${index + 1} de ${group.length}`;
+    body.replaceChildren(card.querySelector('.answer').cloneNode(true));
+    prev.disabled = index <= 0;
+    next.disabled = index >= group.length - 1;
+    dialog.scrollTop = 0;
+  }
+  function move(offset) {
+    const group = visible();
+    const target = group[group.indexOf(active) + offset];
+    if (target) render(target);
+  }
+  search.addEventListener('input', filter);
+  if (typeof dialog.showModal === 'function') {
+    cards.forEach(card => card.querySelector('summary').addEventListener('click', event => {
+      event.preventDefault();
+      opener = card.querySelector('summary');
+      render(card);
+      dialog.showModal();
+      close.focus();
+    }));
+    close.addEventListener('click', () => dialog.close());
+    prev.addEventListener('click', () => { move(-1); if (prev.disabled) close.focus(); });
+    next.addEventListener('click', () => { move(1); if (next.disabled) close.focus(); });
+    dialog.addEventListener('close', () => { opener?.focus(); });
+    dialog.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') { event.preventDefault(); move(-1); }
+      if (event.key === 'ArrowRight') { event.preventDefault(); move(1); }
+    });
+    dialog.addEventListener('click', event => { if(event.target === dialog && !event.composedPath().includes(body)) { const r=dialog.getBoundingClientRect(); if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom) dialog.close(); } });
+  }
+  const themeButton = document.getElementById('theme-button');
+  function theme(value) { document.documentElement.dataset.theme = value; themeButton.setAttribute('aria-pressed', String(value === 'dark')); themeButton.textContent = value === 'dark' ? 'Modo claro' : 'Modo escuro'; }
+  try { theme(localStorage.getItem('atlas-theme') === 'dark' ? 'dark' : 'light'); } catch { theme('light'); }
+  themeButton.addEventListener('click', () => { const value = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; theme(value); try { localStorage.setItem('atlas-theme', value); } catch {} });
+})();
+
+</script>
+</body></html>

@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+
+<html data-theme="light" lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Sociologia I, aula 3.2. Relações humanas, tecnologias de controle e justiça socioambiental." name="description"/>
+<title>V2 · Sociologia I · 3.2 | Atlas Sociológico da Contemporaneidade</title>
+<style>
+/* css/estilos.css */
+/* 01. Identidade editorial | Atlas Sociológico da Contemporaneidade */
+:root {
+  color-scheme: light;
+  --fundo: #f5f5f1; --papel: #fffefa; --texto: #252525; --secundario: #525b63;
+  --cabecalho: #1c2b3a; --azul: #376a99; --violeta: #655482; --verde: #456b52;
+  --bronze: #a87948; --borda: #d6dad7; --suave: #e9eeef; --acento: var(--azul);
+  --serif: Georgia, 'Times New Roman', serif; --sans: system-ui, -apple-system, sans-serif;
+  --largura: 1120px; --leitura: 78ch; --espaco: clamp(18px, 4vw, 48px);
+}
+html[data-theme='dark'] {
+  color-scheme: dark; --fundo: #18232d; --papel: #202e3a; --texto: #f3eee6;
+  --secundario: #c4ced4; --cabecalho: #111e2a; --azul: #8cbce8; --violeta: #c9b7ec;
+  --verde: #a7d1b1; --bronze: #dfb47b; --borda: #52606b; --suave: #2a3b49;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 110px; }
+body { margin: 0; color: var(--texto); background: var(--fundo); font: 1.08rem/1.8 var(--serif); }
+a { color: var(--acento); text-underline-offset: 3px; overflow-wrap: anywhere; }
+button, summary { font: inherit; cursor: pointer; }
+button { color: inherit; }
+:focus-visible { outline: 3px solid var(--bronze); outline-offset: 4px; }
+[hidden] { display: none !important; }
+.skip { position: absolute; left: 12px; top: -100px; padding: 10px; background: var(--papel); z-index: 100; }
+.skip:focus { top: 12px; }
+/* 02. Masthead e navegação por abas */
+.masthead { background: var(--cabecalho); color: #fffaf0; border-bottom: 5px solid var(--bronze); }
+.mast-inner { max-width: var(--largura); margin: auto; padding: 28px var(--espaco) 36px; }
+.brand-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid #ffffff40; }
+.brand { font: 700 .76rem/1.4 var(--sans); letter-spacing: .15em; text-transform: uppercase; }
+.tools { display: flex; gap: 8px; flex-wrap: wrap; }
+.tools button { background: transparent; border: 1px solid #ffffff70; border-radius: 3px; padding: 6px 12px; font: 600 .78rem var(--sans); }
+.eyebrow { font: 700 .76rem/1.5 var(--sans); text-transform: uppercase; letter-spacing: .12em; color: var(--acento); }
+.masthead .eyebrow { color: #e6c298; margin: 24px 0 10px; }
+h1 { margin: 0; font-size: clamp(2rem, 4.8vw, 3.7rem); line-height: 1.1; font-weight: 500; max-width: 25ch; letter-spacing: -.025em; }
+.subtitle { color: #d5e0e9; font-size: clamp(1rem, 2.2vw, 1.4rem); margin: 14px 0 0; }
+.nav-shell { position: sticky; top: 0; z-index: 20; background: var(--papel); box-shadow: 0 3px 12px #00000012; border-bottom: 1px solid var(--borda); }
+.tabs { max-width: var(--largura); margin: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tab { text-align: left; background: transparent; border: none; border-bottom: 4px solid transparent; padding: 14px clamp(8px, 2vw, 26px); font: 650 .9rem/1.35 var(--sans); min-height: 65px; }
+.tab small { display: block; color: var(--secundario); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 3px; }
+.tab[data-part='1'] { --tabcolor: var(--azul); }.tab[data-part='2'] { --tabcolor: var(--violeta); }.tab[data-part='3'] { --tabcolor: var(--verde); }
+.tab[aria-selected='true'] { color: var(--tabcolor); border-color: var(--tabcolor); background: var(--suave); }
+/* 03. Composição de capítulo */
+main { max-width: var(--largura); margin: auto; padding: 0 var(--espaco) 50px; }
+.panel[data-part='1'] { --acento: var(--azul); }.panel[data-part='2'] { --acento: var(--violeta); }.panel[data-part='3'] { --acento: var(--verde); }
+.chapter-head { margin: 36px 0 22px; border-left: 5px solid var(--acento); padding: 0 0 0 18px; }
+.chapter-head h2 { font-size: clamp(1.9rem, 3.6vw, 2.85rem); line-height: 1.15; margin: 6px 0 10px; font-weight: 500; }
+.chapter-head p { margin: 0; color: var(--secundario); }
+.chapter-layout { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 36px; align-items: start; }
+.prose { min-width: 0; }
+.prose p { max-width: var(--leitura); margin: 0 0 1em; }
+.toc { position: sticky; top: 95px; border-top: 3px solid var(--acento); padding: 14px 0; font: .87rem/1.5 var(--sans); }
+.toc a { display: block; padding: 9px 0; border-bottom: 1px solid var(--borda); text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.lesson-section { border-top: 1px solid var(--borda); margin: 34px 0; }
+.lesson-section > summary { list-style: none; display: flex; align-items: baseline; gap: 12px; padding: 20px 0 16px; }
+.lesson-section > summary::-webkit-details-marker { display: none; }
+.lesson-section > summary::before { content: '+'; color: var(--acento); font: 600 1.4rem var(--sans); }
+.lesson-section[open] > summary::before { content: '−'; }
+.lesson-section h3 { font: 600 clamp(1.35rem, 2.8vw, 1.85rem)/1.3 var(--serif); margin: 0; }
+h4 { font-size: 1.2rem; line-height: 1.35; color: var(--acento); margin: 26px 0 12px; }
+.intro { padding: 22px; background: var(--papel); border-left: 4px solid var(--bronze); margin: 24px 0; }
+.intro h3 { margin-top: 0; }
+.question { padding: 14px 18px; border-left: 3px solid var(--acento); background: var(--suave); }
+/* 04. Fotografias, documentos e gráficos */
+figure { margin: 24px 0; break-inside: avoid; }
+.photo img { display: block; width: 100%; height: auto; background: var(--suave); }
+.photo.portrait { max-width: 320px; margin: 20px auto; }
+.photo.hero img { max-height: 520px; object-fit: contain; background: var(--cabecalho); }
+figcaption, .source { font: .8rem/1.55 var(--sans); color: var(--secundario); margin-top: 9px; }
+.image-fallback { background: var(--suave); border: 1px solid var(--borda); padding: 20px; font: .9rem/1.6 var(--sans); }
+.table-wrap { overflow-x: auto; margin: 18px 0 22px; border: 1px solid var(--borda); }
+table { border-collapse: collapse; width: 100%; font: .9rem/1.55 var(--sans); background: var(--papel); }
+th, td { padding: 12px 14px; vertical-align: top; text-align: left; border-bottom: 1px solid var(--borda); }
+thead th { background: var(--suave); font-weight: 700; }
+tr:last-child td { border-bottom: 0; }
+.graph, .diagram, .document { padding: 20px; background: var(--papel); border-top: 3px solid var(--acento); border-bottom: 1px solid var(--borda); }
+.graph h4, .diagram h4, .document h4 { margin: 0 0 12px; }
+.bar-row { margin: 13px 0; font: .87rem/1.4 var(--sans); }
+.bar-label { display: flex; justify-content: space-between; gap: 10px; }
+.track { height: 13px; margin-top: 6px; background: var(--suave); }
+.fill { height: 100%; width: var(--value); background: var(--acento); }
+.group { padding-top: 15px; border-top: 1px solid var(--borda); margin-top: 15px; }
+.group strong { font: 700 .92rem var(--sans); }
+.flow { display: flex; align-items: stretch; gap: 8px; flex-wrap: wrap; font: .9rem/1.4 var(--sans); }
+.node { flex: 1 1 105px; min-width: 0; border: 1px solid var(--borda); padding: 12px; background: var(--suave); }
+.arrow { align-self: center; color: var(--acento); font-weight: bold; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+.metric { padding: 16px; background: var(--suave); font: .9rem/1.5 var(--sans); }
+.metric b { display: block; font: 600 clamp(1.8rem,4vw,2.7rem)/1.1 var(--serif); color: var(--acento); margin-bottom: 8px; }
+.timeline { border-left: 3px solid var(--acento); margin: 12px; padding-left: 20px; }
+.timeline time { font: 700 .85rem var(--sans); color: var(--acento); }
+/* 05. Flashcards, referências e rodapé */
+.flash { margin: 12px 0; background: var(--papel); border: 1px solid var(--borda); border-left: 4px solid var(--acento); box-shadow: 0 3px 10px #0000000a; }
+.flash summary { padding: 12px 16px; font: 650 .95rem/1.5 var(--sans); }
+.flash .answer { padding: 0 16px 12px; font-size: 1rem; }
+.flash .answer p { margin: 8px 0; }
+.chapter-controls { display: flex; justify-content: space-between; gap: 12px; margin-top: 25px; }
+.chapter-controls button, .small-button { background: var(--papel); border: 1px solid var(--borda); padding: 12px 16px; font: 650 .9rem/1.3 var(--sans); border-radius: 3px; }
+.references { margin-top: 40px; padding-top: 22px; border-top: 2px solid var(--borda); }
+.references summary { font: 700 1rem var(--sans); }
+.references p { font-size: .92rem; }
+footer { background: var(--cabecalho); color: #e5ebef; padding: 26px var(--espaco); font: .85rem/1.5 var(--sans); text-align: center; }
+footer a { color: #e6c298; }
+@media(max-width: 850px) { .chapter-layout { grid-template-columns: 1fr; gap: 0; } .toc { position: static; grid-row: 1; margin-bottom: 12px; } .toc details:not([open]) { display: block; } }
+@media(max-width: 520px) { body { font-size: 1.03rem; } .brand-row { align-items: flex-start; } .tab { font-size: .74rem; padding: 10px 7px; } .tab small { font-size: .63rem; } .grid2 { grid-template-columns: 1fr; } .graph,.diagram,.document { padding: 14px; } .chapter-controls button { padding: 10px; } th,td { padding: 9px; } }
+@media(prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+@media print { :root { --texto: #111; --fundo: #fff; --papel: #fff; --secundario: #444; --suave: #f2f2f2; } body { font-size: 10pt; } .nav-shell,.tools,.toc,.chapter-controls,.skip,footer { display: none !important; } .panel[hidden] { display: block !important; } .panel { break-before: page; } .panel:first-child { break-before: auto; } .chapter-layout { display: block; } .masthead { background: white; color: black; border: none; } .masthead .subtitle,.masthead .eyebrow { color: #333; } main { padding: 0; } details > summary { display: none; } details > *:not(summary) { display: block !important; } .photo img { max-height: 280px; object-fit: contain; } .table-wrap { overflow: visible; } table { font-size: 8pt; } h3,h4 { break-after: avoid; } }
+@media print { .lesson-section > summary, .references > summary, .flash > summary, .intro > summary { display: block !important; } .lesson-section > summary::before { content: none; } }
+
+/* 06. Revisão V2: leitura justificada, caixas suaves e mapas temáticos */
+.panel[data-part='1'] { --t1:#eaf1f8; --t2:#f3f6f8; --t3:#f7f2e8; }
+.panel[data-part='2'] { --t1:#f0ebf6; --t2:#f4f1f7; --t3:#eef0f4; }
+.panel[data-part='3'] { --t1:#e8f0e8; --t2:#f1f5ed; --t3:#f7f1e4; }
+html[data-theme='dark'] .panel[data-part='1'] { --t1:#253849; --t2:#26323f; --t3:#37352e; }
+html[data-theme='dark'] .panel[data-part='2'] { --t1:#332e47; --t2:#302c3a; --t3:#29343f; }
+html[data-theme='dark'] .panel[data-part='3'] { --t1:#293e36; --t2:#2b3834; --t3:#38372d; }
+.prose p, .answer p, .answer li { text-align: justify; hyphens: auto; overflow-wrap: break-word; }
+.text-box { margin: 16px 0; padding: clamp(15px, 2.5vw, 25px); border: 1px solid var(--borda); border-radius: 7px; }
+.text-box > p { max-width:none; }
+.text-box > p:last-child { margin-bottom:0; }
+.tone-1 { background:var(--t1,var(--suave)); }.tone-2 { background:var(--t2,var(--papel)); }.tone-3 { background:var(--t3,var(--fundo)); }
+.revised-flash { border-radius:7px; overflow:hidden; }
+.revised-flash summary { display:flex; align-items:center; flex-wrap:wrap; gap:9px; padding:15px; }
+.revised-flash summary .eyebrow { font-size:.7rem; }
+.revised-flash summary::after { content:'+'; margin-left:auto; color:var(--acento); font-size:1.3rem; }
+.revised-flash[open] summary::after { content:'−'; }
+.card-answer section { padding:12px 15px; border-radius:6px; margin:10px 0; background:var(--t1,var(--suave)); }
+.card-answer section.mechanism { background:var(--t2,var(--papel)); border:1px solid var(--borda); }
+.card-answer section.examples { background:transparent; padding:6px 0; }
+.card-answer h4 { margin:0 0 7px; font:700 .9rem/1.45 var(--sans); color:var(--acento); }
+.card-answer p { margin:0; max-width:none; }
+.card-answer ol { padding:0; list-style:none; counter-reset:examples; margin:0; }
+.card-answer li { counter-increment:examples; padding:13px 14px; margin:9px 0; background:var(--t3,var(--fundo)); border-left:3px solid var(--acento); border-radius:4px; }
+.card-answer li:nth-child(even) { background:var(--t2,var(--suave)); }
+.card-answer li::before { content:counter(examples, decimal-leading-zero) ' · '; font:700 .76rem var(--sans); color:var(--acento); }
+.card-sources ol { padding-left:25px; font: .85rem/1.6 var(--sans); }
+.card-sources li { margin:12px 0; }
+.chapter-map { margin-top:36px; padding:clamp(15px,3vw,28px); background:var(--papel); border:1px solid var(--borda); border-top:5px solid var(--acento); border-radius:8px; }
+.chapter-map h3 { font-size:1.65rem; margin:4px 0; }
+.map-canvas { --map-paper:var(--papel); display:grid; grid-template-columns:minmax(145px,.85fr) minmax(0,1.65fr); align-items:center; gap:25px; margin:22px 0; }
+.map-core { padding:20px 12px; border:2px solid var(--acento); background:var(--t1); border-radius:50% 50% 16px 16px; text-align:center; }
+.map-core strong { display:block; font:700 1.25rem/1.3 var(--serif); margin:10px 0; }
+.map-core span { display:block; font:.82rem/1.4 var(--sans); }
+.map-icon { width:45px;height:45px;color:var(--acento); flex-shrink:0; }
+.map-core .map-icon { width:78px;height:78px; }
+.map-branches { display:grid; gap:10px; position:relative; border-left:2px solid var(--acento); padding-left:18px; }
+.map-branches::before { content:''; position:absolute; top:50%; left:-27px; width:25px; border-top:2px solid var(--acento); }
+.map-branch { position:relative; display:grid; grid-template-columns:45px minmax(0,1fr); gap:1px 12px; align-items:center; padding:12px; background:var(--t2); border:1px solid var(--borda); border-radius:7px; text-decoration:none; color:var(--texto); }
+.map-branch:nth-child(even) { background:var(--t3); }
+.map-branch::before { content:''; position:absolute; top:50%; left:-19px; width:18px; border-top:2px solid var(--acento); }
+.map-branch .map-icon { grid-row:span 2; }
+.map-connector { font:.73rem/1.3 var(--sans); color:var(--secundario); }
+.map-branch strong { font:700 1rem/1.3 var(--serif); color:var(--acento); }
+.map-branch:hover { border-color:var(--acento); box-shadow:0 3px 10px #00000012; }
+.study-cta { display:flex; align-items:center; justify-content:space-between; gap:18px; margin:24px 0; padding:22px; border:1px solid var(--borda); background:var(--t1); border-radius:7px; }
+.study-cta h3 { margin:3px 0; line-height:1.25; }
+.study-cta p { margin:6px 0 0; }
+.study-button { display:inline-block; flex-shrink:0; background:var(--cabecalho); color:#fffaf0; text-decoration:none; border-radius:5px; padding:13px 16px; font:700 .87rem/1.4 var(--sans); }
+.study-button:hover { text-decoration:underline; }
+@media(max-width:600px) { .map-canvas { grid-template-columns:1fr; gap:22px; } .map-core { border-radius:12px; max-width:100%; } .map-branches { margin-left:8px; } .map-branches::before { top:-23px; left:-2px; height:23px; width:0; border-left:2px solid var(--acento); border-top:none; } .study-cta { align-items:stretch; flex-direction:column; }.study-button{text-align:center;} .prose p { hyphens:auto; } }
+@media print { .text-box,.card-answer section,.card-answer li,.map-core,.map-branch { background:#fff !important; } .chapter-map { break-inside:avoid; } .study-cta { display:none; } }
+
+</style>
+<style>
+/* css/flashcards.css */
+/* 01. Paleta dos três baralhos do Atlas */
+html[data-part='1'] { --acento:var(--azul); --t1:#e8f1f8; --t2:#f2f6fa; --t3:#f8f2e9; }
+html[data-part='2'] { --acento:var(--violeta); --t1:#efe9f7; --t2:#f4f1f8; --t3:#eceff4; }
+html[data-part='3'] { --acento:var(--verde); --t1:#e7f0e8; --t2:#f2f6eb; --t3:#f7f0e2; }
+html[data-theme='dark'][data-part='1'] { --t1:#253849; --t2:#26323f; --t3:#37352e; }
+html[data-theme='dark'][data-part='2'] { --t1:#332e47; --t2:#302c3a; --t3:#29343f; }
+html[data-theme='dark'][data-part='3'] { --t1:#293e36; --t2:#2b3834; --t3:#38372d; }
+.study-main { padding-top:26px; }
+.deck-nav { display:flex; flex-wrap:wrap; gap:10px; padding:12px 0; font:600 .9rem/1.4 var(--sans); }
+.deck-nav a { padding:8px 12px; background:var(--papel); border:1px solid var(--borda); border-radius:4px; text-decoration:none; }
+.deck-nav a[aria-current] { background:var(--t1); border-color:var(--acento); }
+.study-lead { max-width:72ch; text-align:justify; }
+.deck-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin:24px 0; font:650 .9rem/1.4 var(--sans); }
+.deck-toolbar input { background:var(--papel); color:var(--texto); border:1px solid var(--borda); border-radius:5px; padding:11px; font:inherit; flex:1 1 220px; min-width:0; }
+#resultados { color:var(--secundario); }
+.study-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-items:start; gap:18px; }
+.study-card { color:var(--texto); background:var(--t1); border:1px solid var(--borda); border-radius:10px; min-width:0; }
+.study-card summary { min-height:200px; list-style:none; display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between; padding:22px 17px; gap:15px; }
+.study-card summary::-webkit-details-marker { display:none; }
+.card-number,.card-hint { font:650 .73rem/1.4 var(--sans); color:var(--secundario); }
+.study-card strong { font:600 clamp(1.15rem,2vw,1.55rem)/1.24 var(--serif); overflow-wrap:anywhere; }
+.study-card .answer { padding:0 12px 12px; }
+/* 02. Variações dos modelos editoriais: profundidade, arquivo, terminal, moldura */
+.study-card.soft,.revised-flash.soft { box-shadow:0 9px 22px #00000013; }
+.study-card.editorial,.revised-flash.editorial { background:var(--papel); border-top:5px solid var(--acento); border-bottom:3px double var(--acento); }
+.study-card.stack,.revised-flash.stack { background:var(--t3); box-shadow:4px 4px 0 var(--borda),8px 8px 0 var(--suave); }
+.study-card.glass,.revised-flash.glass { background:linear-gradient(140deg,var(--t2),var(--papel)); border:1px solid var(--acento); box-shadow:0 6px 15px #00000010; }
+.study-card.stitched,.revised-flash.stitched { background:var(--t3); border:2px dashed var(--acento); }
+.study-card.terminal,.revised-flash.terminal { background:var(--cabecalho); color:#fffaf0; border:2px solid var(--acento); }
+.study-card.terminal .card-number,.study-card.terminal .card-hint,.revised-flash.terminal .eyebrow { color:#e1c8f2; }
+.revised-flash.terminal .answer,.study-card.terminal .answer { color:var(--texto); background:var(--papel); }
+.study-card.terminal strong { font-family:ui-monospace,monospace; font-size:1.16rem; }
+.study-card.blueprint,.revised-flash.blueprint { background:repeating-linear-gradient(90deg,transparent 0 23px,#838c9920 24px),repeating-linear-gradient(0deg,var(--t1) 0 23px,#838c9920 24px); border:2px solid var(--acento); }
+.study-card.archive,.revised-flash.archive { background:var(--t3); border-radius:2px 16px 3px 3px; border-top:8px solid var(--bronze); }
+.study-card.offset,.revised-flash.offset { background:var(--t2); border:2px solid var(--acento); box-shadow:5px 5px 0 var(--acento); }
+.study-card.split,.revised-flash.split { background:linear-gradient(90deg,var(--t1) 0 74%,var(--t3) 74%); border-left:6px solid var(--acento); }
+.study-card.frame,.revised-flash.frame { background:var(--papel); outline:1px solid var(--acento); outline-offset:-6px; border:3px double var(--acento); }
+.study-card.wave,.revised-flash.wave { background:radial-gradient(ellipse at top right,var(--t3) 0 35%,var(--t1) 36% 65%,var(--papel) 66%); }
+.study-card:hover { transform:translateY(-3px); transition:transform .17s ease; }
+/* 03. Modal nativo: altura flexível, rolagem acessível, foco e navegação */
+#card-dialog { width:min(760px,calc(100% - 24px)); max-height:calc(100dvh - 26px); overflow:auto; padding:0; border:1px solid var(--borda); border-radius:12px; color:var(--texto); background:var(--papel); box-shadow:0 20px 70px #0007; }
+#card-dialog::backdrop { background:#101d2bbd; }
+.dialog-head { position:sticky; top:0; display:flex; align-items:flex-start; justify-content:space-between; gap:15px; padding:18px 22px; background:var(--papel); border-bottom:1px solid var(--borda); z-index:1; }
+.dialog-head h2 { margin:3px 0; font:600 clamp(1.4rem,3vw,2rem)/1.2 var(--serif); }
+#close-card { font:600 1.8rem/1 var(--sans); background:var(--t2); border:1px solid var(--borda); border-radius:5px; padding:6px 12px; }
+#dialog-body { padding:6px 22px 10px; }
+.dialog-nav { position:sticky; bottom:0; padding:12px 22px; display:flex; justify-content:space-between; gap:10px; background:var(--papel); border-top:1px solid var(--borda); }
+.dialog-nav button { background:var(--t1); border:1px solid var(--borda); border-radius:4px; padding:10px 13px; font:650 .9rem var(--sans); }
+.dialog-nav button:disabled { opacity:.5; cursor:default; }
+@media(max-width:900px) { .study-grid {grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media(max-width:420px) { .study-grid {grid-template-columns:1fr;} .study-card summary{min-height:145px;} .dialog-head,#dialog-body,.dialog-nav{padding-left:14px;padding-right:14px;} }
+@media print { .study-grid{display:block;} .study-card{margin:12px 0;break-inside:avoid;} .study-card summary{min-height:auto;padding:8px;} .deck-toolbar,.deck-nav,dialog{display:none!important;} }
+
+</style>
+
+  <!-- V5 | Revisão formativa: estilos e banco de questões -->
+  <style>
+/* css/revisao.css */
+/* 01. Revisão formativa V5 | variáveis e composição da própria aba */
+.atlas-review {
+  --rv-ok: #266340; --rv-ok-bg: #e8f4e9;
+  --rv-bad: #952e42; --rv-bad-bg: #fbecef;
+  margin: 36px 0 24px; padding: clamp(14px, 2.8vw, 26px);
+  border: 1px solid var(--borda); border-top: 5px solid var(--acento);
+  border-radius: 8px; background: var(--papel); min-width: 0;
+  scroll-margin-top: 12px;
+}
+html[data-theme='dark'] .atlas-review {
+  --rv-ok: #b3e1bd; --rv-ok-bg: #263e32;
+  --rv-bad: #ffc0c7; --rv-bad-bg: #482b35;
+}
+.atlas-review h3 { font-size: 1.65rem; line-height: 1.25; margin: 5px 0 12px; }
+.atlas-review .rv-count, .atlas-review .rv-message, .atlas-review .rv-copy-status {
+  font: 600 .86rem/1.5 var(--sans); margin: 10px 0;
+}
+/* 02. Progresso e controles */
+.atlas-review progress { display: block; width: 100%; height: 12px; border: 0; border-radius: 8px; overflow: hidden; accent-color: var(--acento); background: var(--suave); }
+.atlas-review progress::-webkit-progress-bar { background: var(--suave); }
+.atlas-review progress::-webkit-progress-value { background: var(--acento); }
+.atlas-review progress::-moz-progress-bar { background: var(--acento); }
+.rv-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 15px 0; }
+.rv-tools button { border: 1px solid var(--borda); border-radius: 5px; background: var(--papel); color: var(--texto); font: 650 .85rem/1.35 var(--sans); padding: 11px 13px; min-height: 44px; }
+.rv-tools button:hover:not(:disabled) { border-color: var(--acento); text-decoration: underline; }
+.rv-tools button:disabled { opacity: .55; cursor: not-allowed; }
+.rv-tools .rv-primary { background: var(--cabecalho); color: #fffaf0; border-color: var(--cabecalho); }
+/* 03. Modelo C: cartões independentes, cabeçalhos e seleção */
+.rv-questions { display: grid; gap: 12px; }
+.rv-question { border: 1px solid var(--borda); border-radius: 7px; background: var(--t1, var(--suave)); min-width: 0; }
+.rv-question:nth-child(3n+2) { background: var(--t2, var(--papel)); }
+.rv-question:nth-child(3n) { background: var(--t3, var(--fundo)); }
+.rv-question > summary { list-style: none; display: grid; grid-template-columns: 2.1rem minmax(0,1fr) auto; align-items: start; gap: 8px; padding: 14px; font: 600 1rem/1.5 var(--serif); }
+.rv-question > summary::-webkit-details-marker { display: none; }
+.rv-question > summary::after { content: '+'; grid-column: 3; grid-row: 1; font: 700 1.2rem/1.5 var(--sans); color: var(--acento); }
+.rv-question[open] > summary::after { content: '−'; }
+.rv-num { font: 700 .85rem/1.7 var(--sans); color: var(--acento); }
+.rv-state { grid-column: 2 / -1; font: 650 .72rem/1.4 var(--sans); color: var(--secundario); }
+.rv-state:empty { display: none; }
+.rv-question[data-status='correct'] .rv-state { color: var(--rv-ok); }
+.rv-question[data-status='wrong'] .rv-state { color: var(--rv-bad); }
+.rv-question[data-status='pending'] { border-color: var(--bronze); }
+.rv-options { border: 0; min-width: 0; margin: 0; padding: 0 14px 14px; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+.rv-options legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.rv-option { display: flex; align-items: flex-start; gap: 8px; min-width: 0; padding: 11px; border: 1px solid var(--borda); border-radius: 5px; background: var(--papel); font: .96rem/1.5 var(--serif); cursor: pointer; overflow-wrap: anywhere; }
+.rv-option input { flex: 0 0 auto; margin: .28em 0 0; accent-color: var(--acento); width: 17px; height: 17px; }
+.rv-option:has(input:checked) { outline: 2px solid var(--acento); outline-offset: -2px; }
+.rv-option:has(input:focus-visible) { outline: 3px solid var(--bronze); outline-offset: 2px; }
+.rv-option[data-mark='correct'] { background: var(--rv-ok-bg); border-color: var(--rv-ok); outline-color: var(--rv-ok); }
+.rv-option[data-mark='wrong'] { background: var(--rv-bad-bg); border-color: var(--rv-bad); outline-color: var(--rv-bad); }
+.rv-mark { display: block; font: 700 .75rem/1.4 var(--sans); margin-top: 6px; }
+.rv-mark:empty { display: none; }
+.rv-option[data-mark='correct'] .rv-mark { color: var(--rv-ok); }
+.rv-option[data-mark='wrong'] .rv-mark { color: var(--rv-bad); }
+.rv-explain { margin: 0 14px 14px; padding: 12px; background: var(--papel); border-left: 3px solid var(--acento); border-radius: 4px; font-size: .96rem; }
+.rv-explain p { margin: 0 0 8px; }
+/* 04. Resultado, gabarito e acessibilidade */
+.rv-result, .rv-key { border: 1px solid var(--borda); background: var(--t2); border-radius: 7px; padding: 16px; margin-top: 16px; }
+.rv-result h4 { margin: 0 0 10px; font-size: 1.2rem; }
+.rv-metrics { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-bottom: 14px; }
+.rv-metrics div { padding: 10px; background: var(--papel); border: 1px solid var(--borda); border-radius: 5px; font: .85rem/1.4 var(--sans); }
+.rv-metrics strong { display: block; font: 600 1.45rem/1.3 var(--serif); }
+.rv-result p { margin: 12px 0 0; }
+.rv-key > summary { font-weight: 700; }
+.rv-key-content ol { padding-left: 22px; margin: 10px 0; }
+.rv-key-content li { margin: 13px 0; padding-bottom: 10px; border-bottom: 1px solid var(--borda); }
+.rv-key-content p { margin: 4px 0; font-size: .95rem; }
+.rv-copy-fallback { width: 100%; min-height: 160px; font: .85rem var(--sans); }
+@media(max-width: 700px) { .rv-options { grid-template-columns: 1fr; } .rv-tools button { flex: 1 1 auto; } .rv-question > summary { padding: 12px; } .rv-options { padding: 0 12px 12px; } }
+@media print { .atlas-review { break-inside: auto; background: white; color: black; } .atlas-review .rv-tools,.atlas-review progress,.atlas-review .rv-count,.atlas-review .rv-message,.atlas-review .rv-result,.atlas-review .rv-key { display: none !important; } .atlas-review .rv-question > summary { display: grid !important; } .atlas-review .rv-options { display: grid !important; } .rv-question { break-inside: avoid; } }
+
+</style>
+  
+  
+</head>
+<body id="topo">
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<!-- 01. Cabeçalho editorial e ferramentas -->
+<header class="masthead"><div class="mast-inner">
+<div class="brand-row"><div class="brand">Atlas Sociológico<br/>da Contemporaneidade</div>
+<div class="tools"><button aria-pressed="false" id="theme-button" type="button">Modo escuro</button><button id="print-button" type="button">Imprimir</button></div></div>
+<div class="eyebrow">Sociologia I · Unidade III · Aula 3.2</div>
+<h1>Transformações, dilemas e desafios do mundo contemporâneo</h1>
+<p class="subtitle">Relações humanas, tecnologias de controle e justiça socioambiental</p>
+</div></header>
+<!-- 02. Navegação entre as três partes -->
+<nav aria-label="Partes da aula" class="nav-shell" id="navegacao"><div aria-label="Núcleos temáticos" class="tabs" role="tablist"><button aria-controls="parte-1" aria-selected="true" class="tab" data-part="1" id="tab-1" role="tab" type="button"><small>Parte I</small>Relações humanas</button><button aria-controls="parte-2" aria-selected="false" class="tab" data-part="2" id="tab-2" role="tab" type="button"><small>Parte II</small>Tecnologia e controle social</button><button aria-controls="parte-3" aria-selected="false" class="tab" data-part="3" id="tab-3" role="tab" type="button"><small>Parte III</small>Sociedade e natureza</button></div></nav>
+<noscript><p style="padding:12px">As três partes estão disponíveis em sequência. Ative o JavaScript para navegar por abas.</p></noscript>
+<!-- 03–05. Conteúdo dos capítulos -->
+<main id="conteudo"><!-- ==================================================
+  PARTE 1 | AS TRANSFORMAÇÕES DA VIDA COTIDIANA E DOS VÍNCULOS SOCIAIS
+  ================================================== -->
+<section aria-labelledby="tab-1" class="panel" data-part="1" id="parte-1" role="tabpanel">
+<header class="chapter-head"><div class="eyebrow">Parte I · 3.2.1</div><h2>As transformações da vida cotidiana e dos vínculos sociais</h2><p>Como estamos vivendo e convivendo?</p></header>
+<figure class="photo hero" id="img01">
+<img alt="Jovens compartilham livros e dispositivos digitais em uma biblioteca." decoding="async" loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Wikimedia_Foundation_Photography_Collection_2023_010.jpg/960px-Wikimedia_Foundation_Photography_Collection_2023_010.jpg"/>
+<div class="image-fallback" hidden="">Jovens compartilham livros e dispositivos digitais em uma biblioteca.<br/><a href="https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Photography_Collection_2023_010.jpg" rel="noopener noreferrer" target="_blank">Abrir fotografia no acervo</a></div>
+<figcaption>Biblioteca, 24 de maio de 2023. Wikimedia Foundation Staff and Contractors. <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Photography_Collection_2023_010.jpg" rel="noopener noreferrer" target="_blank">Ficha e imagem original</a>.</figcaption>
+</figure>
+<div class="chapter-layout">
+<article class="prose"><details class="intro" open=""><summary><strong>Resumo e objetivos de aprendizagem</strong></summary><div class="text-box tone-1"><p>As transformações científicas, tecnológicas, culturais e ambientais das últimas décadas modificaram as condições de existência das sociedades humanas. A ampliação das possibilidades de comunicação, o desenvolvimento dos sistemas digitais e a crescente capacidade de intervenção sobre o ambiente produziram novas oportunidades, mas também estabeleceram novas formas de controle, desigualdade e vulnerabilidade. Esta aula investiga essas contradições a partir de três dimensões: as transformações da sociabilidade e da experiência cotidiana, a vigilância e a classificação social mediante tecnologias digitais e a distribuição desigual dos riscos socioambientais.</p><p><strong>Palavras-chave:</strong> sociabilidade; aceleração social; dataficação; vigilância; racismo algorítmico; justiça ambiental.</p></div>
+<ul><li>Compreender as transformações contemporâneas das relações humanas e da experiência social do tempo.</li>
+<li>Analisar as relações entre tecnologia, vigilância, privacidade e controle social.</li>
+<li>Identificar mecanismos de reprodução das desigualdades nos sistemas digitais.</li>
+<li>Compreender a produção social dos riscos e das vulnerabilidades ambientais.</li>
+<li>Relacionar os conceitos sociológicos às experiências cotidianas e aos problemas coletivos.</li></ul></details><section class="intro" id="introducao"><h3>Introdução: estamos vivendo melhor?</h3>
+<div class="text-box tone-1"><p>As sociedades contemporâneas desenvolveram tecnologias capazes de transmitir informações instantaneamente, processar grandes quantidades de dados, ampliar o acesso ao conhecimento e modificar as condições materiais da existência humana.</p><p>Podemos conversar com pessoas que vivem em diferentes países, realizar atividades sem sair de casa, localizar informações em poucos segundos e utilizar sistemas computacionais para auxiliar decisões.</p><p>Entretanto, essas possibilidades convivem com diferentes problemas sociais. Pessoas permanentemente conectadas podem experimentar solidão. Tecnologias destinadas a economizar tempo podem coexistir com a sensação de que o tempo disponível é insuficiente. Sistemas computacionais podem reproduzir discriminações. O desenvolvimento material pode produzir danos ambientais cujas consequências atingem desigualmente diferentes populações.</p><p>Essas contradições demonstram que o desenvolvimento tecnológico não conduz automaticamente ao desenvolvimento social.</p><p>A Sociologia permite investigar as condições nas quais essas transformações são produzidas, os interesses envolvidos e suas consequências para a existência coletiva.</p></div>
+
+
+
+
+<p class="question"><strong>Questão orientadora:</strong> como as transformações contemporâneas modificam as relações humanas, estabelecem novas formas de controle social e produzem desafios à existência coletiva?</p></section>
+<details class="lesson-section" id="s3211" open=""><summary><h3>3.2.1.1. A sociabilidade na era digital</h3></summary>
+<div class="section-content"><div class="text-box tone-1"><p>Os seres humanos estabelecem relações de amizade, cooperação, solidariedade, pertencimento e conflito. Essas relações são constituídas em diferentes espaços sociais, como famílias, escolas, comunidades, associações e ambientes digitais.</p><p>A expansão das tecnologias de comunicação modificou as condições em que essas relações são estabelecidas.</p><p>A pesquisadora danah boyd, em <em>It's Complicated: The Social Lives of Networked Teens</em> (2014), investigou as experiências de adolescentes estadunidenses que utilizavam plataformas digitais para estabelecer e manter relações sociais.</p><p>Sua investigação demonstra que a necessidade de convivência e reconhecimento não foi criada pelas tecnologias digitais. O que se transforma são os espaços e os recursos utilizados para construir essas relações.</p><p>Uma conversa realizada por mensagens, por exemplo, pode prolongar uma interação iniciada na escola. Um grupo digital pode permitir que pessoas organizem encontros presenciais, compartilhem conhecimentos ou mantenham vínculos apesar da distância geográfica.</p><p>Por isso, não é adequado estabelecer uma oposição absoluta entre relações reais e relações virtuais. As relações digitais também fazem parte da realidade social.</p></div>
+
+
+
+
+
+<h4>Conceito sociológico: sociabilidade digital</h4>
+<div class="text-box tone-2"><p>A sociabilidade digital corresponde às formas de convivência, interação e construção de vínculos sociais mediadas por tecnologias digitais.</p><p>Essas tecnologias não determinam inteiramente os comportamentos humanos, mas modificam as condições em que as interações acontecem.</p></div>
+
+<h4>As quatro propriedades dos ambientes digitais</h4>
+<div class="text-box tone-3"><p>Danah boyd (2014) identifica quatro propriedades que interferem nas interações realizadas nesses ambientes.</p></div>
+<div aria-label="Tabela de dados ou conceitos" class="table-wrap" role="region" tabindex="0"><table><thead><tr><th scope="col">Propriedade</th><th scope="col">Significado</th><th scope="col">Exemplo</th></tr></thead><tbody><tr><td>Persistência</td><td>Possibilidade de conservação dos registros digitais.</td><td>Uma mensagem permanece disponível depois de vários anos.</td></tr>
+<tr><td>Visibilidade</td><td>Possibilidade de alcançar diferentes públicos.</td><td>Uma publicação destinada aos amigos é visualizada por familiares.</td></tr>
+<tr><td>Disseminação</td><td>Facilidade de circulação e compartilhamento.</td><td>Uma fotografia é encaminhada para diferentes grupos.</td></tr>
+<tr><td>Buscabilidade</td><td>Possibilidade de localizar informações anteriormente publicadas.</td><td>Uma ferramenta de pesquisa recupera uma publicação antiga.</td></tr></tbody></table></div>
+<figure class="diagram"><h4>Quatro dimensões da interação digital</h4><div class="grid2"><div class="node"><strong>Persistência</strong><br/>Conservação dos registros</div>
+<div class="node"><strong>Visibilidade</strong><br/>Alcance de públicos</div>
+<div class="node"><strong>Disseminação</strong><br/>Circulação dos conteúdos</div>
+<div class="node"><strong>Buscabilidade</strong><br/>Localização das informações</div></div><figcaption>Elaboração didática com base em boyd (2014). <a href="https://www.danah.org/books/ItsComplicated.pdf" rel="noopener noreferrer" target="_blank">Consultar fonte original</a></figcaption></figure>
+<div class="text-box tone-1"><p>Essas propriedades ampliam as possibilidades de comunicação, mas também produzem desafios relacionados à privacidade, à exposição e ao controle das informações.</p></div>
+<h4>Análise de dados: como os adolescentes brasileiros se comunicam?</h4>
+<div class="text-box tone-2"><p><strong>Atividades realizadas na internet por usuários de 15 a 17 anos, Brasil, 2025.</strong></p></div>
+<figure class="graph"><h4>Comunicação digital entre adolescentes de 15 a 17 anos</h4><div class="bar-row"><div class="bar-label"><span>Utilizou redes sociais</span><strong>89%</strong></div>
+<div aria-hidden="true" class="track"><div class="fill" style="--value:89.000%"></div></div></div>
+<div class="bar-row"><div class="bar-label"><span>Enviou mensagens instantâneas</span><strong>91%</strong></div>
+<div aria-hidden="true" class="track"><div class="fill" style="--value:91.000%"></div></div></div>
+<div class="bar-row"><div class="bar-label"><span>Conversou por chamada de vídeo</span><strong>26%</strong></div>
+<div aria-hidden="true" class="track"><div class="fill" style="--value:26.000%"></div></div></div><figcaption>Brasil, 2025. Percentual de usuários de internet. Cetic.br, B1B. <a href="https://cetic.br/pt/tics/kidsonline/2025/criancas/B1B/expandido/" rel="noopener noreferrer" target="_blank">Consultar fonte original</a></figcaption></figure>
+<div class="text-box tone-3"><p>Os resultados demonstram a presença das tecnologias digitais nas práticas comunicacionais dos adolescentes brasileiros.</p><p>Entretanto, esses percentuais não informam diretamente se as relações estabelecidas são satisfatórias, se os adolescentes possuem amizades duradouras ou se experimentam solidão.</p><p>A quantidade de interações constitui apenas uma das dimensões da vida social.</p></div>
+
+
+<p class="question"><strong>Para refletir:</strong> de que maneira os ambientes digitais complementam ou modificam as relações que estabelecemos presencialmente?</p>
+<details class="flash revised-flash soft" id="cartao-01">
+<summary><span class="eyebrow">Flashcard 01</span><strong>Sociabilidade digital</strong></summary>
+<div class="answer card-answer">
+<section class="definition"><h4>O que é?</h4><p>Conjunto das formas de convivência, interação e construção de vínculos sociais mediadas por tecnologias digitais.</p></section>
+<section class="mechanism"><h4>Como funciona?</h4><p>As tecnologias modificam as condições em que as pessoas estabelecem relações. As interações digitais podem complementar as presenciais, manter vínculos apesar da distância e possibilitar novas formas de pertencimento.</p></section>
+<section class="examples"><h4>Exemplos</h4><ol>
+<li>Estados Unidos, 2010: danah boyd observou adolescentes utilizando celulares para localizar amigos e compartilhar experiências durante um evento esportivo escolar em Nashville. A comunicação digital auxiliava a convivência presencial.</li>
+<li>Brasil, 2025: a TIC Kids Online Brasil registrou o envio de mensagens instantâneas por 91% dos usuários de internet de 15 a 17 anos. Os aplicativos constituem importantes meios de comunicação entre adolescentes.</li>
+</ol></section>
+</div>
+</details></div>
+</details>
+<details class="lesson-section" id="s3212" open=""><summary><h3>3.2.1.2. A aceleração social: por que parece que nunca temos tempo?</h3></summary>
+<div class="section-content"><figure class="photo" id="img02">
+<img alt="Passageiros na plataforma da estação Pinheiros, São Paulo." decoding="async" loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Evening_rush_on_the_Line_4-Yellow_platform_at_Pinheiros_station%2C_S%C3%A3o_Paulo.jpg/960px-Evening_rush_on_the_Line_4-Yellow_platform_at_Pinheiros_station%2C_S%C3%A3o_Paulo.jpg"/>
+<div class="image-fallback" hidden="">Passageiros na plataforma da estação Pinheiros, São Paulo.<br/><a href="https://commons.wikimedia.org/wiki/File:Evening_rush_on_the_Line_4-Yellow_platform_at_Pinheiros_station%2C_S%C3%A3o_Paulo.jpg" rel="noopener noreferrer" target="_blank">Abrir fotografia no acervo</a></div>
+<figcaption>São Paulo, 12 de agosto de 2016. Fotografia: Wilfredor. <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener noreferrer" target="_blank">CC0 1.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Evening_rush_on_the_Line_4-Yellow_platform_at_Pinheiros_station%2C_S%C3%A3o_Paulo.jpg" rel="noopener noreferrer" target="_blank">Ficha e imagem original</a>.</figcaption>
+</figure>
+<div class="text-box tone-1"><p>O desenvolvimento tecnológico possibilitou realizar numerosas atividades em intervalos de tempo cada vez menores.</p><p>Uma mensagem que anteriormente dependia do transporte de uma carta pode ser transmitida instantaneamente. Informações que exigiam longas pesquisas podem ser localizadas em poucos segundos.</p><p>Entretanto, a economia de tempo proporcionada pelas tecnologias não garante que os indivíduos experimentem maior disponibilidade de tempo.</p><p>O sociólogo alemão Hartmut Rosa investiga essa contradição mediante o conceito de aceleração social.</p><p>Segundo Rosa (2003), as transformações temporais da sociedade podem ser compreendidas a partir de três dimensões.</p></div>
+
+
+
+
+<div aria-label="Tabela de dados ou conceitos" class="table-wrap" role="region" tabindex="0"><table><thead><tr><th scope="col">Dimensão</th><th scope="col">Caracterização</th><th scope="col">Exemplo</th></tr></thead><tbody><tr><td>Aceleração tecnológica</td><td>Aumento da velocidade dos processos técnicos.</td><td>Comunicação instantânea.</td></tr>
+<tr><td>Aceleração da mudança social</td><td>Transformação mais rápida das práticas, conhecimentos e expectativas sociais.</td><td>Mudanças frequentes nas tecnologias e nos códigos culturais.</td></tr>
+<tr><td>Aceleração do ritmo de vida</td><td>Aumento da quantidade de atividades realizadas em determinado intervalo de tempo.</td><td>Conciliar estudos, mensagens, entretenimento e compromissos.</td></tr></tbody></table></div>
+<figure class="diagram"><h4>Ciclo da aceleração social</h4><svg aria-labelledby="cycle-title cycle-desc" role="img" style="width:100%;height:auto" viewbox="0 0 520 230"><title id="cycle-title">Ciclo da aceleração social</title><desc id="cycle-desc">A aceleração tecnológica modifica práticas sociais, que intensificam o ritmo de vida e estimulam novas tecnologias.</desc><defs><marker id="cycle-arrow" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"></path></marker></defs><g fill="none" marker-end="url(#cycle-arrow)" stroke="currentColor" stroke-width="2"><path d="M260 70 Q400 60 410 133"></path><path d="M340 181 L180 181"></path><path d="M110 133 Q120 62 260 70"></path></g><g fill="var(--suave)" stroke="var(--borda)"><rect height="60" rx="5" width="200" x="160" y="10"></rect><rect height="70" rx="5" width="200" x="310" y="135"></rect><rect height="70" rx="5" width="200" x="10" y="135"></rect></g><g fill="var(--texto)" font-family="system-ui" font-size="15" text-anchor="middle"><text x="260" y="35">Aceleração<tspan dy="20" x="260">tecnológica</tspan></text><text x="410" y="163">Mudança<tspan dy="20" x="410">social</tspan></text><text x="110" y="163">Ritmo<tspan dy="20" x="110">de vida</tspan></text></g></svg><figcaption>Elaboração própria fundamentada em Rosa (2003). <a href="https://doi.org/10.1111/1467-8675.00309" rel="noopener noreferrer" target="_blank">Consultar fonte original</a></figcaption></figure>
+<h4>O paradoxo da economia de tempo</h4>
+<div class="text-box tone-2"><p>Imaginemos duas situações hipotéticas.</p></div>
+<div aria-label="Tabela de dados ou conceitos" class="table-wrap" role="region" tabindex="0"><table><thead><tr><th scope="col">Situação</th><th scope="col">Mensagens respondidas</th><th scope="col">Tempo por mensagem</th><th scope="col">Tempo total</th></tr></thead><tbody><tr><td>A</td><td>10</td><td>5 minutos</td><td>50 minutos</td></tr>
+<tr><td>B</td><td>100</td><td>1 minuto</td><td>100 minutos</td></tr></tbody></table></div>
+<div class="text-box tone-3"><p>Na segunda situação, a comunicação tornou-se mais rápida. Entretanto, a quantidade de mensagens aumentou de tal maneira que o tempo total utilizado também cresceu.</p><p>Esse exemplo permite compreender o paradoxo da aceleração social: a redução do tempo necessário para realizar uma atividade pode coexistir com o aumento da quantidade total de atividades.</p><p>Além disso, as sociedades estabelecem expectativas relacionadas à disponibilidade permanente, à atualização dos conhecimentos e à necessidade de acompanhar acontecimentos e oportunidades.</p><p>A dificuldade de administrar o tempo não constitui, portanto, um problema exclusivamente individual. Ela também está relacionada à organização social da vida cotidiana.</p><p>Isso não significa que todas as pessoas experimentem a aceleração da mesma maneira. As possibilidades de controlar o próprio tempo dependem das condições sociais, econômicas e familiares.</p></div>
+
+
+
+
+<h4>Síntese conceitual</h4>
+<div class="text-box tone-1"><p>A aceleração tecnológica modifica as práticas sociais. Essas mudanças podem intensificar as exigências de adaptação dos indivíduos, aumentando a quantidade de atividades realizadas e estimulando a procura por novas tecnologias destinadas a economizar tempo.</p></div>
+<p class="question"><strong>Para refletir:</strong> por que uma sociedade que desenvolve tantos instrumentos para economizar tempo pode produzir tantas experiências de falta de tempo?</p>
+<details class="flash revised-flash editorial" id="cartao-02">
+<summary><span class="eyebrow">Flashcard 02</span><strong>Aceleração social</strong></summary>
+<div class="answer card-answer">
+<section class="definition"><h4>O que é?</h4><p>Na perspectiva de Hartmut Rosa, é a intensificação da velocidade das transformações tecnológicas, das mudanças sociais e dos ritmos da vida cotidiana.</p></section>
+<section class="mechanism"><h4>Como funciona?</h4><p>As tecnologias economizam tempo, mas também podem ampliar a quantidade de atividades e as expectativas de disponibilidade. A economia de tempo por tarefa não garante maior disponibilidade temporal no conjunto das atividades.</p></section>
+<section class="examples"><h4>Exemplos</h4><ol>
+<li>Brasil, 2024: a quantidade de transações Pix cresceu 52% em relação a 2023. O pagamento instantâneo exemplifica a aceleração técnica acompanhada da expansão de sua utilização.</li>
+<li>Brasil, 2025: a Lei nº 15.100 restringiu o uso de dispositivos eletrônicos pessoais nas escolas de educação básica. A mudança tecnológica exigiu adaptação das normas de convivência. Esses casos ilustram dimensões da aceleração, não medem diretamente a sensação de falta de tempo.</li>
+</ol></section>
+</div>
+</details></div>
+</details>
+<details class="lesson-section" id="s3213" open=""><summary><h3>3.2.1.3. Conexão social, isolamento e solidão</h3></summary>
+<div class="section-content"><div class="text-box tone-1"><p>A ampliação das possibilidades de comunicação não garante que todos os indivíduos estabeleçam relações sociais satisfatórias.</p><p>É necessário distinguir a quantidade de contatos da qualidade dos vínculos.</p><p>A Organização Mundial da Saúde (OMS, 2025) apresenta categorias que permitem compreender essa diferença.</p></div>
+
+
+<div aria-label="Tabela de dados ou conceitos" class="table-wrap" role="region" tabindex="0"><table><thead><tr><th scope="col">Conceito</th><th scope="col">Definição</th><th scope="col">Exemplo</th></tr></thead><tbody><tr><td>Conexão social</td><td>Conjunto das relações, interações e formas de apoio estabelecidas pelos indivíduos.</td><td>Participar de grupos familiares, escolares e comunitários.</td></tr>
+<tr><td>Isolamento social</td><td>Insuficiência objetiva de relações e interações sociais.</td><td>Possuir poucos contatos e raramente participar de atividades coletivas.</td></tr>
+<tr><td>Solidão</td><td>Experiência subjetiva de insuficiência dos vínculos desejados.</td><td>Conviver com muitas pessoas, mas não possuir relações consideradas satisfatórias.</td></tr></tbody></table></div>
+<div class="text-box tone-2"><p>Estar sozinho também pode constituir uma experiência desejada. Nesse caso, a ausência momentânea de companhia não implica necessariamente solidão ou sofrimento.</p></div>
+<h4>A solidão como problema coletivo</h4>
+<div class="text-box tone-3"><p>Em relatório publicado em 2025, a OMS apresenta estimativas internacionais sobre a solidão.</p></div>
+<figure class="graph"><h4>Solidão: estimativas internacionais</h4><div class="bar-row"><div class="bar-label"><span>População mundial</span><strong>15,8%</strong></div>
+<div aria-hidden="true" class="track"><div class="fill" style="--value:15.800%"></div></div></div>
+<div class="bar-row"><div class="bar-label"><span>Adolescentes</span><strong>21%</strong></div>
+<div aria-hidden="true" class="track"><div class="fill" style="--value:21.000%"></div></div></div><figcaption>OMS, 2025. Estimativas de prevalência; não indicam causalidade das redes sociais. <a href="https://www.who.int/news-room/questions-and-answers/item/social-connection" rel="noopener noreferrer" target="_blank">Consultar fonte original</a></figcaption></figure>
+<div class="text-box tone-1"><p>A experiência da solidão pode estar relacionada a diferentes condições sociais, como dificuldades de convivência, discriminação, ausência de espaços comunitários e insuficiência de redes de apoio.</p><p>Esses dados não demonstram que as redes sociais sejam responsáveis pela solidão. A relação entre tecnologias digitais e qualidade dos vínculos depende das formas de utilização e das condições sociais dos indivíduos.</p><p>A perspectiva sociológica permite reconhecer que determinadas experiências aparentemente individuais também possuem dimensões coletivas.</p></div>
+
+
+
+<details class="flash revised-flash stack" id="cartao-03">
+<summary><span class="eyebrow">Flashcard 03</span><strong>Isolamento social</strong></summary>
+<div class="answer card-answer">
+<section class="definition"><h4>O que é?</h4><p>Condição caracterizada pela insuficiência objetiva de relações, contatos e participação na vida coletiva.</p></section>
+<section class="mechanism"><h4>Como funciona?</h4><p>Dificuldades de deslocamento, discriminação e insuficiência de redes de apoio podem limitar a convivência. O isolamento não corresponde necessariamente à experiência subjetiva de solidão.</p></section>
+<section class="examples"><h4>Exemplos</h4><ol>
+<li>Brasil, 2019: a PeNSE identificou escolares que declararam não ter nenhum amigo próximo. A ausência de amizades próximas é um indicador de uma dimensão dos vínculos, não um diagnóstico completo de isolamento.</li>
+<li>Mundo, 2025: a OMS aponta que o isolamento social pode afetar até uma em cada três pessoas idosas. O relatório destaca a importância das oportunidades de participação e convivência.</li>
+</ol></section>
+</div>
+</details><details class="flash revised-flash glass" id="cartao-04">
+<summary><span class="eyebrow">Flashcard 04</span><strong>Solidão</strong></summary>
+<div class="answer card-answer">
+<section class="definition"><h4>O que é?</h4><p>Experiência subjetiva que ocorre quando uma pessoa percebe seus vínculos sociais como insuficientes em relação aos que deseja estabelecer ou manter.</p></section>
+<section class="mechanism"><h4>Como funciona?</h4><p>Não depende exclusivamente da quantidade de contatos. A qualidade das relações, a confiança, o reconhecimento e o pertencimento interferem nessa experiência.</p></section>
+<section class="examples"><h4>Exemplos</h4><ol>
+<li>Brasil: estudo publicado no Jornal de Pediatria com dados da PeNSE 2015 identificou solidão entre escolares brasileiros e examinou suas associações com experiências de bullying.</li>
+<li>Mundo, 2025: a OMS estimou que aproximadamente uma em cada seis pessoas experimentava solidão. O levantamento evidencia a dimensão coletiva do problema, sem estabelecer uma causa única.</li>
+</ol></section>
+</div>
+</details><details class="flash revised-flash stitched" id="cartao-05">
+<summary><span class="eyebrow">Flashcard 05</span><strong>Conexão social</strong></summary>
+<div class="answer card-answer">
+<section class="definition"><h4>O que é?</h4><p>Conjunto das relações, interações e formas de apoio estabelecidas pelos indivíduos.</p></section>
+<section class="mechanism"><h4>Como funciona?</h4><p>A OMS distingue estrutura (quantidade e frequência), função (apoio) e qualidade das relações. A convivência organizada pode criar oportunidades de participação e apoio, sem garantir automaticamente vínculos satisfatórios.</p></section>
+<section class="examples"><h4>Exemplos</h4><ol>
+<li>Monte das Gameleiras (RN), 2025: o Serviço de Convivência e Fortalecimento de Vínculos realizou uma confraternização de pessoas idosas, com almoço e amigo secreto, criando ocasiões de encontro coletivo.</li>
+<li>Paranaguá (PR), 2025: o CRAS da Vila Garcia reuniu pessoas idosas de 18 bairros em encontros quinzenais, com oficinas e rodas de conversa. O serviço promove oportunidades de convivência e participação.</li>
+</ol></section>
+</div>
+</details></div>
+</details>
+<details class="lesson-section" id="parte-1-sec-7" open=""><summary><h3>Síntese da Parte I</h3></summary>
+<div class="section-content"><div class="text-box tone-1"><p>As tecnologias digitais modificam as condições de sociabilidade. A aceleração social interfere na experiência cotidiana do tempo. Entretanto, a ampliação das possibilidades de comunicação não elimina a necessidade humana de convivência, reconhecimento e pertencimento.</p></div>
+<aside class="document"><h4>Repertório cultural complementar</h4><p><em>Ela (2013), Spike Jonze</em>. Intimidade, tecnologia e vínculos afetivos.</p></aside></div>
+</details>
+<!-- Mapa mental ilustrado da parte I: ícones SVG originais e texto editável -->
+<section aria-labelledby="map-title-1" class="chapter-map" id="mapa-1">
+<div class="eyebrow">Síntese visual · Parte I</div>
+<h3 id="map-title-1">Mapa mental ilustrado</h3>
+<p>Selecione um conceito para rever a seção correspondente.</p>
+<div class="map-canvas">
+<div class="map-core"><svg aria-hidden="true" class="map-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" viewbox="0 0 64 64"><circle cx="21" cy="18" r="8"></circle><circle cx="43" cy="18" r="8"></circle><path d="M8 47v-7q13-18 26 0v7M31 47v-7q13-18 25 0v7"></path><path d="M24 7h16"></path></svg><strong>Relações humanas</strong><span>Transformações da convivência e do tempo</span></div>
+<div class="map-branches"><a class="map-branch" href="#s3211"><svg aria-hidden="true" class="map-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" viewbox="0 0 64 64"><rect height="50" rx="5" width="29" x="16" y="6"></rect><path d="M23 13h15M27 48h7"></path><path d="M24 22h14v12H31l-6 5v-5h-1z"></path></svg><span class="map-connector">modifica formas de convivência</span><strong>Sociabilidade digital</strong></a>
+<a class="map-branch" href="#s3212"><svg aria-hidden="true" class="map-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" viewbox="0 0 64 64"><circle cx="32" cy="32" r="25"></circle><path d="M32 15v18l12 7M8 7l9 3M56 7l-9 3"></path></svg><span class="map-connector">intensifica ritmos e mudanças</span><strong>Aceleração social</strong></a>
+<a class="map-branch" href="#s3213"><svg aria-hidden="true" class="map-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" viewbox="0 0 64 64"><path d="M25 36l-4 4a10 10 0 0 1-14-14l12-12a10 10 0 0 1 14 0M39 28l4-4a10 10 0 0 1 14 14L45 50a10 10 0 0 1-14 0M23 41l18-18"></path></svg><span class="map-connector">envolve estrutura, apoio e qualidade</span><strong>Conexão social</strong></a>
+<a class="map-branch" href="#s3213"><svg aria-hidden="true" class="map-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" viewbox="0 0 64 64"><circle cx="32" cy="18" r="10"></circle><path d="M14 54V43q18-24 36 0v11M8 9v46M56 9v46" stroke-dasharray="4 3"></path></svg><span class="map-connector">indica insuficiência objetiva de vínculos</span><strong>Isolamento social</strong></a>
+<a class="map-branch" href="#s3213"><svg aria-hidden="true" class="map-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" viewbox="0 0 64 64"><path d="M32 53C22 43 7 34 7 20 7 6 25 3 32 17 39 3 57 6 57 20c0 14-15 23-25 33Z"></path><path d="M18 31h9l4-8 6 15 4-7h6"></path></svg><span class="map-connector">expressa insuficiência percebida</span><strong>Solidão</strong></a></div>
+</div>
+<p class="source">Ilustrações vetoriais didáticas originais. Síntese dos conceitos e das referências desta parte.</p>
+</section>
+<div class="study-cta"><div><span class="eyebrow">Revisão ativa · Parte I</span><h3>Estude com os flashcards desta parte</h3><p>5 conceitos, com explicações e casos reais documentados.</p></div><a class="study-button" href="S-I-3-2-parte-1-flashcards.html">Abrir flashcards →</a></div>
+<!-- V5.1 | Revisão da aprendizagem, Parte I. Banco: js/banco-revisao.js -->
+<section class="atlas-review" id="revisao-1" data-review-part="1" aria-labelledby="revisao-titulo-1">
+  <!-- 01. Cabeçalho e orientação -->
+  <div class="eyebrow">Avaliação formativa · Parte I</div>
+  <h3 id="revisao-titulo-1">Revisão da aprendizagem</h3>
+  <p></p>
+  <!-- 02. Progresso e expansão coletiva -->
+  <p class="rv-count" role="status" aria-live="polite">0 de 10 questões respondidas | 0% concluído</p>
+  <progress class="rv-progress" max="10" value="0" aria-label="Progresso da revisão"></progress>
+  <div class="rv-tools">
+    <button type="button" data-rv="expand">Expandir todas</button>
+    <button type="button" data-rv="collapse">Recolher todas</button>
+  </div>
+  <!-- 03. Questões geradas a partir do banco centralizado -->
+  <div class="rv-questions"></div>
+  <noscript>Ative o JavaScript para realizar a revisão interativa.</noscript>
+  <!-- 04. Correção e reinicialização -->
+  <div class="rv-tools rv-actions">
+    <button type="button" data-rv="check" class="rv-primary">Conferir respostas</button>
+    <button type="button" data-rv="key" disabled>Gerar gabarito</button>
+    <button type="button" data-rv="reset">Refazer questões</button>
+  </div>
+  <p class="rv-message" role="status" aria-live="polite"></p>
+  <!-- 05. Resultado e gabarito -->
+  <section class="rv-result" hidden aria-label="Resultado da revisão" tabindex="-1"></section>
+  <details class="rv-key" hidden>
+    <summary>Gabarito comentado</summary>
+    <div class="rv-key-content"></div>
+    <div class="rv-tools"><button type="button" data-rv="copy">Copiar gabarito</button><button type="button" data-rv="hide">Ocultar gabarito</button></div>
+    <p class="rv-copy-status" role="status"></p>
+    <textarea class="rv-copy-fallback" aria-label="Gabarito para cópia manual" readonly hidden></textarea>
+  </details>
+</section>
+<!-- Referências originais preservadas: último tópico da Parte I -->
+<details class="references" id="ref-1"><summary>Referências científicas da Parte 1</summary><p>BOYD, danah. It’s complicated: the social lives of networked teens. New Haven: Yale University Press, 2014. <a href="https://www.danah.org/books/ItsComplicated.pdf" rel="noopener noreferrer" target="_blank">Consultar fonte original</a></p>
+<p>ROSA, Hartmut. Social acceleration: ethical and political consequences of a desynchronized high-speed society. Constellations, v. 10, n. 1, p. 3-33, 2003. <a href="https://doi.org/10.1111/1467-8675.00309" rel="noopener noreferrer" target="_blank">Consultar fonte original</a></p>
+<p>WORLD HEALTH ORGANIZATION. From loneliness to social connection: charting a path to healthier societies. Geneva: WHO, 2025. <a href="https://www.who.int/news-room/questions-and-answers/item/social-connection" rel="noopener noreferrer" target="_blank">Consultar fonte original</a></p>
+<p>NIC.br / Cetic.br. TIC Kids Online Brasil 2025. Indicador B1B. <a href="https://cetic.br/pt/tics/kidsonline/2025/criancas/B1B/expandido/" rel="noopener noreferrer" target="_blank">Consultar fonte original</a></p></details><details class="references card-sources" id="fontes-cartoes-1">
+<summary>Fontes e documentação dos exemplos</summary>
+<p>Os exemplos são acontecimentos, pesquisas ou práticas institucionais documentadas. A relação com os conceitos é uma interpretação didática. Datas identificam o contexto dos registros, não necessariamente a situação atual.</p>
+<ol><li><strong>01. Sociabilidade digital</strong><br/><a href="https://www.danah.org/books/ItsComplicated.pdf" rel="noopener noreferrer" target="_blank">boyd, 2014, introdução</a> · <a href="https://cetic.br/pt/tics/kidsonline/2025/criancas/B1B/expandido/" rel="noopener noreferrer" target="_blank">Cetic.br, B1B, 2025</a></li>
+<li><strong>02. Aceleração social</strong><br/><a href="https://doi.org/10.1111/1467-8675.00309" rel="noopener noreferrer" target="_blank">Rosa, 2003</a> · <a href="https://www.bcb.gov.br/detalhenoticia/20673/noticia" rel="noopener noreferrer" target="_blank">Banco Central, Pix</a> · <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15100.htm" rel="noopener noreferrer" target="_blank">Lei nº 15.100/2025</a></li>
+<li><strong>03. Isolamento social</strong><br/><a href="https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/31575-pense-2019-uma-em-cada-cinco-escolares-sofreu-violencia-sexual" rel="noopener noreferrer" target="_blank">IBGE, PeNSE 2019</a> · <a href="https://www.who.int/news-room/questions-and-answers/item/social-connection" rel="noopener noreferrer" target="_blank">OMS, 2025</a></li>
+<li><strong>04. Solidão</strong><br/><a href="https://www.scielo.br/j/jped/a/PhB7zt88H6j4VC53t9zgDMd/" rel="noopener noreferrer" target="_blank">Jornal de Pediatria, estudo sobre solidão</a> · <a href="https://www.who.int/publications/i/item/978240112360" rel="noopener noreferrer" target="_blank">OMS, 2025</a></li>
+<li><strong>05. Conexão social</strong><br/><a href="https://www.who.int/news-room/questions-and-answers/item/social-connection" rel="noopener noreferrer" target="_blank">OMS, 2025</a> · <a href="https://montedasgameleiras.rn.gov.br/confraternizacao-dos-idosos-inscritos-no-servico-de-convivencia-e-fortalecimento-de-vinculos/" rel="noopener noreferrer" target="_blank">Prefeitura de Monte das Gameleiras, 17/12/2025</a> · <a href="https://www.paranagua.pr.gov.br/noticias/noticia5023.html" rel="noopener noreferrer" target="_blank">Prefeitura de Paranaguá, 13/11/2025</a></li>
+</ol>
+</details>
+<div class="chapter-controls"><a href="#topo">Voltar ao topo</a><button data-go="2">Próxima parte →</button></div></article>
+<nav aria-label="Sumário da Parte 1" class="toc"><details open=""><summary>Sumário desta parte</summary><a href="#introducao">Introdução</a><a href="#s3211">3.2.1.1. A sociabilidade na era digital</a><a href="#s3212">3.2.1.2. A aceleração social: por que parece que nunca temos tempo?</a><a href="#s3213">3.2.1.3. Conexão social, isolamento e solidão</a><a href="#parte-1-sec-7">Síntese da Parte I</a><a href="#mapa-1">Mapa mental ilustrado</a><a href="S-I-3-2-parte-1-flashcards.html">Flashcards da parte I</a><a href="#revisao-1">Revisão da aprendizagem</a><a href="#ref-1">Referências científicas</a></details></nav>
+</div>
+</section><!-- ==================================================
+  PARTE 2 | VIGILÂNCIA, TECNOLOGIA E NOVAS FORMAS DE CONTROLE SOCIAL
+  ================================================== -->
+<section aria-labelledby="tab-2" class="panel" data-part="2" id="parte-2" role="tabpanel">
+<header class="chapter-head"><div class="eyebrow">Parte II · 3.2.2</div><h2>Vigilância, tecnologia e novas formas de controle social</h2><p>Como estamos sendo observados e classificados?</p></header>
+<figure class="photo hero" id="img04">
+<img alt="Câmeras de vigilância em uma via pública de Cognac, França." decoding="async" loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Cam%C3%A9ras_de_surveillance_sur_la_voie_publique.jpg/960px-Cam%C3%A9ras_de_surveillance_sur_la_voie_publique.jpg"/>
+<div class="image-fallback" hidden="">Câmeras de vigilância em uma via pública de Cognac, França.<br/><a href="https://commons.wikimedia.org/wiki/File:Cam%C3%A9ras_de_surveillance_sur_la_voie_publique.jpg" rel="noopener noreferrer" target="_blank">Abrir fotografia no acervo</a></div>
+<figcaption>Cognac, França, 20 de junho de 2010. Fotografia: Pierre-alain Dorange. A imagem não comprova uso de reconhecimento facial. <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener noreferrer" target="_blank">CC BY-SA 3.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Cam%C3%A9ras_de_surveillance_sur_la_voie_publique.jpg" rel="noopener noreferrer" target="_blank">Ficha e imagem original</a>.</figcaption>
+</figure>
+<div class="chapter-layout">
+<article class="prose">
+<details class="lesson-section" id="s3221" open=""><summary><h3>3.2.2.1. A dataficação da vida cotidiana</h3></summary>
+<div class="section-content"><div class="text-box tone-1"><p>Quando utilizamos tecnologias digitais, determinadas atividades podem produzir registros.</p><p>Uma pesquisa na internet, uma mensagem, uma fotografia, uma compra ou um deslocamento podem gerar informações passíveis de armazenamento e processamento.</p><p>A pesquisadora José van Dijck (2014) investiga esse fenômeno mediante o conceito de dataficação.</p></div>
+
+
+<h4>Conceito sociológico: dataficação</h4>
+<div class="text-box tone-2"><p>A dataficação corresponde à transformação de atividades, relações e características humanas em dados quantificáveis e processáveis por sistemas computacionais.</p></div>
+<div aria-label="Tabela de dados ou conceitos" class="table-wrap" role="region" tabindex="0"><table><thead><tr><th scope="col">Atividade humana</th><th scope="col">Registro digital possível</th></tr></thead><tbody><tr><td>Conversar com amigos</td><td>Frequência e duração das interações.</td></tr>
+<tr><td>Assistir a vídeos</td><td>Histórico de visualizações.</td></tr>
+<tr><td>Realizar compras</td><td>Preferências de consumo.</td></tr>
+<tr><td>Deslocar-se</td><td>Registros de localização.</td></tr>
+<tr><td>Participar de redes sociais</td><td>Curtidas, comentários e compartilhamentos.</td></tr></tbody></table></div>
+<div class="text-box tone-3"><p>Esses registros podem produzir conhecimentos úteis sobre determinadas práticas sociais. Entretanto, não representam integralmente as experiências humanas.</p><p>O número de mensagens trocadas entre duas pessoas, por exemplo, não permite compreender completamente a amizade existente entre elas.</p><p>Van Dijck também problematiza o dataísmo, isto é, a crença de que os dados podem representar objetivamente os comportamentos humanos, sem considerar as escolhas envolvidas na produção e na interpretação dessas informações.</p><p>Os dados não são a própria realidade. São representações de determinados aspectos da realidade.</p></div>
+
+
+
+<details class="flash revised-flash terminal" id="cartao-06">
+<summary><span class="eyebrow">Flashcard 06</span><strong>Dataficação</strong></summary>
+<div class="answer card-answer">
+<section class="definition"><h4>O que é?</h4><p>Processo de transformação das atividades, relações e características humanas em dados quantificáveis, armazenáveis e processáveis por sistemas computacionais.</p></section>
+<section class="mechanism"><h4>Como funciona?</h4><p>Aspectos da experiência social tornam-se registros que permitem identificar padrões, produzir inferências e orientar decisões. Esses registros não representam a totalidade da realidade humana.</p></section>
+<section class="examples"><h4>Exemplos</h4><ol>
+<li>YouTube: a plataforma utiliza históricos de visualização e pesquisa para personalizar recomendações. Preferências culturais são parcialmente convertidas em dados computacionais.</li>
+<li>Brasil, 2024: o Pé-de-Meia utiliza informações de matrícula e frequência escolar para administrar incentivos financeiros. A participação escolar é transformada em registros utilizados nas decisões institucionais.</li>
+</ol></section>
+</div>
+</details><details class="flash revised-flash frame" id="cartao-11">
+<summary><span class="eyebrow">Flashcard 11</span><strong>Dataísmo</strong></summary>
+<div class="answer card-answer">
+<section class="definition"><h4>O que é?</h4><p>Na análise crítica de José van Dijck, crença de que os dados quantificados oferecem uma representação objetiva e suficiente do comportamento humano.</p></section>
+<section class="mechanism"><h4>Como funciona?</h4><p>Indicadores dependem de escolhas sobre o que medir, como registrar e como interpretar. Tomar os registros como a própria realidade pode ocultar erros e desigualdades.</p></section>
+<section class="examples"><h4>Exemplos</h4><ol>
+<li>Google Flu Trends, 2014: Lazer e colaboradores documentaram que estimativas de gripe baseadas em buscas do Google superestimaram a ocorrência da doença. O volume de buscas não equivale diretamente ao número de pessoas doentes.</li>
+<li>Estados Unidos, 2019: Obermeyer e colaboradores mostraram que um algoritmo de gestão em saúde utilizava custos médicos como indicador das necessidades clínicas. O acesso desigual aos cuidados produzia viés racial. Os gastos não representavam fielmente as necessidades de saúde.</li>
+</ol></section>
+</div>
+</details></div>
+</details>
+<details class="lesson-section" id="s3222" open=""><summary><h3>3.2.2.2. Vigilância digital e classificação social</h3></summary>
+<div class="section-content"><div class="text-box tone-1"><p>Observar, registrar e classificar indivíduos não constitui uma invenção das tecnologias digitais.</p><p>Diferentes instituições desenvolveram historicamente procedimentos de identificação e acompanhamento das pessoas. A digitalização amplia a escala dos registros e as possibilidades de cruzamento e processamento das informações.</p><p>O sociólogo David Lyon (2007) investiga a vigilância como processo de classificação social.</p><p>Sua contribuição demonstra que a vigilância não se limita à observação dos indivíduos. As informações coletadas podem ser utilizadas para estabelecer categorias que interferem no tratamento dispensado às pessoas.</p></div>
+
+
+
+<div aria-label="Tabela de dados ou conceitos" class="table-wrap" role="region" tabindex="0"><table><thead><tr><th scope="col">Informação</th><th scope="col">Classificação possível</th><th scope="col">Consequência possível</th></tr></thead><tbody><tr><td>Histórico financeiro</td><td>Perfil de risco de crédito.</td><td>Condições diferenciadas de acesso ao crédito.</td></tr>
+<tr><td>Histórico de navegação</td><td>Perfil de interesses.</td><td>Recomendações personalizadas.</td></tr>
+<tr><td>Localização</td><td>Perfil territorial.</td><td>Ofertas de produtos e serviços.</td></tr>
+<tr><td>Registros de identificação</td><td>Correspondência com determinada base de dados.</td><td>Autorização de acesso ou verificação adicional.</td></tr></tbody></table></div>
+<div class="text-box tone-2"><p>Essas situações são exemplos hipotéticos.</p><p>A classificação pode cumprir funções necessárias à organização social. Entretanto, torna-se um problema sociológico quando seus critérios produzem tratamentos injustos, dificultam a contestação ou interferem desigualmente nas oportunidades dos indivíduos.</p></div>
+
+<h4>Da atividade humana às consequências sociais</h4>
+<figure class="diagram"><h4>Da atividade humana às consequências sociais</h4><div class="flow"><div class="node">Atividade humana</div><span aria-hidden="true" class="arrow">→</span><div class="node">Registro de informações</div><span aria-hidden="true" class="arrow">→</span><div class="node">Processamento dos dados</div><span aria-hidden="true" class="arrow">→</span><div class="node">Classificação</div><span aria-hidden="true" class="arrow">→</span><div class="node">Decisão</div><span aria-hidden="true" class="arrow">→</span><div class="node">Consequências sociais</div></div><figcaption>Elaboração didática. Van Dijck e Lyon. <a href="https://doi.org/10.1177/1057567707306643" rel="noopener noreferrer" target="_blank">Consultar fonte original</a></figcaption></figure>
+<div class="text-box tone-3"><p>Esse percurso demonstra que uma operação aparentemente técnica pode interferir nas relações sociais.</p></div>
+
+<details class="flash revised-flash blueprint" id="cartao-07">
+<summary><span class="eyebrow">Flashcard 07</span><strong>Vigilância digital</strong></summary>
+<div class="answer card-answer">
+<section class="definition"><h4>O que é?</h4><p>Conjunto de práticas de observação, registro e acompanhamento de indivíduos ou grupos mediante tecnologias digitais.</p></section>
+<section class="mechanism"><h4>Como funciona?</h4><p>Instituições utilizam registros para acompanhar comportamentos, administrar acessos e orientar decisões. Essas práticas estabelecem relações de poder, sobretudo quando os monitorados possuem pouco controle sobre o tratamento das informações.</p></section>
+<section class="examples"><h4>Exemplos</h4><ol>
+<li>São Paulo, 2024: o programa Smart Sampa implantou monitoramento urbano com câmeras e reconhecimento facial. A circulação em espaços públicos passou a integrar um sistema informatizado de vigilância.</li>
+<li>Espírito Santo: a rede estadual utiliza informações do Sistema Estadual de Gestão Escolar para acompanhar a frequência dos estudantes e identificar situações de faltas. Os dois casos possuem finalidades institucionais distintas.</li>
+</ol></section>
+</div>
+</details><details class="flash revised-flash archive" id="cartao-08">
+<summary><span class="eyebrow">Flashcard 08</span><strong>Classificação social</strong></summary>
+<div class="answer card-answer">
+<section class="definition"><h4>O que é?</h4><p>Na perspectiva de David Lyon, processo pelo qual informações sobre indivíduos são utilizadas para distribuí-los em categorias que podem interferir no tratamento recebido e nas oportunidades disponíveis.</p></section>
+<section class="mechanism"><h4>Como funciona?</h4><p>Instituições definem critérios de classificação e utilizam perfis para orientar decisões. Nem toda classificação é discriminatória, mas seus critérios e efeitos devem ser analisados.</p></section>
+<section class="examples"><h4>Exemplos</h4><ol>
+<li>Cadastro Positivo: gestores de bancos de dados utilizam informações sobre comportamento financeiro na elaboração de pontuações de crédito, que podem influenciar as condições de financiamento.</li>
+<li>Cadastro Único: o governo brasileiro reúne informações socioeconômicas de famílias para identificar possíveis beneficiários de programas sociais. Classificações também podem atender a finalidades de proteção social.</li>
+</ol></section>
+</div>
+</details></div>
+</details>
+<details class="lesson-section" id="s3223" open=""><summary><h3>3.2.2.3. Privacidade e utilização das informações pessoais</h3></summary>
+<div class="section-content"><div class="text-box tone-1"><p>A privacidade envolve a possibilidade de estabelecer limites legítimos ao acesso, à circulação e à utilização das informações pessoais.</p><p>A existência de informações publicamente disponíveis não significa que qualquer utilização posterior seja automaticamente legítima.</p><p>Uma fotografia pode ter sido compartilhada para comunicar uma experiência familiar. Sua utilização posterior por uma instituição para outra finalidade constitui uma questão diferente.</p></div>
+
+
+<h4>Documento em análise: ANPD e Meta</h4>
+<div class="text-box tone-2"><p>Em julho de 2024, a Autoridade Nacional de Proteção de Dados determinou a suspensão preventiva de determinado tratamento de dados pessoais destinado ao treinamento de sistemas de inteligência artificial da Meta no Brasil.</p><p>Em agosto do mesmo ano, a autoridade aprovou um plano de conformidade que permitiu a retomada desse tratamento sob determinadas restrições.</p></div>
+
+<figure class="document"><h4>ANPD e Meta: cronologia de 2024</h4><div class="timeline"><time datetime="2024-07-02">2 de julho de 2024</time><p>Suspensão preventiva do tratamento de dados. <a href="https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-determina-suspensao-cautelar-do-tratamento-de-dados-pessoais-para-treinamento-da-ia-da-meta" rel="noopener noreferrer" target="_blank">Comunicado oficial</a></p><time datetime="2024-08-30">30 de agosto de 2024</time><p>Aprovação do plano de conformidade e retomada com restrições. <a href="https://www.gov.br/anpd/pt-br/assuntos/noticias/meta-cumpre-exigencias-da-anpd-e-podera-retomar-com-restricoes-o-uso-de-dados-pessoais-para-treinamento-de-inteligencia-artificial" rel="noopener noreferrer" target="_blank">Comunicado oficial</a></p></div><figcaption>Fonte: ANPD, 2024. <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm" rel="noopener noreferrer" target="_blank">Consultar LGPD</a></figcaption></figure>
+<div class="text-box tone-3"><p>O episódio demonstra que as formas de utilização das tecnologias não são definidas exclusivamente por suas possibilidades técnicas. Elas também envolvem interesses institucionais, direitos individuais e mecanismos de regulamentação.</p><p>No Brasil, a Lei Geral de Proteção de Dados Pessoais estabelece princípios relacionados à finalidade, à transparência e à não discriminação.</p><p>A legislação também prevê, em seu artigo 20, o direito de solicitar a revisão de determinadas decisões tomadas exclusivamente mediante tratamento automatizado de dados pessoais.</p></div>
+
+
+<p class="question"><strong>Para refletir:</strong> uma informação compartilhada para determinada finalidade deveria poder ser utilizada automaticamente para outras finalidades?</p><details class="flash revised-flash split" id="cartao-10">
+<summary><span class="eyebrow">Flashcard 10</span><strong>Privacidade</strong></summary>
+<div class="answer card-answer">
+<section class="definition"><h4>O que é?</h4><p>Possibilidade de estabelecer limites legítimos ao acesso, à circulação e à utilização das informações pessoais, conforme os contextos e as relações sociais.</p></section>
+<section class="mechanism"><h4>Como funciona?</h4><p>Uma informação compartilhada para uma finalidade não está automaticamente disponível para qualquer uso posterior. A privacidade depende tanto das práticas individuais quanto das responsabilidades institucionais e da proteção de direitos.</p></section>
+<section class="examples"><h4>Exemplos</h4><ol>
+<li>Brasil, julho de 2024: a ANPD suspendeu preventivamente a utilização de determinados dados pessoais pela Meta para treinamento de IA. Em agosto, autorizou a retomada com restrições após um plano de conformidade.</li>
+<li>Brasil, novembro de 2024: a ANPD instaurou processo para investigar possíveis irregularidades no tratamento de dados de crianças e adolescentes pelo TikTok e determinou medidas de regularização, incluindo a desativação do feed sem cadastro. Trata-se de registro histórico do procedimento.</li>
+</ol></section>
+</div>
+</details></div>
+</details>
+<details class="lesson-section" id="s3224" open=""><summary><h3>3.2.2.4. Racismo algorítmico: as tecnologias são neutras?</h3></summary>
+<div class="section-content"><div class="text-box tone-1"><p>Os sistemas computacionais são desenvolvidos em sociedades historicamente atravessadas por desigualdades.</p><p>As bases de dados, as categorias utilizadas para classificar pessoas e os objetivos atribuídos aos sistemas resultam de decisões humanas e institucionais.</p><p>O pesquisador brasileiro Tarcízio Silva (2020) investiga como tecnologias de análise automatizada de imagens podem reproduzir hierarquias raciais e padrões discriminatórios.</p><p>Sua abordagem permite compreender que o racismo algorítmico não constitui necessariamente o resultado de uma intenção racista explícita de determinado programador.</p><p>As desigualdades podem estar presentes nas categorias utilizadas, nas bases de dados, nos padrões considerados universais e nas formas de aplicação das tecnologias.</p></div>
+
+
+
+
+<h4>Conceito sociológico: racismo algorítmico</h4>
+<div class="text-box tone-2"><p>O racismo algorítmico corresponde à reprodução ou à intensificação das hierarquias raciais mediante sistemas tecnológicos, seus processos de classificação e suas formas de utilização.</p><p>Nem todo erro computacional constitui racismo algorítmico. Para compreender esse fenômeno, é necessário investigar como os erros e seus efeitos são distribuídos entre os grupos sociais.</p></div>
+
+<h4>Evidência científica: pesquisa Gender Shades</h4>
+<figure class="photo portrait" id="img05">
+<img alt="Retrato da pesquisadora durante a Wikimania de 2018." decoding="async" loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Joy_Buolamwini_-_Wikimania_2018_01.jpg/500px-Joy_Buolamwini_-_Wikimania_2018_01.jpg"/>
+<div class="image-fallback" hidden="">Retrato da pesquisadora durante a Wikimania de 2018.<br/><a href="https://commons.wikimedia.org/wiki/File:Joy_Buolamwini_-_Wikimania_2018_01.jpg" rel="noopener noreferrer" target="_blank">Abrir fotografia no acervo</a></div>
+<figcaption>Joy Buolamwini, Cidade do Cabo, 22 de julho de 2018. Fotografia: Niccolò Caranti. <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Joy_Buolamwini_-_Wikimania_2018_01.jpg" rel="noopener noreferrer" target="_blank">Ficha e imagem original</a>.</figcaption>
+</figure>
+<div class="text-box tone-3"><p>Em 2018, as pesquisadoras Joy Buolamwini e Timnit Gebru publicaram uma investigação sobre o desempenho de três sistemas comerciais de classificação automatizada de gênero mediante imagens faciais.</p><p>A pesquisa identificou diferenças nas taxas de erro entre os grupos analisados.</p></div>
+
+<figure class="graph"><h4>Gender Shades: taxas de erro (%)</h4><p class="source">Escala comum das barras: 0–40%. Sistemas avaliados em 2018.</p><div class="group"><strong>Microsoft</strong><div class="bar-row"><div class="bar-label"><span>Mulheres de pele mais escura</span><b>20,8%</b></div>
+<div aria-hidden="true" class="track"><div class="fill" style="--value:52.0%"></div></div></div>
+<div class="bar-row"><div class="bar-label"><span>Homens de pele mais escura</span><b>6%</b></div>
+<div aria-hidden="true" class="track"><div class="fill" style="--value:15.0%"></div></div></div>
+<div class="bar-row"><div class="bar-label"><span>Mulheres de pele mais clara</span><b>1,7%</b></div>
+<div aria-hidden="true" class="track"><div class="fill" style="--value:4.25%"></div></div></div>
+<div class="bar-row"><div class="bar-label"><span>Homens de pele mais clara</span><b>0%</b></div>
+<div aria-hidden="true" class="track"><div class="fill" style="--value:0.0%"></div></div></div></div>
+<div class="group"><strong>Face++</strong><div class="bar-row"><div class="bar-label"><span>Mulheres de pele mais escura</span><b>34,5%</b></div>
+<div aria-hidden="true" class="track"><div class="fill" style="--value:86.25%"></div></div></div>
+<div class="bar-row"><div class="bar-label"><span>Homens de pele mais escura</span><b>0,7%</b></div>
+<div aria-hidden="true" class="track"><div class="fill" style="--value:1.7499999999999998%"></div></div></div>
+<div class="bar-row"><div class="bar-label"><span>Mulheres de pele mais clara</span><b>9,8%</b></div>
+<div aria-hidden="true" class="track"><div class="fill" style="--value:24.500000000000004%"></div></div></div>
+<div class="bar-row"><div class="bar-label"><span>Homens de pele mais clara</span><b>0,8%</b></div>
+<div aria-hidden="true" class="track"><div class="fill" style="--value:2.0%"></div></div></div></div>
+<div class="group"><strong>IBM</strong><div class="bar-row"><div class="bar-label"><span>Mulheres de pele mais escura</span><b>34,7%</b></div>
+<div aria-hidden="true" class="track"><div class="fill" style="--value:86.75%"></div></div></div>
+<div class="bar-row"><div class="bar-label"><span>Homens de pele mais escura</span><b>12%</b></div>
+<div aria-hidden="true" class="track"><div class="fill" style="--value:30.0%"></div></div></div>
+<div class="bar-row"><div class="bar-label"><span>Mulheres de pele mais clara</span><b>7,1%</b></div>
+<div aria-hidden="true" class="track"><div class="fill" style="--value:17.75%"></div></div></div>
+<div class="bar-row"><div class="bar-label"><span>Homens de pele mais clara</span><b>0,3%</b></div>
+<div aria-hidden="true" class="track"><div class="fill" style="--value:0.75%"></div></div></div></div><figcaption>Buolamwini e Gebru (2018), tabela 4. <a href="https://proceedings.mlr.press/v81/buolamwini18a.html" rel="noopener noreferrer" target="_blank">Consultar fonte original</a></figcaption></figure>
+<div aria-label="Tabela de dados ou conceitos" class="table-wrap" role="region" tabindex="0"><table><thead><tr><th scope="col">Sistema</th><th scope="col">Mulheres de pele mais escura</th><th scope="col">Homens de pele mais escura</th><th scope="col">Mulheres de pele mais clara</th><th scope="col">Homens de pele mais clara</th></tr></thead><tbody><tr><td>Microsoft</td><td>20,8</td><td>6</td><td>1,7</td><td>0</td></tr>
+<tr><td>Face++</td><td>34,5</td><td>0,7</td><td>9,8</td><td>0,8</td></tr>
+<tr><td>IBM</td><td>34,7</td><td>12</td><td>7,1</td><td>0,3</td></tr></tbody></table></div>
+<div class="text-box tone-1"><p>Os três sistemas apresentaram suas maiores taxas de erro no grupo identificado pelas pesquisadoras como mulheres de pele mais escura.</p><p>Uma avaliação baseada exclusivamente na precisão média poderia ocultar essas desigualdades.</p><p>Os resultados permitem recuperar a perspectiva interseccional, anteriormente estudada, demonstrando a importância de considerar conjuntamente diferentes dimensões das desigualdades sociais.</p></div>
+
+
+<h4>Limites da pesquisa</h4>
+<div class="text-box tone-2"><p>O estudo examinou sistemas específicos em determinado período histórico. Seus resultados não representam necessariamente o desempenho atual das tecnologias.</p><p>Além disso, uma imagem facial não determina a identidade de gênero de uma pessoa. As categorias utilizadas no estudo não contemplam toda a diversidade das identidades de gênero e não correspondem diretamente às categorias brasileiras de cor ou raça.</p></div>
+
+<h4>Precisão tecnológica e justiça social</h4>
+<div aria-label="Tabela de dados ou conceitos" class="table-wrap" role="region" tabindex="0"><table><thead><tr><th scope="col">Questão técnica</th><th scope="col">Questão sociológica</th></tr></thead><tbody><tr><td>O sistema consegue classificar corretamente?</td><td>Essa classificação é legítima?</td></tr>
+<tr><td>Qual é a taxa de erro?</td><td>Quem sofre as consequências dos erros?</td></tr>
+<tr><td>É possível coletar essas informações?</td><td>É legítimo utilizá-las para essa finalidade?</td></tr>
+<tr><td>É possível prever comportamentos?</td><td>Quais direitos podem ser afetados?</td></tr></tbody></table></div>
+<div class="text-box tone-3"><p>Uma tecnologia tecnicamente eficiente não é necessariamente socialmente justa.</p></div>
+<details class="flash revised-flash offset" id="cartao-09">
+<summary><span class="eyebrow">Flashcard 09</span><strong>Racismo algorítmico</strong></summary>
+<div class="answer card-answer">
+<section class="definition"><h4>O que é?</h4><p>Processo de reprodução ou intensificação de hierarquias e desigualdades raciais mediante sistemas computacionais e suas formas de utilização.</p></section>
+<section class="mechanism"><h4>Como funciona?</h4><p>Bases de dados, categorias e padrões de representação podem produzir tratamentos racialmente desiguais. A discriminação pode ocorrer sem intenção racista explícita; nem todo erro computacional constitui racismo.</p></section>
+<section class="examples"><h4>Exemplos</h4><ol>
+<li>Gender Shades, 2018: Buolamwini e Gebru identificaram taxas de erro de até 34,7% para mulheres de pele mais escura nos sistemas comerciais de classificação de gênero avaliados. O resultado evidencia desigualdades de desempenho relacionadas à tonalidade da pele e ao gênero.</li>
+<li>FaceApp, 2017: um filtro associado ao embelezamento clareava a pele dos usuários. O caso foi analisado na literatura sobre racismo algorítmico como reprodução de padrões racializados de beleza.</li>
+</ol></section>
+</div>
+</details></div>
+</details>
+<details class="lesson-section" id="parte-2-sec-9" open=""><summary><h3>Síntese da Parte II</h3></summary>
+<div class="section-content"><div class="text-box tone-1"><p>A transformação da vida cotidiana em dados amplia as possibilidades de conhecimento e organização social. Entretanto, também pode produzir novas formas de vigilância, controle e discriminação.</p><p>O desenvolvimento tecnológico precisa ser compreendido considerando suas finalidades, seus critérios e suas consequências sociais.</p></div>
+
+<aside class="document"><h4>Repertório cultural complementar</h4><p><em>Coded Bias (2020), Shalini Kantayya</em>. Discriminação algorítmica.</p></aside></div>
+</details>
+<!-- Mapa mental ilustrado da parte II: ícones SVG originais e texto editável -->
+<section aria-labelledby="map-title-2" class="chapter-map" id="mapa-2">
+<div class="eyebrow">Síntese visual · Parte II</div>
+<h3 id="map-title-2">Mapa mental ilustrado</h3>
+<p>Selecione um conceito para rever a seção correspondente.</p>
+<div class="map-canvas">
+<div class="map-core"><svg aria-hidden="true" class="map-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" viewbox="0 0 64 64"><ellipse cx="32" cy="12" rx="22" ry="8"></ellipse><path d="M10 12v39c0 11 44 11 44 0V12M10 25c0 11 44 11 44 0M10 38c0 11 44 11 44 0"></path></svg><strong>Tecnologia e controle social</strong><span>Da atividade humana às consequências sociais</span></div>
+<div class="map-branches"><a class="map-branch" href="#s3221"><svg aria-hidden="true" class="map-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" viewbox="0 0 64 64"><ellipse cx="32" cy="12" rx="22" ry="8"></ellipse><path d="M10 12v39c0 11 44 11 44 0V12M10 25c0 11 44 11 44 0M10 38c0 11 44 11 44 0"></path></svg><span class="map-connector">converte atividades em dados</span><strong>Dataficação</strong></a>
+<a class="map-branch" href="#s3221"><svg aria-hidden="true" class="map-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" viewbox="0 0 64 64"><path d="M7 7h38v48H7zM14 19h24M14 29h24M14 39h15"></path><circle cx="47" cy="45" fill="var(--map-paper,#fff)" r="12"></circle><path d="M41 45l4 4 8-10"></path></svg><span class="map-connector">confunde registros e realidade</span><strong>Dataísmo</strong></a>
+<a class="map-branch" href="#s3222"><svg aria-hidden="true" class="map-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" viewbox="0 0 64 64"><path d="M8 17h38v24H8zM46 23l10-6v24l-10-6M20 41v8h19M12 49h27"></path><circle cx="27" cy="29" r="7"></circle></svg><span class="map-connector">acompanha atividades</span><strong>Vigilância digital</strong></a>
+<a class="map-branch" href="#s3222"><svg aria-hidden="true" class="map-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" viewbox="0 0 64 64"><rect height="17" rx="2" width="22" x="6" y="6"></rect><rect height="17" rx="2" width="22" x="36" y="6"></rect><path d="M17 23v9h30v-9M32 32v8"></path><rect height="17" rx="2" width="28" x="18" y="40"></rect></svg><span class="map-connector">orienta tratamentos e oportunidades</span><strong>Classificação social</strong></a>
+<a class="map-branch" href="#s3223"><svg aria-hidden="true" class="map-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" viewbox="0 0 64 64"><rect height="29" rx="5" width="40" x="12" y="29"></rect><path d="M20 29V19a12 12 0 0 1 24 0v10M32 41v8"></path><circle cx="32" cy="40" r="3"></circle></svg><span class="map-connector">estabelece limites ao uso de dados</span><strong>Privacidade</strong></a>
+<a class="map-branch" href="#s3224"><svg aria-hidden="true" class="map-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" viewbox="0 0 64 64"><path d="M8 52V10M8 52h48M17 47V31h9v16M31 47V20h9v27M45 47V7h9v40"></path></svg><span class="map-connector">reproduz hierarquias raciais</span><strong>Racismo algorítmico</strong></a></div>
+</div>
+<p class="source">Ilustrações vetoriais didáticas originais. Síntese dos conceitos e das referências desta parte.</p>
+</section>
+<div class="study-cta"><div><span class="eyebrow">Revisão ativa · Parte II</span><h3>Estude com os flashcards desta parte</h3><p>6 conceitos, com explicações e casos reais documentados.</p></div><a class="study-button" href="S-I-3-2-parte-2-flashcards.html">Abrir flashcards →</a></div>
+
+<!-- V5.2 | Revisão da aprendizagem, Parte II. Banco: js/banco-revisao.js -->
+<section class="atlas-review" id="revisao-2" data-review-part="2" aria-labelledby="revisao-titulo-2">
+  <!-- 01. Cabeçalho e orientação -->
+  <div class="eyebrow">Avaliação formativa · Parte II</div>
+  <h3 id="revisao-titulo-2">Revisão da aprendizagem</h3>
+  <p>Leia cada questão e selecione a alternativa que melhor corresponde ao conteúdo estudado. Após responder às dez questões, confira suas respostas e consulte o gabarito comentado. Não há limite de tempo.</p>
+  <!-- 02. Progresso e expansão coletiva -->
+  <p class="rv-count" role="status" aria-live="polite">0 de 10 questões respondidas | 0% concluído</p>
+  <progress class="rv-progress" max="10" value="0" aria-label="Progresso da revisão"></progress>
+  <div class="rv-tools">
+    <button type="button" data-rv="expand">Expandir todas</button>
+    <button type="button" data-rv="collapse">Recolher todas</button>
+  </div>
+  <!-- 03. Questões geradas a partir do banco centralizado -->
+  <div class="rv-questions"></div>
+  <noscript>Ative o JavaScript para realizar a revisão interativa.</noscript>
+  <!-- 04. Correção e reinicialização -->
+  <div class="rv-tools rv-actions">
+    <button type="button" data-rv="check" class="rv-primary">Conferir respostas</button>
+    <button type="button" data-rv="key" disabled>Gerar gabarito</button>
+    <button type="button" data-rv="reset">Refazer questões</button>
+  </div>
+  <p class="rv-message" role="status" aria-live="polite"></p>
+  <!-- 05. Resultado e gabarito -->
+  <section class="rv-result" hidden aria-label="Resultado da revisão" tabindex="-1"></section>
+  <details class="rv-key" hidden>
+    <summary>Gabarito comentado</summary>
+    <div class="rv-key-content"></div>
+    <div class="rv-tools"><button type="button" data-rv="copy">Copiar gabarito</button><button type="button" data-rv="hide">Ocultar gabarito</button></div>
+    <p class="rv-copy-status" role="status"></p>
+    <textarea class="rv-copy-fallback" aria-label="Gabarito para cópia manual" readonly hidden></textarea>
+  </details>
+</section>
+<!-- Referências originais preservadas: último tópico da Parte II -->
+<details class="references" id="ref-2"><summary>Referências científicas da Parte 2</summary><p>VAN DIJCK, José. Datafication, dataism and dataveillance: big data between scientific paradigm and ideology. Surveillance &amp; Society, v. 12, n. 2, p. 197-208, 2014. <a href="https://doi.org/10.24908/ss.v12i2.4776" rel="noopener noreferrer" target="_blank">Consultar fonte original</a></p>
+<p>LYON, David. Surveillance, security and social sorting: emerging research priorities. International Criminal Justice Review, v. 17, n. 3, p. 161-170, 2007. <a href="https://doi.org/10.1177/1057567707306643" rel="noopener noreferrer" target="_blank">Consultar fonte original</a></p>
+<p>SILVA, Tarcízio da. Visão computacional e racismo algorítmico: branquitude e opacidade no aprendizado de máquina. Revista da ABPN, v. 12, n. 31, p. 428-448, 2020. <a href="https://abpnrevista.org.br/site/article/view/744" rel="noopener noreferrer" target="_blank">Consultar fonte original</a></p>
+<p>BUOLAMWINI, Joy; GEBRU, Timnit. Gender shades: intersectional accuracy disparities in commercial gender classification. Proceedings of Machine Learning Research, v. 81, p. 77-91, 2018. <a href="https://proceedings.mlr.press/v81/buolamwini18a.html" rel="noopener noreferrer" target="_blank">Consultar fonte original</a></p>
+<p>BRASIL. Lei nº 13.709, de 14 de agosto de 2018. Lei Geral de Proteção de Dados Pessoais. <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm" rel="noopener noreferrer" target="_blank">Consultar fonte original</a></p>
+<p>ANPD. Comunicado sobre suspensão cautelar do tratamento de dados pela Meta, 2 jul. 2024. <a href="https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-determina-suspensao-cautelar-do-tratamento-de-dados-pessoais-para-treinamento-da-ia-da-meta" rel="noopener noreferrer" target="_blank">Consultar fonte original</a></p>
+<p>ANPD. Comunicado sobre retomada do tratamento com restrições, 30 ago. 2024. <a href="https://www.gov.br/anpd/pt-br/assuntos/noticias/meta-cumpre-exigencias-da-anpd-e-podera-retomar-com-restricoes-o-uso-de-dados-pessoais-para-treinamento-de-inteligencia-artificial" rel="noopener noreferrer" target="_blank">Consultar fonte original</a></p></details><details class="references card-sources" id="fontes-cartoes-2">
+<summary>Fontes e documentação dos exemplos</summary>
+<p>Os exemplos são acontecimentos, pesquisas ou práticas institucionais documentadas. A relação com os conceitos é uma interpretação didática. Datas identificam o contexto dos registros, não necessariamente a situação atual.</p>
+<ol><li><strong>06. Dataficação</strong><br/><a href="https://doi.org/10.24908/ss.v12i2.4776" rel="noopener noreferrer" target="_blank">van Dijck, 2014</a> · <a href="https://support.google.com/youtube/answer/9962575?hl=pt-BR" rel="noopener noreferrer" target="_blank">YouTube, documentação de recomendações</a> · <a href="https://portal.tcu.gov.br/imprensa/noticias/tribunal-de-contas-da-uniao-avalia-programa-pe-de-meia" rel="noopener noreferrer" target="_blank">TCU, avaliação do Pé-de-Meia</a></li>
+<li><strong>07. Vigilância digital</strong><br/><a href="https://doi.org/10.1177/1057567707306643" rel="noopener noreferrer" target="_blank">Lyon, 2007</a> · <a href="https://prefeitura.sp.gov.br/web/seguranca_urbana/w/noticias/369060" rel="noopener noreferrer" target="_blank">Prefeitura de São Paulo, Smart Sampa</a> · <a href="https://www.gov.br/mec/pt-br/politica-nacional-ensino-medio/arquivos/EbookPNAEMemRedesformaoarticulaoeimplementaonosterritrios.pdf" rel="noopener noreferrer" target="_blank">MEC, experiências de gestão</a></li>
+<li><strong>08. Classificação social</strong><br/><a href="https://doi.org/10.1177/1057567707306643" rel="noopener noreferrer" target="_blank">Lyon, 2007</a> · <a href="https://www.bcb.gov.br/meubc/faqs/p/tipos-de-informacoes-registradas-no-cadastro-positivo" rel="noopener noreferrer" target="_blank">Banco Central, Cadastro Positivo</a> · <a href="https://www.gov.br/mds/pt-br/acoes-e-programas/cadastro-unico/Cadastro-unico/" rel="noopener noreferrer" target="_blank">MDS, Cadastro Único</a></li>
+<li><strong>09. Racismo algorítmico</strong><br/><a href="https://abpnrevista.org.br/site/article/view/744" rel="noopener noreferrer" target="_blank">Silva, 2020</a> · <a href="https://proceedings.mlr.press/v81/buolamwini18a.html" rel="noopener noreferrer" target="_blank">Buolamwini e Gebru, 2018</a></li>
+<li><strong>10. Privacidade</strong><br/><a href="https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-determina-suspensao-cautelar-do-tratamento-de-dados-pessoais-para-treinamento-da-ia-da-meta" rel="noopener noreferrer" target="_blank">ANPD, Meta, 02/07/2024</a> · <a href="https://www.gov.br/anpd/pt-br/assuntos/noticias/meta-cumpre-exigencias-da-anpd-e-podera-retomar-com-restricoes-o-uso-de-dados-pessoais-para-treinamento-de-inteligencia-artificial" rel="noopener noreferrer" target="_blank">ANPD, Meta, 30/08/2024</a> · <a href="https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-abre-processo-sancionador-e-emite-determinacoes-ao-tiktok" rel="noopener noreferrer" target="_blank">ANPD, TikTok, 2024</a></li>
+<li><strong>11. Dataísmo</strong><br/><a href="https://doi.org/10.24908/ss.v12i2.4776" rel="noopener noreferrer" target="_blank">van Dijck, 2014</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/24626916/" rel="noopener noreferrer" target="_blank">Lazer et al., Science, 2014</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/31649194/" rel="noopener noreferrer" target="_blank">Obermeyer et al., Science, 2019</a></li>
+</ol>
+</details>
+<div class="chapter-controls"><button data-go="1">← Parte anterior</button><button data-go="3">Próxima parte →</button></div></article>
+<nav aria-label="Sumário da Parte 2" class="toc"><details open=""><summary>Sumário desta parte</summary><a href="#s3221">3.2.2.1. A dataficação da vida cotidiana</a><a href="#s3222">3.2.2.2. Vigilância digital e classificação social</a><a href="#s3223">3.2.2.3. Privacidade e utilização das informações pessoais</a><a href="#s3224">3.2.2.4. Racismo algorítmico: as tecnologias são neutras?</a><a href="#parte-2-sec-9">Síntese da Parte II</a><a href="#mapa-2">Mapa mental ilustrado</a><a href="S-I-3-2-parte-2-flashcards.html">Flashcards da parte II</a><a href="#revisao-2">Revisão da aprendizagem</a><a href="#ref-2">Referências científicas</a></details></nav>
+</div>
+</section><!-- ==================================================
+  PARTE 3 | SOCIEDADE, NATUREZA E DESIGUALDADES SOCIOAMBIENTAIS
+  ================================================== -->
+<section aria-labelledby="tab-3" class="panel" data-part="3" id="parte-3" role="tabpanel">
+<header class="chapter-head"><div class="eyebrow">Parte III · 3.2.3</div><h2>Sociedade, natureza e desigualdades socioambientais</h2><p>Quais riscos estamos produzindo e como são distribuídos?</p></header>
+<figure class="photo hero" id="img06">
+<img alt="Registro dos alagamentos nos bairros Cidade Baixa e Menino Deus, Porto Alegre." decoding="async" loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/IBPA_134632_-_Alagamento_na_Cidade_Baixa_e_no_Menino_Deus._Fotos-_-_2024-05-10_-_Julio_Ferreira-PMPA.jpg/960px-IBPA_134632_-_Alagamento_na_Cidade_Baixa_e_no_Menino_Deus._Fotos-_-_2024-05-10_-_Julio_Ferreira-PMPA.jpg"/>
+<div class="image-fallback" hidden="">Registro dos alagamentos nos bairros Cidade Baixa e Menino Deus, Porto Alegre.<br/><a href="https://commons.wikimedia.org/wiki/File:IBPA_134632_-_Alagamento_na_Cidade_Baixa_e_no_Menino_Deus._Fotos-_-_2024-05-10_-_Julio_Ferreira-PMPA.jpg" rel="noopener noreferrer" target="_blank">Abrir fotografia no acervo</a></div>
+<figcaption>Porto Alegre, publicação de 10 de maio de 2024. Crédito conforme ficha: Julio Ferreira / PMPA. Uso livre com atribuição. <a href="https://commons.wikimedia.org/wiki/File:IBPA_134632_-_Alagamento_na_Cidade_Baixa_e_no_Menino_Deus._Fotos-_-_2024-05-10_-_Julio_Ferreira-PMPA.jpg" rel="noopener noreferrer" target="_blank">Ficha e imagem original</a>.</figcaption>
+</figure>
+<div class="chapter-layout">
+<article class="prose">
+<details class="lesson-section" id="s3231" open=""><summary><h3>3.2.3.1. A sociedade também produz riscos</h3></summary>
+<div class="section-content"><div class="text-box tone-1"><p>As sociedades humanas modificam continuamente os ambientes em que vivem.</p><p>O desenvolvimento científico e tecnológico possibilitou ampliar o acesso aos recursos naturais, construir cidades, desenvolver sistemas de transporte e transformar as condições materiais da existência.</p><p>Entretanto, determinadas formas de intervenção sobre o ambiente também podem produzir riscos.</p><p>O sociólogo Ulrich Beck (2006) investiga essa contradição ao demonstrar que as sociedades modernas precisam administrar problemas produzidos ou intensificados por suas próprias atividades.</p><p>A contaminação das águas, a poluição atmosférica e a produção de resíduos constituem exemplos de problemas que não podem ser compreendidos independentemente das formas de organização social.</p></div>
+
+
+
+
+<h4>Conceito sociológico: produção social dos riscos</h4>
+<div class="text-box tone-2"><p>A produção social dos riscos corresponde à constituição ou à intensificação de possibilidades de danos mediante práticas, decisões e atividades socialmente organizadas.</p><p>Essa perspectiva não significa que todos os fenômenos naturais sejam produzidos pela sociedade. Significa que as formas de exposição, vulnerabilidade e proteção possuem dimensões sociais.</p></div>
+
+<h4>Compreendendo os riscos ambientais</h4>
+<div aria-label="Tabela de dados ou conceitos" class="table-wrap" role="region" tabindex="0"><table><thead><tr><th scope="col">Conceito</th><th scope="col">Definição</th><th scope="col">Exemplo</th></tr></thead><tbody><tr><td>Ameaça</td><td>Fenômeno potencialmente danoso.</td><td>Chuvas intensas.</td></tr>
+<tr><td>Exposição</td><td>Presença de pessoas e bens em áreas potencialmente atingidas.</td><td>Habitações em áreas inundáveis.</td></tr>
+<tr><td>Vulnerabilidade</td><td>Condições que ampliam a suscetibilidade aos danos.</td><td>Infraestrutura insuficiente e moradias frágeis.</td></tr>
+<tr><td>Risco</td><td>Possibilidade de consequências adversas.</td><td>Possibilidade de perdas humanas e materiais.</td></tr></tbody></table></div>
+<figure class="diagram"><h4>Condições sociais do risco</h4><div class="flow"><div class="node">Ameaça</div><span aria-hidden="true" class="arrow">→</span><div class="node">Exposição e vulnerabilidade</div><span aria-hidden="true" class="arrow">→</span><div class="node">Risco</div><span aria-hidden="true" class="arrow">→</span><div class="node">Possibilidade de danos</div></div><figcaption>Elaboração didática. Esquema conceitual, não fórmula de cálculo. <a href="https://www.ipcc.ch/report/ar6/syr/summary-for-policymakers/" rel="noopener noreferrer" target="_blank">Consultar fonte original</a></figcaption></figure>
+<div class="text-box tone-3"><p>Uma chuva intensa pode atingir diferentes bairros de uma mesma cidade. Entretanto, seus efeitos podem variar conforme a infraestrutura, as condições de habitação e os recursos disponíveis para prevenção e recuperação.</p><p>O fenômeno físico não explica sozinho a dimensão social do desastre.</p></div>
+
+
+<details class="flash revised-flash wave" id="cartao-12">
+<summary><span class="eyebrow">Flashcard 12</span><strong>Produção social dos riscos</strong></summary>
+<div class="answer card-answer">
+<section class="definition"><h4>O que é?</h4><p>Processo pelo qual práticas, decisões e atividades socialmente organizadas produzem ou intensificam possibilidades de danos à existência humana e ao ambiente.</p></section>
+<section class="mechanism"><h4>Como funciona?</h4><p>Segundo Ulrich Beck, a modernização pode solucionar problemas e simultaneamente produzir novos riscos. A organização das atividades econômicas e da infraestrutura interfere nas ameaças às quais as populações estão expostas.</p></section>
+<section class="examples"><h4>Exemplos</h4><ol>
+<li>Mariana (MG), 2015: o rompimento da barragem de Fundão lançou rejeitos de mineração na bacia do rio Doce. O desastre evidencia riscos produzidos por atividades industriais.</li>
+<li>Terra Indígena Yanomami, 2024: pesquisa divulgada pela Fiocruz identificou contaminação por mercúrio em pessoas de aldeias do Alto Rio Mucajaí, evidenciando riscos ambientais e sanitários associados ao garimpo.</li>
+</ol></section>
+</div>
+</details><details class="flash revised-flash soft" id="cartao-13">
+<summary><span class="eyebrow">Flashcard 13</span><strong>Vulnerabilidade socioambiental</strong></summary>
+<div class="answer card-answer">
+<section class="definition"><h4>O que é?</h4><p>Conjunto das condições sociais, econômicas e territoriais que tornam grupos mais suscetíveis aos danos ambientais e dificultam seu enfrentamento.</p></section>
+<section class="mechanism"><h4>Como funciona?</h4><p>As populações possuem recursos desiguais para prevenir danos, proteger-se e recuperar suas condições de existência. Moradia, saneamento, renda e infraestrutura interferem nessas possibilidades.</p></section>
+<section class="examples"><h4>Exemplos</h4><ol>
+<li>Rio Grande do Sul, 2024: pesquisa do Ipea investigou pessoas em vulnerabilidade socioeconômica atingidas pelas enchentes. O desastre alcançou populações que já enfrentavam dificuldades materiais.</li>
+<li>Rio Grande do Norte, 2025: a Codevasf informou a conclusão da implantação de 148 cisternas em sete municípios. O armazenamento de água amplia a capacidade de proteção diante da irregularidade das chuvas.</li>
+</ol></section>
+</div>
+</details></div>
+</details>
+<details class="lesson-section" id="s3232" open=""><summary><h3>3.2.3.2. Justiça ambiental e distribuição desigual dos riscos</h3></summary>
+<div class="section-content"><div class="text-box tone-1"><p>O sociólogo brasileiro Henri Acselrad (2010) investiga como os problemas ambientais se relacionam às desigualdades sociais.</p><p>Sua abordagem demonstra que os benefícios e os prejuízos associados às transformações ambientais não são necessariamente distribuídos de maneira igualitária.</p><p>Determinados grupos possuem maior acesso à água, ao saneamento e à infraestrutura urbana. Outros enfrentam condições de maior exposição a danos ambientais e menores possibilidades de proteção.</p><p>Essas diferenças constituem problemas de justiça ambiental.</p></div>
+
+
+
+<h4>Conceito sociológico: justiça ambiental</h4>
+<div class="text-box tone-2"><p>A justiça ambiental corresponde aos princípios e às práticas destinados a enfrentar a distribuição socialmente injusta dos recursos, dos danos e das possibilidades de proteção ambiental.</p><p>Sua análise considera também o reconhecimento dos grupos atingidos e sua participação nas decisões que interferem em seus territórios.</p></div>
+
+<div aria-label="Tabela de dados ou conceitos" class="table-wrap" role="region" tabindex="0"><table><thead><tr><th scope="col">Dimensão</th><th scope="col">Questão sociológica</th></tr></thead><tbody><tr><td>Distribuição</td><td>Quem recebe os benefícios e quem suporta os danos ambientais?</td></tr>
+<tr><td>Reconhecimento</td><td>Quais grupos e modos de vida são considerados legítimos?</td></tr>
+<tr><td>Informação</td><td>Quem possui acesso aos conhecimentos sobre os riscos?</td></tr>
+<tr><td>Participação</td><td>Quem pode interferir nas decisões sobre os territórios?</td></tr></tbody></table></div>
+<h4>Racismo ambiental</h4>
+<div class="text-box tone-3"><p>As desigualdades ambientais também podem estar relacionadas às hierarquias raciais historicamente constituídas.</p><p>O racismo ambiental ocorre quando processos sociais e institucionais relacionados às desigualdades raciais produzem condições desiguais de acesso aos recursos naturais, à infraestrutura e à proteção ambiental.</p><p>A segregação territorial, a expropriação de territórios tradicionais e a distribuição desigual dos investimentos públicos constituem processos que podem contribuir para sua produção.</p></div>
+
+
+<h4>Análise de dados: saneamento e desigualdades raciais no Brasil</h4>
+<div class="text-box tone-1"><p><strong>Proporção de moradores em domicílios com esgotamento sanitário por rede coletora, pluvial ou fossa séptica, segundo cor ou raça declarada (2022).</strong></p></div>
+<figure class="graph"><h4>Esgotamento sanitário segundo cor ou raça</h4><div class="bar-row"><div class="bar-label"><span>Amarela</span><strong>91,8%</strong></div>
+<div aria-hidden="true" class="track"><div class="fill" style="--value:91.800%"></div></div></div>
+<div class="bar-row"><div class="bar-label"><span>Branca</span><strong>83,5%</strong></div>
+<div aria-hidden="true" class="track"><div class="fill" style="--value:83.500%"></div></div></div>
+<div class="bar-row"><div class="bar-label"><span>Preta</span><strong>75%</strong></div>
+<div aria-hidden="true" class="track"><div class="fill" style="--value:75.000%"></div></div></div>
+<div class="bar-row"><div class="bar-label"><span>Parda</span><strong>68,9%</strong></div>
+<div aria-hidden="true" class="track"><div class="fill" style="--value:68.900%"></div></div></div>
+<div class="bar-row"><div class="bar-label"><span>Indígena</span><strong>29,9%</strong></div>
+<div aria-hidden="true" class="track"><div class="fill" style="--value:29.900%"></div></div></div><figcaption>Censo Demográfico 2022, IBGE. Percentual de moradores, por cor ou raça declarada. <a href="https://educa.ibge.gov.br/jovens/materias-especiais/22064-caracteristicas-dos-domicilios-censo-2022.html" rel="noopener noreferrer" target="_blank">Consultar fonte original</a></figcaption></figure>
+<div class="text-box tone-2"><p>Os indicadores demonstram que o acesso a determinadas formas de infraestrutura sanitária apresenta diferenças entre os grupos de cor ou raça.</p><p>Essas diferenças constituem evidências importantes para investigar as desigualdades ambientais.</p><p>A compreensão dos mecanismos de racismo ambiental, entretanto, exige considerar também os processos históricos de ocupação territorial, as condições econômicas, a localização rural ou urbana e a distribuição dos investimentos públicos.</p></div>
+
+
+
+<details class="flash revised-flash editorial" id="cartao-14">
+<summary><span class="eyebrow">Flashcard 14</span><strong>Justiça ambiental</strong></summary>
+<div class="answer card-answer">
+<section class="definition"><h4>O que é?</h4><p>Conjunto de princípios e práticas destinados a enfrentar a distribuição socialmente injusta dos recursos naturais, dos danos ambientais e das possibilidades de proteção.</p></section>
+<section class="mechanism"><h4>Como funciona?</h4><p>Investiga quem recebe benefícios e quem suporta prejuízos ambientais. Envolve também reconhecimento dos modos de vida, acesso à informação e participação das populações nas decisões sobre seus territórios.</p></section>
+<section class="examples"><h4>Exemplos</h4><ol>
+<li>Brasil, 2001: a Rede Brasileira de Justiça Ambiental aproximou organizações ambientalistas e movimentos populares, articulando proteção ambiental e justiça social.</li>
+<li>Chapada do Apodi (RN), 2018: Pontes, Rigotto e Silva documentaram reivindicações de comunidades camponesas diante da implantação de um perímetro irrigado, incluindo saúde, proteção ambiental e continuidade dos modos de vida.</li>
+</ol></section>
+</div>
+</details><details class="flash revised-flash stack" id="cartao-15">
+<summary><span class="eyebrow">Flashcard 15</span><strong>Racismo ambiental</strong></summary>
+<div class="answer card-answer">
+<section class="definition"><h4>O que é?</h4><p>Processo pelo qual hierarquias raciais produzem condições desiguais de exposição aos danos ambientais, de acesso aos recursos naturais e de proteção dos territórios.</p></section>
+<section class="mechanism"><h4>Como funciona?</h4><p>Segregação territorial, expropriação de territórios tradicionais e distribuição racialmente desigual de investimentos podem reproduzir hierarquias. Sua identificação exige investigar a dimensão racial dos mecanismos envolvidos.</p></section>
+<section class="examples"><h4>Exemplos</h4><ol>
+<li>Brasil, Censo 2022: 83,5% das pessoas declaradas brancas viviam em domicílios com esgotamento por rede coletora, pluvial ou fossa séptica, ante 29,9% das declaradas indígenas. A diferença constitui evidência para investigar desigualdades ambientais, não prova isoladamente seus mecanismos causais.</li>
+<li>Cabo Frio (RJ), dezembro de 2025: o MPF ajuizou ação sobre despejo de esgoto em território quilombola de Maria Joaquina, caracterizando a situação alegada como racismo ambiental. A ação não equivale a decisão judicial definitiva.</li>
+</ol></section>
+</div>
+</details></div>
+</details>
+<details class="lesson-section" id="s3233" open=""><summary><h3>3.2.3.3. Justiça climática: um problema mundial, consequências desiguais</h3></summary>
+<div class="section-content"><div class="text-box tone-1"><p>As mudanças climáticas constituem um problema de alcance mundial. Entretanto, suas consequências não são distribuídas uniformemente.</p><p>Segundo o Painel Intergovernamental sobre Mudanças Climáticas (IPCC, 2023), entre 3,3 e 3,6 bilhões de pessoas vivem em contextos de elevada vulnerabilidade climática.</p><p>O relatório também indica que, entre 2010 e 2020, a mortalidade decorrente de enchentes, secas e tempestades foi 15 vezes maior nas regiões de elevada vulnerabilidade, em comparação com regiões de vulnerabilidade muito baixa.</p></div>
+
+
+<figure class="graph"><h4>Vulnerabilidade climática mundial</h4><div class="grid2"><div class="metric"><b>3,3 a 3,6 bilhões</b> Pessoas em contextos de elevada vulnerabilidade climática.</div>
+<div class="metric"><b>15 vezes</b> Mortalidade por enchentes, secas e tempestades em regiões de elevada vulnerabilidade em relação às de vulnerabilidade muito baixa (2010–2020).</div></div><figcaption>IPCC, 2023. <a href="https://www.ipcc.ch/report/ar6/syr/summary-for-policymakers/" rel="noopener noreferrer" target="_blank">Consultar fonte original</a></figcaption></figure>
+<div class="text-box tone-2"><p>Esses resultados demonstram a importância das condições sociais e territoriais para compreender os danos associados aos fenômenos climáticos.</p></div>
+<h4>Conceito sociológico: justiça climática</h4>
+<div class="text-box tone-3"><p>A justiça climática corresponde a uma perspectiva que relaciona as mudanças climáticas às diferenças de responsabilidade pela produção do problema, exposição aos danos e capacidade de prevenção e adaptação.</p><p>Sua análise envolve três perguntas fundamentais:</p><p>Quem contribui para a produção das mudanças climáticas? Quem está mais exposto às consequências? Quem possui recursos para enfrentar os danos?</p><p>A existência de um problema planetário não significa que todos os grupos sociais sejam igualmente responsáveis ou possuam as mesmas condições de proteção.</p></div>
+
+
+<details class="flash revised-flash glass" id="cartao-16">
+<summary><span class="eyebrow">Flashcard 16</span><strong>Justiça climática</strong></summary>
+<div class="answer card-answer">
+<section class="definition"><h4>O que é?</h4><p>Perspectiva que relaciona as mudanças climáticas às desigualdades de responsabilidade pela produção do problema, exposição aos danos e capacidade de adaptação.</p></section>
+<section class="mechanism"><h4>Como funciona?</h4><p>Grupos e territórios contribuem de maneira diferente para as emissões e possuem recursos desiguais para se proteger. A justiça climática considera essas diferenças na distribuição das responsabilidades e das medidas de enfrentamento.</p></section>
+<section class="examples"><h4>Exemplos</h4><ol>
+<li>IPCC, 2022: os 10% dos domicílios com maiores emissões per capita respondiam por 34% a 45% das emissões domiciliares globais associadas ao consumo, enquanto os 50% com menores emissões respondiam por 13% a 15%. Isso evidencia responsabilidades desiguais.</li>
+<li>Brasil, 2024: a Lei nº 14.904 estabeleceu diretrizes de adaptação climática, incluindo prioridade às regiões e setores mais vulneráveis. A norma reconhece a distribuição desigual dos riscos; não comprova sua implementação integral.</li>
+</ol></section>
+</div>
+</details></div>
+</details>
+<details class="lesson-section" id="s3234" open=""><summary><h3>3.2.3.4. Ailton Krenak: diferentes maneiras de habitar o mundo</h3></summary>
+<div class="section-content"><figure class="photo" id="img07">
+<img alt="Retrato de Ailton Krenak durante entrevista ao projeto Produção Cultural no Brasil." decoding="async" loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Ailton_Krenak_%285268809673%29.jpg/960px-Ailton_Krenak_%285268809673%29.jpg"/>
+<div class="image-fallback" hidden="">Retrato de Ailton Krenak durante entrevista ao projeto Produção Cultural no Brasil.<br/><a href="https://commons.wikimedia.org/wiki/File:Ailton_Krenak_%285268809673%29.jpg" rel="noopener noreferrer" target="_blank">Abrir fotografia no acervo</a></div>
+<figcaption>24 de junho de 2010. Garapa, Coletivo Multimídia / Produção Cultural no Brasil. <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener noreferrer" target="_blank">CC BY-SA 2.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Ailton_Krenak_%285268809673%29.jpg" rel="noopener noreferrer" target="_blank">Ficha e imagem original</a>.</figcaption>
+</figure>
+<div class="text-box tone-1"><p>As relações entre humanidade e natureza podem assumir diferentes significados culturais.</p><p>Em suas reflexões, Ailton Krenak questiona concepções de desenvolvimento que apresentam a natureza exclusivamente como um conjunto de recursos disponíveis à exploração humana.</p><p>Sua contribuição permite compreender os territórios também como espaços de memória, pertencimento e continuidade da existência coletiva.</p><p>Um rio, por exemplo, pode ser considerado um recurso hídrico. Entretanto, para determinados grupos sociais, também pode constituir uma referência cultural, afetiva e espiritual.</p><p>Essas dimensões não são necessariamente incompatíveis, mas podem produzir conflitos quando uma forma de compreender e utilizar o território é imposta sobre outras.</p></div>
+
+
+
+
+<h4>Documento em análise: o rio Watu</h4>
+<figure class="photo" id="img08">
+<img alt="Águas do rio Doce com rejeitos de mineração em Galileia, Minas Gerais." decoding="async" loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/%C3%81guas_do_Rio_Doce_com_a_lama_da_barragem_da_Samarco%2C_Galileia_MG.jpg/960px-%C3%81guas_do_Rio_Doce_com_a_lama_da_barragem_da_Samarco%2C_Galileia_MG.jpg"/>
+<div class="image-fallback" hidden="">Águas do rio Doce com rejeitos de mineração em Galileia, Minas Gerais.<br/><a href="https://commons.wikimedia.org/wiki/File:%C3%81guas_do_Rio_Doce_com_a_lama_da_barragem_da_Samarco%2C_Galileia_MG.jpg" rel="noopener noreferrer" target="_blank">Abrir fotografia no acervo</a></div>
+<figcaption>Galileia, MG, 28 de novembro de 2015. Fotografia: Eli Kazuyuki Hayasaka. <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener noreferrer" target="_blank">CC BY-SA 2.0</a>. <a href="https://commons.wikimedia.org/wiki/File:%C3%81guas_do_Rio_Doce_com_a_lama_da_barragem_da_Samarco%2C_Galileia_MG.jpg" rel="noopener noreferrer" target="_blank">Ficha e imagem original</a>.</figcaption>
+</figure>
+<div class="text-box tone-2"><p>Em entrevista concedida à Fundação Bienal de São Paulo, em 2019, Krenak refletiu sobre as consequências do rompimento da barragem de Fundão, ocorrido em Mariana, em 2015.</p><p>Ao abordar a degradação do rio Doce, denominado Watu por seu povo, Krenak descreveu a experiência de um luto coletivo pela entidade considerada ancestral e constitutiva de sua existência.</p><p>Essa reflexão permite compreender que os danos ambientais não se restringem às perdas financeiras ou materiais. Eles também podem comprometer relações culturais, afetivas e históricas.</p><p>A contribuição de Krenak não representa uma interpretação homogênea de todos os povos indígenas. Constitui uma reflexão intelectual situada em sua trajetória e na experiência histórica de seu povo.</p></div>
+
+
+<details class="flash revised-flash stitched" id="cartao-17">
+<summary><span class="eyebrow">Flashcard 17</span><strong>Pertencimento territorial</strong></summary>
+<div class="answer card-answer">
+<section class="definition"><h4>O que é?</h4><p>Conjunto das relações materiais, afetivas, históricas e culturais que vinculam pessoas e coletividades aos territórios em que constituem sua existência.</p></section>
+<section class="mechanism"><h4>Como funciona?</h4><p>O território pode reunir memórias, práticas sociais, conhecimentos e relações de ancestralidade. Sua transformação ou perda pode afetar a vida coletiva para além dos prejuízos econômicos.</p></section>
+<section class="examples"><h4>Exemplos</h4><ol>
+<li>Rio Watu: em entrevista de 2019 à Fundação Bienal, Ailton Krenak descreveu a degradação do rio Doce após o desastre de 2015 como luto coletivo por uma entidade ancestral de seu povo.</li>
+<li>Acauã, Poço Branco (RN), 2024: a comunidade quilombola recebeu dois títulos de domínio territorial, beneficiando 64 famílias, segundo o MDA. A titulação reconhece direitos associados à continuidade das relações coletivas com a terra.</li>
+</ol></section>
+</div>
+</details></div>
+</details>
+<details class="lesson-section" id="s3235" open=""><summary><h3>3.2.3.5. Um problema regional: a Chapada do Apodi</h3></summary>
+<div class="section-content"><div class="text-box tone-1"><p>Os conceitos estudados também permitem investigar conflitos socioambientais no Rio Grande do Norte.</p><p>Em pesquisa publicada em 2018, Andrezza Pontes, Raquel Rigotto e Jennifer Silva investigaram experiências de comunidades camponesas diante da implantação do Perímetro Irrigado Santa Cruz do Apodi.</p><p>A investigação identificou preocupações relacionadas à permanência no território, às condições ambientais, à utilização dos recursos naturais e à continuidade dos modos de vida das comunidades.</p><p>O estudo permite observar que diferentes grupos sociais podem atribuir sentidos distintos às transformações de um mesmo território.</p><p>A ampliação das possibilidades de utilização econômica dos recursos naturais pode coexistir com preocupações relacionadas à proteção ambiental, ao pertencimento territorial e às condições de existência das populações atingidas.</p><p>O caso pode ser analisado mediante as contribuições dos três autores estudados.</p></div>
+
+
+
+
+
+<div aria-label="Tabela de dados ou conceitos" class="table-wrap" role="region" tabindex="0"><table><thead><tr><th scope="col">Autor</th><th scope="col">Aplicação sociológica</th></tr></thead><tbody><tr><td>Ulrich Beck</td><td>Investigação dos riscos associados às transformações ambientais.</td></tr>
+<tr><td>Henri Acselrad</td><td>Análise das desigualdades e dos conflitos relacionados aos recursos naturais.</td></tr>
+<tr><td>Ailton Krenak</td><td>Compreensão das relações culturais e afetivas constituídas com os territórios.</td></tr></tbody></table></div>
+<div class="text-box tone-2"><p>A pesquisa corresponde a um contexto histórico específico e não constitui uma avaliação atual de todas as consequências do empreendimento.</p></div>
+<aside class="document"><h4>Consulta territorial</h4><p><a href="https://mapadeconflitos.ensp.fiocruz.br/uf/rn/" rel="noopener noreferrer" target="_blank">Mapa de conflitos socioambientais no Rio Grande do Norte (Fiocruz/Fase)</a>. <a href="https://doi.org/10.1590/1413-81232018235.05022016" rel="noopener noreferrer" target="_blank">Pesquisa sobre o caso de Apodi</a></p></aside><details class="flash revised-flash terminal" id="cartao-18">
+<summary><span class="eyebrow">Flashcard 18</span><strong>Conflito socioambiental</strong></summary>
+<div class="answer card-answer">
+<section class="definition"><h4>O que é?</h4><p>Disputa entre grupos, instituições ou outros agentes sociais envolvendo usos de recursos naturais, territórios, riscos ambientais ou diferentes formas de existência.</p></section>
+<section class="mechanism"><h4>Como funciona?</h4><p>Os agentes podem atribuir sentidos distintos aos territórios e possuir capacidades desiguais de decidir sobre eles. O conflito torna visíveis as divergências entre interesses, direitos e modos de vida.</p></section>
+<section class="examples"><h4>Exemplos</h4><ol>
+<li>Chapada do Apodi (RN), pesquisa de 2018: a implantação do Perímetro Irrigado Santa Cruz do Apodi suscitou reivindicações das comunidades camponesas sobre saúde, água e permanência no território, documentadas por Pontes, Rigotto e Silva.</li>
+<li>Maria Joaquina, Cabo Frio (RJ), 2025: o MPF ajuizou ação para exigir que o município cessasse o despejo irregular de esgoto no Brejo da Flexeira, integrante do território quilombola. O conflito envolve infraestrutura sanitária, proteção ambiental e direitos territoriais.</li>
+</ol></section>
+</div>
+</details></div>
+</details>
+<details class="lesson-section" id="parte-3-sec-11" open=""><summary><h3>Síntese da Parte III</h3></summary>
+<div class="section-content"><div class="text-box tone-1"><p>Os problemas ambientais também constituem problemas sociológicos porque sua produção, sua distribuição e suas possibilidades de enfrentamento estão relacionadas às formas de organização das sociedades.</p><p>Compreender a justiça socioambiental exige reconhecer tanto as desigualdades existentes quanto a diversidade das relações estabelecidas entre grupos humanos e seus territórios.</p></div>
+
+<aside class="document"><h4>Repertório cultural complementar</h4><p><em>Vidas secas (1938), Graciliano Ramos</em>. Relações entre ambiente, desigualdade e condições de existência.</p></aside></div>
+</details>
+<details class="lesson-section" id="parte-3-sec-13" open=""><summary><h3>Conclusão: desenvolvimento tecnológico e desenvolvimento social</h3></summary>
+<div class="section-content"><div class="text-box tone-1"><p>As transformações contemporâneas demonstram que o desenvolvimento das capacidades humanas não produz automaticamente melhores condições de existência para todas as pessoas.</p><p>A ampliação da comunicação pode favorecer a sociabilidade, mas não garante relações satisfatórias. A velocidade dos processos técnicos pode coexistir com experiências de escassez temporal. A capacidade de processar informações pode ampliar o conhecimento, mas também produzir vigilância e discriminação. A transformação da natureza pode proporcionar benefícios materiais, mas também estabelecer novas vulnerabilidades.</p><p>Essas contradições não significam que a tecnologia ou o desenvolvimento sejam necessariamente prejudiciais.</p><p>O problema consiste em compreender como essas possibilidades são socialmente organizadas, quem possui acesso aos seus benefícios e quais grupos estão mais expostos aos seus efeitos adversos.</p></div>
+
+
+
+<div aria-label="Tabela de dados ou conceitos" class="table-wrap" role="region" tabindex="0"><table><thead><tr><th scope="col">Transformação</th><th scope="col">Dilema sociológico</th><th scope="col">Desafio coletivo</th></tr></thead><tbody><tr><td>Ampliação da conectividade</td><td>Conexão não garante pertencimento.</td><td>Construção de vínculos satisfatórios.</td></tr>
+<tr><td>Aceleração tecnológica</td><td>Velocidade não garante tempo disponível.</td><td>Organização da experiência cotidiana.</td></tr>
+<tr><td>Dataficação</td><td>Informação não representa toda a experiência humana.</td><td>Proteção da privacidade.</td></tr>
+<tr><td>Classificação automatizada</td><td>Precisão não garante justiça.</td><td>Enfrentamento da discriminação tecnológica.</td></tr>
+<tr><td>Transformação ambiental</td><td>Desenvolvimento pode produzir riscos.</td><td>Prevenção dos danos ambientais.</td></tr>
+<tr><td>Mudanças climáticas</td><td>Um problema mundial pode atingir desigualmente as populações.</td><td>Justiça socioambiental.</td></tr></tbody></table></div>
+<div class="text-box tone-2"><p>A Sociologia contribui para compreender essas contradições ao demonstrar que os problemas da contemporaneidade não podem ser explicados exclusivamente pelas escolhas individuais ou pelas características das tecnologias.</p><p>Eles estão relacionados às instituições, às desigualdades, aos valores culturais e às formas coletivas de organização da existência.</p></div>
+
+<figure class="diagram"><h4>Mapa mental: os três núcleos</h4><div class="grid2"><div class="node"><strong>Relações humanas</strong><p>Sociabilidade digital · aceleração social · conexão e solidão</p><button class="small-button" data-go="1">Rever parte 1</button></div>
+<div class="node"><strong>Tecnologia e controle social</strong><p>Dataficação · vigilância · privacidade · racismo algorítmico</p><button class="small-button" data-go="2">Rever parte 2</button></div>
+<div class="node"><strong>Sociedade e natureza</strong><p>Produção social dos riscos · justiça ambiental e climática · território</p><button class="small-button" data-go="3">Rever parte 3</button></div></div><figcaption>Elaboração didática com base nos autores estudados.</figcaption></figure>
+</div>
+</details>
+<!-- Mapa mental ilustrado da parte III: ícones SVG originais e texto editável -->
+<section aria-labelledby="map-title-3" class="chapter-map" id="mapa-3">
+<div class="eyebrow">Síntese visual · Parte III</div>
+<h3 id="map-title-3">Mapa mental ilustrado</h3>
+<p>Selecione um conceito para rever a seção correspondente.</p>
+<div class="map-canvas">
+<div class="map-core"><svg aria-hidden="true" class="map-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" viewbox="0 0 64 64"><circle cx="32" cy="32" r="26"></circle><ellipse cx="32" cy="32" rx="13" ry="26"></ellipse><path d="M6 32h52M11 18h42M11 46h42"></path></svg><strong>Sociedade e natureza</strong><span>Produção e distribuição desigual dos riscos</span></div>
+<div class="map-branches"><a class="map-branch" href="#s3231"><svg aria-hidden="true" class="map-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" viewbox="0 0 64 64"><path d="M6 56V28l14-10v13l14-13v13l15-10v35zM44 23V8h10v48M14 45h7M29 45h7M43 45h7"></path></svg><span class="map-connector">práticas coletivas produzem ameaças</span><strong>Produção social dos riscos</strong></a>
+<a class="map-branch" href="#s3231"><svg aria-hidden="true" class="map-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" viewbox="0 0 64 64"><path d="M6 29 32 7l26 22M12 25v26h40V25M25 51V35h14v16M3 59q7-6 14 0t14 0 14 0 16 0"></path></svg><span class="map-connector">condiciona a capacidade de proteção</span><strong>Vulnerabilidade socioambiental</strong></a>
+<a class="map-branch" href="#s3232"><svg aria-hidden="true" class="map-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" viewbox="0 0 64 64"><path d="M32 7v49M15 56h34M9 19h46M16 19 5 40h22zM48 19 37 40h22z"></path></svg><span class="map-connector">busca distribuição e participação justas</span><strong>Justiça ambiental</strong></a>
+<a class="map-branch" href="#s3232"><svg aria-hidden="true" class="map-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" viewbox="0 0 64 64"><path d="M32 6c-6 11-17 22-17 34a17 17 0 0 0 34 0C49 28 38 17 32 6Z M22 42c1 7 5 10 10 11"></path></svg><span class="map-connector">articula hierarquias raciais e danos</span><strong>Racismo ambiental</strong></a>
+<a class="map-branch" href="#s3233"><svg aria-hidden="true" class="map-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" viewbox="0 0 64 64"><circle cx="32" cy="32" r="26"></circle><ellipse cx="32" cy="32" rx="13" ry="26"></ellipse><path d="M6 32h52M11 18h42M11 46h42"></path></svg><span class="map-connector">relaciona responsabilidades e danos</span><strong>Justiça climática</strong></a>
+<a class="map-branch" href="#s3234"><svg aria-hidden="true" class="map-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" viewbox="0 0 64 64"><path d="M4 16q11-12 22 0t22 0l12-4M4 30q11-12 22 0t22 0l12-4M4 44q11-12 22 0t22 0l12-4M4 58q11-12 22 0t22 0l12-4"></path></svg><span class="map-connector">vincula território, memória e existência</span><strong>Pertencimento territorial</strong></a>
+<a class="map-branch" href="#s3235"><svg aria-hidden="true" class="map-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" viewbox="0 0 64 64"><path d="M4 9h34v25H19l-9 9v-9H4zM43 22h17v28H49l-8 9v-9H27V40M12 18h18M12 26h12M43 32h10M43 41h10"></path></svg><span class="map-connector">expõe disputas por recursos e território</span><strong>Conflito socioambiental</strong></a></div>
+</div>
+<p class="source">Ilustrações vetoriais didáticas originais. Síntese dos conceitos e das referências desta parte.</p>
+</section>
+<div class="study-cta"><div><span class="eyebrow">Revisão ativa · Parte III</span><h3>Estude com os flashcards desta parte</h3><p>7 conceitos, com explicações e casos reais documentados.</p></div><a class="study-button" href="S-I-3-2-parte-3-flashcards.html">Abrir flashcards →</a></div>
+<div class="study-cta" id="cruzadas-3"><div><span class="eyebrow"></span><h3></h3><p></p></div><a class="" href=""></a></div>
+
+<!-- V5.3 | Revisão da aprendizagem, Parte III. Banco: js/banco-revisao.js -->
+<section class="atlas-review" id="revisao-3" data-review-part="3" aria-labelledby="revisao-titulo-3">
+  <!-- 01. Cabeçalho e orientação -->
+  <div class="eyebrow">Avaliação formativa · Parte III</div>
+  <h3 id="revisao-titulo-3">Revisão da aprendizagem</h3>
+  <p>Leia cada questão e selecione a alternativa que melhor corresponde ao conteúdo estudado. Após responder às dez questões, confira suas respostas e consulte o gabarito comentado. Não há limite de tempo.</p>
+  <!-- 02. Progresso e expansão coletiva -->
+  <p class="rv-count" role="status" aria-live="polite">0 de 10 questões respondidas | 0% concluído</p>
+  <progress class="rv-progress" max="10" value="0" aria-label="Progresso da revisão"></progress>
+  <div class="rv-tools">
+    <button type="button" data-rv="expand">Expandir todas</button>
+    <button type="button" data-rv="collapse">Recolher todas</button>
+  </div>
+  <!-- 03. Questões geradas a partir do banco centralizado -->
+  <div class="rv-questions"></div>
+  <noscript>Ative o JavaScript para realizar a revisão interativa.</noscript>
+  <!-- 04. Correção e reinicialização -->
+  <div class="rv-tools rv-actions">
+    <button type="button" data-rv="check" class="rv-primary">Conferir respostas</button>
+    <button type="button" data-rv="key" disabled>Gerar gabarito</button>
+    <button type="button" data-rv="reset">Refazer questões</button>
+  </div>
+  <p class="rv-message" role="status" aria-live="polite"></p>
+  <!-- 05. Resultado e gabarito -->
+  <section class="rv-result" hidden aria-label="Resultado da revisão" tabindex="-1"></section>
+  <details class="rv-key" hidden>
+    <summary>Gabarito comentado</summary>
+    <div class="rv-key-content"></div>
+    <div class="rv-tools"><button type="button" data-rv="copy">Copiar gabarito</button><button type="button" data-rv="hide">Ocultar gabarito</button></div>
+    <p class="rv-copy-status" role="status"></p>
+    <textarea class="rv-copy-fallback" aria-label="Gabarito para cópia manual" readonly hidden></textarea>
+  </details>
+</section>
+<!-- Referências originais preservadas: último tópico da Parte III -->
+<details class="references" id="ref-3"><summary>Referências científicas da Parte 3</summary><p>BECK, Ulrich. Living in the world risk society. Economy and Society, v. 35, n. 3, p. 329-345, 2006. <a href="https://doi.org/10.1080/03085140600844902" rel="noopener noreferrer" target="_blank">Consultar fonte original</a></p>
+<p>ACSELRAD, Henri. Ambientalização das lutas sociais: o caso do movimento por justiça ambiental. Estudos Avançados, v. 24, n. 68, p. 103-119, 2010. <a href="https://revistas.usp.br/eav/pt_BR/article/view/10469" rel="noopener noreferrer" target="_blank">Consultar fonte original</a></p>
+<p>KRENAK, Ailton. Entrevista realizada para a publicação educativa da 34ª Bienal de São Paulo. Fundação Bienal de São Paulo, 2019. <a href="https://bienal.org.br/entrevista-com-o-lider-indigena-ailton-krenak-realizada-para-a-publicacao-educativa-da-34a-bienal/" rel="noopener noreferrer" target="_blank">Consultar fonte original</a></p>
+<p>PONTES, Andrezza Graziella Veríssimo; RIGOTTO, Raquel Maria; SILVA, Jennifer Vale. Necessidades de saúde de camponeses em conflito ambiental frente à instalação de Perímetros Irrigados. Ciência &amp; Saúde Coletiva, v. 23, n. 5, p. 1375-1386, 2018. <a href="https://doi.org/10.1590/1413-81232018235.05022016" rel="noopener noreferrer" target="_blank">Consultar fonte original</a></p>
+<p>IBGE. Censo Demográfico 2022: características dos domicílios: resultados do universo. Rio de Janeiro: IBGE, 2024. <a href="https://educa.ibge.gov.br/jovens/materias-especiais/22064-caracteristicas-dos-domicilios-censo-2022.html" rel="noopener noreferrer" target="_blank">Consultar fonte original</a></p>
+<p>IPCC. Climate change 2023: synthesis report. Geneva: IPCC, 2023. <a href="https://www.ipcc.ch/report/ar6/syr/summary-for-policymakers/" rel="noopener noreferrer" target="_blank">Consultar fonte original</a></p></details><details class="references card-sources" id="fontes-cartoes-3">
+<summary>Fontes e documentação dos exemplos</summary>
+<p>Os exemplos são acontecimentos, pesquisas ou práticas institucionais documentadas. A relação com os conceitos é uma interpretação didática. Datas identificam o contexto dos registros, não necessariamente a situação atual.</p>
+<ol><li><strong>12. Produção social dos riscos</strong><br/><a href="https://doi.org/10.1080/03085140600844902" rel="noopener noreferrer" target="_blank">Beck, 2006</a> · <a href="https://www.gov.br/ibama/pt-br/assuntos/notas/2020/rompimento-da-barragem-de-fundao-documentos-relacionados-ao-desastre-da-samarco-em-mariana-mg" rel="noopener noreferrer" target="_blank">Ibama, desastre de Fundão</a> · <a href="https://informe.ensp.fiocruz.br/secoes/noticia/45083/55050" rel="noopener noreferrer" target="_blank">Fiocruz, pesquisa Yanomami</a></li>
+<li><strong>13. Vulnerabilidade socioambiental</strong><br/><a href="https://www.ipcc.ch/report/ar6/wg2/chapter/annex-ii/" rel="noopener noreferrer" target="_blank">IPCC, glossário</a> · <a href="https://repositorio.ipea.gov.br/entities/publication/b3b828ea-336f-414e-90d2-52912d236268" rel="noopener noreferrer" target="_blank">Ipea, enchentes de 2024</a> · <a href="https://www.gov.br/codevasf/pt-br/assuntos/noticias/2025/cisternas-levam-seguranca-hidrica-a-areas-rurais-de-sete-municipios-do-rn" rel="noopener noreferrer" target="_blank">Codevasf, cisternas no RN</a></li>
+<li><strong>14. Justiça ambiental</strong><br/><a href="https://revistas.usp.br/eav/pt_BR/article/view/10469" rel="noopener noreferrer" target="_blank">Acselrad, 2010</a> · <a href="https://doi.org/10.1590/1413-81232018235.05022016" rel="noopener noreferrer" target="_blank">Pontes, Rigotto e Silva, 2018</a></li>
+<li><strong>15. Racismo ambiental</strong><br/><a href="https://revistas.usp.br/eav/pt_BR/article/view/10469" rel="noopener noreferrer" target="_blank">Acselrad, 2010</a> · <a href="https://educa.ibge.gov.br/jovens/conheca-o-brasil/populacao/22064-caracteristicas-dos-domicilios-censo-2022" rel="noopener noreferrer" target="_blank">IBGE, Censo 2022</a> · <a href="https://www.mpf.mp.br/o-mpf/unidades/pr-rj/noticias/mpf-aciona-municipio-de-cabo-frio-rj-para-cessar-poluicao-em-brejo-na-comunidade-quilombola-de-maria-joaquina" rel="noopener noreferrer" target="_blank">MPF, 16/12/2025</a></li>
+<li><strong>16. Justiça climática</strong><br/><a href="https://www.ipcc.ch/report/ar6/wg3/chapter/summary-for-policymakers/" rel="noopener noreferrer" target="_blank">IPCC, 2022, WG III, B.3.4</a> · <a href="https://legis.senado.gov.br/norma/38654012/publicacao/38654727" rel="noopener noreferrer" target="_blank">Lei nº 14.904/2024</a></li>
+<li><strong>17. Pertencimento territorial</strong><br/><a href="https://bienal.org.br/entrevista-com-o-lider-indigena-ailton-krenak-realizada-para-a-publicacao-educativa-da-34a-bienal/" rel="noopener noreferrer" target="_blank">Krenak, entrevista, 2019</a> · <a href="https://www.gov.br/mda/pt-br/noticias/2024/09/rio-grande-do-norte-recebe-dois-titulos-de-dominio-beneficiando-64-familias-quilombolas/" rel="noopener noreferrer" target="_blank">MDA, títulos de Acauã, 2024</a> · <a href="https://www.gov.br/incra/pt-br/assuntos/governanca-fundiaria/quilombolas/" rel="noopener noreferrer" target="_blank">Incra, territórios quilombolas</a></li>
+<li><strong>18. Conflito socioambiental</strong><br/><a href="https://revistas.usp.br/eav/pt_BR/article/view/10469" rel="noopener noreferrer" target="_blank">Acselrad, 2010</a> · <a href="https://doi.org/10.1590/1413-81232018235.05022016" rel="noopener noreferrer" target="_blank">Pontes, Rigotto e Silva, 2018</a> · <a href="https://www.mpf.mp.br/o-mpf/unidades/pr-rj/noticias/mpf-aciona-municipio-de-cabo-frio-rj-para-cessar-poluicao-em-brejo-na-comunidade-quilombola-de-maria-joaquina" rel="noopener noreferrer" target="_blank">MPF, 16/12/2025</a></li>
+</ol>
+</details>
+<div class="chapter-controls"><button data-go="2">← Parte anterior</button><a href="#topo">Voltar ao topo</a></div></article>
+<nav aria-label="Sumário da Parte 3" class="toc"><details open=""><summary>Sumário desta parte</summary><a href="#s3231">3.2.3.1. A sociedade também produz riscos</a><a href="#s3232">3.2.3.2. Justiça ambiental e distribuição desigual dos riscos</a><a href="#s3233">3.2.3.3. Justiça climática: um problema mundial, consequências desiguais</a><a href="#s3234">3.2.3.4. Ailton Krenak: diferentes maneiras de habitar o mundo</a><a href="#s3235">3.2.3.5. Um problema regional: a Chapada do Apodi</a><a href="#parte-3-sec-11">Síntese da Parte III</a><a href="#parte-3-sec-13">Conclusão: desenvolvimento tecnológico e desenvolvimento social</a><a href="#mapa-3">Mapa mental ilustrado</a><a href="S-I-3-2-parte-3-flashcards.html">Flashcards da parte III</a><a href=""></a><a href="#revisao-3">Revisão da aprendizagem</a><a href="#ref-3">Referências científicas</a></details></nav>
+</div>
+</section></main>
+<!-- 06. Rodapé -->
+<footer>Atlas Sociológico da Contemporaneidade · Sociologia I · Aula 3.2<br/><a href="#topo">Voltar ao topo</a></footer>
+
+<script>
+/* 01. Navegação acessível: abas, setas, histórico e links diretos. */
+(() => {
+  'use strict';
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const panels = [...document.querySelectorAll('[role="tabpanel"]')];
+  function showPart(part, { scroll = false, updateHash = true } = {}) {
+    const active = tabs.find(tab => tab.dataset.part === String(part));
+    if (!active) return;
+    tabs.forEach(tab => {
+      const selected = tab === active;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+    });
+    panels.forEach(panel => { panel.hidden = panel.dataset.part !== String(part); });
+    if (updateHash) history.replaceState(null, '', '#parte-' + part);
+    if (scroll) document.getElementById('navegacao').scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => showPart(tab.dataset.part, { scroll: true }));
+    tab.addEventListener('keydown', event => {
+      const keys = { ArrowRight: (index + 1) % tabs.length, ArrowLeft: (index - 1 + tabs.length) % tabs.length, Home: 0, End: tabs.length - 1 };
+      if (!(event.key in keys)) return;
+      event.preventDefault();
+      const target = tabs[keys[event.key]];
+      showPart(target.dataset.part);
+      target.focus();
+    });
+  });
+  document.querySelectorAll('[data-go]').forEach(button => button.addEventListener('click', () => {
+    showPart(button.dataset.go, { scroll: true });
+    tabs.find(tab => tab.dataset.part === button.dataset.go).focus({ preventScroll: true });
+  }));
+  function followHash() {
+    const id = location.hash.slice(1);
+    const target = document.getElementById(id);
+    const panel = target?.closest('[role="tabpanel"]');
+    if (panel) {
+      showPart(panel.dataset.part, { updateHash: false });
+      if (target.matches('details')) target.open = true;
+      target.closest('details')?.setAttribute('open', '');
+      if (id !== panel.id) requestAnimationFrame(() => target.scrollIntoView());
+    } else if (!id) showPart(1, { updateHash: false });
+  }
+  window.addEventListener('hashchange', followHash);
+  showPart(1, { updateHash: false });
+  followHash();
+  /* 02. Tema local. A navegação funciona mesmo se localStorage estiver bloqueado. */
+  const themeButton = document.getElementById('theme-button');
+  function theme(value) {
+    document.documentElement.dataset.theme = value;
+    themeButton.setAttribute('aria-pressed', String(value === 'dark'));
+    themeButton.textContent = value === 'dark' ? 'Modo claro' : 'Modo escuro';
+  }
+  try { theme(localStorage.getItem('atlas-theme') === 'dark' ? 'dark' : 'light'); } catch { theme('light'); }
+  themeButton.addEventListener('click', () => {
+    const value = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    theme(value);
+    try { localStorage.setItem('atlas-theme', value); } catch {}
+  });
+  /* 03. Falha de rede: conservar acesso ao acervo original. */
+  document.querySelectorAll('.photo img').forEach(img => {
+    const fail = () => { img.hidden = true; img.nextElementSibling.hidden = false; };
+    img.addEventListener('error', fail);
+    if (img.complete && !img.naturalWidth) fail();
+  });
+  /* 04. Impressão integral: expandir todas as seções, restaurar depois. */
+  let states = [];
+  window.addEventListener('beforeprint', () => {
+    states = [...document.querySelectorAll('details')].map(element => [element, element.open]);
+    states.forEach(([element]) => { element.open = true; });
+  });
+  window.addEventListener('afterprint', () => states.forEach(([element, open]) => { element.open = open; }));
+  document.getElementById('print-button').addEventListener('click', () => window.print());
+})();
+
+/* 01. Banco único: editar enunciados, alternativas, índice correto (0–3), justificativa e tópico. */
+window.AtlasRevisaoBanco = {
+  "1": [
+    {
+      "topic": "3.2.1.1",
+      "anchor": "s3211",
+      "stem": "Na pesquisa de danah boyd, o uso de mensagens para organizar encontros presenciais indica que:",
+      "options": [
+        "A comunicação digital substitui a convivência em espaços públicos.",
+        "A sociabilidade digital pode prolongar relações estabelecidas presencialmente.",
+        "O pertencimento coletivo depende da separação entre os dois ambientes.",
+        "Os vínculos digitais são definidos principalmente pelas características do aparelho."
+      ],
+      "correct": 1,
+      "explain": "A tecnologia modifica as condições da interação sem determinar a substituição dos encontros presenciais."
+    },
+    {
+      "topic": "3.2.1.1",
+      "anchor": "s3211",
+      "stem": "Uma publicação antiga permanece armazenada e pode ser localizada por uma busca. Quais propriedades estão envolvidas, respectivamente?",
+      "options": [
+        "Visibilidade e disseminação.",
+        "Disseminação e persistência.",
+        "Buscabilidade e visibilidade.",
+        "Persistência e buscabilidade."
+      ],
+      "correct": 3,
+      "explain": "A persistência conserva registros; a buscabilidade permite recuperá-los."
+    },
+    {
+      "topic": "3.2.1.1",
+      "anchor": "s3211",
+      "stem": "Uma fotografia publicada para amigos chega a outros grupos por compartilhamentos sucessivos. Que propriedade explica mais diretamente sua circulação?",
+      "options": [
+        "Disseminação.",
+        "Persistência.",
+        "Buscabilidade.",
+        "Visibilidade."
+      ],
+      "correct": 0,
+      "explain": "A disseminação diz respeito à facilidade de compartilhamento; visibilidade refere-se ao alcance dos públicos."
+    },
+    {
+      "topic": "3.2.1.1",
+      "anchor": "s3211",
+      "stem": "Em 2025, 91% dos usuários de internet de 15 a 17 anos enviavam mensagens instantâneas. O que esse dado permite afirmar?",
+      "options": [
+        "A maioria dos adolescentes possuía vínculos afetivos satisfatórios.",
+        "O uso de mensagens reduziu o isolamento entre os adolescentes.",
+        "A comunicação por mensagens era frequente no grupo pesquisado.",
+        "A qualidade das amizades acompanhava o volume das mensagens."
+      ],
+      "correct": 2,
+      "explain": "O indicador registra uma prática comunicacional, não a qualidade dos vínculos nem efeitos causais."
+    },
+    {
+      "topic": "3.2.1.2",
+      "anchor": "s3212",
+      "stem": "A substituição da carta por mensagens instantâneas exemplifica sobretudo qual dimensão da teoria de Hartmut Rosa?",
+      "options": [
+        "Aceleração do ritmo de vida.",
+        "Aceleração da mudança social.",
+        "Aceleração tecnológica.",
+        "Sociabilidade digital como dimensão temporal."
+      ],
+      "correct": 2,
+      "explain": "A transmissão mais rápida de informações é aumento da velocidade de um processo técnico."
+    },
+    {
+      "topic": "3.2.1.2",
+      "anchor": "s3212",
+      "stem": "A situação A exige 50 minutos para responder 10 mensagens; a B exige 100 minutos para responder 100. O que explica o aumento do tempo total?",
+      "options": [
+        "A tecnologia da situação B tornou cada mensagem mais demorada.",
+        "O crescimento das tarefas superou a economia de tempo por tarefa.",
+        "A quantidade de mensagens cresceu na mesma proporção da rapidez.",
+        "O ritmo da mudança social foi reduzido na situação B."
+      ],
+      "correct": 1,
+      "explain": "Cada mensagem passou a exigir menos tempo, mas o aumento do volume foi maior que a economia por mensagem."
+    },
+    {
+      "topic": "3.2.1.2",
+      "anchor": "s3212",
+      "stem": "A necessidade de atualizar conhecimentos diante de mudanças frequentes nos aplicativos exemplifica principalmente:",
+      "options": [
+        "Aceleração da mudança social.",
+        "Aceleração tecnológica da transmissão.",
+        "Isolamento social objetivo.",
+        "Persistência dos registros digitais."
+      ],
+      "correct": 0,
+      "explain": "A transformação rápida de práticas e conhecimentos caracteriza a aceleração da mudança social."
+    },
+    {
+      "topic": "3.2.1.3",
+      "anchor": "s3213",
+      "stem": "Uma pessoa tem poucos contatos e raramente participa de atividades coletivas, mas está satisfeita com seus vínculos. Qual distinção é adequada?",
+      "options": [
+        "Há solidão, mas não isolamento social.",
+        "A satisfação com os vínculos elimina a insuficiência de contatos.",
+        "A situação demonstra necessariamente conexão social intensa.",
+        "Pode haver isolamento social sem experiência de solidão."
+      ],
+      "correct": 3,
+      "explain": "Isolamento descreve insuficiência objetiva das relações; solidão é a percepção subjetiva de insuficiência."
+    },
+    {
+      "topic": "3.2.1.3",
+      "anchor": "s3213",
+      "stem": "Qual interpretação corresponde à noção de conexão social apresentada na aula?",
+      "options": [
+        "O número de contatos basta para descrever os vínculos.",
+        "A ausência momentânea de companhia constitui isolamento social.",
+        "A conexão social depende exclusivamente de encontros presenciais.",
+        "Relações, interações e formas de apoio compõem a conexão social."
+      ],
+      "correct": 3,
+      "explain": "Conexão social abrange relações e apoio, não apenas quantidade de contatos ou modalidade de interação."
+    },
+    {
+      "topic": "3.2.1.3",
+      "anchor": "s3213",
+      "stem": "As estimativas de solidão da OMS mostram um fenômeno coletivo. Qual conclusão respeita os limites desses dados?",
+      "options": [
+        "A frequência das mensagens permite calcular a solidão individual.",
+        "As estimativas não demonstram que as redes sociais causem solidão.",
+        "A solidão é determinada pelo número de contatos sociais.",
+        "A solidão decorre principalmente da ampliação das redes digitais."
+      ],
+      "correct": 1,
+      "explain": "Os indicadores não estabelecem causalidade; a solidão envolve condições de convivência e qualidade dos vínculos."
+    }
+  ],
+  "2": [
+    {
+      "topic": "3.2.2.1",
+      "anchor": "s3221",
+      "stem": "Registrar a frequência de conversas e convertê-la em um indicador de interação é um exemplo de:",
+      "options": [
+        "Privacidade.",
+        "Dataísmo.",
+        "Dataficação.",
+        "Classificação de perfis de risco."
+      ],
+      "correct": 2,
+      "explain": "A dataficação transforma aspectos das atividades humanas em dados quantificáveis e processáveis."
+    },
+    {
+      "topic": "3.2.2.1",
+      "anchor": "s3221",
+      "stem": "Uma instituição considera que o número de mensagens revela integralmente a qualidade de uma amizade. Qual crítica de van Dijck se aplica?",
+      "options": [
+        "O dataísmo confunde a representação por dados com a realidade.",
+        "Os vínculos sociais impedem qualquer análise de padrões.",
+        "Os registros digitais não podem ser quantificados.",
+        "A vigilância depende apenas do armazenamento de mensagens."
+      ],
+      "correct": 0,
+      "explain": "Os dados representam aspectos selecionados da experiência. Tratá-los como representação completa ignora as escolhas de produção e interpretação."
+    },
+    {
+      "topic": "3.2.2.2",
+      "anchor": "s3222",
+      "stem": "Qual operação amplia a vigilância contemporânea, segundo a discussão da aula?",
+      "options": [
+        "A substituição de categorias por relações exclusivamente pessoais.",
+        "A separação permanente das informações de diferentes instituições.",
+        "A eliminação das decisões institucionais por meio do registro.",
+        "O cruzamento e processamento de registros em escala ampliada."
+      ],
+      "correct": 3,
+      "explain": "A digitalização aumenta a capacidade de combinar registros e acompanhar atividades."
+    },
+    {
+      "topic": "3.2.2.2",
+      "anchor": "s3222",
+      "stem": "Um perfil de risco de crédito altera as condições de financiamento oferecidas. Qual contribuição de David Lyon explica esse processo?",
+      "options": [
+        "A vigilância reduz a classificação de consumidores.",
+        "A classificação orienta tratamentos e oportunidades diferenciados.",
+        "A coleta de dados equivale à experiência financeira completa.",
+        "A precisão dos dados torna qualquer decisão socialmente justa."
+      ],
+      "correct": 1,
+      "explain": "A vigilância pode produzir categorias usadas em decisões que afetam o acesso a recursos."
+    },
+    {
+      "topic": "3.2.2.3",
+      "anchor": "s3223",
+      "stem": "Uma fotografia foi publicada para compartilhar uma experiência familiar. Sua reutilização para outra finalidade exige considerar:",
+      "options": [
+        "A finalidade do tratamento e os direitos das pessoas envolvidas.",
+        "A precisão da análise como critério suficiente de legitimidade.",
+        "A visibilidade pública como autorização geral de uso.",
+        "O armazenamento como substituto da responsabilidade institucional."
+      ],
+      "correct": 0,
+      "explain": "A disponibilidade pública não autoriza automaticamente qualquer finalidade posterior."
+    },
+    {
+      "topic": "3.2.2.3",
+      "anchor": "s3223",
+      "stem": "Em 2024, a ANPD suspendeu determinado tratamento de dados da Meta e depois autorizou sua retomada com restrições. O caso evidencia:",
+      "options": [
+        "A transferência integral da responsabilidade aos usuários.",
+        "A influência de direitos e regulamentação sobre práticas tecnológicas.",
+        "A incompatibilidade permanente entre inteligência artificial e privacidade.",
+        "A equivalência entre viabilidade técnica e legitimidade social."
+      ],
+      "correct": 1,
+      "explain": "A trajetória do caso mostra que o tratamento de dados é condicionado por regras, direitos e responsabilidades."
+    },
+    {
+      "topic": "3.2.2.3",
+      "anchor": "s3223",
+      "stem": "Que direito a LGPD prevê, em seu artigo 20, para determinadas decisões exclusivamente automatizadas?",
+      "options": [
+        "Impedir qualquer registro de informações em plataformas.",
+        "Obter autorização irrestrita para compartilhar dados de terceiros.",
+        "Substituir todas as decisões automatizadas por decisões humanas.",
+        "Solicitar a revisão de decisões tomadas mediante tratamento automatizado."
+      ],
+      "correct": 3,
+      "explain": "A lei prevê solicitação de revisão de decisões exclusivamente automatizadas que afetem interesses; não proíbe toda automação."
+    },
+    {
+      "topic": "3.2.2.4",
+      "anchor": "s3224",
+      "stem": "Qual situação é mais compatível com o conceito de racismo algorítmico de Tarcízio Silva?",
+      "options": [
+        "Um erro ocasional distribuído igualmente entre os grupos.",
+        "Uma falha de conexão que interrompe igualmente os acessos.",
+        "Categorias e padrões tecnológicos que reproduzem hierarquias raciais.",
+        "Uma classificação cuja única característica é a velocidade de cálculo."
+      ],
+      "correct": 2,
+      "explain": "O conceito exige examinar como desigualdades raciais são reproduzidas ou intensificadas nos sistemas e seus usos."
+    },
+    {
+      "topic": "3.2.2.4",
+      "anchor": "s3224",
+      "stem": "Na pesquisa Gender Shades, o IBM apresentou 34,7% de erro para mulheres de pele mais escura e 0,3% para homens de pele mais clara. Qual análise é adequada?",
+      "options": [
+        "A distribuição dos erros deve ser examinada por grupos, e não só pela média.",
+        "A média geral é suficiente para avaliar a igualdade do desempenho.",
+        "A comparação demonstra o desempenho atual de todos os sistemas faciais.",
+        "Os resultados identificam diretamente a intenção individual dos programadores."
+      ],
+      "correct": 0,
+      "explain": "O estudo evidencia desigualdades de desempenho nos sistemas testados em 2018, não intenções nem resultados universais."
+    },
+    {
+      "topic": "3.2.2.4",
+      "anchor": "s3224",
+      "stem": "Um sistema alcança alta precisão em uma classificação. Qual questão sociológica ainda permanece?",
+      "options": [
+        "Qual é o tamanho necessário para armazenar os dados?",
+        "Qual é a velocidade máxima de processamento do sistema?",
+        "A classificação é legítima e quais direitos pode afetar?",
+        "Qual é a frequência de atualização do programa?"
+      ],
+      "correct": 2,
+      "explain": "Eficiência técnica e justiça social não são equivalentes; finalidades e consequências também precisam ser avaliadas."
+    }
+  ],
+  "3": [
+    {
+      "topic": "3.2.3.1",
+      "anchor": "s3231",
+      "stem": "Na perspectiva de Ulrich Beck, por que o desenvolvimento industrial pode gerar novos problemas sociais?",
+      "options": [
+        "Porque a prevenção ambiental elimina a necessidade de decisões coletivas.",
+        "Porque atividades socialmente organizadas podem produzir ou intensificar riscos.",
+        "Porque os riscos decorrem exclusivamente de fenômenos naturais.",
+        "Porque toda transformação ambiental produz os mesmos efeitos sociais."
+      ],
+      "correct": 1,
+      "explain": "A modernização pode resolver problemas e simultaneamente criar riscos associados às próprias atividades humanas."
+    },
+    {
+      "topic": "3.2.3.1",
+      "anchor": "s3231",
+      "stem": "Em uma área inundável, a presença de moradias e a fragilidade de sua infraestrutura correspondem, respectivamente, a:",
+      "options": [
+        "Ameaça e risco.",
+        "Vulnerabilidade e ameaça.",
+        "Exposição e vulnerabilidade.",
+        "Risco e exposição."
+      ],
+      "correct": 2,
+      "explain": "A exposição é a presença de pessoas e bens em áreas atingíveis; a vulnerabilidade é a suscetibilidade aos danos."
+    },
+    {
+      "topic": "3.2.3.2",
+      "anchor": "s3232",
+      "stem": "Uma comunidade exige acesso aos estudos sobre um empreendimento e voz nas decisões. Quais dimensões da justiça ambiental aparecem mais diretamente?",
+      "options": [
+        "Informação e participação.",
+        "Reconhecimento e distribuição.",
+        "Participação e distribuição.",
+        "Distribuição e reconhecimento."
+      ],
+      "correct": 0,
+      "explain": "Acesso aos estudos corresponde à informação; interferir nas decisões corresponde à participação."
+    },
+    {
+      "topic": "3.2.3.2",
+      "anchor": "s3232",
+      "stem": "O Censo 2022 mostra diferenças no acesso ao esgotamento sanitário por cor ou raça. Como esses dados devem ser usados?",
+      "options": [
+        "Como explicação suficiente de todos os conflitos ambientais brasileiros.",
+        "Como prova isolada da intenção racista de cada agente público.",
+        "Como demonstração de que a localização territorial não afeta o saneamento.",
+        "Como evidência para investigar processos históricos, territoriais e institucionais de desigualdade."
+      ],
+      "correct": 3,
+      "explain": "A disparidade indica desigualdade, mas a identificação de seus mecanismos exige investigar as condições sociais e históricas."
+    },
+    {
+      "topic": "3.2.3.2",
+      "anchor": "s3232",
+      "stem": "Qual processo pode contribuir especificamente para o racismo ambiental?",
+      "options": [
+        "A ocorrência de uma chuva intensa em uma área desabitada.",
+        "O armazenamento de água em áreas sujeitas à irregularidade das chuvas.",
+        "A segregação racializada dos territórios associada à falta de infraestrutura.",
+        "A ampliação equitativa dos serviços de saneamento entre comunidades."
+      ],
+      "correct": 2,
+      "explain": "A segregação racial e a distribuição desigual de investimentos podem produzir exposições e proteções ambientalmente desiguais."
+    },
+    {
+      "topic": "3.2.3.3",
+      "anchor": "s3233",
+      "stem": "O IPCC registrou mortalidade 15 vezes maior por enchentes, secas e tempestades em regiões altamente vulneráveis entre 2010 e 2020. O dado destaca:",
+      "options": [
+        "A equivalência das condições de proteção diante das ameaças.",
+        "A importância das condições desiguais de enfrentamento dos danos.",
+        "A responsabilidade necessariamente maior dessas regiões pelas emissões.",
+        "A intensidade física como explicação suficiente para a mortalidade."
+      ],
+      "correct": 1,
+      "explain": "As condições sociais e territoriais de proteção e adaptação interferem nas consequências dos eventos climáticos."
+    },
+    {
+      "topic": "3.2.3.3",
+      "anchor": "s3233",
+      "stem": "Quais questões articulam melhor a perspectiva da justiça climática?",
+      "options": [
+        "Quem contribui para o problema, quem sofre os danos e quem pode se adaptar?",
+        "Quais recursos existem, quanto custam e onde são vendidos?",
+        "Quais tecnologias são rápidas, precisas e amplamente disponíveis?",
+        "Onde chove, quanto chove e quando chove?"
+      ],
+      "correct": 0,
+      "explain": "A justiça climática relaciona responsabilidades, exposição e capacidades desiguais de prevenção e adaptação."
+    },
+    {
+      "topic": "3.2.3.4",
+      "anchor": "s3234",
+      "stem": "A reflexão de Ailton Krenak sobre o Watu após o rompimento da barragem de Fundão permite compreender:",
+      "options": [
+        "A incompatibilidade necessária entre qualquer uso material e cultural da água.",
+        "A equivalência de todos os modos indígenas de relação com rios.",
+        "A suficiência dos valores financeiros para medir a perda territorial.",
+        "A dimensão cultural, afetiva e ancestral dos danos ambientais."
+      ],
+      "correct": 3,
+      "explain": "Para Krenak, a degradação do Watu afeta relações constitutivas da existência coletiva, além dos prejuízos materiais."
+    },
+    {
+      "topic": "3.2.3.5",
+      "anchor": "s3235",
+      "stem": "Na pesquisa sobre a Chapada do Apodi, qual aspecto aproxima o caso da reflexão sobre pertencimento territorial?",
+      "options": [
+        "O rendimento econômico como medida integral do bem-estar.",
+        "A preocupação das comunidades com a permanência e os modos de vida.",
+        "A eliminação das diferenças de interesse pelo desenvolvimento técnico.",
+        "A demonstração de todos os efeitos atuais do empreendimento."
+      ],
+      "correct": 1,
+      "explain": "A investigação de 2018 registra preocupações sobre território e continuidade da existência comunitária, sem avaliar todos os efeitos atuais."
+    },
+    {
+      "topic": "3.2.3.5",
+      "anchor": "s3235",
+      "stem": "Qual pergunta sobre o Perímetro Irrigado Santa Cruz do Apodi mobiliza mais diretamente a contribuição de Henri Acselrad?",
+      "options": [
+        "Como aumentar a velocidade dos equipamentos agrícolas?",
+        "Qual é a vazão técnica máxima dos canais de irrigação?",
+        "Como se distribuem os benefícios, riscos e possibilidades de participação?",
+        "Como calcular isoladamente a extensão física do perímetro?"
+      ],
+      "correct": 2,
+      "explain": "Acselrad permite analisar as desigualdades ambientais e os conflitos entre grupos que atribuem diferentes usos e sentidos ao território."
+    }
+  ]
+};
+
+/* V5 | Revisão da aprendizagem. Cada aba possui estado independente. */
+(() => {
+  'use strict';
+  const letters = 'ABCD';
+  const pad = n => String(n).padStart(2, '0');
+  const el = (tag, cls, text) => {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+  document.querySelectorAll('.atlas-review').forEach(root => {
+    const part = root.dataset.reviewPart;
+    const questions = window.AtlasRevisaoBanco[part];
+    const total = questions.length;
+    const $ = selector => root.querySelector(selector);
+    const btn = action => $(`[data-rv="${action}"]`);
+    const holder = $('.rv-questions');
+    const result = $('.rv-result');
+    const key = $('.rv-key');
+    const message = $('.rv-message');
+    const fallback = $('.rv-copy-fallback');
+    let corrected = false;
+    let answers = Array(total).fill(null);
+    let cards = [];
+    // 01. Renderização de perguntas e seleção sem revelar o gabarito.
+    function render() {
+      holder.replaceChildren();
+      cards = questions.map((q, index) => {
+        const card = el('details', 'rv-question');
+        card.id = `rv-${part}-${index + 1}`;
+        card.open = index === 0;
+        const head = el('summary');
+        const state = el('span', 'rv-state');
+        head.append(el('span', 'rv-num', pad(index + 1)), el('span', 'rv-stem', q.stem), state);
+        const options = el('fieldset', 'rv-options');
+        options.append(el('legend', '', `Questão ${pad(index + 1)}: ${q.stem}`));
+        const inputs = q.options.map((text, j) => {
+          const label = el('label', 'rv-option');
+          const input = el('input');
+          input.type = 'radio'; input.name = `rv-${part}-${index + 1}`; input.value = j;
+          const body = el('span');
+          body.append(el('strong', '', `${letters[j]}) `), document.createTextNode(text), el('span', 'rv-mark'));
+          label.append(input, body); options.append(label);
+          input.addEventListener('change', () => {
+            if (corrected || !input.checked) return;
+            answers[index] = j;
+            card.dataset.status = 'answered'; state.textContent = 'Respondida';
+            message.textContent = ''; updateProgress();
+          });
+          return input;
+        });
+        const explanation = el('div', 'rv-explain'); explanation.hidden = true;
+        card.append(head, options, explanation); holder.append(card);
+        return { card, head, state, inputs, explanation };
+      });
+    }
+    // 02. Expansão e progresso, sem alterar respostas.
+    function expand(open) { cards.forEach(({card}) => { card.open = open; }); }
+    function updateProgress() {
+      const count = answers.filter(a => a !== null).length;
+      $('.rv-count').textContent = `${count} de ${total} questões respondidas | ${Math.round(count / total * 100)}% concluído`;
+      $('.rv-progress').max = total; $('.rv-progress').value = count;
+    }
+    btn('expand').addEventListener('click', () => expand(true));
+    btn('collapse').addEventListener('click', () => expand(false));
+    // 03. Validação e correção automática.
+    function topicLink(q) {
+      const a = el('a', '', `Rever tópico ${q.topic}`); a.href = '#' + q.anchor;
+      a.addEventListener('click', () => { const target = document.getElementById(q.anchor); if (target) target.open = true; });
+      return a;
+    }
+    function check() {
+      if (corrected) return;
+      const pending = answers.flatMap((a, i) => a === null ? [i] : []);
+      if (pending.length) {
+        message.textContent = `${pending.length} questão(ões) pendente(s): ${pending.map(i => pad(i+1)).join(', ')}. Complete-as antes da correção.`;
+        pending.forEach(i => { cards[i].card.dataset.status = 'pending'; cards[i].state.textContent = 'Pendente'; });
+        const first = cards[pending[0]]; first.card.open = true; first.head.focus(); first.card.scrollIntoView({block:'center'});
+        return;
+      }
+      corrected = true;
+      let score = 0;
+      cards.forEach(({card,state,inputs,explanation}, i) => {
+        const q = questions[i], right = answers[i] === q.correct;
+        if (right) score++;
+        card.dataset.status = right ? 'correct' : 'wrong';
+        state.textContent = right ? 'Resposta correta' : 'Resposta incorreta';
+        inputs.forEach((input,j) => {
+          input.disabled = true;
+          const label = input.closest('label');
+          if (j === q.correct) { label.dataset.mark = 'correct'; label.querySelector('.rv-mark').textContent = 'Alternativa correta'; }
+          else if (j === answers[i]) { label.dataset.mark = 'wrong'; label.querySelector('.rv-mark').textContent = 'Sua resposta incorreta'; }
+        });
+        explanation.replaceChildren(el('p','',`Justificativa: ${q.explain}`),topicLink(q)); explanation.hidden = false;
+        card.open = true;
+      });
+      btn('check').disabled = true; btn('key').disabled = false;
+      message.textContent = `Correção concluída: ${score} de ${total} acertos.`;
+      showResult(score);
+    }
+    btn('check').addEventListener('click', check);
+    // 04. Painel de resultados (conclusão e aproveitamento distintos).
+    function showResult(score) {
+      const percent = Math.round(score / total * 100);
+      const metrics = el('div','rv-metrics');
+      [[total,'Total de questões'],[score,'Acertos'],[total-score,'Erros'],[`${percent}%`,'Aproveitamento']].forEach(([value,label])=>{
+        const box = el('div'); box.append(el('strong','',value),document.createTextNode(label)); metrics.append(box);
+      });
+      const bar = el('progress'); bar.max=total; bar.value=score; bar.setAttribute('aria-label','Aproveitamento da revisão');
+      const guidance = score <= 3 ? 'Retome os conceitos fundamentais e refaça a atividade.' : score <= 6 ? 'Revise os tópicos relacionados às questões incorretas.' : score <= 8 ? 'Boa compreensão geral. Retome os conteúdos que ainda apresentam dificuldades.' : 'Excelente compreensão do conteúdo. Utilize o gabarito para consolidar a aprendizagem.';
+      result.replaceChildren(el('h4','','Resultado geral'),metrics,bar,el('p','',guidance)); result.hidden=false; result.focus({preventScroll:true});
+    }
+    // 05. Gabarito gerado exclusivamente a partir do banco.
+    function keyText() {
+      return `Revisão da aprendizagem | Parte ${part}\n\n` + questions.map((q,i)=>`${pad(i+1)}. ${letters[q.correct]}) ${q.options[q.correct]}\n${q.explain}\nTópico ${q.topic}`).join('\n\n');
+    }
+    btn('key').addEventListener('click', () => {
+      if (!corrected) return;
+      const list = el('ol');
+      questions.forEach((q,i)=>{
+        const li=el('li'); li.append(el('strong','',`${pad(i+1)} · ${letters[q.correct]}) ${q.options[q.correct]}`),el('p','',q.explain),topicLink(q)); list.append(li);
+      });
+      $('.rv-key-content').replaceChildren(list); key.hidden=false; key.open=true;
+      $('.rv-copy-status').textContent=''; fallback.hidden=true; key.querySelector('summary').focus();
+    });
+    btn('hide').addEventListener('click', () => { key.open=false; key.hidden=true; btn('key').focus(); });
+    btn('copy').addEventListener('click', async () => {
+      const text=keyText(); const status=$('.rv-copy-status');
+      try {
+        if (!navigator.clipboard?.writeText) throw new Error('Clipboard indisponível');
+        await navigator.clipboard.writeText(text); status.textContent='Gabarito copiado.'; fallback.hidden=true;
+      } catch {
+        fallback.value=text; fallback.hidden=false; fallback.focus(); fallback.select();
+        let copied=false; try { copied=document.execCommand('copy'); } catch {}
+        status.textContent=copied?'Gabarito copiado.':'Selecione e copie o texto abaixo (Ctrl+C ou Cmd+C).';
+        if(copied){fallback.hidden=true;btn('copy').focus();}
+      }
+    });
+    // 06. Reinicialização integral e isolamento entre abas.
+    function reset() {
+      corrected=false; answers=Array(total).fill(null); render(); updateProgress();
+      message.textContent=''; result.hidden=true; result.replaceChildren(); key.hidden=true; key.open=false;
+      $('.rv-key-content').replaceChildren(); $('.rv-copy-status').textContent=''; fallback.hidden=true; fallback.value='';
+      btn('check').disabled=false; btn('key').disabled=true;
+    }
+    btn('reset').addEventListener('click', ()=>{reset();cards[0].head.focus();});
+    reset();
+  });
+})();
+
+</script>
+</body>
+</html>

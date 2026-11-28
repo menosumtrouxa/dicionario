@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+
+<html data-theme="light" lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#f7f5ee" name="theme-color"/>
+<meta content="30 flashcards da Aula 4.2 de Sociologia I: as múltiplas desigualdades na sociedade brasileira em perspectiva interseccional. Definições, explicações e 60 exemplos." name="description"/>
+<title>Flashcards da Aula 4.2 | Sociologia I</title>
+<style>
+    /* ============================================================
+       01. PALETA CENTRAL E MODO NOTURNO
+       Para trocar a identidade visual, altere as variáveis abaixo.
+       Os cartões preservam as seis cores individuais da aula 4.2 V03.
+       ============================================================ */
+    :root {
+      color-scheme:light;
+      --paper:#f4efe6;
+      --surface:#fffdf7;
+      --ink:#272a25;
+      --muted:#5b5f56;
+      --line:#d4c8b5;
+      --accent:#23483e;
+      --accent-fg:#ffffff;
+      --faint:#eee8dc;
+      --dialog-shadow:0 30px 90px rgba(16,34,30,.25);
+      --serif:Georgia,"Times New Roman",serif;
+      --sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+      --mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+    }
+    html[data-theme="dark"] {
+      color-scheme:dark;
+      --paper:#192421;
+      --surface:#24322d;
+      --ink:#f5f2e7;
+      --muted:#c0c9c1;
+      --line:#42544a;
+      --accent:#c2d8c4;
+      --accent-fg:#1b3027;
+      --faint:#2e4037;
+      --dialog-shadow:0 32px 100px rgba(0,0,0,.57);
+    }
+    *,*::before,*::after {box-sizing:border-box}
+    html {scroll-behavior:smooth}
+    body {margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.5}
+    button,input,select {font:inherit}
+    button {cursor:pointer}
+    button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible {outline:3px solid #df8b50;outline-offset:4px}
+    a {color:inherit}
+    .shell {width:min(1360px,calc(100% - 54px));margin-inline:auto}
+    .sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .skip-link {position:absolute;z-index:50;top:8px;left:8px;transform:translateY(-150%);background:var(--surface);color:var(--ink);padding:10px 16px;border:1px solid var(--line)}
+    .skip-link:focus {transform:none}
+
+    /* 02. CABEÇALHO, IDENTIDADE E CONTEÚDO INTRODUTÓRIO */
+    .topline {display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px 0 19px;border-bottom:1px solid var(--line)}
+    .brand {font-size:11px;letter-spacing:.095em;font-weight:850;text-transform:uppercase;line-height:1.5}
+    .brand-prof {font-weight:650;letter-spacing:0;text-transform:none}
+    .brand-divider {padding-inline:5px;font-weight:500}
+    .top-actions {display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+    .top-link,.theme-btn {min-height:39px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);padding:9px 13px;text-decoration:none;font-size:12px;font-weight:740}
+    .top-link:hover,.theme-btn:hover {border-color:var(--accent)}
+    .hero {display:block;padding:40px 0 34px}
+    .eyebrow {display:block;color:var(--accent);font-size:11px;font-weight:850;letter-spacing:.15em;text-transform:uppercase}
+    .hero h1 {font-family:var(--serif);font-size:clamp(52px,6.1vw,87px);letter-spacing:-.065em;font-weight:600;line-height:1;margin:13px 0 11px}
+    .hero-subtitle {font-family:var(--serif);font-size:clamp(18px,2.2vw,28px);line-height:1.18;max-width:850px;margin:0}
+    .hero-description {max-width:720px;font-size:14px;line-height:1.7;color:var(--muted);margin:17px 0 0}
+    /* 03. PESQUISA E SELEÇÃO DE UNIDADE */
+    .study-toolbar {display:grid;grid-template-columns:minmax(230px,1.4fr) minmax(250px,1fr);gap:13px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);align-items:end}
+    .field {display:flex;flex-direction:column;gap:5px;min-width:0}
+    .field label {font-size:10px;text-transform:uppercase;letter-spacing:.11em;font-weight:800;color:var(--muted)}
+    .field input,.field select {background:var(--surface);color:var(--ink);width:100%;border:1px solid var(--line);height:44px;border-radius:8px;padding:0 12px;outline-offset:2px;font-size:13px}
+    .study-guide {margin:15px 0 4px;display:flex;gap:12px;align-items:center;font-size:12px;color:var(--muted)}
+
+    /* 04. UNIDADES E GRADE SEM VAZIOS DE ABERTURA */
+    .unit-block {margin:44px 0 57px;scroll-margin-top:18px}
+    .unit-block[hidden],.study-card[hidden] {display:none!important}
+    .unit-heading {max-width:1100px;margin:0 auto 22px;border-bottom:1px solid var(--line);padding:0 0 18px}
+    .unit-heading h2 {margin:0}
+    .unit-toggle {width:100%;display:flex;align-items:center;gap:18px;border:0;border-radius:9px;padding:5px 8px 5px 0;background:transparent;color:var(--ink);text-align:left}
+    .unit-toggle:hover {background:var(--faint)}
+    .unit-toggle:focus-visible {outline:3px solid #df8b50;outline-offset:3px}
+    .unit-heading-index {display:grid;place-items:center;flex:none;width:60px;height:60px;border:1px solid var(--line);border-radius:50%;font-family:var(--serif);font-size:23px;font-weight:700;color:var(--accent)}
+    .unit-heading-copy {min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+    .unit-eyebrow {text-transform:uppercase;font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--muted)}
+    .unit-heading-label {font-family:var(--serif);font-size:clamp(23px,2.4vw,34px);line-height:1.17;font-weight:550;letter-spacing:-.03em;margin-top:5px}
+    .unit-chevron {margin-left:auto;font-family:var(--sans);font-size:30px;line-height:1;transform:rotate(180deg);transition:transform .18s;flex:none;color:var(--accent)}
+    .unit-toggle[aria-expanded="false"] .unit-chevron {transform:rotate(0deg)}
+    /* Flex com largura calculada mantém três cartões por linha e centraliza as filas incompletas. */
+    .card-grid {display:flex;flex-wrap:wrap;justify-content:center;gap:24px;align-items:flex-start;max-width:1100px;margin-inline:auto}
+    .card-grid > .study-card {flex:0 1 calc((100% - 48px)/3)}
+    .study-card {min-width:0;position:relative;--card-color:#23483e;--card-pale:#e9f0e8}
+    .card-trigger {position:relative;display:flex;flex-direction:column;justify-content:space-between;width:100%;height:228px;text-align:left;padding:23px 21px 17px;border:0;color:#fff;background:var(--card-color);transition:transform .17s,box-shadow .17s;isolation:isolate;overflow:visible}
+    .card-trigger:hover {transform:translateY(-3px)}
+    .card-trigger::before {content:"";position:absolute;inset:0 0 auto;height:5px;background:#dfbd8b;opacity:.7}
+    .card-top {position:relative;z-index:1;display:flex;align-items:start;justify-content:space-between;gap:8px}
+    .card-name {position:relative;z-index:1;align-self:stretch;text-align:center;font-family:var(--serif);font-size:clamp(22px,2vw,31px);font-weight:750;letter-spacing:-.035em;line-height:1.1;hyphens:auto;overflow-wrap:break-word;margin:auto 0;padding:15px 0}
+    .card-bottom {position:relative;z-index:1;display:flex;justify-content:space-between;align-items:end;gap:10px;font-size:11px;line-height:1.35;font-weight:600;opacity:.9}
+    .card-arrow {font-size:20px;line-height:1}
+    .study-card.variant-soft .card-trigger {border-radius:18px;border:1px solid rgba(255,255,255,.2);box-shadow:0 13px 25px rgba(28,51,43,.17),0 2px 4px rgba(16,34,29,.07)}
+    .study-card.variant-soft .card-trigger::before {border-radius:18px 18px 0 0;background:linear-gradient(90deg,#e5bd7a,#eee2bf);height:5px}
+    .study-card.variant-brutal .card-trigger {border:3px solid #1e2825;border-radius:7px;box-shadow:8px 8px 0 #26362f}
+    .study-card.variant-brutal .card-trigger:hover {transform:translate(-2px,-3px);box-shadow:10px 11px 0 #26362f}
+    .study-card.variant-brutal .card-trigger::before {display:none}
+    .study-card.variant-brutal .card-name {font-family:var(--sans);font-size:clamp(19px,1.9vw,26px);font-weight:900;text-transform:uppercase;letter-spacing:-.055em}
+    .study-card.variant-brutal .card-arrow {border:2px solid currentColor;min-width:29px;height:29px;display:grid;place-items:center;border-radius:2px}
+    .study-card.variant-terminal .card-trigger {background:linear-gradient(140deg,color-mix(in srgb,var(--card-color) 44%,#101f22),#142523);border:1px solid color-mix(in srgb,var(--card-color) 65%,#b3ccbd);border-radius:10px;box-shadow:0 12px 22px rgba(20,47,37,.21);padding-top:42px}
+    .study-card.variant-terminal .card-trigger::before {display:none}
+    .terminal-chrome {display:none}
+    .study-card.variant-terminal .terminal-chrome {position:absolute;inset:0 0 auto;display:flex;gap:5px;align-items:center;height:31px;border-bottom:1px solid #6f8a7b;padding:0 12px}
+    .study-card.variant-terminal .terminal-chrome i {display:block;width:7px;height:7px;border-radius:50%;background:#d6aa81}
+    .study-card.variant-terminal .terminal-chrome i:nth-child(2) {background:#a9c5ab}
+    .study-card.variant-terminal .terminal-chrome i:nth-child(3) {background:#789ca3}
+    .study-card.variant-terminal .card-bottom {font-family:var(--mono)}
+    .study-card.variant-terminal .card-name {font-family:var(--mono);font-size:clamp(19px,1.7vw,24px);font-weight:760;letter-spacing:-.05em}
+    .study-card.variant-terminal .card-arrow {font-family:var(--mono)}
+
+    /* 05. VERSO EM PAINEL MODAL: TODOS OS TEXTOS SÃO INTEGRAIS
+       A abertura não desloca a grade e permite leitura acessível. */
+    .card-dialog {position:fixed;border:1px solid var(--line);padding:0;margin:auto;width:min(850px,calc(100vw - 36px));max-height:min(91dvh,980px);border-radius:17px;box-shadow:var(--dialog-shadow);background:var(--surface);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+    .card-dialog::backdrop {background:rgba(14,29,25,.78);backdrop-filter:blur(5px)}
+    .dialog-header {background:var(--dialog-accent,#23483e);color:#fff;padding:30px 36px 28px;position:relative}
+    .dialog-header::before {content:"";position:absolute;top:0;left:0;right:0;height:5px;background:#e3c79c}
+    .dialog-top {display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;opacity:.92}
+    .dialog-header h2 {font-family:var(--serif);font-size:clamp(32px,5vw,55px);line-height:1.05;letter-spacing:-.05em;font-weight:650;margin:18px 0 0;overflow-wrap:anywhere}
+    .dialog-subtitle {font-size:12px;margin:12px 0 0;opacity:.86}
+    .reading-content {padding:28px 35px 35px}
+    .reading-section+ .reading-section {margin-top:23px;padding-top:23px;border-top:1px solid var(--line)}
+    .reading-section h3 {font-family:var(--serif);font-size:25px;line-height:1.1;letter-spacing:-.03em;margin:0 0 10px;font-weight:700;color:var(--accent)}
+    .reading-section p {font-size:15px;line-height:1.72;margin:0;max-width:75ch;hyphens:auto;text-align:justify;text-justify:inter-word}
+    .reading-examples ol {list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;counter-reset:case}
+    .reading-examples li {position:relative;counter-increment:case;background:var(--faint);border:1px solid var(--line);border-radius:10px;padding:19px 17px 18px;font-size:13px;line-height:1.65;min-width:0;text-align:justify;text-justify:inter-word;hyphens:auto}
+    .reading-examples li::before {content:counter(case,decimal-leading-zero);display:block;color:var(--accent);font-size:10px;letter-spacing:.13em;font-weight:900;margin-bottom:8px}
+    .example-label {font-weight:800;color:var(--ink)}
+    .dialog-footer {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:15px 35px 22px;border-top:1px solid var(--line);background:var(--surface)}
+    .dialog-actions {display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+    .dialog-action {border-radius:8px;min-height:41px;padding:9px 17px;background:var(--surface);color:var(--ink);border:1px solid var(--line);font-size:12px;font-weight:800}
+    .dialog-action.primary {background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+    .empty-state {display:none;border:1px dashed var(--line);border-radius:14px;margin:30px 0;padding:30px;color:var(--muted);text-align:center}
+    .empty-state:not([hidden]) {display:block}
+    .page-footer {border-top:1px solid var(--line);padding:26px 0 50px;display:flex;justify-content:space-between;gap:13px;flex-wrap:wrap;color:var(--muted);font-size:12px;align-items:center}
+    .footer-brand {font-weight:700;letter-spacing:.025em}
+    .page-footer a {color:var(--accent);font-weight:800}
+    [hidden] {display:none!important}
+    /* 06. ADAPTAÇÃO RESPONSIVA E LEITURA JUSTIFICADA */
+    p {text-align:justify;text-justify:inter-word;hyphens:auto}
+    @media(max-width:1010px){
+      .card-grid > .study-card {flex-basis:calc((100% - 22px)/2)}
+      .card-grid {gap:22px;max-width:730px}
+      .unit-heading {max-width:730px}
+    }
+    @media(max-width:800px){
+      .shell{width:min(100% - 32px,1360px)}
+      .hero{padding:30px 0}
+      .study-toolbar{grid-template-columns:1fr 1fr}
+      .card-trigger{height:219px}
+      .reading-content{padding:25px}
+      .dialog-footer{padding-inline:25px}
+    }
+    @media(max-width:520px){
+      .topline{align-items:flex-start;flex-direction:column}
+      .brand{max-width:none}
+      .top-actions{justify-content:flex-start}
+      .hero h1{font-size:clamp(48px,11vw,66px)}
+      .hero-subtitle{font-size:20px}
+      .study-toolbar{grid-template-columns:1fr;gap:10px}
+      .unit-block{margin:34px 0 44px}
+      .unit-toggle{gap:12px}
+      .unit-heading-index{width:47px;height:47px;font-size:19px}
+      .unit-heading-label{font-size:24px}
+      .card-grid{gap:15px;max-width:440px}
+      .card-grid > .study-card{flex:0 1 100%}
+      .card-trigger{height:205px;padding:21px}
+      .card-name{font-size:clamp(27px,7.5vw,35px)!important}
+      .study-card.variant-terminal .card-name{font-size:27px!important}
+      .reading-examples ol{grid-template-columns:1fr}
+      .card-dialog{width:calc(100vw - 18px);max-height:96dvh;border-radius:12px}
+      .dialog-header{padding:27px 21px 23px}
+      .reading-content{padding:22px 20px}
+      .reading-section p{font-size:14px}
+      .dialog-footer{padding:13px 20px 20px}
+      .reading-section h3{font-size:23px}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+    @media print {.top-actions,.study-toolbar,.study-guide,.dialog-action,.page-footer{display:none!important}body{background:#fff;color:#222}.card-grid{gap:14px;max-width:none}.card-grid > .study-card{flex-basis:calc((100% - 28px)/3)}.card-trigger{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact;height:150px}.unit-block{break-before:page}.unit-block:first-child{break-before:auto}}
+  
+    /* 07. AJUSTES DA AULA 4.2: PALETA, CAIXAS DE LEITURA E CONTAGEM */
+    .result-count {grid-column:1/-1;font-size:12px;color:var(--muted);font-weight:700}
+    .card-index {font-size:11px;letter-spacing:.12em;font-weight:750;align-self:flex-start;opacity:.9}
+    .study-card.variant-terminal .card-trigger {background:linear-gradient(145deg,var(--card-color),color-mix(in srgb,var(--card-color) 68%,#142523))}
+    .reading-section {padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--faint)}
+    .reading-section:nth-child(2) {background:color-mix(in srgb,var(--surface) 75%,var(--faint))}
+    .reading-section + .reading-section {margin-top:14px;padding-top:20px}
+    .reading-section.reading-examples {background:var(--surface)}
+    .reading-examples li:nth-child(2) {background:color-mix(in srgb,var(--faint) 60%,var(--surface))}
+    .reading-examples li p {font-size:inherit;line-height:inherit}
+    .reading-section .example-note {font-size:12px;color:var(--muted);margin-bottom:12px;text-align:left}
+    .hero-subtitle {text-align:left}
+    .dialog-footer {position:sticky;bottom:0;z-index:2}
+    @media(max-width:520px){.reading-section {padding:14px}.reading-section + .reading-section{padding-top:14px}.reading-examples li{padding:13px}.dialog-footer{position:static}.card-trigger{height:auto;min-height:205px}.card-name{overflow-wrap:anywhere}}
+    @media print {.card-dialog[open]{position:static;max-height:none;width:100%;overflow:visible;box-shadow:none}.card-dialog[open]::backdrop{display:none}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para os flashcards</a>
+<div class="shell">
+<!-- 06. IDENTIDADE DA AULA E NAVEGAÇÃO -->
+<header class="topline">
+<div aria-label="SOCIOLOGIA I | DICIONÁRIO PARA NÃO SER TROUXA | Prof. Dr. Eliaquim Timóteo" class="brand">SOCIOLOGIA I  |  DICIONÁRIO PARA NÃO SER TROUXA<span aria-hidden="true" class="brand-divider"> | </span><span class="brand-prof">Prof. Dr. Eliaquim Timóteo</span></div>
+<nav aria-label="Acessos da aula" class="top-actions">
+<a class="top-link" href="S-I-4-2-desigualdades-interseccionais-V03.html">Voltar à aula</a>
+<button aria-pressed="false" class="theme-btn" id="theme-toggle" type="button">Modo noturno</button>
+</nav>
+</header>
+<section aria-labelledby="page-title" class="hero">
+<div>
+<span class="eyebrow">AULA 4.2 · CADERNO DE CONCEITOS · TRAMAS SOCIAIS</span>
+<h1 id="page-title">Flashcards</h1>
+<p class="hero-subtitle">As múltiplas desigualdades na sociedade brasileira em perspectiva interseccional</p>
+<p class="hero-description">30 conceitos sociológicos organizados em nove unidades de estudo, com definições, explicações e 60 exemplos complementares à aula. Todos os exemplos são situações didáticas hipotéticas.</p>
+</div>
+</section>
+<!-- 07. PESQUISA E FILTROS DO ACERVO -->
+<div aria-label="Filtrar flashcards" class="study-toolbar" role="search">
+<div class="field"><label for="search-cards">Pesquisar conceitos e explicações</label><input autocomplete="off" id="search-cards" placeholder="Ex.: interseccionalidade, território, trabalho..." type="search"/></div>
+<div class="field"><label for="unit-filter">Unidade</label><select id="unit-filter"><option value="all">Todas as unidades</option><option value="1">01 · As diferenças e a produção social das desigualdades</option><option value="2">02 · Classe social: a produção da pobreza e da riqueza</option><option value="3">03 · Raça, gênero e as contradições da sociedade brasileira</option><option value="4">04 · Interseccionalidade: uma maneira de compreender o mundo social</option><option value="5">05 · O retrato das desigualdades brasileiras</option><option value="6">06 · Quem cuida de quem?</option><option value="7">07 · A geografia das desigualdades</option><option value="8">08 · Desigualdades e experiências invisibilizadas</option><option value="9">09 · Da desigualdade à transformação social</option></select></div>
+<div aria-live="polite" class="result-count" id="result-count">30 cartões</div>
+</div>
+<div class="study-guide">
+<span>Selecione um cartão para ler seu conteúdo. Use a tecla Esc para fechar.</span>
+</div>
+<!-- 08. FLASHCARDS REPRODUZIDOS INTEGRALMENTE DA AULA 4.2 V03 -->
+<main id="conteudo"><!-- UNIDADE 01 | TÓPICO 1 DA AULA: As diferenças e a produção social das desigualdades --><section aria-labelledby="titulo-u1" class="unit-block" data-unit-section="1" id="unidade-1">
+<header class="unit-heading"><h2 class="unit-title" id="titulo-u1"><button aria-controls="cartoes-u1" aria-expanded="true" class="unit-toggle" data-toggle-unit="" type="button"><span aria-hidden="true" class="unit-heading-index">01</span><span class="unit-heading-copy"><span class="unit-eyebrow">UNIDADE 01 · TÓPICO 1 DA AULA</span><span class="unit-heading-label">As diferenças e a produção social das desigualdades</span></span><span aria-hidden="true" class="unit-chevron">⌄</span></button></h2></header>
+<div aria-labelledby="titulo-u1" class="card-grid" id="cartoes-u1" role="region"><article class="study-card variant-soft" data-number="01" data-search="Diferença social O que é? É uma distinção socialmente reconhecida entre indivíduos ou grupos, relacionada às suas características, experiências, identidades, práticas culturais ou modos de vida. Como funciona? As sociedades atribuem significados às diferenças por meio das relações sociais. Essas distinções podem expressar diversidade sem estabelecer necessariamente relações de superioridade ou inferioridade. Tornam-se fontes de desigualdade quando são utilizadas para justificar hierarquias ou restringir direitos. Exemplos Situações didáticas hipotéticas. Linguagem: pessoas de diferentes regiões brasileiras utilizam expressões, sotaques e formas de pronúncia distintas, sem que essas variedades linguísticas sejam naturalmente superiores umas às outras. Alimentação: famílias podem possuir diferentes tradições culinárias, relacionadas às suas histórias, aos conhecimentos transmitidos entre gerações e aos ingredientes disponíveis em seus territórios." data-style="soft" data-unit="1" style="--card-color:#23483e;--card-pale:#e8efe9;">
+<!-- FRENTE, sempre visível na grade -->
+<button aria-haspopup="dialog" aria-label="Revelar flashcard 1: Diferença social" class="card-trigger" data-open-card="" type="button"><span aria-hidden="true" class="card-index">01</span>
+<span aria-hidden="true" class="terminal-chrome"><i></i><i></i><i></i></span>
+<span class="card-name">Diferença social</span>
+<span class="card-bottom"><span>Ver definição e exemplos</span><span aria-hidden="true" class="card-arrow">↗</span></span>
+</button>
+<!-- VERSO: texto integral da aula 4.2 V03 -->
+<template class="card-back-template"><div class="reading-content"><section class="reading-section"><h3>O que é?</h3><p>É uma distinção socialmente reconhecida entre indivíduos ou grupos, relacionada às suas características, experiências, identidades, práticas culturais ou modos de vida.</p></section><section class="reading-section"><h3>Como funciona?</h3><p>As sociedades atribuem significados às diferenças por meio das relações sociais. Essas distinções podem expressar diversidade sem estabelecer necessariamente relações de superioridade ou inferioridade. Tornam-se fontes de desigualdade quando são utilizadas para justificar hierarquias ou restringir direitos.</p></section><section class="reading-section reading-examples"><h3>Exemplos</h3><p class="example-note">Situações didáticas hipotéticas.</p><ol class="example-list"><li><p><strong>Linguagem:</strong> pessoas de diferentes regiões brasileiras utilizam expressões, sotaques e formas de pronúncia distintas, sem que essas variedades linguísticas sejam naturalmente superiores umas às outras.</p></li><li><p><strong>Alimentação:</strong> famílias podem possuir diferentes tradições culinárias, relacionadas às suas histórias, aos conhecimentos transmitidos entre gerações e aos ingredientes disponíveis em seus territórios.</p></li></ol></section></div></template>
+</article><article class="study-card variant-brutal" data-number="02" data-search="Desigualdade social O que é? É a distribuição assimétrica de recursos, oportunidades, direitos, reconhecimento e poder entre indivíduos e grupos sociais. Como funciona? As desigualdades são produzidas por relações econômicas, políticas, culturais e institucionais. Elas podem proporcionar melhores condições de vida para determinados grupos enquanto restringem as possibilidades de participação de outros. Exemplos Situações didáticas hipotéticas. Saúde: pacientes com recursos financeiros conseguem realizar rapidamente determinados exames na rede privada, enquanto outros enfrentam longos períodos de espera para obter atendimento. Cultura: famílias com maior poder aquisitivo conseguem frequentar regularmente teatros, cinemas e exposições, enquanto outras encontram obstáculos econômicos para acessar essas atividades." data-style="brutal" data-unit="1" style="--card-color:#843b4d;--card-pale:#f3e8eb;">
+<!-- FRENTE, sempre visível na grade -->
+<button aria-haspopup="dialog" aria-label="Revelar flashcard 2: Desigualdade social" class="card-trigger" data-open-card="" type="button"><span aria-hidden="true" class="card-index">02</span>
+<span aria-hidden="true" class="terminal-chrome"><i></i><i></i><i></i></span>
+<span class="card-name">Desigualdade social</span>
+<span class="card-bottom"><span>Ver definição e exemplos</span><span aria-hidden="true" class="card-arrow">↗</span></span>
+</button>
+<!-- VERSO: texto integral da aula 4.2 V03 -->
+<template class="card-back-template"><div class="reading-content"><section class="reading-section"><h3>O que é?</h3><p>É a distribuição assimétrica de recursos, oportunidades, direitos, reconhecimento e poder entre indivíduos e grupos sociais.</p></section><section class="reading-section"><h3>Como funciona?</h3><p>As desigualdades são produzidas por relações econômicas, políticas, culturais e institucionais. Elas podem proporcionar melhores condições de vida para determinados grupos enquanto restringem as possibilidades de participação de outros.</p></section><section class="reading-section reading-examples"><h3>Exemplos</h3><p class="example-note">Situações didáticas hipotéticas.</p><ol class="example-list"><li><p><strong>Saúde:</strong> pacientes com recursos financeiros conseguem realizar rapidamente determinados exames na rede privada, enquanto outros enfrentam longos períodos de espera para obter atendimento.</p></li><li><p><strong>Cultura:</strong> famílias com maior poder aquisitivo conseguem frequentar regularmente teatros, cinemas e exposições, enquanto outras encontram obstáculos econômicos para acessar essas atividades.</p></li></ol></section></div></template>
+</article><article class="study-card variant-terminal" data-number="03" data-search="Hierarquia social O que é? É a organização de indivíduos, grupos ou posições sociais em diferentes níveis de autoridade, prestígio, poder ou reconhecimento. Como funciona? As hierarquias estabelecem posições diferenciadas dentro das relações sociais. Algumas são formalizadas por normas institucionais, enquanto outras resultam de costumes e classificações sociais. A existência de uma hierarquia não significa que todas as suas formas sejam igualmente legítimas ou justas. Exemplos Situações didáticas hipotéticas. Forças Armadas: a distribuição de atribuições entre soldados, sargentos e oficiais estabelece diferentes níveis formais de autoridade e responsabilidade. Prestígio profissional: em uma comunidade, determinadas profissões recebem maior reconhecimento público do que outras, mesmo quando todas desempenham atividades necessárias à vida coletiva." data-style="terminal" data-unit="1" style="--card-color:#345969;--card-pale:#e6edf1;">
+<!-- FRENTE, sempre visível na grade -->
+<button aria-haspopup="dialog" aria-label="Revelar flashcard 3: Hierarquia social" class="card-trigger" data-open-card="" type="button"><span aria-hidden="true" class="card-index">03</span>
+<span aria-hidden="true" class="terminal-chrome"><i></i><i></i><i></i></span>
+<span class="card-name">Hierarquia social</span>
+<span class="card-bottom"><span>Ver definição e exemplos</span><span aria-hidden="true" class="card-arrow">↗</span></span>
+</button>
+<!-- VERSO: texto integral da aula 4.2 V03 -->
+<template class="card-back-template"><div class="reading-content"><section class="reading-section"><h3>O que é?</h3><p>É a organização de indivíduos, grupos ou posições sociais em diferentes níveis de autoridade, prestígio, poder ou reconhecimento.</p></section><section class="reading-section"><h3>Como funciona?</h3><p>As hierarquias estabelecem posições diferenciadas dentro das relações sociais. Algumas são formalizadas por normas institucionais, enquanto outras resultam de costumes e classificações sociais. A existência de uma hierarquia não significa que todas as suas formas sejam igualmente legítimas ou justas.</p></section><section class="reading-section reading-examples"><h3>Exemplos</h3><p class="example-note">Situações didáticas hipotéticas.</p><ol class="example-list"><li><p><strong>Forças Armadas:</strong> a distribuição de atribuições entre soldados, sargentos e oficiais estabelece diferentes níveis formais de autoridade e responsabilidade.</p></li><li><p><strong>Prestígio profissional:</strong> em uma comunidade, determinadas profissões recebem maior reconhecimento público do que outras, mesmo quando todas desempenham atividades necessárias à vida coletiva.</p></li></ol></section></div></template>
+</article><article class="study-card variant-soft" data-number="04" data-search="Marcadores sociais da diferença O que é? São categorias de diferenciação social, como raça, gênero, classe, etnia, geração e sexualidade, cujos significados participam do posicionamento dos sujeitos na sociedade. Como funciona? Essas categorias são interpretadas de maneiras distintas conforme o contexto histórico e cultural. Elas podem influenciar expectativas, formas de reconhecimento, possibilidades de participação e relações de poder. Seus efeitos não são necessariamente iguais em todas as situações. Exemplos Situações didáticas hipotéticas. Migração: uma pessoa estrangeira pode ser tratada de maneiras diferentes conforme sua nacionalidade, seu sotaque e sua condição econômica. Esporte: as expectativas sobre quais modalidades uma pessoa deveria praticar podem variar conforme sua idade e seu gênero, mesmo quando suas habilidades e seus interesses não correspondem a essas expectativas." data-style="soft" data-unit="1" style="--card-color:#785238;--card-pale:#f1e9df;">
+<!-- FRENTE, sempre visível na grade -->
+<button aria-haspopup="dialog" aria-label="Revelar flashcard 4: Marcadores sociais da diferença" class="card-trigger" data-open-card="" type="button"><span aria-hidden="true" class="card-index">04</span>
+<span aria-hidden="true" class="terminal-chrome"><i></i><i></i><i></i></span>
+<span class="card-name">Marcadores sociais da diferença</span>
+<span class="card-bottom"><span>Ver definição e exemplos</span><span aria-hidden="true" class="card-arrow">↗</span></span>
+</button>
+<!-- VERSO: texto integral da aula 4.2 V03 -->
+<template class="card-back-template"><div class="reading-content"><section class="reading-section"><h3>O que é?</h3><p>São categorias de diferenciação social, como raça, gênero, classe, etnia, geração e sexualidade, cujos significados participam do posicionamento dos sujeitos na sociedade.</p></section><section class="reading-section"><h3>Como funciona?</h3><p>Essas categorias são interpretadas de maneiras distintas conforme o contexto histórico e cultural. Elas podem influenciar expectativas, formas de reconhecimento, possibilidades de participação e relações de poder. Seus efeitos não são necessariamente iguais em todas as situações.</p></section><section class="reading-section reading-examples"><h3>Exemplos</h3><p class="example-note">Situações didáticas hipotéticas.</p><ol class="example-list"><li><p><strong>Migração:</strong> uma pessoa estrangeira pode ser tratada de maneiras diferentes conforme sua nacionalidade, seu sotaque e sua condição econômica.</p></li><li><p><strong>Esporte:</strong> as expectativas sobre quais modalidades uma pessoa deveria praticar podem variar conforme sua idade e seu gênero, mesmo quando suas habilidades e seus interesses não correspondem a essas expectativas.</p></li></ol></section></div></template>
+</article><article class="study-card variant-brutal" data-number="05" data-search="Privilégio social O que é? É uma vantagem social relacionada à posição que um indivíduo ou grupo ocupa em determinada estrutura de relações sociais. Como funciona? Os privilégios podem facilitar o acesso a recursos, oportunidades e espaços de decisão. Muitas dessas vantagens são percebidas como naturais por quem as possui, especialmente quando não precisa enfrentar obstáculos encontrados por outros grupos. Possuir um privilégio em determinada dimensão não significa estar livre de todas as dificuldades sociais. Exemplos Situações didáticas hipotéticas. Redes profissionais: uma pessoa consegue participar de reuniões importantes de determinado setor econômico porque seus familiares mantêm relações próximas com profissionais influentes. Circulação social: uma pessoa pode frequentar estabelecimentos comerciais sem ser submetida a suspeitas injustificadas que recaem sobre outras pessoas em razão de sua aparência racializada." data-style="brutal" data-unit="1" style="--card-color:#515b38;--card-pale:#ebeee2;">
+<!-- FRENTE, sempre visível na grade -->
+<button aria-haspopup="dialog" aria-label="Revelar flashcard 5: Privilégio social" class="card-trigger" data-open-card="" type="button"><span aria-hidden="true" class="card-index">05</span>
+<span aria-hidden="true" class="terminal-chrome"><i></i><i></i><i></i></span>
+<span class="card-name">Privilégio social</span>
+<span class="card-bottom"><span>Ver definição e exemplos</span><span aria-hidden="true" class="card-arrow">↗</span></span>
+</button>
+<!-- VERSO: texto integral da aula 4.2 V03 -->
+<template class="card-back-template"><div class="reading-content"><section class="reading-section"><h3>O que é?</h3><p>É uma vantagem social relacionada à posição que um indivíduo ou grupo ocupa em determinada estrutura de relações sociais.</p></section><section class="reading-section"><h3>Como funciona?</h3><p>Os privilégios podem facilitar o acesso a recursos, oportunidades e espaços de decisão. Muitas dessas vantagens são percebidas como naturais por quem as possui, especialmente quando não precisa enfrentar obstáculos encontrados por outros grupos. Possuir um privilégio em determinada dimensão não significa estar livre de todas as dificuldades sociais.</p></section><section class="reading-section reading-examples"><h3>Exemplos</h3><p class="example-note">Situações didáticas hipotéticas.</p><ol class="example-list"><li><p><strong>Redes profissionais:</strong> uma pessoa consegue participar de reuniões importantes de determinado setor econômico porque seus familiares mantêm relações próximas com profissionais influentes.</p></li><li><p><strong>Circulação social:</strong> uma pessoa pode frequentar estabelecimentos comerciais sem ser submetida a suspeitas injustificadas que recaem sobre outras pessoas em razão de sua aparência racializada.</p></li></ol></section></div></template>
+</article></div>
+</section><!-- UNIDADE 02 | TÓPICO 3 DA AULA: Classe social: a produção da pobreza e da riqueza --><section aria-labelledby="titulo-u2" class="unit-block" data-unit-section="2" id="unidade-2">
+<header class="unit-heading"><h2 class="unit-title" id="titulo-u2"><button aria-controls="cartoes-u2" aria-expanded="true" class="unit-toggle" data-toggle-unit="" type="button"><span aria-hidden="true" class="unit-heading-index">02</span><span class="unit-heading-copy"><span class="unit-eyebrow">UNIDADE 02 · TÓPICO 3 DA AULA</span><span class="unit-heading-label">Classe social: a produção da pobreza e da riqueza</span></span><span aria-hidden="true" class="unit-chevron">⌄</span></button></h2></header>
+<div aria-labelledby="titulo-u2" class="card-grid" id="cartoes-u2" role="region"><article class="study-card variant-terminal" data-number="06" data-search="Classe social O que é? É uma categoria sociológica que permite compreender as posições ocupadas pelos indivíduos e grupos nas relações econômicas, considerando trabalho, propriedade, recursos e poder. Como funciona? As classes sociais são constituídas pelas relações entre diferentes posições econômicas. A propriedade de recursos produtivos, a dependência do trabalho remunerado e as oportunidades disponíveis no mercado interferem nas condições de existência. Autores como Karl Marx e Max Weber desenvolveram interpretações distintas sobre essas relações. Exemplos Situações didáticas hipotéticas. Produção agrícola: o proprietário de uma grande propriedade produtiva e os trabalhadores contratados para realizar a colheita ocupam posições diferentes nas relações de produção e apropriação dos resultados econômicos. Trabalho por plataformas: os proprietários de uma plataforma digital controlam sua infraestrutura e suas regras comerciais, enquanto trabalhadores que utilizam o aplicativo dependem das atividades realizadas para obter renda." data-style="terminal" data-unit="2" style="--card-color:#5b4868;--card-pale:#eee8f0;">
+<!-- FRENTE, sempre visível na grade -->
+<button aria-haspopup="dialog" aria-label="Revelar flashcard 6: Classe social" class="card-trigger" data-open-card="" type="button"><span aria-hidden="true" class="card-index">06</span>
+<span aria-hidden="true" class="terminal-chrome"><i></i><i></i><i></i></span>
+<span class="card-name">Classe social</span>
+<span class="card-bottom"><span>Ver definição e exemplos</span><span aria-hidden="true" class="card-arrow">↗</span></span>
+</button>
+<!-- VERSO: texto integral da aula 4.2 V03 -->
+<template class="card-back-template"><div class="reading-content"><section class="reading-section"><h3>O que é?</h3><p>É uma categoria sociológica que permite compreender as posições ocupadas pelos indivíduos e grupos nas relações econômicas, considerando trabalho, propriedade, recursos e poder.</p></section><section class="reading-section"><h3>Como funciona?</h3><p>As classes sociais são constituídas pelas relações entre diferentes posições econômicas. A propriedade de recursos produtivos, a dependência do trabalho remunerado e as oportunidades disponíveis no mercado interferem nas condições de existência. Autores como Karl Marx e Max Weber desenvolveram interpretações distintas sobre essas relações.</p></section><section class="reading-section reading-examples"><h3>Exemplos</h3><p class="example-note">Situações didáticas hipotéticas.</p><ol class="example-list"><li><p><strong>Produção agrícola:</strong> o proprietário de uma grande propriedade produtiva e os trabalhadores contratados para realizar a colheita ocupam posições diferentes nas relações de produção e apropriação dos resultados econômicos.</p></li><li><p><strong>Trabalho por plataformas:</strong> os proprietários de uma plataforma digital controlam sua infraestrutura e suas regras comerciais, enquanto trabalhadores que utilizam o aplicativo dependem das atividades realizadas para obter renda.</p></li></ol></section></div></template>
+</article><article class="study-card variant-soft" data-number="07" data-search="Concentração de renda O que é? É a distribuição da renda de maneira desproporcional, na qual determinados grupos recebem uma parcela elevada dos rendimentos disponíveis em uma sociedade. Como funciona? A renda pode se concentrar por meio da distribuição desigual dos salários, dos lucros, dos juros e de outros rendimentos. O crescimento econômico não elimina necessariamente essa concentração, pois seus benefícios podem ser apropriados de maneira desigual. Exemplos Situações didáticas hipotéticas. Produção cultural: em determinado mercado musical, um pequeno grupo de artistas recebe grande parte dos rendimentos gerados pelas apresentações, enquanto numerosos profissionais recebem parcelas reduzidas. Crescimento econômico: uma atividade comercial amplia sua receita, mas a maior parte da renda adicional é destinada aos proprietários, sem crescimento proporcional dos rendimentos dos trabalhadores." data-style="soft" data-unit="2" style="--card-color:#23483e;--card-pale:#e8efe9;">
+<!-- FRENTE, sempre visível na grade -->
+<button aria-haspopup="dialog" aria-label="Revelar flashcard 7: Concentração de renda" class="card-trigger" data-open-card="" type="button"><span aria-hidden="true" class="card-index">07</span>
+<span aria-hidden="true" class="terminal-chrome"><i></i><i></i><i></i></span>
+<span class="card-name">Concentração de renda</span>
+<span class="card-bottom"><span>Ver definição e exemplos</span><span aria-hidden="true" class="card-arrow">↗</span></span>
+</button>
+<!-- VERSO: texto integral da aula 4.2 V03 -->
+<template class="card-back-template"><div class="reading-content"><section class="reading-section"><h3>O que é?</h3><p>É a distribuição da renda de maneira desproporcional, na qual determinados grupos recebem uma parcela elevada dos rendimentos disponíveis em uma sociedade.</p></section><section class="reading-section"><h3>Como funciona?</h3><p>A renda pode se concentrar por meio da distribuição desigual dos salários, dos lucros, dos juros e de outros rendimentos. O crescimento econômico não elimina necessariamente essa concentração, pois seus benefícios podem ser apropriados de maneira desigual.</p></section><section class="reading-section reading-examples"><h3>Exemplos</h3><p class="example-note">Situações didáticas hipotéticas.</p><ol class="example-list"><li><p><strong>Produção cultural:</strong> em determinado mercado musical, um pequeno grupo de artistas recebe grande parte dos rendimentos gerados pelas apresentações, enquanto numerosos profissionais recebem parcelas reduzidas.</p></li><li><p><strong>Crescimento econômico:</strong> uma atividade comercial amplia sua receita, mas a maior parte da renda adicional é destinada aos proprietários, sem crescimento proporcional dos rendimentos dos trabalhadores.</p></li></ol></section></div></template>
+</article><article class="study-card variant-brutal" data-number="08" data-search="Mobilidade social O que é? É a mudança de posição de indivíduos ou grupos na estrutura social, podendo ocorrer de maneira ascendente, descendente ou horizontal. Como funciona? A mobilidade está relacionada às transformações nas condições de trabalho, renda, prestígio e acesso aos recursos. Ela pode ocorrer durante a vida de uma pessoa ou entre diferentes gerações de uma família. Uma mudança individual de posição não significa necessariamente que a estrutura das desigualdades tenha sido transformada. Exemplos Situações didáticas hipotéticas. Mobilidade ascendente: uma família amplia gradualmente seus recursos econômicos após desenvolver uma atividade comercial que proporciona maior estabilidade e autonomia. Mobilidade descendente: o encerramento de uma atividade econômica familiar provoca perda de patrimônio, redução da renda e mudanças duradouras nas condições de vida de seus integrantes." data-style="brutal" data-unit="2" style="--card-color:#843b4d;--card-pale:#f3e8eb;">
+<!-- FRENTE, sempre visível na grade -->
+<button aria-haspopup="dialog" aria-label="Revelar flashcard 8: Mobilidade social" class="card-trigger" data-open-card="" type="button"><span aria-hidden="true" class="card-index">08</span>
+<span aria-hidden="true" class="terminal-chrome"><i></i><i></i><i></i></span>
+<span class="card-name">Mobilidade social</span>
+<span class="card-bottom"><span>Ver definição e exemplos</span><span aria-hidden="true" class="card-arrow">↗</span></span>
+</button>
+<!-- VERSO: texto integral da aula 4.2 V03 -->
+<template class="card-back-template"><div class="reading-content"><section class="reading-section"><h3>O que é?</h3><p>É a mudança de posição de indivíduos ou grupos na estrutura social, podendo ocorrer de maneira ascendente, descendente ou horizontal.</p></section><section class="reading-section"><h3>Como funciona?</h3><p>A mobilidade está relacionada às transformações nas condições de trabalho, renda, prestígio e acesso aos recursos. Ela pode ocorrer durante a vida de uma pessoa ou entre diferentes gerações de uma família. Uma mudança individual de posição não significa necessariamente que a estrutura das desigualdades tenha sido transformada.</p></section><section class="reading-section reading-examples"><h3>Exemplos</h3><p class="example-note">Situações didáticas hipotéticas.</p><ol class="example-list"><li><p><strong>Mobilidade ascendente:</strong> uma família amplia gradualmente seus recursos econômicos após desenvolver uma atividade comercial que proporciona maior estabilidade e autonomia.</p></li><li><p><strong>Mobilidade descendente:</strong> o encerramento de uma atividade econômica familiar provoca perda de patrimônio, redução da renda e mudanças duradouras nas condições de vida de seus integrantes.</p></li></ol></section></div></template>
+</article><article class="study-card variant-terminal" data-number="09" data-search="Reprodução social O que é? É o conjunto de processos pelos quais a vida coletiva, as instituições e as relações sociais são mantidas ou reorganizadas ao longo do tempo. Como funciona? A reprodução social envolve a transmissão de recursos, conhecimentos, normas, práticas e posições sociais. Esses processos contribuem tanto para a continuidade da vida coletiva quanto para a manutenção de determinadas desigualdades. Entretanto, as relações reproduzidas também podem ser contestadas e modificadas. Exemplos Situações didáticas hipotéticas. Atividade profissional familiar: uma família transmite conhecimentos técnicos, contatos comerciais e clientela aos seus descendentes, favorecendo a continuidade de sua posição econômica. Segurança alimentar: uma comunidade organiza regularmente uma cozinha coletiva que fornece refeições às pessoas que trabalham e participam das atividades comunitárias, contribuindo para a manutenção da vida cotidiana." data-style="terminal" data-unit="2" style="--card-color:#345969;--card-pale:#e6edf1;">
+<!-- FRENTE, sempre visível na grade -->
+<button aria-haspopup="dialog" aria-label="Revelar flashcard 9: Reprodução social" class="card-trigger" data-open-card="" type="button"><span aria-hidden="true" class="card-index">09</span>
+<span aria-hidden="true" class="terminal-chrome"><i></i><i></i><i></i></span>
+<span class="card-name">Reprodução social</span>
+<span class="card-bottom"><span>Ver definição e exemplos</span><span aria-hidden="true" class="card-arrow">↗</span></span>
+</button>
+<!-- VERSO: texto integral da aula 4.2 V03 -->
+<template class="card-back-template"><div class="reading-content"><section class="reading-section"><h3>O que é?</h3><p>É o conjunto de processos pelos quais a vida coletiva, as instituições e as relações sociais são mantidas ou reorganizadas ao longo do tempo.</p></section><section class="reading-section"><h3>Como funciona?</h3><p>A reprodução social envolve a transmissão de recursos, conhecimentos, normas, práticas e posições sociais. Esses processos contribuem tanto para a continuidade da vida coletiva quanto para a manutenção de determinadas desigualdades. Entretanto, as relações reproduzidas também podem ser contestadas e modificadas.</p></section><section class="reading-section reading-examples"><h3>Exemplos</h3><p class="example-note">Situações didáticas hipotéticas.</p><ol class="example-list"><li><p><strong>Atividade profissional familiar:</strong> uma família transmite conhecimentos técnicos, contatos comerciais e clientela aos seus descendentes, favorecendo a continuidade de sua posição econômica.</p></li><li><p><strong>Segurança alimentar:</strong> uma comunidade organiza regularmente uma cozinha coletiva que fornece refeições às pessoas que trabalham e participam das atividades comunitárias, contribuindo para a manutenção da vida cotidiana.</p></li></ol></section></div></template>
+</article></div>
+</section><!-- UNIDADE 03 | TÓPICO 4 DA AULA: Raça, gênero e as contradições da sociedade brasileira --><section aria-labelledby="titulo-u3" class="unit-block" data-unit-section="3" id="unidade-3">
+<header class="unit-heading"><h2 class="unit-title" id="titulo-u3"><button aria-controls="cartoes-u3" aria-expanded="true" class="unit-toggle" data-toggle-unit="" type="button"><span aria-hidden="true" class="unit-heading-index">03</span><span class="unit-heading-copy"><span class="unit-eyebrow">UNIDADE 03 · TÓPICO 4 DA AULA</span><span class="unit-heading-label">Raça, gênero e as contradições da sociedade brasileira</span></span><span aria-hidden="true" class="unit-chevron">⌄</span></button></h2></header>
+<div aria-labelledby="titulo-u3" class="card-grid" id="cartoes-u3" role="region"><article class="study-card variant-soft" data-number="10" data-search="Racialização O que é? É o processo social e histórico pelo qual características físicas, ancestralidades, origens ou práticas culturais recebem significados raciais. Como funciona? As classificações raciais são produzidas nas relações sociais, e não pela existência de raças humanas biologicamente hierarquizáveis. Essas classificações podem influenciar a maneira como as pessoas são percebidas, representadas e tratadas em diferentes instituições e situações. Exemplos Situações didáticas hipotéticas. Publicidade: uma campanha associa reiteradamente determinados traços físicos a ideias de beleza e sofisticação, atribuindo valores sociais distintos às aparências racializadas. Identidade nacional: uma pessoa nascida no Brasil tem constantemente sua nacionalidade questionada porque outras pessoas associam seus traços físicos a uma origem estrangeira." data-style="soft" data-unit="3" style="--card-color:#785238;--card-pale:#f1e9df;">
+<!-- FRENTE, sempre visível na grade -->
+<button aria-haspopup="dialog" aria-label="Revelar flashcard 10: Racialização" class="card-trigger" data-open-card="" type="button"><span aria-hidden="true" class="card-index">10</span>
+<span aria-hidden="true" class="terminal-chrome"><i></i><i></i><i></i></span>
+<span class="card-name">Racialização</span>
+<span class="card-bottom"><span>Ver definição e exemplos</span><span aria-hidden="true" class="card-arrow">↗</span></span>
+</button>
+<!-- VERSO: texto integral da aula 4.2 V03 -->
+<template class="card-back-template"><div class="reading-content"><section class="reading-section"><h3>O que é?</h3><p>É o processo social e histórico pelo qual características físicas, ancestralidades, origens ou práticas culturais recebem significados raciais.</p></section><section class="reading-section"><h3>Como funciona?</h3><p>As classificações raciais são produzidas nas relações sociais, e não pela existência de raças humanas biologicamente hierarquizáveis. Essas classificações podem influenciar a maneira como as pessoas são percebidas, representadas e tratadas em diferentes instituições e situações.</p></section><section class="reading-section reading-examples"><h3>Exemplos</h3><p class="example-note">Situações didáticas hipotéticas.</p><ol class="example-list"><li><p><strong>Publicidade:</strong> uma campanha associa reiteradamente determinados traços físicos a ideias de beleza e sofisticação, atribuindo valores sociais distintos às aparências racializadas.</p></li><li><p><strong>Identidade nacional:</strong> uma pessoa nascida no Brasil tem constantemente sua nacionalidade questionada porque outras pessoas associam seus traços físicos a uma origem estrangeira.</p></li></ol></section></div></template>
+</article><article class="study-card variant-brutal" data-number="11" data-search="Racismo estrutural O que é? É a reprodução das hierarquias raciais por meio da própria organização das relações econômicas, políticas, jurídicas, culturais e institucionais de uma sociedade. Como funciona? O racismo estrutural não depende exclusivamente da intenção discriminatória de indivíduos. Ele pode ser reproduzido pela articulação entre diferentes instituições e por desigualdades historicamente acumuladas. Sua investigação exige identificar os mecanismos que mantêm essas hierarquias ao longo do tempo. Exemplos Situações didáticas hipotéticas. Produção cultural: desigualdades históricas no acesso a financiamentos, redes de distribuição e espaços de divulgação dificultam conjuntamente a circulação de obras produzidas por artistas negros. Acesso ao crédito: desigualdades patrimoniais acumuladas historicamente, práticas bancárias discriminatórias e diferenças nas redes econômicas podem atuar conjuntamente, restringindo as possibilidades de expansão de empreendimentos negros." data-style="brutal" data-unit="3" style="--card-color:#515b38;--card-pale:#ebeee2;">
+<!-- FRENTE, sempre visível na grade -->
+<button aria-haspopup="dialog" aria-label="Revelar flashcard 11: Racismo estrutural" class="card-trigger" data-open-card="" type="button"><span aria-hidden="true" class="card-index">11</span>
+<span aria-hidden="true" class="terminal-chrome"><i></i><i></i><i></i></span>
+<span class="card-name">Racismo estrutural</span>
+<span class="card-bottom"><span>Ver definição e exemplos</span><span aria-hidden="true" class="card-arrow">↗</span></span>
+</button>
+<!-- VERSO: texto integral da aula 4.2 V03 -->
+<template class="card-back-template"><div class="reading-content"><section class="reading-section"><h3>O que é?</h3><p>É a reprodução das hierarquias raciais por meio da própria organização das relações econômicas, políticas, jurídicas, culturais e institucionais de uma sociedade.</p></section><section class="reading-section"><h3>Como funciona?</h3><p>O racismo estrutural não depende exclusivamente da intenção discriminatória de indivíduos. Ele pode ser reproduzido pela articulação entre diferentes instituições e por desigualdades historicamente acumuladas. Sua investigação exige identificar os mecanismos que mantêm essas hierarquias ao longo do tempo.</p></section><section class="reading-section reading-examples"><h3>Exemplos</h3><p class="example-note">Situações didáticas hipotéticas.</p><ol class="example-list"><li><p><strong>Produção cultural:</strong> desigualdades históricas no acesso a financiamentos, redes de distribuição e espaços de divulgação dificultam conjuntamente a circulação de obras produzidas por artistas negros.</p></li><li><p><strong>Acesso ao crédito:</strong> desigualdades patrimoniais acumuladas historicamente, práticas bancárias discriminatórias e diferenças nas redes econômicas podem atuar conjuntamente, restringindo as possibilidades de expansão de empreendimentos negros.</p></li></ol></section></div></template>
+</article><article class="study-card variant-terminal" data-number="12" data-search="Racismo institucional O que é? É a produção ou reprodução de desigualdades raciais por meio das normas, decisões, procedimentos e práticas de uma instituição. Como funciona? Uma instituição pode produzir tratamentos desiguais mesmo quando não possui regras explicitamente racistas. Protocolos aparentemente neutros, decisões discricionárias e práticas rotineiras podem favorecer determinados grupos ou impor obstáculos específicos a outros. Exemplos Situações didáticas hipotéticas. Atendimento hospitalar: profissionais de uma instituição desconsideram sistematicamente os relatos de dor de pacientes negros, permitindo que tratamentos necessários sejam retardados. Segurança em estabelecimentos: um centro comercial mantém procedimentos informais de vigilância que submetem clientes negros a abordagens mais frequentes, independentemente de seus comportamentos." data-style="terminal" data-unit="3" style="--card-color:#5b4868;--card-pale:#eee8f0;">
+<!-- FRENTE, sempre visível na grade -->
+<button aria-haspopup="dialog" aria-label="Revelar flashcard 12: Racismo institucional" class="card-trigger" data-open-card="" type="button"><span aria-hidden="true" class="card-index">12</span>
+<span aria-hidden="true" class="terminal-chrome"><i></i><i></i><i></i></span>
+<span class="card-name">Racismo institucional</span>
+<span class="card-bottom"><span>Ver definição e exemplos</span><span aria-hidden="true" class="card-arrow">↗</span></span>
+</button>
+<!-- VERSO: texto integral da aula 4.2 V03 -->
+<template class="card-back-template"><div class="reading-content"><section class="reading-section"><h3>O que é?</h3><p>É a produção ou reprodução de desigualdades raciais por meio das normas, decisões, procedimentos e práticas de uma instituição.</p></section><section class="reading-section"><h3>Como funciona?</h3><p>Uma instituição pode produzir tratamentos desiguais mesmo quando não possui regras explicitamente racistas. Protocolos aparentemente neutros, decisões discricionárias e práticas rotineiras podem favorecer determinados grupos ou impor obstáculos específicos a outros.</p></section><section class="reading-section reading-examples"><h3>Exemplos</h3><p class="example-note">Situações didáticas hipotéticas.</p><ol class="example-list"><li><p><strong>Atendimento hospitalar:</strong> profissionais de uma instituição desconsideram sistematicamente os relatos de dor de pacientes negros, permitindo que tratamentos necessários sejam retardados.</p></li><li><p><strong>Segurança em estabelecimentos:</strong> um centro comercial mantém procedimentos informais de vigilância que submetem clientes negros a abordagens mais frequentes, independentemente de seus comportamentos.</p></li></ol></section></div></template>
+</article><article class="study-card variant-soft" data-number="13" data-search="Mito da democracia racial O que é? É a representação da sociedade brasileira como uma sociedade racialmente harmoniosa, na qual a convivência entre diferentes grupos teria eliminado ou reduzido substancialmente os conflitos e as desigualdades raciais. Como funciona? Autores como Florestan Fernandes e Lélia Gonzalez questionaram essa representação por diferentes caminhos. O mito pode dificultar o reconhecimento do racismo ao apresentar a convivência cotidiana como prova de igualdade. Relações de proximidade e manifestações de cordialidade não eliminam necessariamente as hierarquias raciais. Exemplos Situações didáticas hipotéticas. Ambiente esportivo: dirigentes de um clube argumentam que não existe racismo na instituição porque atletas negros e brancos participam das mesmas competições, desconsiderando denúncias de tratamento discriminatório. Debate público: uma autoridade afirma que políticas de igualdade racial são desnecessárias porque pessoas negras e brancas convivem pacificamente na cidade, sem investigar suas condições de participação econômica e política." data-style="soft" data-unit="3" style="--card-color:#23483e;--card-pale:#e8efe9;">
+<!-- FRENTE, sempre visível na grade -->
+<button aria-haspopup="dialog" aria-label="Revelar flashcard 13: Mito da democracia racial" class="card-trigger" data-open-card="" type="button"><span aria-hidden="true" class="card-index">13</span>
+<span aria-hidden="true" class="terminal-chrome"><i></i><i></i><i></i></span>
+<span class="card-name">Mito da democracia racial</span>
+<span class="card-bottom"><span>Ver definição e exemplos</span><span aria-hidden="true" class="card-arrow">↗</span></span>
+</button>
+<!-- VERSO: texto integral da aula 4.2 V03 -->
+<template class="card-back-template"><div class="reading-content"><section class="reading-section"><h3>O que é?</h3><p>É a representação da sociedade brasileira como uma sociedade racialmente harmoniosa, na qual a convivência entre diferentes grupos teria eliminado ou reduzido substancialmente os conflitos e as desigualdades raciais.</p></section><section class="reading-section"><h3>Como funciona?</h3><p>Autores como Florestan Fernandes e Lélia Gonzalez questionaram essa representação por diferentes caminhos. O mito pode dificultar o reconhecimento do racismo ao apresentar a convivência cotidiana como prova de igualdade. Relações de proximidade e manifestações de cordialidade não eliminam necessariamente as hierarquias raciais.</p></section><section class="reading-section reading-examples"><h3>Exemplos</h3><p class="example-note">Situações didáticas hipotéticas.</p><ol class="example-list"><li><p><strong>Ambiente esportivo:</strong> dirigentes de um clube argumentam que não existe racismo na instituição porque atletas negros e brancos participam das mesmas competições, desconsiderando denúncias de tratamento discriminatório.</p></li><li><p><strong>Debate público:</strong> uma autoridade afirma que políticas de igualdade racial são desnecessárias porque pessoas negras e brancas convivem pacificamente na cidade, sem investigar suas condições de participação econômica e política.</p></li></ol></section></div></template>
+</article><article class="study-card variant-brutal" data-number="14" data-search="Sexismo O que é? É o conjunto de práticas, valores e representações que produzem discriminação ou hierarquização de pessoas com base no sexo ou no gênero. Como funciona? O sexismo é reproduzido quando expectativas sociais sobre comportamentos, capacidades e responsabilidades são utilizadas para justificar tratamentos desiguais. Ele pode se manifestar nas relações cotidianas, na comunicação, nas instituições e na distribuição dos recursos. Exemplos Situações didáticas hipotéticas. Esporte: uma comentarista esportiva tem seus conhecimentos técnicos sistematicamente questionados por ser mulher, enquanto colegas homens não precisam demonstrar constantemente sua competência. Convivência familiar: um menino é ridicularizado por desejar aprender balé, porque seus familiares consideram essa atividade incompatível com determinadas expectativas de masculinidade." data-style="brutal" data-unit="3" style="--card-color:#843b4d;--card-pale:#f3e8eb;">
+<!-- FRENTE, sempre visível na grade -->
+<button aria-haspopup="dialog" aria-label="Revelar flashcard 14: Sexismo" class="card-trigger" data-open-card="" type="button"><span aria-hidden="true" class="card-index">14</span>
+<span aria-hidden="true" class="terminal-chrome"><i></i><i></i><i></i></span>
+<span class="card-name">Sexismo</span>
+<span class="card-bottom"><span>Ver definição e exemplos</span><span aria-hidden="true" class="card-arrow">↗</span></span>
+</button>
+<!-- VERSO: texto integral da aula 4.2 V03 -->
+<template class="card-back-template"><div class="reading-content"><section class="reading-section"><h3>O que é?</h3><p>É o conjunto de práticas, valores e representações que produzem discriminação ou hierarquização de pessoas com base no sexo ou no gênero.</p></section><section class="reading-section"><h3>Como funciona?</h3><p>O sexismo é reproduzido quando expectativas sociais sobre comportamentos, capacidades e responsabilidades são utilizadas para justificar tratamentos desiguais. Ele pode se manifestar nas relações cotidianas, na comunicação, nas instituições e na distribuição dos recursos.</p></section><section class="reading-section reading-examples"><h3>Exemplos</h3><p class="example-note">Situações didáticas hipotéticas.</p><ol class="example-list"><li><p><strong>Esporte:</strong> uma comentarista esportiva tem seus conhecimentos técnicos sistematicamente questionados por ser mulher, enquanto colegas homens não precisam demonstrar constantemente sua competência.</p></li><li><p><strong>Convivência familiar:</strong> um menino é ridicularizado por desejar aprender balé, porque seus familiares consideram essa atividade incompatível com determinadas expectativas de masculinidade.</p></li></ol></section></div></template>
+</article></div>
+</section><!-- UNIDADE 04 | TÓPICO 5 DA AULA: Interseccionalidade: uma maneira de compreender o mundo social --><section aria-labelledby="titulo-u4" class="unit-block" data-unit-section="4" id="unidade-4">
+<header class="unit-heading"><h2 class="unit-title" id="titulo-u4"><button aria-controls="cartoes-u4" aria-expanded="true" class="unit-toggle" data-toggle-unit="" type="button"><span aria-hidden="true" class="unit-heading-index">04</span><span class="unit-heading-copy"><span class="unit-eyebrow">UNIDADE 04 · TÓPICO 5 DA AULA</span><span class="unit-heading-label">Interseccionalidade: uma maneira de compreender o mundo social</span></span><span aria-hidden="true" class="unit-chevron">⌄</span></button></h2></header>
+<div aria-labelledby="titulo-u4" class="card-grid" id="cartoes-u4" role="region"><article class="study-card variant-terminal" data-number="15" data-search="Interseccionalidade O que é? É uma perspectiva de investigação que analisa como diferentes relações de poder, especialmente aquelas relacionadas à raça, à classe e ao gênero, se articulam na produção das experiências e desigualdades sociais. Como funciona? Formulada conceitualmente por Kimberlé Crenshaw e desenvolvida por diferentes tradições do pensamento feminista negro, a interseccionalidade procura identificar situações que não podem ser adequadamente explicadas por uma única relação social. Ela não estabelece uma soma de desvantagens, mas investiga como essas relações se constituem conjuntamente em contextos específicos. Exemplos Situações didáticas hipotéticas. Saúde e maternidade: uma mulher indígena que reside em uma região distante dos centros urbanos pode enfrentar dificuldades de atendimento pré-natal relacionadas simultaneamente à localização territorial, às condições econômicas, às barreiras linguísticas e à discriminação étnica. Participação política: uma mulher negra de baixa renda que pretende disputar uma eleição pode encontrar obstáculos relacionados ao financiamento de campanha, às expectativas de gênero e à discriminação racial. A articulação desses mecanismos interfere nas possibilidades de sua participação." data-style="terminal" data-unit="4" style="--card-color:#345969;--card-pale:#e6edf1;">
+<!-- FRENTE, sempre visível na grade -->
+<button aria-haspopup="dialog" aria-label="Revelar flashcard 15: Interseccionalidade" class="card-trigger" data-open-card="" type="button"><span aria-hidden="true" class="card-index">15</span>
+<span aria-hidden="true" class="terminal-chrome"><i></i><i></i><i></i></span>
+<span class="card-name">Interseccionalidade</span>
+<span class="card-bottom"><span>Ver definição e exemplos</span><span aria-hidden="true" class="card-arrow">↗</span></span>
+</button>
+<!-- VERSO: texto integral da aula 4.2 V03 -->
+<template class="card-back-template"><div class="reading-content"><section class="reading-section"><h3>O que é?</h3><p>É uma perspectiva de investigação que analisa como diferentes relações de poder, especialmente aquelas relacionadas à raça, à classe e ao gênero, se articulam na produção das experiências e desigualdades sociais.</p></section><section class="reading-section"><h3>Como funciona?</h3><p>Formulada conceitualmente por Kimberlé Crenshaw e desenvolvida por diferentes tradições do pensamento feminista negro, a interseccionalidade procura identificar situações que não podem ser adequadamente explicadas por uma única relação social. Ela não estabelece uma soma de desvantagens, mas investiga como essas relações se constituem conjuntamente em contextos específicos.</p></section><section class="reading-section reading-examples"><h3>Exemplos</h3><p class="example-note">Situações didáticas hipotéticas.</p><ol class="example-list"><li><p><strong>Saúde e maternidade:</strong> uma mulher indígena que reside em uma região distante dos centros urbanos pode enfrentar dificuldades de atendimento pré-natal relacionadas simultaneamente à localização territorial, às condições econômicas, às barreiras linguísticas e à discriminação étnica.</p></li><li><p><strong>Participação política:</strong> uma mulher negra de baixa renda que pretende disputar uma eleição pode encontrar obstáculos relacionados ao financiamento de campanha, às expectativas de gênero e à discriminação racial. A articulação desses mecanismos interfere nas possibilidades de sua participação.</p></li></ol></section></div></template>
+</article><article class="study-card variant-soft" data-number="16" data-search="Consubstancialidade O que é? É uma perspectiva teórica, associada aos trabalhos de Danièle Kergoat e discutida por Helena Hirata, que compreende as relações sociais de classe, gênero e raça como inseparáveis em sua constituição histórica e material. Como funciona? A consubstancialidade enfatiza que essas relações não existem como estruturas inteiramente autônomas. Elas se produzem e se transformam reciprocamente na organização do trabalho e da vida social. A investigação procura compreender os processos concretos que constituem essas relações, e não apenas identificar as características dos indivíduos. Exemplos Situações didáticas hipotéticas. Indústria têxtil: em uma cadeia de produção de roupas, a busca empresarial por menores custos pode apoiar-se na desvalorização de habilidades associadas ao feminino e na inserção precarizada de trabalhadoras pertencentes a grupos racializados. A organização econômica é constituída também por essas relações. Produção agrícola: em uma atividade agrícola voltada à exportação, a divisão das funções entre trabalhadores e trabalhadoras pode ser organizada conjuntamente por relações de propriedade, expectativas de gênero e hierarquias étnico-raciais. Essas relações participam da própria formação das condições de trabalho." data-style="soft" data-unit="4" style="--card-color:#785238;--card-pale:#f1e9df;">
+<!-- FRENTE, sempre visível na grade -->
+<button aria-haspopup="dialog" aria-label="Revelar flashcard 16: Consubstancialidade" class="card-trigger" data-open-card="" type="button"><span aria-hidden="true" class="card-index">16</span>
+<span aria-hidden="true" class="terminal-chrome"><i></i><i></i><i></i></span>
+<span class="card-name">Consubstancialidade</span>
+<span class="card-bottom"><span>Ver definição e exemplos</span><span aria-hidden="true" class="card-arrow">↗</span></span>
+</button>
+<!-- VERSO: texto integral da aula 4.2 V03 -->
+<template class="card-back-template"><div class="reading-content"><section class="reading-section"><h3>O que é?</h3><p>É uma perspectiva teórica, associada aos trabalhos de Danièle Kergoat e discutida por Helena Hirata, que compreende as relações sociais de classe, gênero e raça como inseparáveis em sua constituição histórica e material.</p></section><section class="reading-section"><h3>Como funciona?</h3><p>A consubstancialidade enfatiza que essas relações não existem como estruturas inteiramente autônomas. Elas se produzem e se transformam reciprocamente na organização do trabalho e da vida social. A investigação procura compreender os processos concretos que constituem essas relações, e não apenas identificar as características dos indivíduos.</p></section><section class="reading-section reading-examples"><h3>Exemplos</h3><p class="example-note">Situações didáticas hipotéticas.</p><ol class="example-list"><li><p><strong>Indústria têxtil:</strong> em uma cadeia de produção de roupas, a busca empresarial por menores custos pode apoiar-se na desvalorização de habilidades associadas ao feminino e na inserção precarizada de trabalhadoras pertencentes a grupos racializados. A organização econômica é constituída também por essas relações.</p></li><li><p><strong>Produção agrícola:</strong> em uma atividade agrícola voltada à exportação, a divisão das funções entre trabalhadores e trabalhadoras pode ser organizada conjuntamente por relações de propriedade, expectativas de gênero e hierarquias étnico-raciais. Essas relações participam da própria formação das condições de trabalho.</p></li></ol></section></div></template>
+</article><article class="study-card variant-brutal" data-number="17" data-search="Agência O que é? É a capacidade dos sujeitos de agir, interpretar situações, tomar decisões, negociar, resistir e participar da transformação das condições sociais em que vivem. Como funciona? A agência é exercida dentro de contextos que oferecem possibilidades e impõem constrangimentos. Os sujeitos não possuem liberdade absoluta, mas também não são determinados mecanicamente pelas estruturas sociais. Suas ações individuais e coletivas podem modificar práticas, instituições e relações de poder. Exemplos Situações didáticas hipotéticas. Comunicação comunitária: moradores de uma comunidade criam uma rádio local para divulgar informações, registrar suas experiências e tornar públicas demandas ignoradas por outros meios de comunicação. Organização econômica: pequenos agricultores constituem uma cooperativa para comercializar seus produtos coletivamente e negociar melhores condições de venda, reduzindo sua dependência de intermediários." data-style="brutal" data-unit="4" style="--card-color:#515b38;--card-pale:#ebeee2;">
+<!-- FRENTE, sempre visível na grade -->
+<button aria-haspopup="dialog" aria-label="Revelar flashcard 17: Agência" class="card-trigger" data-open-card="" type="button"><span aria-hidden="true" class="card-index">17</span>
+<span aria-hidden="true" class="terminal-chrome"><i></i><i></i><i></i></span>
+<span class="card-name">Agência</span>
+<span class="card-bottom"><span>Ver definição e exemplos</span><span aria-hidden="true" class="card-arrow">↗</span></span>
+</button>
+<!-- VERSO: texto integral da aula 4.2 V03 -->
+<template class="card-back-template"><div class="reading-content"><section class="reading-section"><h3>O que é?</h3><p>É a capacidade dos sujeitos de agir, interpretar situações, tomar decisões, negociar, resistir e participar da transformação das condições sociais em que vivem.</p></section><section class="reading-section"><h3>Como funciona?</h3><p>A agência é exercida dentro de contextos que oferecem possibilidades e impõem constrangimentos. Os sujeitos não possuem liberdade absoluta, mas também não são determinados mecanicamente pelas estruturas sociais. Suas ações individuais e coletivas podem modificar práticas, instituições e relações de poder.</p></section><section class="reading-section reading-examples"><h3>Exemplos</h3><p class="example-note">Situações didáticas hipotéticas.</p><ol class="example-list"><li><p><strong>Comunicação comunitária:</strong> moradores de uma comunidade criam uma rádio local para divulgar informações, registrar suas experiências e tornar públicas demandas ignoradas por outros meios de comunicação.</p></li><li><p><strong>Organização econômica:</strong> pequenos agricultores constituem uma cooperativa para comercializar seus produtos coletivamente e negociar melhores condições de venda, reduzindo sua dependência de intermediários.</p></li></ol></section></div></template>
+</article></div>
+</section><!-- UNIDADE 05 | TÓPICO 6 DA AULA: O retrato das desigualdades brasileiras --><section aria-labelledby="titulo-u5" class="unit-block" data-unit-section="5" id="unidade-5">
+<header class="unit-heading"><h2 class="unit-title" id="titulo-u5"><button aria-controls="cartoes-u5" aria-expanded="true" class="unit-toggle" data-toggle-unit="" type="button"><span aria-hidden="true" class="unit-heading-index">05</span><span class="unit-heading-copy"><span class="unit-eyebrow">UNIDADE 05 · TÓPICO 6 DA AULA</span><span class="unit-heading-label">O retrato das desigualdades brasileiras</span></span><span aria-hidden="true" class="unit-chevron">⌄</span></button></h2></header>
+<div aria-labelledby="titulo-u5" class="card-grid" id="cartoes-u5" role="region"><article class="study-card variant-terminal" data-number="18" data-search="Segregação ocupacional O que é? É a distribuição desigual de diferentes grupos sociais entre profissões, setores econômicos, funções e níveis hierárquicos do mercado de trabalho. Como funciona? A segregação ocupacional pode ser horizontal, quando determinados grupos se concentram em certas profissões, ou vertical, quando encontram obstáculos para alcançar posições superiores dentro de uma mesma atividade. Esses processos podem ser produzidos por expectativas sociais, práticas discriminatórias e oportunidades desiguais de formação e progressão profissional. Exemplos Situações didáticas hipotéticas. Segregação horizontal: em uma rede hospitalar hipotética, as mulheres concentram-se nas atividades de enfermagem, enquanto os homens predominam nas funções de manutenção de equipamentos e infraestrutura. Segregação vertical: em um escritório de arquitetura, profissionais negros participam regularmente da elaboração de projetos, mas encontram obstáculos recorrentes para ingressar na sociedade responsável pela administração do escritório." data-style="terminal" data-unit="5" style="--card-color:#5b4868;--card-pale:#eee8f0;">
+<!-- FRENTE, sempre visível na grade -->
+<button aria-haspopup="dialog" aria-label="Revelar flashcard 18: Segregação ocupacional" class="card-trigger" data-open-card="" type="button"><span aria-hidden="true" class="card-index">18</span>
+<span aria-hidden="true" class="terminal-chrome"><i></i><i></i><i></i></span>
+<span class="card-name">Segregação ocupacional</span>
+<span class="card-bottom"><span>Ver definição e exemplos</span><span aria-hidden="true" class="card-arrow">↗</span></span>
+</button>
+<!-- VERSO: texto integral da aula 4.2 V03 -->
+<template class="card-back-template"><div class="reading-content"><section class="reading-section"><h3>O que é?</h3><p>É a distribuição desigual de diferentes grupos sociais entre profissões, setores econômicos, funções e níveis hierárquicos do mercado de trabalho.</p></section><section class="reading-section"><h3>Como funciona?</h3><p>A segregação ocupacional pode ser horizontal, quando determinados grupos se concentram em certas profissões, ou vertical, quando encontram obstáculos para alcançar posições superiores dentro de uma mesma atividade. Esses processos podem ser produzidos por expectativas sociais, práticas discriminatórias e oportunidades desiguais de formação e progressão profissional.</p></section><section class="reading-section reading-examples"><h3>Exemplos</h3><p class="example-note">Situações didáticas hipotéticas.</p><ol class="example-list"><li><p><strong>Segregação horizontal:</strong> em uma rede hospitalar hipotética, as mulheres concentram-se nas atividades de enfermagem, enquanto os homens predominam nas funções de manutenção de equipamentos e infraestrutura.</p></li><li><p><strong>Segregação vertical:</strong> em um escritório de arquitetura, profissionais negros participam regularmente da elaboração de projetos, mas encontram obstáculos recorrentes para ingressar na sociedade responsável pela administração do escritório.</p></li></ol></section></div></template>
+</article></div>
+</section><!-- UNIDADE 06 | TÓPICO 7 DA AULA: Quem cuida de quem? --><section aria-labelledby="titulo-u6" class="unit-block" data-unit-section="6" id="unidade-6">
+<header class="unit-heading"><h2 class="unit-title" id="titulo-u6"><button aria-controls="cartoes-u6" aria-expanded="true" class="unit-toggle" data-toggle-unit="" type="button"><span aria-hidden="true" class="unit-heading-index">06</span><span class="unit-heading-copy"><span class="unit-eyebrow">UNIDADE 06 · TÓPICO 7 DA AULA</span><span class="unit-heading-label">Quem cuida de quem?</span></span><span aria-hidden="true" class="unit-chevron">⌄</span></button></h2></header>
+<div aria-labelledby="titulo-u6" class="card-grid" id="cartoes-u6" role="region"><article class="study-card variant-soft" data-number="19" data-search="Divisão sexual do trabalho O que é? É a organização social das atividades de trabalho a partir das relações de gênero, estabelecendo atribuições e formas de valorização diferenciadas. Como funciona? Na tradição sociológica discutida por Helena Hirata e Danièle Kergoat, a divisão sexual do trabalho envolve princípios de separação e hierarquização. O primeiro estabelece atividades consideradas apropriadas para determinados gêneros; o segundo atribui valores sociais e econômicos distintos a essas atividades. Essas divisões são históricas e podem ser transformadas. Exemplos Situações didáticas hipotéticas. Festas comunitárias: durante a preparação de uma festividade, os homens são encarregados da instalação de equipamentos e da organização financeira, enquanto as mulheres assumem a ornamentação e a recepção, sem que suas preferências ou habilidades sejam consideradas. Formação profissional: em uma oficina de automóveis, aprendizes mulheres são encaminhadas para atividades de atendimento, enquanto aprendizes homens recebem oportunidades de desenvolver conhecimentos de mecânica." data-style="soft" data-unit="6" style="--card-color:#23483e;--card-pale:#e8efe9;">
+<!-- FRENTE, sempre visível na grade -->
+<button aria-haspopup="dialog" aria-label="Revelar flashcard 19: Divisão sexual do trabalho" class="card-trigger" data-open-card="" type="button"><span aria-hidden="true" class="card-index">19</span>
+<span aria-hidden="true" class="terminal-chrome"><i></i><i></i><i></i></span>
+<span class="card-name">Divisão sexual do trabalho</span>
+<span class="card-bottom"><span>Ver definição e exemplos</span><span aria-hidden="true" class="card-arrow">↗</span></span>
+</button>
+<!-- VERSO: texto integral da aula 4.2 V03 -->
+<template class="card-back-template"><div class="reading-content"><section class="reading-section"><h3>O que é?</h3><p>É a organização social das atividades de trabalho a partir das relações de gênero, estabelecendo atribuições e formas de valorização diferenciadas.</p></section><section class="reading-section"><h3>Como funciona?</h3><p>Na tradição sociológica discutida por Helena Hirata e Danièle Kergoat, a divisão sexual do trabalho envolve princípios de separação e hierarquização. O primeiro estabelece atividades consideradas apropriadas para determinados gêneros; o segundo atribui valores sociais e econômicos distintos a essas atividades. Essas divisões são históricas e podem ser transformadas.</p></section><section class="reading-section reading-examples"><h3>Exemplos</h3><p class="example-note">Situações didáticas hipotéticas.</p><ol class="example-list"><li><p><strong>Festas comunitárias:</strong> durante a preparação de uma festividade, os homens são encarregados da instalação de equipamentos e da organização financeira, enquanto as mulheres assumem a ornamentação e a recepção, sem que suas preferências ou habilidades sejam consideradas.</p></li><li><p><strong>Formação profissional:</strong> em uma oficina de automóveis, aprendizes mulheres são encaminhadas para atividades de atendimento, enquanto aprendizes homens recebem oportunidades de desenvolver conhecimentos de mecânica.</p></li></ol></section></div></template>
+</article><article class="study-card variant-brutal" data-number="20" data-search="Divisão racial do trabalho O que é? É a organização das atividades econômicas e das condições de trabalho segundo classificações e hierarquias raciais socialmente produzidas. Como funciona? Processos históricos de racialização podem influenciar a distribuição das ocupações, a valorização profissional e o reconhecimento das competências dos trabalhadores. Essa divisão não resulta de aptidões naturais dos grupos raciais, mas de relações sociais que interferem no acesso a posições e recursos econômicos. Exemplos Situações didáticas hipotéticas. Produção audiovisual: profissionais negros são contratados predominantemente para atividades técnicas de execução, enquanto encontram obstáculos racialmente discriminatórios para participar da elaboração dos roteiros e das decisões criativas. Comércio: um estabelecimento direciona trabalhadores negros para atividades realizadas nos depósitos, enquanto reserva as funções de atendimento ao público para trabalhadores brancos com qualificações semelhantes." data-style="brutal" data-unit="6" style="--card-color:#843b4d;--card-pale:#f3e8eb;">
+<!-- FRENTE, sempre visível na grade -->
+<button aria-haspopup="dialog" aria-label="Revelar flashcard 20: Divisão racial do trabalho" class="card-trigger" data-open-card="" type="button"><span aria-hidden="true" class="card-index">20</span>
+<span aria-hidden="true" class="terminal-chrome"><i></i><i></i><i></i></span>
+<span class="card-name">Divisão racial do trabalho</span>
+<span class="card-bottom"><span>Ver definição e exemplos</span><span aria-hidden="true" class="card-arrow">↗</span></span>
+</button>
+<!-- VERSO: texto integral da aula 4.2 V03 -->
+<template class="card-back-template"><div class="reading-content"><section class="reading-section"><h3>O que é?</h3><p>É a organização das atividades econômicas e das condições de trabalho segundo classificações e hierarquias raciais socialmente produzidas.</p></section><section class="reading-section"><h3>Como funciona?</h3><p>Processos históricos de racialização podem influenciar a distribuição das ocupações, a valorização profissional e o reconhecimento das competências dos trabalhadores. Essa divisão não resulta de aptidões naturais dos grupos raciais, mas de relações sociais que interferem no acesso a posições e recursos econômicos.</p></section><section class="reading-section reading-examples"><h3>Exemplos</h3><p class="example-note">Situações didáticas hipotéticas.</p><ol class="example-list"><li><p><strong>Produção audiovisual:</strong> profissionais negros são contratados predominantemente para atividades técnicas de execução, enquanto encontram obstáculos racialmente discriminatórios para participar da elaboração dos roteiros e das decisões criativas.</p></li><li><p><strong>Comércio:</strong> um estabelecimento direciona trabalhadores negros para atividades realizadas nos depósitos, enquanto reserva as funções de atendimento ao público para trabalhadores brancos com qualificações semelhantes.</p></li></ol></section></div></template>
+</article><article class="study-card variant-terminal" data-number="21" data-search="Trabalho de cuidado O que é? É o conjunto de atividades destinadas à manutenção da vida, à promoção do bem-estar e ao atendimento das necessidades físicas, emocionais e sociais das pessoas. Como funciona? O cuidado pode ser remunerado ou não remunerado e envolve tanto atividades diretas de apoio às pessoas quanto tarefas que garantem condições adequadas à sua existência. Sua realização exige tempo, conhecimentos e responsabilidades, podendo ser distribuída entre famílias, instituições públicas, empresas e organizações comunitárias. Exemplos Situações didáticas hipotéticas. Acompanhamento terapêutico: uma profissional auxilia uma pessoa que passou por uma cirurgia a realizar atividades cotidianas durante seu período de recuperação. Apoio comunitário: moradores de uma comunidade organizam uma rede de acompanhamento de pessoas que vivem sozinhas, realizando visitas, auxiliando na obtenção de medicamentos e oferecendo apoio emocional." data-style="terminal" data-unit="6" style="--card-color:#345969;--card-pale:#e6edf1;">
+<!-- FRENTE, sempre visível na grade -->
+<button aria-haspopup="dialog" aria-label="Revelar flashcard 21: Trabalho de cuidado" class="card-trigger" data-open-card="" type="button"><span aria-hidden="true" class="card-index">21</span>
+<span aria-hidden="true" class="terminal-chrome"><i></i><i></i><i></i></span>
+<span class="card-name">Trabalho de cuidado</span>
+<span class="card-bottom"><span>Ver definição e exemplos</span><span aria-hidden="true" class="card-arrow">↗</span></span>
+</button>
+<!-- VERSO: texto integral da aula 4.2 V03 -->
+<template class="card-back-template"><div class="reading-content"><section class="reading-section"><h3>O que é?</h3><p>É o conjunto de atividades destinadas à manutenção da vida, à promoção do bem-estar e ao atendimento das necessidades físicas, emocionais e sociais das pessoas.</p></section><section class="reading-section"><h3>Como funciona?</h3><p>O cuidado pode ser remunerado ou não remunerado e envolve tanto atividades diretas de apoio às pessoas quanto tarefas que garantem condições adequadas à sua existência. Sua realização exige tempo, conhecimentos e responsabilidades, podendo ser distribuída entre famílias, instituições públicas, empresas e organizações comunitárias.</p></section><section class="reading-section reading-examples"><h3>Exemplos</h3><p class="example-note">Situações didáticas hipotéticas.</p><ol class="example-list"><li><p><strong>Acompanhamento terapêutico:</strong> uma profissional auxilia uma pessoa que passou por uma cirurgia a realizar atividades cotidianas durante seu período de recuperação.</p></li><li><p><strong>Apoio comunitário:</strong> moradores de uma comunidade organizam uma rede de acompanhamento de pessoas que vivem sozinhas, realizando visitas, auxiliando na obtenção de medicamentos e oferecendo apoio emocional.</p></li></ol></section></div></template>
+</article><article class="study-card variant-soft" data-number="22" data-search="Desigualdade temporal O que é? É a distribuição desigual do tempo disponível e das possibilidades de controlar sua utilização entre diferentes indivíduos e grupos sociais. Como funciona? As jornadas de trabalho, os horários institucionais, as responsabilidades familiares e as condições de deslocamento interferem na organização do tempo. Algumas pessoas possuem maior autonomia para planejar suas atividades, enquanto outras precisam adaptar constantemente sua rotina às exigências externas. Exemplos Situações didáticas hipotéticas. Jornadas imprevisíveis: um trabalhador recebe informações sobre seus horários de trabalho com pouca antecedência, encontrando dificuldades para organizar compromissos pessoais, atividades esportivas ou encontros familiares. Atendimento institucional: uma trabalhadora remunerada por hora precisa perder parte de seus rendimentos para resolver questões administrativas em repartições que funcionam durante sua jornada profissional." data-style="soft" data-unit="6" style="--card-color:#785238;--card-pale:#f1e9df;">
+<!-- FRENTE, sempre visível na grade -->
+<button aria-haspopup="dialog" aria-label="Revelar flashcard 22: Desigualdade temporal" class="card-trigger" data-open-card="" type="button"><span aria-hidden="true" class="card-index">22</span>
+<span aria-hidden="true" class="terminal-chrome"><i></i><i></i><i></i></span>
+<span class="card-name">Desigualdade temporal</span>
+<span class="card-bottom"><span>Ver definição e exemplos</span><span aria-hidden="true" class="card-arrow">↗</span></span>
+</button>
+<!-- VERSO: texto integral da aula 4.2 V03 -->
+<template class="card-back-template"><div class="reading-content"><section class="reading-section"><h3>O que é?</h3><p>É a distribuição desigual do tempo disponível e das possibilidades de controlar sua utilização entre diferentes indivíduos e grupos sociais.</p></section><section class="reading-section"><h3>Como funciona?</h3><p>As jornadas de trabalho, os horários institucionais, as responsabilidades familiares e as condições de deslocamento interferem na organização do tempo. Algumas pessoas possuem maior autonomia para planejar suas atividades, enquanto outras precisam adaptar constantemente sua rotina às exigências externas.</p></section><section class="reading-section reading-examples"><h3>Exemplos</h3><p class="example-note">Situações didáticas hipotéticas.</p><ol class="example-list"><li><p><strong>Jornadas imprevisíveis:</strong> um trabalhador recebe informações sobre seus horários de trabalho com pouca antecedência, encontrando dificuldades para organizar compromissos pessoais, atividades esportivas ou encontros familiares.</p></li><li><p><strong>Atendimento institucional:</strong> uma trabalhadora remunerada por hora precisa perder parte de seus rendimentos para resolver questões administrativas em repartições que funcionam durante sua jornada profissional.</p></li></ol></section></div></template>
+</article></div>
+</section><!-- UNIDADE 07 | TÓPICO 8 DA AULA: A geografia das desigualdades --><section aria-labelledby="titulo-u7" class="unit-block" data-unit-section="7" id="unidade-7">
+<header class="unit-heading"><h2 class="unit-title" id="titulo-u7"><button aria-controls="cartoes-u7" aria-expanded="true" class="unit-toggle" data-toggle-unit="" type="button"><span aria-hidden="true" class="unit-heading-index">07</span><span class="unit-heading-copy"><span class="unit-eyebrow">UNIDADE 07 · TÓPICO 8 DA AULA</span><span class="unit-heading-label">A geografia das desigualdades</span></span><span aria-hidden="true" class="unit-chevron">⌄</span></button></h2></header>
+<div aria-labelledby="titulo-u7" class="card-grid" id="cartoes-u7" role="region"><article class="study-card variant-brutal" data-number="23" data-search="Segregação socioespacial O que é? É a distribuição desigual dos grupos sociais pelo espaço geográfico, relacionada a diferenças de acesso à moradia, à infraestrutura, aos serviços e aos recursos coletivos. Como funciona? O mercado imobiliário, as políticas urbanas, as condições econômicas e os processos históricos de ocupação do território interferem nas possibilidades de localização dos indivíduos e grupos. A segregação pode ser produzida tanto pela exclusão de populações de determinados espaços quanto pela formação de áreas reservadas a grupos economicamente privilegiados. Exemplos Situações didáticas hipotéticas. Transformação urbana: a valorização imobiliária de uma região provoca o aumento dos aluguéis, levando famílias de menor renda a abandonar o local e procurar moradia em áreas mais distantes. Política habitacional: um programa de moradia popular concentra seus empreendimentos em áreas afastadas dos centros de emprego, enquanto os imóveis próximos a essas oportunidades permanecem acessíveis principalmente às famílias de maior renda." data-style="brutal" data-unit="7" style="--card-color:#515b38;--card-pale:#ebeee2;">
+<!-- FRENTE, sempre visível na grade -->
+<button aria-haspopup="dialog" aria-label="Revelar flashcard 23: Segregação socioespacial" class="card-trigger" data-open-card="" type="button"><span aria-hidden="true" class="card-index">23</span>
+<span aria-hidden="true" class="terminal-chrome"><i></i><i></i><i></i></span>
+<span class="card-name">Segregação socioespacial</span>
+<span class="card-bottom"><span>Ver definição e exemplos</span><span aria-hidden="true" class="card-arrow">↗</span></span>
+</button>
+<!-- VERSO: texto integral da aula 4.2 V03 -->
+<template class="card-back-template"><div class="reading-content"><section class="reading-section"><h3>O que é?</h3><p>É a distribuição desigual dos grupos sociais pelo espaço geográfico, relacionada a diferenças de acesso à moradia, à infraestrutura, aos serviços e aos recursos coletivos.</p></section><section class="reading-section"><h3>Como funciona?</h3><p>O mercado imobiliário, as políticas urbanas, as condições econômicas e os processos históricos de ocupação do território interferem nas possibilidades de localização dos indivíduos e grupos. A segregação pode ser produzida tanto pela exclusão de populações de determinados espaços quanto pela formação de áreas reservadas a grupos economicamente privilegiados.</p></section><section class="reading-section reading-examples"><h3>Exemplos</h3><p class="example-note">Situações didáticas hipotéticas.</p><ol class="example-list"><li><p><strong>Transformação urbana:</strong> a valorização imobiliária de uma região provoca o aumento dos aluguéis, levando famílias de menor renda a abandonar o local e procurar moradia em áreas mais distantes.</p></li><li><p><strong>Política habitacional:</strong> um programa de moradia popular concentra seus empreendimentos em áreas afastadas dos centros de emprego, enquanto os imóveis próximos a essas oportunidades permanecem acessíveis principalmente às famílias de maior renda.</p></li></ol></section></div></template>
+</article><article class="study-card variant-terminal" data-number="24" data-search="Territorialidade O que é? É o conjunto de práticas e relações sociais pelas quais indivíduos e grupos se apropriam, organizam, utilizam e atribuem significados a determinado território. Como funciona? A territorialidade envolve pertencimento, memória, circulação, atividades econômicas e relações de poder. Ela não depende necessariamente da propriedade jurídica da terra, pois os sujeitos podem estabelecer vínculos coletivos com espaços utilizados e compartilhados ao longo do tempo. Exemplos Situações didáticas hipotéticas. Pesca artesanal: uma comunidade pesqueira constrói conhecimentos sobre áreas de pesca, períodos de reprodução dos peixes e formas coletivas de utilização dos recursos aquáticos. Cultura urbana: um grupo de artistas estabelece uma relação de pertencimento com determinada praça, utilizando-a regularmente para apresentações, encontros e atividades culturais coletivas." data-style="terminal" data-unit="7" style="--card-color:#5b4868;--card-pale:#eee8f0;">
+<!-- FRENTE, sempre visível na grade -->
+<button aria-haspopup="dialog" aria-label="Revelar flashcard 24: Territorialidade" class="card-trigger" data-open-card="" type="button"><span aria-hidden="true" class="card-index">24</span>
+<span aria-hidden="true" class="terminal-chrome"><i></i><i></i><i></i></span>
+<span class="card-name">Territorialidade</span>
+<span class="card-bottom"><span>Ver definição e exemplos</span><span aria-hidden="true" class="card-arrow">↗</span></span>
+</button>
+<!-- VERSO: texto integral da aula 4.2 V03 -->
+<template class="card-back-template"><div class="reading-content"><section class="reading-section"><h3>O que é?</h3><p>É o conjunto de práticas e relações sociais pelas quais indivíduos e grupos se apropriam, organizam, utilizam e atribuem significados a determinado território.</p></section><section class="reading-section"><h3>Como funciona?</h3><p>A territorialidade envolve pertencimento, memória, circulação, atividades econômicas e relações de poder. Ela não depende necessariamente da propriedade jurídica da terra, pois os sujeitos podem estabelecer vínculos coletivos com espaços utilizados e compartilhados ao longo do tempo.</p></section><section class="reading-section reading-examples"><h3>Exemplos</h3><p class="example-note">Situações didáticas hipotéticas.</p><ol class="example-list"><li><p><strong>Pesca artesanal:</strong> uma comunidade pesqueira constrói conhecimentos sobre áreas de pesca, períodos de reprodução dos peixes e formas coletivas de utilização dos recursos aquáticos.</p></li><li><p><strong>Cultura urbana:</strong> um grupo de artistas estabelece uma relação de pertencimento com determinada praça, utilizando-a regularmente para apresentações, encontros e atividades culturais coletivas.</p></li></ol></section></div></template>
+</article><article class="study-card variant-soft" data-number="25" data-search="Racismo ambiental O que é? É a produção de desigualdades ambientais relacionadas às hierarquias raciais, mediante a distribuição assimétrica dos riscos, dos danos e dos benefícios ambientais. Como funciona? Decisões econômicas, políticas territoriais e práticas institucionais podem expor populações racializadas a maiores riscos ambientais ou restringir sua participação nas decisões que afetam seus territórios. Sua identificação exige investigar a relação entre os problemas ambientais, os processos de racialização e os mecanismos de poder. Exemplos Situações didáticas hipotéticas. Localização de atividades perigosas: sucessivas decisões governamentais concentram depósitos de resíduos potencialmente nocivos nas proximidades de comunidades predominantemente negras, enquanto áreas mais influentes conseguem impedir a instalação dessas atividades. Proteção climática: durante a elaboração de um programa de prevenção de enchentes, autoridades priorizam territórios economicamente privilegiados e desconsideram reiteradamente as demandas de comunidades racializadas expostas aos mesmos riscos, reproduzindo hierarquias históricas." data-style="soft" data-unit="7" style="--card-color:#23483e;--card-pale:#e8efe9;">
+<!-- FRENTE, sempre visível na grade -->
+<button aria-haspopup="dialog" aria-label="Revelar flashcard 25: Racismo ambiental" class="card-trigger" data-open-card="" type="button"><span aria-hidden="true" class="card-index">25</span>
+<span aria-hidden="true" class="terminal-chrome"><i></i><i></i><i></i></span>
+<span class="card-name">Racismo ambiental</span>
+<span class="card-bottom"><span>Ver definição e exemplos</span><span aria-hidden="true" class="card-arrow">↗</span></span>
+</button>
+<!-- VERSO: texto integral da aula 4.2 V03 -->
+<template class="card-back-template"><div class="reading-content"><section class="reading-section"><h3>O que é?</h3><p>É a produção de desigualdades ambientais relacionadas às hierarquias raciais, mediante a distribuição assimétrica dos riscos, dos danos e dos benefícios ambientais.</p></section><section class="reading-section"><h3>Como funciona?</h3><p>Decisões econômicas, políticas territoriais e práticas institucionais podem expor populações racializadas a maiores riscos ambientais ou restringir sua participação nas decisões que afetam seus territórios. Sua identificação exige investigar a relação entre os problemas ambientais, os processos de racialização e os mecanismos de poder.</p></section><section class="reading-section reading-examples"><h3>Exemplos</h3><p class="example-note">Situações didáticas hipotéticas.</p><ol class="example-list"><li><p><strong>Localização de atividades perigosas:</strong> sucessivas decisões governamentais concentram depósitos de resíduos potencialmente nocivos nas proximidades de comunidades predominantemente negras, enquanto áreas mais influentes conseguem impedir a instalação dessas atividades.</p></li><li><p><strong>Proteção climática:</strong> durante a elaboração de um programa de prevenção de enchentes, autoridades priorizam territórios economicamente privilegiados e desconsideram reiteradamente as demandas de comunidades racializadas expostas aos mesmos riscos, reproduzindo hierarquias históricas.</p></li></ol></section></div></template>
+</article></div>
+</section><!-- UNIDADE 08 | TÓPICO 9 DA AULA: Desigualdades e experiências invisibilizadas --><section aria-labelledby="titulo-u8" class="unit-block" data-unit-section="8" id="unidade-8">
+<header class="unit-heading"><h2 class="unit-title" id="titulo-u8"><button aria-controls="cartoes-u8" aria-expanded="true" class="unit-toggle" data-toggle-unit="" type="button"><span aria-hidden="true" class="unit-heading-index">08</span><span class="unit-heading-copy"><span class="unit-eyebrow">UNIDADE 08 · TÓPICO 9 DA AULA</span><span class="unit-heading-label">Desigualdades e experiências invisibilizadas</span></span><span aria-hidden="true" class="unit-chevron">⌄</span></button></h2></header>
+<div aria-labelledby="titulo-u8" class="card-grid" id="cartoes-u8" role="region"><article class="study-card variant-brutal" data-number="26" data-search="Capacitismo O que é? É o conjunto de práticas, representações e hierarquias sociais que desvaloriza pessoas com deficiência com base em padrões normativos de capacidade, produtividade e autonomia. Como funciona? O capacitismo ocorre quando determinadas características corporais, sensoriais, intelectuais ou psicossociais são utilizadas para presumir inferioridade ou incapacidade. Essas concepções podem orientar relações interpessoais, decisões profissionais e práticas institucionais, restringindo a autonomia e a participação social das pessoas com deficiência. Exemplos Situações didáticas hipotéticas. Atendimento comercial: um vendedor dirige todas as perguntas ao acompanhante de uma pessoa com deficiência, ignorando sua capacidade de tomar decisões sobre a própria compra. Atuação profissional: uma empresa recusa a participação de um funcionário surdo em atividades de liderança, presumindo que sua deficiência o torna incapaz de coordenar uma equipe, sem avaliar suas competências profissionais." data-style="brutal" data-unit="8" style="--card-color:#843b4d;--card-pale:#f3e8eb;">
+<!-- FRENTE, sempre visível na grade -->
+<button aria-haspopup="dialog" aria-label="Revelar flashcard 26: Capacitismo" class="card-trigger" data-open-card="" type="button"><span aria-hidden="true" class="card-index">26</span>
+<span aria-hidden="true" class="terminal-chrome"><i></i><i></i><i></i></span>
+<span class="card-name">Capacitismo</span>
+<span class="card-bottom"><span>Ver definição e exemplos</span><span aria-hidden="true" class="card-arrow">↗</span></span>
+</button>
+<!-- VERSO: texto integral da aula 4.2 V03 -->
+<template class="card-back-template"><div class="reading-content"><section class="reading-section"><h3>O que é?</h3><p>É o conjunto de práticas, representações e hierarquias sociais que desvaloriza pessoas com deficiência com base em padrões normativos de capacidade, produtividade e autonomia.</p></section><section class="reading-section"><h3>Como funciona?</h3><p>O capacitismo ocorre quando determinadas características corporais, sensoriais, intelectuais ou psicossociais são utilizadas para presumir inferioridade ou incapacidade. Essas concepções podem orientar relações interpessoais, decisões profissionais e práticas institucionais, restringindo a autonomia e a participação social das pessoas com deficiência.</p></section><section class="reading-section reading-examples"><h3>Exemplos</h3><p class="example-note">Situações didáticas hipotéticas.</p><ol class="example-list"><li><p><strong>Atendimento comercial:</strong> um vendedor dirige todas as perguntas ao acompanhante de uma pessoa com deficiência, ignorando sua capacidade de tomar decisões sobre a própria compra.</p></li><li><p><strong>Atuação profissional:</strong> uma empresa recusa a participação de um funcionário surdo em atividades de liderança, presumindo que sua deficiência o torna incapaz de coordenar uma equipe, sem avaliar suas competências profissionais.</p></li></ol></section></div></template>
+</article><article class="study-card variant-terminal" data-number="27" data-search="Idadismo O que é? É o conjunto de estereótipos, preconceitos e práticas discriminatórias relacionados à idade dos indivíduos. Como funciona? As sociedades estabelecem expectativas sobre comportamentos, capacidades e responsabilidades associados às diferentes etapas da vida. O idadismo ocorre quando essas expectativas são transformadas em julgamentos generalizantes que restringem a autonomia, o reconhecimento ou a participação social das pessoas. Exemplos Situações didáticas hipotéticas. Participação juvenil: propostas apresentadas por adolescentes em uma reunião comunitária são descartadas antecipadamente porque os adultos consideram que pessoas jovens não possuem capacidade de contribuir para decisões coletivas. Autonomia na velhice: familiares impedem uma pessoa idosa de administrar seus próprios recursos financeiros, presumindo que a idade implica necessariamente incapacidade de tomar decisões." data-style="terminal" data-unit="8" style="--card-color:#345969;--card-pale:#e6edf1;">
+<!-- FRENTE, sempre visível na grade -->
+<button aria-haspopup="dialog" aria-label="Revelar flashcard 27: Idadismo" class="card-trigger" data-open-card="" type="button"><span aria-hidden="true" class="card-index">27</span>
+<span aria-hidden="true" class="terminal-chrome"><i></i><i></i><i></i></span>
+<span class="card-name">Idadismo</span>
+<span class="card-bottom"><span>Ver definição e exemplos</span><span aria-hidden="true" class="card-arrow">↗</span></span>
+</button>
+<!-- VERSO: texto integral da aula 4.2 V03 -->
+<template class="card-back-template"><div class="reading-content"><section class="reading-section"><h3>O que é?</h3><p>É o conjunto de estereótipos, preconceitos e práticas discriminatórias relacionados à idade dos indivíduos.</p></section><section class="reading-section"><h3>Como funciona?</h3><p>As sociedades estabelecem expectativas sobre comportamentos, capacidades e responsabilidades associados às diferentes etapas da vida. O idadismo ocorre quando essas expectativas são transformadas em julgamentos generalizantes que restringem a autonomia, o reconhecimento ou a participação social das pessoas.</p></section><section class="reading-section reading-examples"><h3>Exemplos</h3><p class="example-note">Situações didáticas hipotéticas.</p><ol class="example-list"><li><p><strong>Participação juvenil:</strong> propostas apresentadas por adolescentes em uma reunião comunitária são descartadas antecipadamente porque os adultos consideram que pessoas jovens não possuem capacidade de contribuir para decisões coletivas.</p></li><li><p><strong>Autonomia na velhice:</strong> familiares impedem uma pessoa idosa de administrar seus próprios recursos financeiros, presumindo que a idade implica necessariamente incapacidade de tomar decisões.</p></li></ol></section></div></template>
+</article><article class="study-card variant-soft" data-number="28" data-search="Exclusão digital O que é? É a restrição das possibilidades de acesso, utilização e apropriação das tecnologias digitais, comprometendo a participação dos indivíduos em diferentes dimensões da vida social. Como funciona? A exclusão digital pode decorrer de obstáculos econômicos, tecnológicos, educacionais, territoriais e institucionais. Possuir acesso à internet não garante necessariamente autonomia para utilizar serviços digitais, compreender informações ou participar das atividades realizadas nesses ambientes. Exemplos Situações didáticas hipotéticas. Serviços bancários: uma instituição encerra parte de seus atendimentos presenciais, obrigando clientes que não dominam aplicativos bancários a depender de terceiros para realizar operações financeiras. Atividade comercial: pequenos produtores não conseguem comercializar seus produtos em plataformas digitais porque desconhecem os procedimentos de cadastramento, divulgação, pagamento eletrônico e organização das vendas." data-style="soft" data-unit="8" style="--card-color:#785238;--card-pale:#f1e9df;">
+<!-- FRENTE, sempre visível na grade -->
+<button aria-haspopup="dialog" aria-label="Revelar flashcard 28: Exclusão digital" class="card-trigger" data-open-card="" type="button"><span aria-hidden="true" class="card-index">28</span>
+<span aria-hidden="true" class="terminal-chrome"><i></i><i></i><i></i></span>
+<span class="card-name">Exclusão digital</span>
+<span class="card-bottom"><span>Ver definição e exemplos</span><span aria-hidden="true" class="card-arrow">↗</span></span>
+</button>
+<!-- VERSO: texto integral da aula 4.2 V03 -->
+<template class="card-back-template"><div class="reading-content"><section class="reading-section"><h3>O que é?</h3><p>É a restrição das possibilidades de acesso, utilização e apropriação das tecnologias digitais, comprometendo a participação dos indivíduos em diferentes dimensões da vida social.</p></section><section class="reading-section"><h3>Como funciona?</h3><p>A exclusão digital pode decorrer de obstáculos econômicos, tecnológicos, educacionais, territoriais e institucionais. Possuir acesso à internet não garante necessariamente autonomia para utilizar serviços digitais, compreender informações ou participar das atividades realizadas nesses ambientes.</p></section><section class="reading-section reading-examples"><h3>Exemplos</h3><p class="example-note">Situações didáticas hipotéticas.</p><ol class="example-list"><li><p><strong>Serviços bancários:</strong> uma instituição encerra parte de seus atendimentos presenciais, obrigando clientes que não dominam aplicativos bancários a depender de terceiros para realizar operações financeiras.</p></li><li><p><strong>Atividade comercial:</strong> pequenos produtores não conseguem comercializar seus produtos em plataformas digitais porque desconhecem os procedimentos de cadastramento, divulgação, pagamento eletrônico e organização das vendas.</p></li></ol></section></div></template>
+</article></div>
+</section><!-- UNIDADE 09 | TÓPICO 10 DA AULA: Da desigualdade à transformação social --><section aria-labelledby="titulo-u9" class="unit-block" data-unit-section="9" id="unidade-9">
+<header class="unit-heading"><h2 class="unit-title" id="titulo-u9"><button aria-controls="cartoes-u9" aria-expanded="true" class="unit-toggle" data-toggle-unit="" type="button"><span aria-hidden="true" class="unit-heading-index">09</span><span class="unit-heading-copy"><span class="unit-eyebrow">UNIDADE 09 · TÓPICO 10 DA AULA</span><span class="unit-heading-label">Da desigualdade à transformação social</span></span><span aria-hidden="true" class="unit-chevron">⌄</span></button></h2></header>
+<div aria-labelledby="titulo-u9" class="card-grid" id="cartoes-u9" role="region"><article class="study-card variant-brutal" data-number="29" data-search="Igualdade substantiva O que é? É uma concepção de igualdade que considera não apenas o reconhecimento jurídico dos direitos, mas também as condições concretas necessárias para que todas as pessoas possam exercê-los. Como funciona? A igualdade substantiva reconhece que os indivíduos partem de condições sociais distintas. Por isso, o tratamento formalmente idêntico pode ser insuficiente para garantir a participação efetiva de todos. A realização da igualdade pode exigir medidas diferenciadas destinadas a superar obstáculos sociais e institucionais. Exemplos Situações didáticas hipotéticas. Acesso à Justiça: um órgão judicial oferece serviços de interpretação linguística para pessoas que não dominam a língua portuguesa, permitindo que compreendam os procedimentos e apresentem suas demandas. Participação comunitária: uma instituição realiza consultas públicas em diferentes horários e localidades, possibilitando a participação de pessoas que não conseguem comparecer às reuniões realizadas exclusivamente durante o horário comercial." data-style="brutal" data-unit="9" style="--card-color:#515b38;--card-pale:#ebeee2;">
+<!-- FRENTE, sempre visível na grade -->
+<button aria-haspopup="dialog" aria-label="Revelar flashcard 29: Igualdade substantiva" class="card-trigger" data-open-card="" type="button"><span aria-hidden="true" class="card-index">29</span>
+<span aria-hidden="true" class="terminal-chrome"><i></i><i></i><i></i></span>
+<span class="card-name">Igualdade substantiva</span>
+<span class="card-bottom"><span>Ver definição e exemplos</span><span aria-hidden="true" class="card-arrow">↗</span></span>
+</button>
+<!-- VERSO: texto integral da aula 4.2 V03 -->
+<template class="card-back-template"><div class="reading-content"><section class="reading-section"><h3>O que é?</h3><p>É uma concepção de igualdade que considera não apenas o reconhecimento jurídico dos direitos, mas também as condições concretas necessárias para que todas as pessoas possam exercê-los.</p></section><section class="reading-section"><h3>Como funciona?</h3><p>A igualdade substantiva reconhece que os indivíduos partem de condições sociais distintas. Por isso, o tratamento formalmente idêntico pode ser insuficiente para garantir a participação efetiva de todos. A realização da igualdade pode exigir medidas diferenciadas destinadas a superar obstáculos sociais e institucionais.</p></section><section class="reading-section reading-examples"><h3>Exemplos</h3><p class="example-note">Situações didáticas hipotéticas.</p><ol class="example-list"><li><p><strong>Acesso à Justiça:</strong> um órgão judicial oferece serviços de interpretação linguística para pessoas que não dominam a língua portuguesa, permitindo que compreendam os procedimentos e apresentem suas demandas.</p></li><li><p><strong>Participação comunitária:</strong> uma instituição realiza consultas públicas em diferentes horários e localidades, possibilitando a participação de pessoas que não conseguem comparecer às reuniões realizadas exclusivamente durante o horário comercial.</p></li></ol></section></div></template>
+</article><article class="study-card variant-terminal" data-number="30" data-search="Ações afirmativas O que é? São medidas destinadas a enfrentar desigualdades históricas e processos de discriminação, ampliando as oportunidades e a participação social de grupos sistematicamente desfavorecidos. Como funciona? As ações afirmativas identificam obstáculos que não são adequadamente enfrentados por políticas universais ou regras formalmente iguais. Elas podem estabelecer mecanismos específicos de inclusão, promoção e reconhecimento. Seus resultados precisam ser acompanhados para verificar se contribuem efetivamente para reduzir as desigualdades que motivaram sua criação. Exemplos Situações didáticas hipotéticas. Produção científica: uma instituição de pesquisa cria um programa de bolsas destinado a pesquisadoras negras, considerando sua sub-representação em determinadas áreas científicas. Produção cultural: um fundo de financiamento artístico estabelece mecanismos específicos de apoio a produções realizadas por artistas indígenas, buscando enfrentar desigualdades históricas de acesso aos recursos culturais." data-style="terminal" data-unit="9" style="--card-color:#5b4868;--card-pale:#eee8f0;">
+<!-- FRENTE, sempre visível na grade -->
+<button aria-haspopup="dialog" aria-label="Revelar flashcard 30: Ações afirmativas" class="card-trigger" data-open-card="" type="button"><span aria-hidden="true" class="card-index">30</span>
+<span aria-hidden="true" class="terminal-chrome"><i></i><i></i><i></i></span>
+<span class="card-name">Ações afirmativas</span>
+<span class="card-bottom"><span>Ver definição e exemplos</span><span aria-hidden="true" class="card-arrow">↗</span></span>
+</button>
+<!-- VERSO: texto integral da aula 4.2 V03 -->
+<template class="card-back-template"><div class="reading-content"><section class="reading-section"><h3>O que é?</h3><p>São medidas destinadas a enfrentar desigualdades históricas e processos de discriminação, ampliando as oportunidades e a participação social de grupos sistematicamente desfavorecidos.</p></section><section class="reading-section"><h3>Como funciona?</h3><p>As ações afirmativas identificam obstáculos que não são adequadamente enfrentados por políticas universais ou regras formalmente iguais. Elas podem estabelecer mecanismos específicos de inclusão, promoção e reconhecimento. Seus resultados precisam ser acompanhados para verificar se contribuem efetivamente para reduzir as desigualdades que motivaram sua criação.</p></section><section class="reading-section reading-examples"><h3>Exemplos</h3><p class="example-note">Situações didáticas hipotéticas.</p><ol class="example-list"><li><p><strong>Produção científica:</strong> uma instituição de pesquisa cria um programa de bolsas destinado a pesquisadoras negras, considerando sua sub-representação em determinadas áreas científicas.</p></li><li><p><strong>Produção cultural:</strong> um fundo de financiamento artístico estabelece mecanismos específicos de apoio a produções realizadas por artistas indígenas, buscando enfrentar desigualdades históricas de acesso aos recursos culturais.</p></li></ol></section></div></template>
+</article></div>
+</section><p class="empty-state" hidden="" id="empty-state">Nenhum conceito corresponde à pesquisa. Experimente outra palavra ou unidade.</p></main>
+<footer class="page-footer"><span class="footer-brand">SOCIOLOGIA I  |  DICIONÁRIO PARA NÃO SER TROUXA  |  Prof. Dr. Eliaquim Timóteo</span><a href="S-I-4-2-desigualdades-interseccionais-V03.html">Voltar à aula</a></footer>
+</div>
+<!-- 09. VERSO UNIVERSAL DOS FLASHCARDS: CONTEÚDO INTEGRAL E NAVEGÁVEL -->
+<dialog aria-labelledby="dialog-title" class="card-dialog" id="flashcard-dialog">
+<div class="dialog-header" id="dialog-header">
+<div class="dialog-top"><span id="dialog-unit">UNIDADE 01</span></div>
+<h2 id="dialog-title"></h2>
+<p class="dialog-subtitle">Definição, explicação e exemplos do conceito.</p>
+</div>
+<div id="dialog-body"></div>
+<div class="dialog-footer">
+<div class="dialog-actions"><button class="dialog-action" id="dialog-previous" type="button">Anterior</button><button class="dialog-action" id="dialog-next" type="button">Próximo</button><button class="dialog-action primary" id="dialog-close" type="button">Voltar aos cartões</button></div>
+</div>
+</dialog>
+<noscript><div class="shell" role="status">Esta página utiliza JavaScript para revelar o verso de cada cartão e navegar entre os conceitos. Ative o JavaScript no navegador para estudar os flashcards.</div></noscript>
+<script>
+    /* ============================================================
+       10. FUNCIONALIDADE DOS FLASHCARDS
+       O conteúdo fica nos <template> de cada cartão, acima.
+       Não há dependências externas. O arquivo funciona offline.
+       ============================================================ */
+    (() => {
+      'use strict';
+      const root = document.documentElement;
+      const cards = [...document.querySelectorAll('.study-card')];
+      const units = [...document.querySelectorAll('[data-unit-section]')];
+      const search = document.querySelector('#search-cards');
+      const unitFilter = document.querySelector('#unit-filter');
+      const count = document.querySelector('#result-count');
+      const empty = document.querySelector('#empty-state');
+      const modal = document.querySelector('#flashcard-dialog');
+      const modalTitle = document.querySelector('#dialog-title');
+      const modalUnit = document.querySelector('#dialog-unit');
+      const modalBody = document.querySelector('#dialog-body');
+      const previous = document.querySelector('#dialog-previous');
+      const next = document.querySelector('#dialog-next');
+      const close = document.querySelector('#dialog-close');
+      const theme = document.querySelector('#theme-toggle');
+      let lastTrigger = null;
+      let activeIndex = 0;
+      const normalise = (value) => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');
+      const visibleCards = () => cards.filter(card => !card.hidden);
+
+      function filterCards(){
+        const word = normalise(search.value.trim());
+        const u = unitFilter.value;
+        for (const card of cards) {
+          const match = (!word || normalise(card.dataset.search).includes(word)) &&
+              (u === 'all' || card.dataset.unit === u);
+          card.hidden = !match;
+        }
+        for (const section of units) {
+          const hasMatchingCards = Boolean(section.querySelector('.study-card:not([hidden])'));
+          section.hidden = !hasMatchingCards;
+          // Ao pesquisar ou selecionar uma unidade, revele os resultados encontrados.
+          if (hasMatchingCards && (word || u !== 'all')) {
+            setUnitExpanded(section, true);
+          }
+        }
+        const total = visibleCards().length;
+        count.textContent = `${total} de ${cards.length} cartões disponíveis`;
+        empty.hidden = total !== 0;
+      }
+      [search,unitFilter].forEach(input=>input.addEventListener('input',filterCards));
+
+      function setUnitExpanded(section, expanded) {
+        const toggle = section.querySelector('[data-toggle-unit]');
+        const grid = section.querySelector('.card-grid');
+        toggle.setAttribute('aria-expanded', String(expanded));
+        grid.hidden = !expanded;
+      }
+      for (const section of units) {
+        const toggle = section.querySelector('[data-toggle-unit]');
+        toggle.addEventListener('click', () => {
+          setUnitExpanded(section, toggle.getAttribute('aria-expanded') !== 'true');
+        });
+      }
+
+      function openCard(card, keepOrigin = false) {
+        if (!card) return;
+        if (!keepOrigin) lastTrigger = card.querySelector('[data-open-card]');
+        activeIndex = cards.indexOf(card);
+        const title = card.querySelector('.card-name').textContent.trim();
+        modalTitle.textContent = title;
+        modalUnit.textContent = `UNIDADE ${String(card.dataset.unit).padStart(2,'0')} · CARTÃO ${card.dataset.number} DE ${cards.length}`;
+        document.querySelector('#dialog-header').style.setProperty('--dialog-accent', getComputedStyle(card).getPropertyValue('--card-color').trim());
+        modalBody.replaceChildren(card.querySelector('.card-back-template').content.cloneNode(true));
+        if (!modal.open) modal.showModal();
+        modal.scrollTop = 0;
+        close.focus({preventScroll:true});
+      }
+      cards.forEach(card=>card.querySelector('[data-open-card]').addEventListener('click',()=>openCard(card)));
+      function navigate(offset) {
+        const available=visibleCards();
+        const current=available.indexOf(cards[activeIndex]);
+        const target=available[(current + offset + available.length)%available.length];
+        if (target) openCard(target,true);
+      }
+      previous.addEventListener('click',()=>navigate(-1));
+      next.addEventListener('click',()=>navigate(1));
+      close.addEventListener('click',()=>modal.close());
+      modal.addEventListener('click',event=>{
+        // Clique na área escurecida fecha a leitura; conteúdo permanece interativo.
+        if (event.target !== modal) return;
+        const r=modal.getBoundingClientRect();
+        if (event.clientX<r.left || event.clientX>r.right || event.clientY<r.top || event.clientY>r.bottom) modal.close();
+      });
+      modal.addEventListener('close',()=>{if(lastTrigger && lastTrigger.isConnected) lastTrigger.focus({preventScroll:true});});
+      modal.addEventListener('keydown',event=>{
+        if (event.altKey && event.key === 'ArrowRight') {event.preventDefault();navigate(1);}
+        if (event.altKey && event.key === 'ArrowLeft') {event.preventDefault();navigate(-1);}
+      });
+      function applyTheme(mode) {
+        root.dataset.theme=mode;
+        const isDark=mode==='dark';
+        theme.textContent=isDark?'Modo claro':'Modo noturno';
+        theme.setAttribute('aria-pressed',String(isDark));
+        document.querySelector('meta[name="theme-color"]').setAttribute('content',isDark?'#192421':'#f4efe6');
+      }
+      try {applyTheme(localStorage.getItem('sociologia-i-flashcards-theme')==='dark'?'dark':'light');} catch(e) {applyTheme('light');}
+      theme.addEventListener('click',()=>{
+        const nextMode=root.dataset.theme==='dark'?'light':'dark';
+        applyTheme(nextMode);
+        try {localStorage.setItem('sociologia-i-flashcards-theme',nextMode);} catch(e) { /* modo privado */ }
+      });
+      filterCards();
+    })();
+  </script>
+</body>
+</html>

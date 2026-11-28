@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4efe6">
+  <meta name="description" content="Nove flashcards essenciais da aula 3.1 de Sociologia I, com definições, explicações e dois exemplos em cada cartão.">
+  <title>Flashcards · Sociologia I · Aula 3.1</title>
+  <!-- EDITAR IDENTIDADE VISUAL: css/flashcards.css -->
+  <style>
+/* ================================================================
+   SOCIOLOGIA I · AULA 3.1 · FLASHCARDS ESSENCIAIS V04
+   01. TOKENS | 02. BASE | 03. CABEÇALHO | 04. FILTROS
+   05. CARTÕES | 06. MODAL | 07. RODAPÉ | 08. RESPONSIVIDADE
+   Personalização: alterar paleta em :root e variáveis data-tone.
+   ================================================================ */
+:root {color-scheme:light;--paper:#f4efe6;--sheet:#fffdf8;--ink:#253229;--muted:#59675d;--line:#d6cec0;
+ --moss:#254d40;--wine:#853c45;--ochre:#956b39;--clay:#995b41;--teal:#2e6170;--plum:#76516a;
+ --pale:#e8f0e8;--sans:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--serif:Georgia,"Times New Roman",serif;
+ --shadow:0 14px 35px rgba(36,45,35,.10);--modalshadow:0 30px 100px rgba(10,28,18,.32)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(#856c4b0e .55px,transparent .7px);background-size:8px 8px}
+a{color:inherit}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #c78348;outline-offset:3px}
+[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+/* 03 · Cabeçalho e abertura */
+.top{background:var(--sheet);border-bottom:1px solid var(--line)}.container{width:min(1140px,calc(100% - 44px));margin-inline:auto}
+.topbar{padding:15px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{text-decoration:none;display:flex;align-items:center;gap:12px;font:750 12px/1.55 var(--sans);text-transform:uppercase;letter-spacing:.08em}
+.brand-mark{display:grid;place-items:center;height:42px;width:42px;border:1px solid var(--moss);font:30px var(--serif);color:var(--moss)}
+.top-actions{display:flex;gap:10px;flex-wrap:wrap}.toplink{background:#f2eee4;border:1px solid var(--line);border-radius:5px;text-decoration:none;padding:10px 14px;font-size:12px;font-weight:750}
+.toplink:hover{background:#e8eee7}
+.hero{background:linear-gradient(126deg,#193b30,#2c5545);color:#fff9ee;padding:51px 0 54px}
+.eyebrow{font:800 11px var(--sans);letter-spacing:.17em;text-transform:uppercase;color:#e1be91}
+h1{font:500 clamp(3.2rem,7vw,5.5rem)/1.02 var(--serif);letter-spacing:-.055em;margin:15px 0 19px}
+.hero p{font-size:16px;max-width:730px;color:#e6ece3;line-height:1.72;margin:0 0 10px;text-align:justify}
+.hero-meta{display:flex;gap:11px;flex-wrap:wrap;margin-top:21px}.hero-meta span{border:1px solid #a2b8a270;padding:7px 12px;font:750 11px var(--sans);letter-spacing:.06em;text-transform:uppercase}
+/* 04 · Ferramentas de pesquisa */
+main{padding-top:34px;padding-bottom:65px}.toolbar{display:grid;grid-template-columns:minmax(190px,1.3fr) minmax(175px,.75fr) auto;gap:13px;align-items:end;margin-bottom:15px}
+.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:11px;letter-spacing:.075em;text-transform:uppercase;font-weight:800;color:var(--muted)}
+.field input,.field select{width:100%;height:45px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:6px;padding:0 12px;font-size:14px}
+.clear{height:45px;border:1px solid var(--moss);border-radius:6px;background:transparent;padding:0 16px;font-size:12px;font-weight:750;color:var(--moss)}
+.clear:hover{background:#e6ece6}.status{font-size:13px;color:var(--muted);margin:13px 0 27px}
+/* 05 · Cartões variados segundo a paleta da aula */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:23px;align-items:stretch}
+.tile{--tone:var(--moss);--light:#e8f0e8;min-width:0;display:flex;flex-direction:column;position:relative;background:var(--sheet);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:11px;overflow:hidden}
+.tile[data-tone="wine"]{--tone:var(--wine);--light:#f6e9e9}.tile[data-tone="ochre"]{--tone:var(--ochre);--light:#f5eee0}
+.tile[data-tone="teal"]{--tone:var(--teal);--light:#eaf2f2}.tile[data-tone="clay"]{--tone:var(--clay);--light:#f9eee7}.tile[data-tone="plum"]{--tone:var(--plum);--light:#f2eaf1}
+.tile-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 19px;border-bottom:1px solid var(--line);font-size:10px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;color:#59645c}
+.tile-number{color:var(--tone)}.tile button{border:0;width:100%;flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:18px;padding:23px 22px 24px;background:var(--light);color:var(--ink);text-align:left;min-height:250px}
+.tile button:hover{filter:brightness(.974)}.tile-term{font:600 clamp(1.6rem,2.4vw,2.05rem)/1.08 var(--serif);letter-spacing:-.04em;color:var(--tone);hyphens:auto;overflow-wrap:break-word}
+.tile-author{font-size:13px;color:#5b6159}.tile-bottom{margin-top:auto;border-top:1px solid #776c5d3a;padding-top:13px;display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.tile-arrow{display:grid;place-items:center;border:1px solid currentColor;border-radius:50%;width:31px;height:31px;font-size:20px;font-weight:400}
+.no-results{padding:27px;border:1px dashed var(--line);background:var(--sheet);text-align:center}
+/* 06 · Modal com conteúdo integral dos cartões originais */
+.card-dialog{width:min(920px,calc(100vw - 34px));max-height:92dvh;padding:0;margin:auto;border:1px solid var(--line);border-radius:13px;background:var(--sheet);color:var(--ink);box-shadow:var(--modalshadow);overflow:auto;overscroll-behavior:contain}
+.card-dialog::backdrop{background:rgba(16,31,24,.72);backdrop-filter:blur(3px)}
+.dialog-head{background:var(--dialog-tone,var(--moss));color:#fffaf1;padding:28px 33px 29px}
+.dialog-top{display:flex;align-items:center;justify-content:space-between;gap:14px;font:800 11px var(--sans);text-transform:uppercase;letter-spacing:.12em}
+.dialog-head h2{font:500 clamp(2rem,4.6vw,3.5rem)/1.08 var(--serif);letter-spacing:-.04em;margin:16px 0 9px;overflow-wrap:anywhere}
+.dialog-author{font:600 13px var(--sans);opacity:.9;margin:0}.dialog-close{border:1px solid #ffffff88;color:white;background:transparent;border-radius:6px;font:800 12px var(--sans);padding:8px 12px}
+.dialog-close:hover{background:#ffffff20}
+.dialog-content{padding:26px 32px 17px;font-family:var(--sans)}
+.dialog-content h4{font:650 23px/1.18 var(--serif);color:var(--moss);margin:19px 0 8px}.dialog-content h4:first-child{margin-top:0}
+.dialog-content p{text-align:justify;text-justify:inter-word;hyphens:auto;overflow-wrap:break-word;font-size:15px;line-height:1.72;margin:0 0 13px}
+.card-examples{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:11px 0 17px}.card-example{border:1px solid var(--line);background:#f6f2e9;border-left:3px solid var(--dialog-tone,var(--moss));padding:17px 19px;min-width:0}
+.card-example strong{display:block;font-size:14px;color:var(--ink);margin-bottom:10px}.card-example p{font-size:13.5px;margin:0;line-height:1.65}
+.card-source{border-top:1px solid var(--line);padding-top:14px;color:#60645b;font-size:12px!important}
+.dialog-foot{padding:15px 32px 26px;border-top:1px solid var(--line);display:flex;gap:11px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.dialog-foot a{color:var(--moss);font-size:13px;font-weight:800}.dialog-foot .dialog-close{background:var(--moss);border-color:var(--moss);color:white}
+/* 07 · Rodapé */
+.footer{border-top:1px solid var(--line);padding:26px 0 43px;background:#efe8dc;color:#4e5b52;font-size:12px}.footer-in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px}
+.footer a{color:var(--moss);font-weight:750}.footnote{margin-top:27px;border-top:1px solid var(--line);padding-top:15px;color:var(--muted);font-size:12px;line-height:1.6}
+/* 08 · Responsividade, contraste e impressão */
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{grid-template-columns:1fr 1fr}.clear{grid-column:1/-1}}
+@media(max-width:590px){.container{width:calc(100% - 28px)}.topbar{align-items:flex-start}.brand{font-size:11px}.hero{padding:39px 0 42px}.hero p{text-align:left;font-size:14px}.toolbar{grid-template-columns:1fr}.cards{grid-template-columns:1fr;gap:16px}.tile button{min-height:190px}.dialog-head{padding:23px 20px}.dialog-content{padding:23px 20px 15px}.dialog-content p{font-size:14px;text-align:left}.card-example p{text-align:left}.card-examples{grid-template-columns:1fr}.dialog-foot{padding:14px 20px 21px}.top-actions{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print {.top,.toolbar,.footer,.dialog-close{display:none!important}.hero{background:#fff;color:#111;padding:12px}.hero p,.hero h1{color:#111}.cards{grid-template-columns:repeat(2,1fr)}.tile{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body data-lesson-page="Sociologia_I_3_1_Aula_Revisao_10_Questoes_V05.html">
+  <a class="sr-only" href="#colecao">Ir aos flashcards</a>
+  <!-- 01 · Cabeçalho e navegação para a aula -->
+  <header class="top">
+    <div class="container topbar">
+      <a class="brand" href="Sociologia_I_3_1_Aula_Revisao_10_Questoes_V05.html"><span class="brand-mark" aria-hidden="true">S</span><span>Sociologia I · <br><span style="font-weight:550;letter-spacing:0;text-transform:none">Prof. Dr. Eliaquim Timóteo</span></span></a>
+      <nav class="top-actions" aria-label="Navegação"><a class="toplink" href="Sociologia_I_3_1_Aula_Revisao_10_Questoes_V05.html">Voltar à aula</a></nav>
+    </div>
+  </header>
+  <!-- 02 · Apresentação dos conceitos -->
+  <section class="hero" aria-labelledby="page-title"><div class="container">
+    <div class="eyebrow">Dicionário para não ser trouxa | SOCIOLOGIA I | UNIDADE 3 | Prof. Eliaquim Timóteo</div>
+    <h1 id="page-title">3.1. Perspectivas teóricas e diagnósticos sociológicos do mundo contemporâneo.</h1>
+    <p></p>
+    <p></p>
+    <div class="hero-meta"><span>09 conceitos essenciais</span><span>02 exemplos por cartão</span><span>Consulta sem cronômetro</span></div>
+  </div></section>
+  <main class="container" id="colecao">
+    <!-- 03 · Pesquisa e filtro, sem alterar os textos originais -->
+    <div class="toolbar" role="search" aria-label="Pesquisar flashcards">
+      <div class="field"><label for="find-card">Pesquisar conceito ou exemplo</label><input id="find-card" type="search" placeholder="Ex.: Bauman, cuidado, cultura, Pecém" autocomplete="off"></div>
+      <div class="field"><label for="filter-group">Eixo de estudo</label><select id="filter-group"><option value="all">Todos os eixos</option><option value="modernidade">Modernidade e riscos</option><option value="redes">Redes e tempo</option><option value="critica">Reprodução, educação e cultura</option></select></div>
+      <button class="clear" id="clear-filter" type="button">Limpar filtros</button>
+    </div>
+    <p id="card-status" class="status" role="status" aria-live="polite"></p>
+    <!-- 04 · FLASHCARDS: o conteúdo vem literalmente da página HTML V04 -->
+    <section class="cards" aria-label="Nove flashcards da aula">
+      <article class="tile" id="cartao-01" data-number="01" data-term="DESENCAIXE" data-author="Anthony Giddens" data-topic="Modernidade e instituições" data-tone="moss" data-tone-color="#254d40" data-group="modernidade" data-anchor="#cap2" data-search="desencaixe anthony giddens modernidade e instituições o que é? processo pelo qual relações sociais são deslocadas de contextos locais de interação e reorganizadas através de distâncias espaciais e temporais. na teoria de giddens, esse deslocamento envolve mecanismos institucionais de confiança. como funciona? instituições e sistemas especializados permitem interações entre pessoas que não se conhecem pessoalmente e estão em lugares diferentes. regras, documentos e conhecimentos técnicos tornam possível essa coordenação. exemplos serviços previdenciários digitais o meu inss permite solicitar benefícios e acompanhar requerimentos sem comparecer a uma agência. o atendimento depende de normas, registros e sistemas públicos, mesmo quando a pessoa não conhece os servidores envolvidos. atendimento médico a distância em serviços de teleconsulta, pacientes podem receber orientação de profissionais situados em outro município. a relação depende de protocolos profissionais, tecnologias de comunicação e confiança nas instituições de saúde. referências de apoio: giddens (1990/2002); meu inss; ministério da saúde.">
+        <div class="tile-header"><span>Conceito essencial</span><span class="tile-number">01 / 09</span></div>
+        <button type="button" data-open aria-haspopup="dialog" aria-label="Abrir flashcard: DESENCAIXE">
+          <span class="tile-term">DESENCAIXE</span>
+          <span class="tile-author">Anthony Giddens</span>
+          <span class="tile-bottom"><span>Ver definição e exemplos</span><span class="tile-arrow" aria-hidden="true">+</span></span>
+        </button>
+        <template class="content-template"><h4 class="card-detail-head">
+        O que é?
+       </h4>
+<p>
+        Processo pelo qual relações sociais são deslocadas de contextos locais de interação e reorganizadas através de distâncias espaciais e temporais. Na teoria de Giddens, esse deslocamento envolve mecanismos institucionais de confiança.
+       </p>
+<h4 class="card-detail-head">
+        Como funciona?
+       </h4>
+<p>
+        Instituições e sistemas especializados permitem interações entre pessoas que não se conhecem pessoalmente e estão em lugares diferentes. Regras, documentos e conhecimentos técnicos tornam possível essa coordenação.
+       </p>
+<h4 class="card-detail-head">
+        Exemplos
+       </h4>
+<div class="card-examples">
+<article class="card-example">
+<strong>
+          Serviços previdenciários digitais
+         </strong>
+<p>
+          O Meu INSS permite solicitar benefícios e acompanhar requerimentos sem comparecer a uma agência. O atendimento depende de normas, registros e sistemas públicos, mesmo quando a pessoa não conhece os servidores envolvidos.
+         </p>
+</article>
+<article class="card-example">
+<strong>
+          Atendimento médico a distância
+         </strong>
+<p>
+          Em serviços de teleconsulta, pacientes podem receber orientação de profissionais situados em outro município. A relação depende de protocolos profissionais, tecnologias de comunicação e confiança nas instituições de saúde.
+         </p>
+</article>
+</div>
+<p class="card-source">
+        Referências de apoio: Giddens (1990/2002); Meu INSS; Ministério da Saúde.
+       </p></template>
+      </article>
+      <article class="tile" id="cartao-02" data-number="02" data-term="MODERNIDADE LÍQUIDA" data-author="Zygmunt Bauman" data-topic="Modernidade e vínculos" data-tone="wine" data-tone-color="#853c45" data-group="modernidade" data-anchor="#cap2" data-search="modernidade líquida zygmunt bauman modernidade e vínculos o que é? interpretação de zygmunt bauman que utiliza a metáfora da liquidez para examinar a transformação e a instabilidade de vínculos, instituições e experiências individuais na modernidade. como funciona? a valorização da flexibilidade e da possibilidade de mudar convive com a dificuldade de manter compromissos e projetos duradouros. a metáfora não afirma que todos os vínculos desapareceram nem que todas as pessoas experimentam a instabilidade da mesma maneira. exemplos moda rápida e consumo o mercado de fast fashion lança coleções em ciclos curtos e incentiva a substituição de peças ainda utilizáveis. a busca contínua de novidades ajuda a compreender como estilos e identidades de consumo podem perder rapidamente seu prestígio social. relações mediadas por aplicativos aplicativos de encontros ampliam as possibilidades de contato, mas também facilitam interromper determinadas interações. o exemplo mostra a tensão entre o desejo de construir vínculos e a valorização da possibilidade de escolher e sair da relação. isso não significa que esses aplicativos impeçam relações duradouras. referências de apoio: bauman, liquid modernity (2000); liquid love (2003); consuming life (2007).">
+        <div class="tile-header"><span>Conceito essencial</span><span class="tile-number">02 / 09</span></div>
+        <button type="button" data-open aria-haspopup="dialog" aria-label="Abrir flashcard: MODERNIDADE LÍQUIDA">
+          <span class="tile-term">MODERNIDADE LÍQUIDA</span>
+          <span class="tile-author">Zygmunt Bauman</span>
+          <span class="tile-bottom"><span>Ver definição e exemplos</span><span class="tile-arrow" aria-hidden="true">+</span></span>
+        </button>
+        <template class="content-template"><h4 class="card-detail-head">
+        O que é?
+       </h4>
+<p>
+        Interpretação de Zygmunt Bauman que utiliza a metáfora da liquidez para examinar a transformação e a instabilidade de vínculos, instituições e experiências individuais na modernidade.
+       </p>
+<h4 class="card-detail-head">
+        Como funciona?
+       </h4>
+<p>
+        A valorização da flexibilidade e da possibilidade de mudar convive com a dificuldade de manter compromissos e projetos duradouros. A metáfora não afirma que todos os vínculos desapareceram nem que todas as pessoas experimentam a instabilidade da mesma maneira.
+       </p>
+<h4 class="card-detail-head">
+        Exemplos
+       </h4>
+<div class="card-examples">
+<article class="card-example">
+<strong>
+          Moda rápida e consumo
+         </strong>
+<p>
+          O mercado de fast fashion lança coleções em ciclos curtos e incentiva a substituição de peças ainda utilizáveis. A busca contínua de novidades ajuda a compreender como estilos e identidades de consumo podem perder rapidamente seu prestígio social.
+         </p>
+</article>
+<article class="card-example">
+<strong>
+          Relações mediadas por aplicativos
+         </strong>
+<p>
+          Aplicativos de encontros ampliam as possibilidades de contato, mas também facilitam interromper determinadas interações. O exemplo mostra a tensão entre o desejo de construir vínculos e a valorização da possibilidade de escolher e sair da relação. Isso não significa que esses aplicativos impeçam relações duradouras.
+         </p>
+</article>
+</div>
+<p class="card-source">
+        Referências de apoio: Bauman, Liquid Modernity (2000); Liquid Love (2003); Consuming Life (2007).
+       </p></template>
+      </article>
+      <article class="tile" id="cartao-03" data-number="03" data-term="SOCIEDADE DE RISCO" data-author="Ulrich Beck" data-topic="Riscos e modernização" data-tone="ochre" data-tone-color="#956b39" data-group="modernidade" data-anchor="#cap3" data-search="sociedade de risco ulrich beck riscos e modernização o que é? diagnóstico de ulrich beck sobre os riscos socialmente produzidos ou ampliados pelos processos modernos de industrialização, organização econômica e desenvolvimento científico e tecnológico. como funciona? a expansão de determinadas tecnologias pode gerar ameaças de difícil previsão e controle. decisões políticas, licenciamento, fiscalização e desigualdades territoriais influenciam quem fica exposto e quais recursos existem para prevenção. exemplos data center pecém, no ceará em 2026, o ministério público federal e a defensoria pública da união questionaram o licenciamento ambiental do empreendimento em caucaia, com pedidos de estudos de impacto e consulta ao povo indígena anacé. a controvérsia envolve possíveis efeitos sobre o uso da água, a demanda energética e os territórios. esses efeitos precisam ser investigados, sem serem tratados automaticamente como danos já comprovados. acidente com césio-137 em goiânia em 1987, uma fonte radioativa retirada de um equipamento médico abandonado provocou contaminação e graves consequências para pessoas expostas. o caso evidencia como falhas de controle e descarte de tecnologias podem produzir riscos que ultrapassam o local e as intenções originais de seu uso. referências de apoio: beck (1992); mpf e dpu (2026); cnen, acidente com césio-137 (1987).">
+        <div class="tile-header"><span>Conceito essencial</span><span class="tile-number">03 / 09</span></div>
+        <button type="button" data-open aria-haspopup="dialog" aria-label="Abrir flashcard: SOCIEDADE DE RISCO">
+          <span class="tile-term">SOCIEDADE DE RISCO</span>
+          <span class="tile-author">Ulrich Beck</span>
+          <span class="tile-bottom"><span>Ver definição e exemplos</span><span class="tile-arrow" aria-hidden="true">+</span></span>
+        </button>
+        <template class="content-template"><h4 class="card-detail-head">
+        O que é?
+       </h4>
+<p>
+        Diagnóstico de Ulrich Beck sobre os riscos socialmente produzidos ou ampliados pelos processos modernos de industrialização, organização econômica e desenvolvimento científico e tecnológico.
+       </p>
+<h4 class="card-detail-head">
+        Como funciona?
+       </h4>
+<p>
+        A expansão de determinadas tecnologias pode gerar ameaças de difícil previsão e controle. Decisões políticas, licenciamento, fiscalização e desigualdades territoriais influenciam quem fica exposto e quais recursos existem para prevenção.
+       </p>
+<h4 class="card-detail-head">
+        Exemplos
+       </h4>
+<div class="card-examples">
+<article class="card-example">
+<strong>
+          Data Center Pecém, no Ceará
+         </strong>
+<p>
+          Em 2026, o Ministério Público Federal e a Defensoria Pública da União questionaram o licenciamento ambiental do empreendimento em Caucaia, com pedidos de estudos de impacto e consulta ao povo indígena Anacé. A controvérsia envolve possíveis efeitos sobre o uso da água, a demanda energética e os territórios. Esses efeitos precisam ser investigados, sem serem tratados automaticamente como danos já comprovados.
+         </p>
+</article>
+<article class="card-example">
+<strong>
+          Acidente com césio-137 em Goiânia
+         </strong>
+<p>
+          Em 1987, uma fonte radioativa retirada de um equipamento médico abandonado provocou contaminação e graves consequências para pessoas expostas. O caso evidencia como falhas de controle e descarte de tecnologias podem produzir riscos que ultrapassam o local e as intenções originais de seu uso.
+         </p>
+</article>
+</div>
+<p class="card-source">
+        Referências de apoio: Beck (1992); MPF e DPU (2026); CNEN, acidente com césio-137 (1987).
+       </p></template>
+      </article>
+      <article class="tile" id="cartao-04" data-number="04" data-term="SOCIEDADE EM REDE" data-author="Manuel Castells" data-topic="Redes e organização social" data-tone="teal" data-tone-color="#2e6170" data-group="redes" data-anchor="#cap4" data-search="sociedade em rede manuel castells redes e organização social o que é? configuração em que redes apoiadas em tecnologias da informação se tornam centrais para organizar atividades econômicas, políticas, administrativas e culturais. como funciona? organizações e pessoas em territórios distintos coordenam decisões, recursos e informações. a comunicação digital depende também de infraestrutura material, profissionais e instituições, e não elimina hierarquias de poder. exemplos sistema nacional de transplantes hospitais, centrais estaduais e órgãos de coordenação compartilham informações para identificar receptores compatíveis e organizar a logística dos transplantes. diferentes pontos dessa rede participam de decisões coordenadas mesmo quando estão geograficamente separados. monitoramento do desmatamento imagens de satélite processadas pelo inpe alimentam sistemas como o deter, que produzem alertas para apoiar o planejamento da fiscalização. satélites, centros de pesquisa, bancos de dados e órgãos públicos integram uma rede com diferentes funções. referências de apoio: castells (1996/2010); ministério da saúde, sistema nacional de transplantes; inpe, deter.">
+        <div class="tile-header"><span>Conceito essencial</span><span class="tile-number">04 / 09</span></div>
+        <button type="button" data-open aria-haspopup="dialog" aria-label="Abrir flashcard: SOCIEDADE EM REDE">
+          <span class="tile-term">SOCIEDADE EM REDE</span>
+          <span class="tile-author">Manuel Castells</span>
+          <span class="tile-bottom"><span>Ver definição e exemplos</span><span class="tile-arrow" aria-hidden="true">+</span></span>
+        </button>
+        <template class="content-template"><h4 class="card-detail-head">
+        O que é?
+       </h4>
+<p>
+        Configuração em que redes apoiadas em tecnologias da informação se tornam centrais para organizar atividades econômicas, políticas, administrativas e culturais.
+       </p>
+<h4 class="card-detail-head">
+        Como funciona?
+       </h4>
+<p>
+        Organizações e pessoas em territórios distintos coordenam decisões, recursos e informações. A comunicação digital depende também de infraestrutura material, profissionais e instituições, e não elimina hierarquias de poder.
+       </p>
+<h4 class="card-detail-head">
+        Exemplos
+       </h4>
+<div class="card-examples">
+<article class="card-example">
+<strong>
+          Sistema Nacional de Transplantes
+         </strong>
+<p>
+          Hospitais, centrais estaduais e órgãos de coordenação compartilham informações para identificar receptores compatíveis e organizar a logística dos transplantes. Diferentes pontos dessa rede participam de decisões coordenadas mesmo quando estão geograficamente separados.
+         </p>
+</article>
+<article class="card-example">
+<strong>
+          Monitoramento do desmatamento
+         </strong>
+<p>
+          Imagens de satélite processadas pelo INPE alimentam sistemas como o DETER, que produzem alertas para apoiar o planejamento da fiscalização. Satélites, centros de pesquisa, bancos de dados e órgãos públicos integram uma rede com diferentes funções.
+         </p>
+</article>
+</div>
+<p class="card-source">
+        Referências de apoio: Castells (1996/2010); Ministério da Saúde, Sistema Nacional de Transplantes; INPE, DETER.
+       </p></template>
+      </article>
+      <article class="tile" id="cartao-05" data-number="05" data-term="ACELERAÇÃO SOCIAL" data-author="Hartmut Rosa" data-topic="Estruturas temporais" data-tone="clay" data-tone-color="#995b41" data-group="redes" data-anchor="#cap4" data-search="aceleração social hartmut rosa estruturas temporais o que é? interpretação de hartmut rosa sobre a transformação das estruturas temporais da modernidade, envolvendo aceleração tecnológica, mudanças sociais e intensificação do ritmo de vida. como funciona? o tempo necessário para certas atividades diminui, mas as expectativas e exigências podem aumentar. processos tecnológicos, institucionais e cotidianos não se aceleram necessariamente no mesmo ritmo. exemplos atualização de conhecimentos profissionais na informática, novas versões de programas, ferramentas e linguagens tornam necessária a atualização recorrente de competências. o exemplo evidencia a velocidade das mudanças em determinados campos profissionais, sem significar que todo conhecimento anterior perde valor. produção e circulação de notícias portais jornalísticos divulgam e atualizam informações durante todo o dia. a rapidez de publicação amplia expectativas do público e modifica rotinas de trabalho nas redações, articulando aceleração tecnológica e intensificação do ritmo de atividades. referências de apoio: rosa, social acceleration (2013).">
+        <div class="tile-header"><span>Conceito essencial</span><span class="tile-number">05 / 09</span></div>
+        <button type="button" data-open aria-haspopup="dialog" aria-label="Abrir flashcard: ACELERAÇÃO SOCIAL">
+          <span class="tile-term">ACELERAÇÃO SOCIAL</span>
+          <span class="tile-author">Hartmut Rosa</span>
+          <span class="tile-bottom"><span>Ver definição e exemplos</span><span class="tile-arrow" aria-hidden="true">+</span></span>
+        </button>
+        <template class="content-template"><h4 class="card-detail-head">
+        O que é?
+       </h4>
+<p>
+        Interpretação de Hartmut Rosa sobre a transformação das estruturas temporais da modernidade, envolvendo aceleração tecnológica, mudanças sociais e intensificação do ritmo de vida.
+       </p>
+<h4 class="card-detail-head">
+        Como funciona?
+       </h4>
+<p>
+        O tempo necessário para certas atividades diminui, mas as expectativas e exigências podem aumentar. Processos tecnológicos, institucionais e cotidianos não se aceleram necessariamente no mesmo ritmo.
+       </p>
+<h4 class="card-detail-head">
+        Exemplos
+       </h4>
+<div class="card-examples">
+<article class="card-example">
+<strong>
+          Atualização de conhecimentos profissionais
+         </strong>
+<p>
+          Na informática, novas versões de programas, ferramentas e linguagens tornam necessária a atualização recorrente de competências. O exemplo evidencia a velocidade das mudanças em determinados campos profissionais, sem significar que todo conhecimento anterior perde valor.
+         </p>
+</article>
+<article class="card-example">
+<strong>
+          Produção e circulação de notícias
+         </strong>
+<p>
+          Portais jornalísticos divulgam e atualizam informações durante todo o dia. A rapidez de publicação amplia expectativas do público e modifica rotinas de trabalho nas redações, articulando aceleração tecnológica e intensificação do ritmo de atividades.
+         </p>
+</article>
+</div>
+<p class="card-source">
+        Referências de apoio: Rosa, Social Acceleration (2013).
+       </p></template>
+      </article>
+      <article class="tile" id="cartao-06" data-number="06" data-term="REPRODUÇÃO SOCIAL" data-author="Nancy Fraser" data-topic="Capitalismo e cuidado" data-tone="plum" data-tone-color="#76516a" data-group="critica" data-anchor="#cap5" data-search="reprodução social nancy fraser capitalismo e cuidado o que é? conjunto de atividades, relações e condições necessárias à manutenção da vida, à formação das pessoas e à continuidade das relações sociais. como funciona? a produção econômica depende de cuidado, alimentação, saúde, educação e outras tarefas realizadas em famílias, instituições públicas e organizações privadas, de modo remunerado ou não. fraser analisa as tensões entre essa dependência e as exigências da acumulação capitalista. exemplos alimentação escolar o programa nacional de alimentação escolar envolve políticas públicas, nutricionistas, trabalhadores da alimentação e fornecedores para garantir refeições aos estudantes. a aprendizagem também depende dessas condições materiais de cuidado. agentes comunitários de saúde no sus, agentes comunitários realizam acompanhamento de famílias, orientações e visitas domiciliares. essas atividades ajudam a sustentar as condições de saúde e de reprodução da vida para além do espaço doméstico. referências de apoio: fraser (2016); fnde, pnae; ministério da saúde, estratégia saúde da família.">
+        <div class="tile-header"><span>Conceito essencial</span><span class="tile-number">06 / 09</span></div>
+        <button type="button" data-open aria-haspopup="dialog" aria-label="Abrir flashcard: REPRODUÇÃO SOCIAL">
+          <span class="tile-term">REPRODUÇÃO SOCIAL</span>
+          <span class="tile-author">Nancy Fraser</span>
+          <span class="tile-bottom"><span>Ver definição e exemplos</span><span class="tile-arrow" aria-hidden="true">+</span></span>
+        </button>
+        <template class="content-template"><h4 class="card-detail-head">
+        O que é?
+       </h4>
+<p>
+        Conjunto de atividades, relações e condições necessárias à manutenção da vida, à formação das pessoas e à continuidade das relações sociais.
+       </p>
+<h4 class="card-detail-head">
+        Como funciona?
+       </h4>
+<p>
+        A produção econômica depende de cuidado, alimentação, saúde, educação e outras tarefas realizadas em famílias, instituições públicas e organizações privadas, de modo remunerado ou não. Fraser analisa as tensões entre essa dependência e as exigências da acumulação capitalista.
+       </p>
+<h4 class="card-detail-head">
+        Exemplos
+       </h4>
+<div class="card-examples">
+<article class="card-example">
+<strong>
+          Alimentação escolar
+         </strong>
+<p>
+          O Programa Nacional de Alimentação Escolar envolve políticas públicas, nutricionistas, trabalhadores da alimentação e fornecedores para garantir refeições aos estudantes. A aprendizagem também depende dessas condições materiais de cuidado.
+         </p>
+</article>
+<article class="card-example">
+<strong>
+          Agentes comunitários de saúde
+         </strong>
+<p>
+          No SUS, agentes comunitários realizam acompanhamento de famílias, orientações e visitas domiciliares. Essas atividades ajudam a sustentar as condições de saúde e de reprodução da vida para além do espaço doméstico.
+         </p>
+</article>
+</div>
+<p class="card-source">
+        Referências de apoio: Fraser (2016); FNDE, PNAE; Ministério da Saúde, Estratégia Saúde da Família.
+       </p></template>
+      </article>
+      <article class="tile" id="cartao-07" data-number="07" data-term="HABITUS" data-author="Pierre Bourdieu" data-topic="Disposições e práticas" data-tone="teal" data-tone-color="#2e6170" data-group="critica" data-anchor="#cap7-complementar" data-search="habitus pierre bourdieu disposições e práticas o que é? sistema de disposições socialmente adquiridas que orienta percepções, expectativas e práticas, sem determinar mecanicamente todas as escolhas. como funciona? vivências familiares, escolares e comunitárias incorporam maneiras de agir e perceber situações. elas tendem a tornar determinadas práticas familiares ou prováveis, mas podem ser modificadas por novas experiências. exemplos práticas alimentares uma pessoa criada em família que prepara refeições coletivas pode desenvolver familiaridade com técnicas, horários e gestos aprendidos no convívio. esses hábitos não decorrem de uma característica biológica nem são imutáveis. participação em assembleias quem participa desde cedo de reuniões comunitárias pode se sentir familiarizado com debates públicos, enquanto outras pessoas precisam aprender seus códigos de funcionamento. essas diferenças revelam trajetórias sociais, não capacidades naturais. referências de apoio: bourdieu, outline of a theory of practice (1977); le sens pratique (1980).">
+        <div class="tile-header"><span>Conceito essencial</span><span class="tile-number">07 / 09</span></div>
+        <button type="button" data-open aria-haspopup="dialog" aria-label="Abrir flashcard: HABITUS">
+          <span class="tile-term">HABITUS</span>
+          <span class="tile-author">Pierre Bourdieu</span>
+          <span class="tile-bottom"><span>Ver definição e exemplos</span><span class="tile-arrow" aria-hidden="true">+</span></span>
+        </button>
+        <template class="content-template"><h4 class="card-detail-head">
+        O que é?
+       </h4>
+<p>
+        Sistema de disposições socialmente adquiridas que orienta percepções, expectativas e práticas, sem determinar mecanicamente todas as escolhas.
+       </p>
+<h4 class="card-detail-head">
+        Como funciona?
+       </h4>
+<p>
+        Vivências familiares, escolares e comunitárias incorporam maneiras de agir e perceber situações. Elas tendem a tornar determinadas práticas familiares ou prováveis, mas podem ser modificadas por novas experiências.
+       </p>
+<h4 class="card-detail-head">
+        Exemplos
+       </h4>
+<div class="card-examples">
+<article class="card-example">
+<strong>
+          Práticas alimentares
+         </strong>
+<p>
+          Uma pessoa criada em família que prepara refeições coletivas pode desenvolver familiaridade com técnicas, horários e gestos aprendidos no convívio. Esses hábitos não decorrem de uma característica biológica nem são imutáveis.
+         </p>
+</article>
+<article class="card-example">
+<strong>
+          Participação em assembleias
+         </strong>
+<p>
+          Quem participa desde cedo de reuniões comunitárias pode se sentir familiarizado com debates públicos, enquanto outras pessoas precisam aprender seus códigos de funcionamento. Essas diferenças revelam trajetórias sociais, não capacidades naturais.
+         </p>
+</article>
+</div>
+<p class="card-source">
+        Referências de apoio: Bourdieu, Outline of a Theory of Practice (1977); Le sens pratique (1980).
+       </p></template>
+      </article>
+      <article class="tile" id="cartao-08" data-number="08" data-term="CAPITAL CULTURAL" data-author="Pierre Bourdieu" data-topic="Educação e desigualdades" data-tone="ochre" data-tone-color="#956b39" data-group="critica" data-anchor="#cap7-complementar" data-search="capital cultural pierre bourdieu educação e desigualdades o que é? conjunto de recursos culturais socialmente valorizados que pode assumir formas incorporadas, objetivadas e institucionalizadas, segundo a teoria de pierre bourdieu. como funciona? conhecimentos, familiaridade com linguagens, acesso a bens culturais e títulos escolares podem proporcionar vantagens em determinados campos. seu valor depende das instituições que reconhecem esses recursos, não de uma superioridade natural entre culturas. exemplos familiaridade com repertórios culturais um estudante que teve oportunidades de frequentar concertos, museus ou clubes de leitura pode reconhecer mais facilmente referências presentes em certas avaliações. a vantagem deriva das oportunidades de acesso, não de inteligência superior. diplomas e reconhecimento institucional duas pessoas podem possuir experiências profissionais relevantes, mas um certificado formal é frequentemente exigido para concorrer a certas vagas. o título escolar é uma forma institucionalizada de capital cultural, enquanto outras aprendizagens podem receber menor reconhecimento. referências de apoio: bourdieu, the forms of capital (1986); bourdieu e passeron, la reproduction (1970).">
+        <div class="tile-header"><span>Conceito essencial</span><span class="tile-number">08 / 09</span></div>
+        <button type="button" data-open aria-haspopup="dialog" aria-label="Abrir flashcard: CAPITAL CULTURAL">
+          <span class="tile-term">CAPITAL CULTURAL</span>
+          <span class="tile-author">Pierre Bourdieu</span>
+          <span class="tile-bottom"><span>Ver definição e exemplos</span><span class="tile-arrow" aria-hidden="true">+</span></span>
+        </button>
+        <template class="content-template"><h4 class="card-detail-head">
+        O que é?
+       </h4>
+<p>
+        Conjunto de recursos culturais socialmente valorizados que pode assumir formas incorporadas, objetivadas e institucionalizadas, segundo a teoria de Pierre Bourdieu.
+       </p>
+<h4 class="card-detail-head">
+        Como funciona?
+       </h4>
+<p>
+        Conhecimentos, familiaridade com linguagens, acesso a bens culturais e títulos escolares podem proporcionar vantagens em determinados campos. Seu valor depende das instituições que reconhecem esses recursos, não de uma superioridade natural entre culturas.
+       </p>
+<h4 class="card-detail-head">
+        Exemplos
+       </h4>
+<div class="card-examples">
+<article class="card-example">
+<strong>
+          Familiaridade com repertórios culturais
+         </strong>
+<p>
+          Um estudante que teve oportunidades de frequentar concertos, museus ou clubes de leitura pode reconhecer mais facilmente referências presentes em certas avaliações. A vantagem deriva das oportunidades de acesso, não de inteligência superior.
+         </p>
+</article>
+<article class="card-example">
+<strong>
+          Diplomas e reconhecimento institucional
+         </strong>
+<p>
+          Duas pessoas podem possuir experiências profissionais relevantes, mas um certificado formal é frequentemente exigido para concorrer a certas vagas. O título escolar é uma forma institucionalizada de capital cultural, enquanto outras aprendizagens podem receber menor reconhecimento.
+         </p>
+</article>
+</div>
+<p class="card-source">
+        Referências de apoio: Bourdieu, The Forms of Capital (1986); Bourdieu e Passeron, La reproduction (1970).
+       </p></template>
+      </article>
+      <article class="tile" id="cartao-09" data-number="09" data-term="INDÚSTRIA CULTURAL" data-author="Theodor Adorno e Max Horkheimer" data-topic="Cultura e mercantilização" data-tone="wine" data-tone-color="#853c45" data-group="critica" data-anchor="#cap7-complementar" data-search="indústria cultural theodor adorno e max horkheimer cultura e mercantilização o que é? conceito desenvolvido por adorno e horkheimer para examinar a produção e a circulação de bens culturais organizadas segundo princípios empresariais e interesses mercantis. como funciona? empresas culturais tendem a padronizar formatos, planejar a distribuição e buscar audiência ou lucro. isso não significa que todas as pessoas consumam passivamente os produtos nem que toda cultura popular seja inferior. exemplos formatos de programas televisivos programas de competição e talentos frequentemente reproduzem estruturas conhecidas em novas temporadas e países. a padronização facilita o reconhecimento pelo público e pode reduzir riscos comerciais para as empresas. franquias de entretenimento filmes, séries, jogos e produtos derivados podem ser planejados em torno de uma mesma marca para multiplicar vendas e públicos. essa estratégia evidencia como decisões comerciais participam da produção e da circulação da cultura. referências de apoio: adorno; horkheimer, dialética do esclarecimento (1944/1947).">
+        <div class="tile-header"><span>Conceito essencial</span><span class="tile-number">09 / 09</span></div>
+        <button type="button" data-open aria-haspopup="dialog" aria-label="Abrir flashcard: INDÚSTRIA CULTURAL">
+          <span class="tile-term">INDÚSTRIA CULTURAL</span>
+          <span class="tile-author">Theodor Adorno e Max Horkheimer</span>
+          <span class="tile-bottom"><span>Ver definição e exemplos</span><span class="tile-arrow" aria-hidden="true">+</span></span>
+        </button>
+        <template class="content-template"><h4 class="card-detail-head">
+        O que é?
+       </h4>
+<p>
+        Conceito desenvolvido por Adorno e Horkheimer para examinar a produção e a circulação de bens culturais organizadas segundo princípios empresariais e interesses mercantis.
+       </p>
+<h4 class="card-detail-head">
+        Como funciona?
+       </h4>
+<p>
+        Empresas culturais tendem a padronizar formatos, planejar a distribuição e buscar audiência ou lucro. Isso não significa que todas as pessoas consumam passivamente os produtos nem que toda cultura popular seja inferior.
+       </p>
+<h4 class="card-detail-head">
+        Exemplos
+       </h4>
+<div class="card-examples">
+<article class="card-example">
+<strong>
+          Formatos de programas televisivos
+         </strong>
+<p>
+          Programas de competição e talentos frequentemente reproduzem estruturas conhecidas em novas temporadas e países. A padronização facilita o reconhecimento pelo público e pode reduzir riscos comerciais para as empresas.
+         </p>
+</article>
+<article class="card-example">
+<strong>
+          Franquias de entretenimento
+         </strong>
+<p>
+          Filmes, séries, jogos e produtos derivados podem ser planejados em torno de uma mesma marca para multiplicar vendas e públicos. Essa estratégia evidencia como decisões comerciais participam da produção e da circulação da cultura.
+         </p>
+</article>
+</div>
+<p class="card-source">
+        Referências de apoio: Adorno; Horkheimer, Dialética do esclarecimento (1944/1947).
+       </p></template>
+      </article>
+    </section>
+    <p id="no-results" class="no-results" hidden>Nenhum conceito corresponde à pesquisa. Experimente outros termos.</p>
+    <p class="footnote"></p>
+  </main>
+  <!-- 05 · Janela de leitura acessível; conteúdos originais inseridos sem edição -->
+  <dialog class="card-dialog" id="card-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-author">
+    <div class="dialog-head"><div class="dialog-top"><span id="dialog-count">Cartão</span><button type="button" class="dialog-close" data-close>Fechar ×</button></div><h2 id="dialog-title"></h2><p class="dialog-author" id="dialog-author"></p></div>
+    <div class="dialog-content" id="dialog-body"></div>
+    <div class="dialog-foot"><a id="dialog-lesson" href="Sociologia_I_3_1_Aula_Revisao_10_Questoes_V05.html">Ver conceito na aula</a><button type="button" class="dialog-close" data-close>Fechar leitura</button></div>
+  </dialog>
+  <footer class="footer"><div class="container footer-in"><span>Dicionário para não ser trouxa | SOCIOLOGIA I | UNIDADE 3 | Prof. Eliaquim Timóteo</span><a href="Sociologia_I_3_1_Aula_Revisao_10_Questoes_V05.html">Retornar ao texto da aula</a></div></footer>
+  <!-- 06 · Interações isoladas da página de flashcards -->
+  <script>
+/* ================================================================
+   SOCIOLOGIA I · AULA 3.1 · FLASHCARDS INDEPENDENTES
+   01. Filtros e busca  02. Leitura em janela acessível
+   03. Fechamento e preservação de foco.
+   Os textos estão no HTML, reproduzidos integralmente da aula.
+   ================================================================ */
+(() => {
+  'use strict';
+  const cards = Array.from(document.querySelectorAll('.tile'));
+  const search = document.getElementById('find-card');
+  const group = document.getElementById('filter-group');
+  const clear = document.getElementById('clear-filter');
+  const status = document.getElementById('card-status');
+  const empty = document.getElementById('no-results');
+  const dialog = document.getElementById('card-dialog');
+  const title = document.getElementById('dialog-title');
+  const author = document.getElementById('dialog-author');
+  const count = document.getElementById('dialog-count');
+  const body = document.getElementById('dialog-body');
+  const lesson = document.getElementById('dialog-lesson');
+  const closeButtons = Array.from(dialog.querySelectorAll('[data-close]'));
+  const baseLesson = document.body.dataset.lessonPage || 'index.html';
+  let opener = null;
+
+  function applyFilters() {
+    const needle = search.value.toLocaleLowerCase('pt-BR').trim();
+    const category = group.value;
+    let visible = 0;
+    cards.forEach(card => {
+      const okGroup = category === 'all' || category === card.dataset.group;
+      const okText = !needle || card.dataset.search.includes(needle);
+      card.hidden = !(okGroup && okText);
+      if (!card.hidden) visible++;
+    });
+    status.textContent = `${visible} de ${cards.length} cartões exibidos`;
+    empty.hidden = visible !== 0;
+  }
+  function openCard(card, trigger) {
+    opener = trigger;
+    const template = card.querySelector('template');
+    body.replaceChildren(template.content.cloneNode(true));
+    title.textContent = card.dataset.term;
+    author.textContent = card.dataset.author + ' · ' + card.dataset.topic;
+    count.textContent = 'Cartão ' + card.dataset.number + ' de ' + cards.length;
+    dialog.style.setProperty('--dialog-tone', card.dataset.toneColor);
+    lesson.href = baseLesson + card.dataset.anchor;
+    dialog.showModal();
+    dialog.querySelector('[data-close]').focus();
+  }
+  cards.forEach(card => card.querySelector('[data-open]').addEventListener('click', event => openCard(card,event.currentTarget)));
+  closeButtons.forEach(btn => btn.addEventListener('click', () => dialog.close()));
+  dialog.addEventListener('click', event => {if(event.target === dialog) dialog.close()});
+  dialog.addEventListener('close', () => {body.replaceChildren();opener?.focus()});
+  search.addEventListener('input', applyFilters);
+  group.addEventListener('change', applyFilters);
+  clear.addEventListener('click', () => {search.value='';group.value='all';applyFilters();search.focus()});
+  applyFilters();
+})();
+</script>
+</body>
+</html>
