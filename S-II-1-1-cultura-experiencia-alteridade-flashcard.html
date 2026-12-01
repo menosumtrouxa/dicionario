@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Flashcards 1.1 | Cultura e alteridade | Sociologia II</title>
+<style>
+/* 01. Identidade editorial: Caderno de Antropologia */
+:root{color-scheme:light;--paper:#f5f0e6;--surface:#fffaf1;--ink:#182c27;--green:#193b30;--wine:#943c2b;--ochre:#ad8051;--line:#cec3ae;--muted:#615c54;--box-a:#fffcf5;--box-b:#e8eee5;--box-c:#f3e6dc;--box-d:#efe8d7;--focus:#945020;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,Arial,sans-serif}
+html[data-theme=dark]{color-scheme:dark;--paper:#192420;--surface:#22332c;--ink:#f6f0e4;--green:#a8d2b9;--wine:#f3ad98;--ochre:#e2b780;--line:#52655b;--muted:#c3cfc4;--box-a:#26362f;--box-b:#2d4338;--box-c:#49342e;--box-d:#3b3d2d;--focus:#ffd29b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 var(--serif)}[hidden]{display:none!important}a{color:var(--wine);overflow-wrap:anywhere}a,button,input,select,summary{touch-action:manipulation}button,summary{cursor:pointer}button,input,select{font:inherit}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:4px}.wrap{width:min(1200px,calc(100% - 48px));margin:auto}.label{font:750 .72rem/1.5 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--wine)}.skip{position:fixed;top:-100px;left:10px;background:var(--surface);padding:10px;z-index:100}.skip:focus{top:8px}.topbar{border-bottom:1px solid var(--line);background:var(--surface)}.mast{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 0}.brand{font:800 .82rem var(--sans);letter-spacing:.13em;color:var(--green)}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--green);font:700 .82rem/1.3 var(--sans);text-decoration:none}.hero{background:var(--surface);border-bottom:1px solid var(--line);padding:48px 0 38px}.hero h1{font-size:clamp(2.2rem,6vw,4.8rem);line-height:1.03;font-weight:500;letter-spacing:-.045em;margin:10px 0 16px;color:var(--green)}.hero .subtitle{font-size:clamp(1.25rem,2.4vw,1.75rem);margin:0;color:var(--wine)}.intro{max-width:78ch;text-align:justify;hyphens:auto;background:var(--box-b);border-left:4px solid var(--green);padding:14px 18px;margin:22px 0 0}.meta{font:700 .78rem var(--sans);letter-spacing:.06em;color:var(--muted);margin:14px 0 0}.controls{margin:30px 0 18px;padding:20px;background:var(--surface);border:1px solid var(--line)}.controls-grid{display:grid;grid-template-columns:2fr 1fr auto;align-items:end;gap:12px}.controls label{display:block;font:700 .8rem var(--sans);margin-bottom:7px}.controls input,.controls select{width:100%;min-height:44px;min-width:0;background:var(--paper);border:1px solid var(--line);color:var(--ink);padding:10px;border-radius:4px;font: .9rem var(--sans)}.usage{margin:12px 0 0;font: .86rem/1.6 var(--sans);color:var(--muted)}.result{font:700 .85rem var(--sans);color:var(--green);margin:18px 0}.unit{padding:28px 0 32px;border-bottom:1px solid var(--line)}.unit h2,.refs h2{font-size:clamp(1.55rem,3vw,2.35rem);font-weight:500;line-height:1.18;color:var(--green);margin:5px 0 8px}.unit .desc{margin:0 0 18px;color:var(--muted);font-size:1rem}
+/* 02. Cartões tipográficos com moldura interna */
+.fc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.fc-card{min-width:0}.fc-card>summary{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:220px;list-style:none;padding:24px 20px;background:var(--card-bg);color:var(--card-fg);border:1px solid #ad8051;border-top:5px solid var(--card-fg);box-shadow:0 5px 12px #0002;border-radius:3px;transition:transform .18s,box-shadow .18s}.fc-card>summary::-webkit-details-marker{display:none}.fc-card>summary::after{content:'';position:absolute;inset:9px;border:1px solid currentColor;opacity:.34;pointer-events:none}.fc-card>summary:hover{transform:translateY(-2px);box-shadow:0 10px 18px #0003}.fc-num{font:750 .68rem/1.45 var(--sans);letter-spacing:.11em;text-transform:uppercase}.fc-term{font:500 clamp(1.35rem,2.2vw,1.9rem)/1.16 var(--serif);text-align:center;overflow-wrap:anywhere}.fc-cue{font:700 .69rem/1.5 var(--sans);text-align:center}.fc-card[open]{grid-column:1/-1}.fc-card[open]>summary{min-height:110px}.fc-card[open] .fc-cue::after{content:' · Recolher'}
+/* 03. Conteúdo integral e janela de leitura */
+.fc-body{padding:clamp(16px,3vw,30px);background:var(--surface);color:var(--ink);border:1px solid var(--line)}.fc-body section+section{margin-top:20px}.fc-body h3,.fc-body h4{font:500 1.3rem/1.3 var(--serif);color:var(--green);margin:0 0 8px}.fc-body p{margin:0;text-align:justify;hyphens:auto;overflow-wrap:break-word}.definition,.mechanism{padding:16px 19px;border-left:4px solid var(--green);background:var(--box-b)}.mechanism{background:var(--box-d);border-left-color:var(--ochre)}.examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;list-style:none;padding:0;margin:0}.examples li{min-width:0;background:var(--box-c);border:1px solid var(--line);border-left:4px solid var(--wine);padding:15px}.examples li+li{background:var(--box-a);border-left-color:var(--ochre)}.example-type{display:block;font:700 .67rem/1.5 var(--sans);color:var(--wine);letter-spacing:.06em;text-transform:uppercase;margin:0 0 6px}.examples strong{display:block;font-size:1.05rem;margin:0 0 8px}.fc-dialog{padding:0;width:min(850px,calc(100% - 30px));max-height:90vh;max-height:90dvh;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);box-shadow:0 15px 60px #0005;overflow:auto}.fc-dialog::backdrop{background:#102019b8}.dialog-head{position:sticky;top:0;z-index:1;background:var(--surface);border-bottom:1px solid var(--line);padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}.dialog-head h2{margin:0;font:500 clamp(1.4rem,3vw,2.05rem)/1.15 var(--serif);color:var(--green);overflow-wrap:anywhere}.fc-dialog .fc-body{border:0}.refs{padding:35px 0}.refs li{margin-bottom:12px}.refs ol{padding-left:24px}.footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--muted);font:.85rem/1.6 var(--sans)}.empty{padding:22px;background:var(--box-d);border:1px solid var(--line)}
+/* 04. Responsividade, movimento reduzido e impressão */
+@media(max-width:950px){.fc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:720px){.wrap{width:calc(100% - 30px)}.fc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.controls-grid{grid-template-columns:1fr 1fr}.controls-grid button{grid-column:1/-1}.examples{grid-template-columns:1fr}.hero{padding:34px 0 28px}}@media(max-width:480px){.fc-grid,.controls-grid{grid-template-columns:1fr}.fc-card>summary{min-height:174px}.hero h1{font-size:2.55rem}.dialog-head{padding:12px}.fc-body{padding:14px}.definition,.mechanism,.examples li{padding:12px}.controls{padding:14px}}@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}@media print{html,html[data-theme=dark]{--paper:#fff;--surface:#fff;--ink:#111;--green:#193b30;--wine:#80382f;--box-a:#fff;--box-b:#f3f3f3;--box-c:#f5f5f5;--box-d:#f4f4f4;--line:#bbb;--muted:#444;color-scheme:light}body{font-size:11pt}.wrap{width:100%}.topbar,.controls,.result,.skip,.fc-dialog,.fc-cue,.footer a,.meta,.empty{display:none!important}.hero{padding:0 0 10px}.hero h1{font-size:25pt}.unit{padding:12px 0}.fc-grid{display:block}.unit[hidden],.fc-card[hidden]{display:block!important}.fc-card{margin:10px 0}.fc-card>summary{background:#fff;color:#111;min-height:0!important;box-shadow:none;border:0;padding:8px 0;display:block;break-after:avoid}.fc-card>summary::after{display:none}.fc-term{font-size:17pt}.fc-num{display:block}.fc-body{display:block!important;padding:8px;border:0}.fc-body section,.examples li{break-inside:avoid}.fc-body h3,.fc-body h4{font-size:13pt}.examples{grid-template-columns:1fr 1fr}.refs{padding:12px 0}}
+</style></head>
+<body>
+<a class="skip" href="#conteudo">Ir para os conceitos</a>
+<header class="topbar"><div class="wrap mast"><span class="brand">SOCIOLOGIA II | Dicionário para não ser trouxa | Prof. Dr. Eliaquim Timóteo
+</span><nav class="actions" aria-label="Navegação do caderno"><a class="btn" href="SOCII_U1_AULA_1.1_V06.html">← Voltar à aula</a><button class="btn" type="button" id="theme" aria-pressed="false" hidden>Modo escuro</button></nav></div></header>
+<header class="hero"><div class="wrap"><div class="label">Unidade I | Aula 1.1 | Flashcards</div>
+
+<h2> 1.1 Perspectivas antropológicas clássicas: o conceito de cultura e a experiência da alteridade</h2><p class="subtitle"></p>
+<p class="intro">Revise os conceitos da Antropologia clássica, suas relações e aplicações. Cada cartão reúne uma definição, uma explicação e dois exemplos para aprofundar a compreensão das diferenças culturais.</p>
+
+<p class="meta"><span id="total"></span></p></div></header>
+
+<main class="wrap" id="conteudo">
+
+  <!-- Busca, orientação e contagem -->
+  <div class="controls" hidden><div class="controls-grid"><div><label for="search">Pesquisar conceitos e exemplos</label><input id="search" type="search" placeholder="Ex.: Kula, cultura, escola"></div><div><label for="group">Filtrar por tópico</label><select id="group"><option value="all">Todas as seções</option><option value="1">01. O que torna uma prática cultural?</option><option value="2">02. O nascimento da Antropologia</option><option value="3">03. Franz Boas e a pluralidade das histórias culturais</option><option value="4">04. Malinowski e a compreensão dos significados culturais</option><option value="5">05. Ruth Benedict: cultura, valores e comportamento</option><option value="6">06. A experiência da alteridade</option></select></div><button class="btn" id="clear" type="button">Limpar filtros</button></div></div>
+  <p class="usage">Selecione um cartão por clique, toque ou teclado para consultar seu conteúdo. Leia a explicação e os exemplos; depois, retorne à grade para continuar a revisão.</p><p class="result" id="count" role="status" aria-live="polite"></p><p id="empty" class="empty" hidden>Nenhum conceito encontrado. Experimente outro termo ou limpe os filtros.</p>
+  <!-- Banco de conceitos aprovado no Passo 07.1 -->
+  <section class="unit" data-group="1" aria-labelledby="unit-1">
+    <div class="label">Tópico 01</div><h2 id="unit-1">O que torna uma prática cultural?</h2><p class="desc">Aprendizagem social e pluralidade dos modos de vida.</p>
+    <div class="fc-grid">
+      <details class="fc-card" id="fc-01" data-term="Cultura" style="--card-bg:#193B30;--card-fg:#FFFAF1">
+        <summary><span class="fc-num">Sociologia II · <span class="number">01/08</span></span><span class="fc-term">Cultura</span><span class="fc-cue">Consultar conceito e exemplos <span aria-hidden="true">↗</span></span></summary>
+        <div class="fc-body">
+          <section class="definition"><h4>O que é?</h4><p>Conjunto historicamente constituído de conhecimentos, práticas, valores, costumes e significados aprendidos, compartilhados e transformados nas relações sociais. Na Antropologia, cultura não se restringe às artes ou ao conhecimento erudito.</p></section>
+          <section class="mechanism"><h4>Como funciona?</h4><p>Desde o nascimento, os indivíduos aprendem maneiras de agir, interpretar o mundo e estabelecer relações com outras pessoas. Esse aprendizado ocorre na família, na escola, nas comunidades e em outros espaços sociais. As pessoas também modificam os conhecimentos e os costumes que recebem.</p></section>
+          <section><h4>Exemplos</h4><ol class="examples"><li><span class="example-type">Exemplo 01 · Exemplo didático</span><strong>Alimentação e hábitos sociais</strong><p>Alimentar-se é uma necessidade biológica, mas a escolha dos alimentos, a preparação do cuscuz e da tapioca e os horários das refeições envolvem conhecimentos e costumes aprendidos socialmente.</p></li>
+<li><span class="example-type">Exemplo 02 · Exemplo didático</span><strong>Comunicação nas redes digitais</strong><p>O uso de abreviações, memes e expressões específicas em grupos de mensagens demonstra como os indivíduos aprendem convenções de comunicação e produzem novos significados nas relações sociais.</p></li></ol></section>
+        </div>
+      </details>
+      <details class="fc-card" id="fc-02" data-term="Diversidade cultural" style="--card-bg:#943C2B;--card-fg:#FFFAF1">
+        <summary><span class="fc-num">Sociologia II · <span class="number">02/08</span></span><span class="fc-term">Diversidade cultural</span><span class="fc-cue">Consultar conceito e exemplos <span aria-hidden="true">↗</span></span></summary>
+        <div class="fc-body">
+          <section class="definition"><h4>O que é?</h4><p>Pluralidade de práticas, conhecimentos, valores, crenças e formas de organização da vida social, constituída historicamente entre diferentes sociedades e no interior de uma mesma sociedade.</p></section>
+          <section class="mechanism"><h4>Como funciona?</h4><p>As experiências culturais são produzidas em diferentes circunstâncias históricas, territoriais e sociais. Contatos entre povos, migrações e transformações sociais também modificam essas experiências. A existência de diferenças culturais não implica superioridade ou inferioridade entre grupos humanos.</p></section>
+          <section><h4>Exemplos</h4><ol class="examples"><li><span class="example-type">Exemplo 01 · Exemplo ilustrativo</span><strong>Celebrações religiosas</strong><p>A realização de festas de padroeiros, celebrações em terreiros de candomblé e cultos evangélicos expressa diferentes tradições religiosas presentes na sociedade brasileira.</p></li>
+<li><span class="example-type">Exemplo 02 · Exemplo didático</span><strong>Organização familiar</strong><p>Em uma turma escolar, estudantes podem viver com seus pais, avós, responsáveis ou outros arranjos familiares. Essa pluralidade demonstra que não existe uma única maneira de organizar os vínculos familiares.</p></li></ol></section>
+        </div>
+      </details>
+    </div>
+  </section>
+  <section class="unit" data-group="2" aria-labelledby="unit-2">
+    <div class="label">Tópico 02</div><h2 id="unit-2">O nascimento da Antropologia</h2><p class="desc">Classificações evolucionistas e seus limites.</p>
+    <div class="fc-grid">
+      <details class="fc-card" id="fc-03" data-term="Evolucionismo unilinear" style="--card-bg:#AD8051;--card-fg:#261C12">
+        <summary><span class="fc-num">Sociologia II · <span class="number">03/08</span></span><span class="fc-term">Evolucionismo unilinear</span><span class="fc-cue">Consultar conceito e exemplos <span aria-hidden="true">↗</span></span></summary>
+        <div class="fc-body">
+          <section class="definition"><h4>O que é?</h4><p>Corrente do pensamento antropológico do século XIX que interpretava a história das sociedades humanas como uma sequência universal e hierarquizada de estágios de desenvolvimento. Esse modelo é rejeitado como explicação universal da diversidade cultural.</p></section>
+          <section class="mechanism"><h4>Como funciona?</h4><p>Autores evolucionistas utilizavam costumes, tecnologias e instituições sociais para estabelecer classificações. As diferenças entre sociedades eram frequentemente interpretadas como graus de avanço ou atraso, tomando a experiência europeia como referência. Essa abordagem desconsiderava a pluralidade das trajetórias históricas.</p></section>
+          <section><h4>Exemplos</h4><ol class="examples"><li><span class="example-type">Exemplo 01 · Exemplo histórico</span><strong>A classificação de Lewis Morgan</strong><p>Em Ancient Society (1877), Morgan organizou a história humana em períodos denominados selvageria, barbárie e civilização. Essa classificação histórica hierarquizava diferentes formas de organização social.</p></li>
+<li><span class="example-type">Exemplo 02 · Exemplo histórico</span><strong>A interpretação evolucionista de Tylor</strong><p>Em Primitive Culture (1871), Tylor procurava identificar regularidades no desenvolvimento das crenças e dos costumes humanos. Sua perspectiva interpretava diferenças culturais a partir de uma concepção geral de evolução.</p></li></ol></section>
+        </div>
+      </details>
+    </div>
+  </section>
+  <section class="unit" data-group="3" aria-labelledby="unit-3">
+    <div class="label">Tópico 03</div><h2 id="unit-3">Franz Boas e a pluralidade das histórias culturais</h2><p class="desc">História particular e crítica à naturalização das desigualdades.</p>
+    <div class="fc-grid">
+      <details class="fc-card" id="fc-04" data-term="Particularismo histórico" style="--card-bg:#718675;--card-fg:#08150E">
+        <summary><span class="fc-num">Sociologia II · <span class="number">04/08</span></span><span class="fc-term">Particularismo histórico</span><span class="fc-cue">Consultar conceito e exemplos <span aria-hidden="true">↗</span></span></summary>
+        <div class="fc-body">
+          <section class="definition"><h4>O que é?</h4><p>Perspectiva antropológica associada a Franz Boas que procura compreender as culturas por meio da investigação de suas trajetórias históricas particulares, em oposição à ideia de uma sequência universal de desenvolvimento.</p></section>
+          <section class="mechanism"><h4>Como funciona?</h4><p>O pesquisador investiga as circunstâncias que deram origem às práticas culturais, considerando contatos entre povos, migrações, circulação de conhecimentos e transformações sociais. Práticas semelhantes podem ter origens diferentes, enquanto sociedades historicamente relacionadas podem desenvolver costumes distintos.</p></section>
+          <section><h4>Exemplos</h4><ol class="examples"><li><span class="example-type">Exemplo 01 · Situação didática hipotética</span><strong>Máscaras cerimoniais</strong><p>Duas comunidades utilizam máscaras em cerimônias. Uma investigação histórico-cultural pode revelar que esses objetos possuem origens e significados diferentes, apesar de suas semelhanças visuais.</p></li>
+<li><span class="example-type">Exemplo 02 · Situação didática hipotética</span><strong>Festas juninas em diferentes municípios</strong><p>Ao investigar festas juninas em dois municípios nordestinos, um pesquisador pode identificar diferentes influências religiosas, tradições familiares e formas de organização comunitária que ajudam a explicar as particularidades de cada celebração.</p></li></ol></section>
+        </div>
+      </details>
+      <details class="fc-card" id="fc-05" data-term="Determinismo biológico" style="--card-bg:#E5C2B2;--card-fg:#45251C">
+        <summary><span class="fc-num">Sociologia II · <span class="number">05/08</span></span><span class="fc-term">Determinismo biológico</span><span class="fc-cue">Consultar conceito e exemplos <span aria-hidden="true">↗</span></span></summary>
+        <div class="fc-body">
+          <section class="definition"><h4>O que é?</h4><p>Perspectiva reducionista que interpreta comportamentos, capacidades intelectuais e desigualdades sociais como consequências necessárias de características biológicas, desconsiderando os processos históricos, culturais e sociais que participam de sua formação.</p></section>
+          <section class="mechanism"><h4>Como funciona?</h4><p>O determinismo biológico transforma diferenças socialmente produzidas em supostas características naturais e hereditárias. Na história das Ciências Sociais, esse raciocínio serviu para justificar hierarquias raciais e outras desigualdades. A crítica antropológica questiona essas explicações sem negar a dimensão biológica da existência humana.</p></section>
+          <section><h4>Exemplos</h4><ol class="examples"><li><span class="example-type">Exemplo 01 · Exemplo de interpretação determinista</span><strong>Desigualdades educacionais</strong><p>Atribuir diferenças de desempenho escolar a supostas capacidades intelectuais hereditárias de grupos racializados, ignorando desigualdades educacionais, condições de estudo e experiências de discriminação, constitui uma interpretação biologicamente determinista.</p></li>
+<li><span class="example-type">Exemplo 02 · Exemplo de interpretação determinista</span><strong>Mulheres e formação tecnológica</strong><p>Afirmar que meninas possuem naturalmente menor capacidade para aprender programação desconsidera oportunidades de aprendizagem, expectativas sociais e estereótipos de gênero que influenciam as trajetórias educacionais.</p></li></ol></section>
+        </div>
+      </details>
+    </div>
+  </section>
+  <section class="unit" data-group="4" aria-labelledby="unit-4">
+    <div class="label">Tópico 04</div><h2 id="unit-4">Malinowski e a compreensão dos significados culturais</h2><p class="desc">Instituições, necessidades e relações sociais.</p>
+    <div class="fc-grid">
+      <details class="fc-card" id="fc-06" data-term="Funcionalismo" style="--card-bg:#285447;--card-fg:#FFFAF1">
+        <summary><span class="fc-num">Sociologia II · <span class="number">06/08</span></span><span class="fc-term">Funcionalismo</span><span class="fc-cue">Consultar conceito e exemplos <span aria-hidden="true">↗</span></span></summary>
+        <div class="fc-body">
+          <section class="definition"><h4>O que é?</h4><p>Corrente antropológica que investiga como práticas e instituições culturais se articulam à organização da vida coletiva. Na perspectiva de Bronisław Malinowski, destaca-se a relação entre instituições culturais e necessidades humanas.</p></section>
+          <section class="mechanism"><h4>Como funciona?</h4><p>O pesquisador procura compreender uma prática examinando suas relações com outras dimensões da cultura. Atividades econômicas, familiares ou religiosas podem atender a diferentes necessidades e estabelecer vínculos sociais. A análise não pressupõe que todas as práticas sejam benéficas ou que as sociedades estejam livres de conflitos.</p></section>
+          <section><h4>Exemplos</h4><ol class="examples"><li><span class="example-type">Exemplo 01 · Pesquisa antropológica histórica</span><strong>O sistema de trocas Kula</strong><p>Malinowski estudou a circulação cerimonial de objetos entre comunidades insulares da região da atual Papua-Nova Guiné. As trocas envolviam reciprocidade, prestígio, obrigações e alianças, não se restringindo ao valor comercial dos objetos.</p></li>
+<li><span class="example-type">Exemplo 02 · Aplicação didática hipotética</span><strong>Mutirão comunitário</strong><p>Em uma comunidade rural, um mutirão para recuperar um espaço coletivo pode atender a uma necessidade material e, simultaneamente, estabelecer relações de cooperação, reciprocidade e pertencimento.</p></li></ol></section>
+        </div>
+      </details>
+    </div>
+  </section>
+  <section class="unit" data-group="5" aria-labelledby="unit-5">
+    <div class="label">Tópico 05</div><h2 id="unit-5">Ruth Benedict: cultura, valores e comportamento</h2><p class="desc">Padrões culturais e diversidade interna.</p>
+    <div class="fc-grid">
+      <details class="fc-card" id="fc-07" data-term="Configuração cultural" style="--card-bg:#E9DCC3;--card-fg:#493822">
+        <summary><span class="fc-num">Sociologia II · <span class="number">07/08</span></span><span class="fc-term">Configuração cultural</span><span class="fc-cue">Consultar conceito e exemplos <span aria-hidden="true">↗</span></span></summary>
+        <div class="fc-body">
+          <section class="definition"><h4>O que é?</h4><p>Conceito associado à antropologia de Ruth Benedict que designa a articulação de valores, práticas e comportamentos em padrões culturais relativamente reconhecíveis, sem pressupor uniformidade absoluta entre os integrantes de uma sociedade.</p></section>
+          <section class="mechanism"><h4>Como funciona?</h4><p>Os grupos sociais constroem expectativas sobre comportamentos considerados apropriados, desejáveis ou inadequados. Essas expectativas se relacionam com outras práticas e valores presentes na vida coletiva. Os indivíduos podem reproduzir, negociar ou questionar tais padrões.</p></section>
+          <section><h4>Exemplos</h4><ol class="examples"><li><span class="example-type">Exemplo 01 · Situação didática hipotética</span><strong>Cooperação e competição na escola</strong><p>Uma instituição escolar pode valorizar atividades coletivas, ajuda mútua e reconhecimento do trabalho em grupo, enquanto outra enfatiza classificações individuais e desempenho competitivo. Essas práticas expressam diferentes articulações de valores.</p></li>
+<li><span class="example-type">Exemplo 02 · Situação didática hipotética</span><strong>Formas de demonstrar respeito</strong><p>Em determinado grupo, ouvir atentamente, aguardar a vez de falar e utilizar certas formas de tratamento podem constituir um padrão relacionado ao respeito. Em outro contexto, a participação espontânea e o diálogo direto podem ser mais valorizados.</p></li></ol></section>
+        </div>
+      </details>
+    </div>
+  </section>
+  <section class="unit" data-group="6" aria-labelledby="unit-6">
+    <div class="label">Tópico 06</div><h2 id="unit-6">A experiência da alteridade</h2><p class="desc">Reconhecimento do outro e deslocamento da perspectiva.</p>
+    <div class="fc-grid">
+      <details class="fc-card" id="fc-08" data-term="Alteridade" style="--card-bg:#80382F;--card-fg:#FFFAF1">
+        <summary><span class="fc-num">Sociologia II · <span class="number">08/08</span></span><span class="fc-term">Alteridade</span><span class="fc-cue">Consultar conceito e exemplos <span aria-hidden="true">↗</span></span></summary>
+        <div class="fc-body">
+          <section class="definition"><h4>O que é?</h4><p>Reconhecimento do outro como sujeito de experiências, conhecimentos e interpretações próprias. Na Antropologia, implica compreender as diferenças culturais sem transformar as referências do observador em critérios universais.</p></section>
+          <section class="mechanism"><h4>Como funciona?</h4><p>A experiência da alteridade exige questionar os próprios pressupostos, ouvir outras pessoas e investigar os contextos históricos e sociais de suas práticas. Esse deslocamento de perspectiva também permite compreender de maneira diferente os próprios costumes. Compreender uma prática não significa necessariamente concordar com ela.</p></section>
+          <section><h4>Exemplos</h4><ol class="examples"><li><span class="example-type">Exemplo 01 · Situação didática hipotética</span><strong>Uma celebração religiosa desconhecida</strong><p>Ao conhecer uma celebração religiosa diferente da sua, um estudante procura compreender seu significado mediante o diálogo respeitoso com os participantes, em vez de julgá-la exclusivamente a partir de suas próprias crenças.</p></li>
+<li><span class="example-type">Exemplo 02 · Situação didática hipotética</span><strong>Conhecimentos de uma comunidade rural</strong><p>Durante uma pesquisa escolar, estudantes conversam com agricultores sobre suas técnicas de cultivo e suas experiências com os períodos de chuva. Ao reconhecer essas pessoas como produtoras de conhecimento, os estudantes examinam outras formas de compreender o ambiente e a vida social.</p></li></ol></section>
+        </div>
+      </details>
+    </div>
+  </section>
+  <section class="refs" id="referencias"><div class="label">Bibliografia da aula</div><h2>Referências bibliográficas</h2><ol><li id="ref-benedict">BENEDICT, Ruth. <i>Patterns of culture</i>. Boston: Houghton Mifflin, 1934. <a href="https://books.google.com/books/about/Patterns_of_Culture.html?id=vWkFAQAAIAAJ" rel="noopener" target="_blank">Consultar fonte ↗</a></li><li id="ref-boas">BOAS, Franz. The limitations of the comparative method of anthropology. <i>Science</i>, v. 4, n. 103, p. 901-908, 1896. DOI: 10.1126/science.4.103.901. <a href="https://doi.org/10.1126/science.4.103.901" rel="noopener" target="_blank">Consultar fonte ↗</a></li><li id="ref-malinowski">MALINOWSKI, Bronisław. <i>Argonauts of the Western Pacific: an account of native enterprise and adventure in the archipelagoes of Melanesian New Guinea</i>. London: George Routledge &amp; Sons, 1922. <a href="https://pressbooks.openeducationalberta.ca/anth/chapter/argonauts-of-the-western-pacific-introduction/" rel="noopener" target="_blank">Consultar fonte ↗</a></li><li id="ref-morgan">MORGAN, Lewis Henry. <i>Ancient society: or, researches in the lines of human progress from savagery through barbarism to civilization</i>. New York: Henry Holt and Company, 1877. <a href="https://en.wikisource.org/wiki/Ancient_Society/Part_1/Chapter_1:_Ethnical_Periods" rel="noopener" target="_blank">Consultar fonte ↗</a></li><li id="ref-petschelies">PETSCHELIES, Erik. Raça e cultura no pensamento antropológico clássico. <i>Revista Brasileira de História</i>, v. 44, n. 96, 2024. DOI: 10.1590/1806-93472024v44n96-11. <a href="https://doi.org/10.1590/1806-93472024v44n96-11" rel="noopener" target="_blank">Consultar fonte ↗</a></li><li id="ref-tylor">TYLOR, Edward Burnett. <i>Primitive culture: researches into the development of mythology, philosophy, religion, art, and custom</i>. London: John Murray, 1871. 2 v. <a href="https://en.wikisource.org/wiki/Primitive_Culture/Chapter_1" rel="noopener" target="_blank">Consultar fonte ↗</a></li></ol></section>
+</main>
+<footer class="footer"><div class="wrap">Sociologia II · Unidade I · Aula 1.1 · Ensino Médio Integrado<br><a href="SOCII_U1_AULA_1.1_V06.html">Voltar à aula principal</a></div></footer>
+<dialog class="fc-dialog" id="read-card" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title">Conceito</h2><button class="btn" id="close-card" type="button" autofocus>Fechar</button></div><div id="dialog-content"></div></dialog>
+<script>
+/* 01. Tema compartilhado com a aula; armazenamento opcional. */
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const theme = document.querySelector('#theme');
+  const applyTheme = value => {
+    root.dataset.theme = value;
+    theme.textContent = value === 'dark' ? 'Modo claro' : 'Modo escuro';
+    theme.setAttribute('aria-pressed', String(value === 'dark'));
+  };
+  try { applyTheme(localStorage.getItem('socii-theme') === 'dark' ? 'dark' : 'light'); } catch { applyTheme('light'); }
+  theme.hidden = false;
+  theme.addEventListener('click', () => {
+    const value = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(value);
+    try { localStorage.setItem('socii-theme', value); } catch {}
+  });
+  const cards = [...document.querySelectorAll('.fc-card')];
+  const groups = [...document.querySelectorAll('.unit')];
+  const fmt = n => String(n).padStart(2,'0');
+  document.querySelector('#total').textContent = cards.length;
+  cards.forEach((card,i) => card.querySelector('.number').textContent = `${fmt(i+1)}/${fmt(cards.length)}`);
+  /* 02. Busca normalizada e filtro combinado. */
+  const search = document.querySelector('#search');
+  const select = document.querySelector('#group');
+  const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');
+  function refresh() {
+    const query = normalize(search.value.trim());
+    const terms = query.split(/\s+/).filter(Boolean);
+    let count = 0;
+    for (const group of groups) {
+      let visible = 0;
+      for (const card of group.querySelectorAll('.fc-card')) {
+        const text = normalize(card.textContent);
+        const match = (select.value === 'all' || select.value === group.dataset.group) && terms.every(term => text.includes(term));
+        card.hidden = !match;
+        if (match) { visible++; count++; }
+      }
+      group.hidden = visible === 0;
+    }
+    document.querySelector('#count').textContent = `${count} de ${cards.length} ${cards.length === 1 ? 'cartão' : 'cartões'} em exibição`;
+    document.querySelector('#empty').hidden = count !== 0;
+  }
+  document.querySelector('.controls').hidden = false;
+  search.addEventListener('input', refresh);
+  select.addEventListener('change', refresh);
+  document.querySelector('#clear').addEventListener('click', () => { search.value=''; select.value='all'; refresh(); search.focus(); });
+  refresh();
+  /* 03. Melhoria progressiva: modal clona a fonte estática, sem duplicar o banco. */
+  const dialog = document.querySelector('#read-card');
+  const content = document.querySelector('#dialog-content');
+  const title = document.querySelector('#dialog-title');
+  const close = document.querySelector('#close-card');
+  let origin = null;
+  if (typeof dialog.showModal === 'function') {
+    cards.forEach(card => {
+      const summary = card.querySelector('summary');
+      summary.addEventListener('click', event => {
+        if (dialog.open) return;
+        event.preventDefault();
+        origin = summary;
+        title.textContent = card.dataset.term;
+        const body = card.querySelector('.fc-body').cloneNode(true);
+        for (const old of body.querySelectorAll('h4')) { const heading=document.createElement('h3'); heading.textContent=old.textContent; old.replaceWith(heading); }
+        content.replaceChildren(body);
+        dialog.showModal(); dialog.scrollTop = 0; close.focus();
+      });
+    });
+    close.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => { if (event.target === dialog) {const r=dialog.getBoundingClientRect(); if (event.clientX<r.left || event.clientX>r.right || event.clientY<r.top || event.clientY>r.bottom) dialog.close();} });
+    dialog.addEventListener('close', () => { content.replaceChildren(); if(origin?.isConnected) origin.focus(); });
+  }
+  /* 04. Impressão de todos os cartões, inclusive os filtrados, e restauração. */
+  let printState = [];
+  addEventListener('beforeprint', () => {
+    if(dialog.open) dialog.close();
+    printState=cards.map(card=>[card,card.open]);
+    cards.forEach(card=>card.open=true);
+  });
+  addEventListener('afterprint', () => { printState.forEach(([card,open])=>card.open=open); printState=[]; });
+})();
+</script>
+</body></html>
