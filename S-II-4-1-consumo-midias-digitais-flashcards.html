@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Flashcards | Aula 4.1 | Indústria cultural, meios de comunicação de massa e sociedade de consumo
+  </title>
+  <style>
+   /* 01. Identidade editorial: editar cores, fontes e medidas */
+:root{color-scheme:light;--paper:#f0e6d5;--surface:#fffaf1;--ink:#282827;--muted:#625b52;--accent:#a64337;--rule:#c9bbab;--soft:#e9ddd0;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,sans-serif;--width:1180px}
+html[data-theme=dark]{color-scheme:dark;--paper:#201e1c;--surface:#292622;--ink:#f0e6d5;--muted:#c6b9a8;--accent:#f0a397;--rule:#62564b;--soft:#38302b}
+/* 02. Base, navegação e cabeçalho */
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:5rem}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 var(--serif)}a{color:var(--accent)}button,textarea{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.skip{position:absolute;top:-100px;left:1rem;background:var(--surface);padding:1rem;z-index:100}.skip:focus{top:0}.shell{max-width:var(--width);margin:auto;padding:0 24px}.topbar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--rule);font:600 13px var(--sans)}.topbar .shell{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:10px}.topbar a{text-decoration:none;color:var(--ink)}.control,.tabbar button{border:1px solid var(--rule);background:var(--surface);padding:9px 13px;border-radius:3px;font:600 13px var(--sans)}.masthead{text-align:center;padding:30px 0 22px;border-bottom:4px double var(--ink)}.eyebrow,.kicker,.section-label,.source,.back,figcaption{font-family:var(--sans)}.eyebrow,.kicker,.section-label{font-size:12px;letter-spacing:.14em;font-weight:750;color:var(--accent);text-transform:uppercase}.brand{font-size:clamp(40px,8vw,86px);line-height:1.05;font-weight:bold;letter-spacing:-.055em}.edition{font:12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:12px}.hero{padding:38px 0 30px;border-bottom:1px solid var(--rule)}h1{font-size:clamp(36px,6vw,72px);line-height:1.06;letter-spacing:-.04em;margin:12px 0 20px;max-width:1050px}.deck{font-size:clamp(19px,2.4vw,25px);line-height:1.45;max-width:850px;margin:0;color:var(--muted)}.hero-question{border-left:4px solid var(--accent);margin:22px 0 0;padding:12px 18px;background:var(--surface);font-size:19px}.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:38px;align-items:start}.toc{position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto;padding:25px 0;font:14px/1.45 var(--sans)}.toc ol{padding-left:23px;margin:12px 0}.toc li{padding:7px 0;border-bottom:1px solid var(--rule)}.toc a{text-decoration:none;color:var(--ink)}.toc a:hover{text-decoration:underline;color:var(--accent)}.article{padding:38px 0;border-bottom:1px solid var(--rule);max-width:850px}.article h2{font-size:clamp(28px,4vw,43px);line-height:1.14;letter-spacing:-.025em;margin:8px 0 24px}.article h3{font-size:23px;line-height:1.25;margin:18px 0 10px}.article p{text-align:justify;margin:0 0 1em;hyphens:auto}.article .lead{font-size:21px;line-height:1.55}.lead:first-letter{font-size:2.5em;line-height:.8;float:left;margin:7px 8px 0 0;color:var(--accent)}.back{font-size:12px;display:inline-block;margin-top:15px}.source{font-size:12px;color:var(--muted)}
+/* 03. Figuras e documentos */
+figure{margin:20px 0;min-width:0}figure img{display:block;width:100%;max-height:420px;object-fit:contain;background:#fff}.image-button{display:block;width:100%;border:1px solid var(--rule);background:var(--surface);padding:7px;position:relative}.image-button:hover{border-color:var(--accent)}.image-button:after{content:'Ampliar +';position:absolute;bottom:10px;right:10px;background:#282827;color:#fff;padding:4px 8px;font:11px var(--sans)}figcaption{font-size:12px;line-height:1.5;margin-top:8px;color:var(--muted)}figcaption span{display:block}.split{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.profile{display:grid;grid-template-columns:minmax(110px,200px) 1fr;gap:24px;align-items:center;border-top:3px solid var(--accent);background:var(--surface);padding:20px;margin:24px 0}.profile figure{margin:0}.profile h3{margin:4px 0 12px}.profile img{max-height:210px}.documents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.documents figure{margin:0}.documents img{max-height:250px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font:14px/1.5 var(--sans);background:var(--surface)}td,th{padding:12px;border:1px solid var(--rule);text-align:left;vertical-align:top}th{background:var(--soft)}
+/* 04. Interações pedagógicas */
+.note{background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--accent);margin:12px 0}.note summary{padding:13px 16px;font:650 15px/1.5 var(--sans);cursor:pointer}.note>div{padding:4px 16px 16px}.note p:last-child{margin-bottom:0}.note label{font:13px var(--sans);display:block;margin-top:12px}textarea{display:block;width:100%;margin-top:8px;background:var(--paper);border:1px solid var(--rule);padding:10px;resize:vertical}.tabs{border:1px solid var(--rule);background:var(--surface);margin:20px 0}.tabbar{display:flex;flex-wrap:wrap;gap:6px;padding:12px;border-bottom:1px solid var(--rule)}.tabbar button[aria-pressed=true]{background:var(--ink);color:var(--surface)}[data-panel]{padding:0 18px 12px}.timeline{border-left:2px solid var(--rule);padding-left:15px}.timeline figure{max-width:400px}dialog{background:var(--surface);color:var(--ink);border:1px solid var(--rule);width:min(96vw,1000px);max-height:94vh;padding:0}dialog::backdrop{background:#000b}.dialog-head{position:sticky;top:0;background:var(--surface);padding:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--rule);z-index:2;font:13px var(--sans)}.viewer{overflow:auto;height:min(72vh,740px);background:#e4e1dc;padding:12px}.viewer img{display:block;max-width:none;margin:auto;height:auto}.viewer-caption{font:13px var(--sans);padding:12px;margin:0}.viewer-tools{display:flex;gap:6px;flex-wrap:wrap}.footer{padding:30px 0;border-top:4px double var(--ink);font:13px var(--sans);color:var(--muted)}
+/* 05. Telas menores, impressão e movimento reduzido */
+@media(max-width:800px){.layout{display:block}.toc{position:static;max-height:none;border-bottom:1px solid var(--rule)}.toc ol{columns:2}.article{padding:28px 0}.shell{padding-inline:18px}.split{gap:14px}.documents{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.split,.profile{grid-template-columns:1fr}.profile figure{max-width:230px}.toc ol{columns:1}.article p{text-align:left}.topbar .shell{flex-wrap:wrap}.documents{gap:10px}.viewer-tools .control{padding:8px}.masthead{padding-top:20px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{.topbar,.toc,.back,.skip,.image-button:after,textarea,dialog,.tabbar{display:none!important}.layout{display:block}.shell{max-width:none;padding:0}body{background:white;color:black}details:not([open])>div{display:block!important}[data-panel][hidden]{display:block!important}figure{break-inside:avoid}.article{max-width:none}.article p{text-align:justify}.hero{padding:10px 0}.documents{display:none}}
+
+/* 06. Paleta semântica dos tópicos e superfícies de leitura */
+:root{--c0:#80382f;--c1:#193b30;--c2:#275762;--c3:#655176;--c4:#a35d3e;--c5:#8b6a2b;--c6:#383c42;--b0:#f8eae6;--b1:#e8f0e9;--b2:#e7f0f3;--b3:#f0eaf5;--b4:#f7ebe2;--b5:#f7f0dd;--b6:#eeeff1}
+html[data-theme=dark]{--b0:#3c2a29;--b1:#253b30;--b2:#243b41;--b3:#362e40;--b4:#422f27;--b5:#3d3524;--b6:#303238}
+.layout{display:block}.hero{padding-top:30px}h1{font-size:clamp(32px,5.5vw,64px)}main{max-width:1000px;margin:auto}.article{max-width:none;padding:20px 0}.topbar .shell{flex-wrap:nowrap}.topbar a{line-height:1.5}.topbar .control{white-space:nowrap}.footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.section-controls{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.control:disabled{opacity:.55;cursor:not-allowed}.control:hover:not(:disabled){border-color:var(--accent)}
+.palette-0{--topic-color:var(--c0);--topic-bg:var(--b0)}.palette-1{--topic-color:var(--c1);--topic-bg:var(--b1)}.palette-2{--topic-color:var(--c2);--topic-bg:var(--b2)}.palette-3{--topic-color:var(--c3);--topic-bg:var(--b3)}.palette-4{--topic-color:var(--c4);--topic-bg:var(--b4)}.palette-5{--topic-color:var(--c5);--topic-bg:var(--b5)}.palette-6{--topic-color:var(--c6);--topic-bg:var(--b6)}
+.topic-section{padding:7px 0;border:0}.topic{border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--surface)}.topic>summary{display:flex;align-items:center;gap:16px;cursor:pointer;background:var(--topic-color);color:white;padding:18px 22px;list-style:none}.topic>summary::-webkit-details-marker{display:none}.topic>summary:after{content:'+';font:400 26px var(--sans);margin-left:auto}.topic[open]>summary:after{content:'−'}.topic>summary h2{margin:0;font-size:clamp(21px,3vw,29px);line-height:1.3}.topic-body{padding:clamp(15px,3vw,30px)}.topic-body p:not(.source){text-align:justify;background:var(--topic-bg);padding:14px 18px;border-radius:4px;margin:0 0 13px}.topic-body .lead:first-letter{float:none;font-size:inherit;color:inherit;margin:0;line-height:inherit}.topic-body .lead{font-size:19px}.topic-body .note{border-left-color:var(--topic-color)}.updated-figure img{max-height:none;max-width:100%;width:auto;margin:auto}.updated-figure .image-button{padding:8px}.updated-figure img{max-height:650px}.concept-card summary{background:var(--topic-color,var(--c1));color:white}.concept-answer h3{font:700 16px var(--sans);margin:15px 0 8px}.examples{display:grid;grid-template-columns:1fr 1fr;gap:12px}.examples>div{border:1px solid var(--rule);padding:12px;background:var(--surface);border-radius:4px}.examples p{margin:7px 0!important}.access-links{display:flex;gap:12px;flex-wrap:wrap}.access-links a{display:block;flex:1;min-width:200px;padding:16px 20px;border-radius:5px;background:var(--c1);color:#fff;font:650 16px var(--sans);text-decoration:none}.access-links a+ a{background:var(--c0)}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+/* 07. Revisão da aprendizagem */
+progress{width:100%;height:16px;accent-color:var(--c1)}.rev-item{background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--c2);border-radius:4px;margin:10px 0}.rev-item>summary{cursor:pointer;padding:15px;font:600 16px/1.5 var(--sans)}.rev-state{display:block;color:var(--muted);font-size:12px;font-weight:500;margin:5px 0 0 20px}.rev-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px 16px 16px;border:0;margin:0;min-width:0}.rev-option{display:flex;align-items:flex-start;gap:8px;padding:12px;border:1px solid var(--rule);border-radius:4px;cursor:pointer;background:var(--paper);font:15px/1.5 var(--sans)}.rev-option input{margin-top:5px;flex-shrink:0;accent-color:var(--c2)}.rev-option:has(input:checked){outline:2px solid var(--accent)}.rev-option.correct{background:var(--b1);outline:2px solid #48855b}.rev-option.wrong{background:var(--b0);outline:2px solid #b04a43}.rev-feedback{padding:12px 16px}.rev-feedback p{margin:0}.rev-item.pending{border-left-color:var(--accent)}#rev-result,#rev-answer-key{background:var(--surface);border:1px solid var(--rule);padding:20px;margin:18px 0}#rev-answer-key article{border-bottom:1px solid var(--rule);padding:10px 0}#rev-message{font-family:var(--sans);font-size:14px}#rev-key-content a{font-size:13px}
+/* 08. Caderno de conceitos */
+.flash-controls{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.flash-controls label{flex:1;min-width:180px;font:600 14px var(--sans)}.flash-controls input,.flash-controls select{display:block;width:100%;margin-top:5px;padding:12px;background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-radius:4px;font:16px var(--sans)}.flash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:15px}.flash-card{border:1px solid var(--rule);border-radius:6px;background:var(--surface);overflow:hidden}.flash-card>summary{list-style:none;cursor:pointer;background:var(--topic-color);color:#fff;padding:22px;min-height:175px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}.flash-card>summary::-webkit-details-marker{display:none}.flash-card>summary strong{font-size:24px;line-height:1.2}.flash-card>summary span{font:13px/1.4 var(--sans)}.flash-card .concept-answer{padding:16px}.flash-card .examples{grid-template-columns:1fr}#flash-dialog{max-width:760px;padding:0;overflow:auto}#flash-content{padding:22px}#flash-content p{text-align:justify}.flash-group{padding:18px 0}.flash-group h2{font-size:25px}.flash-meta{font:13px var(--sans);color:var(--muted)}
+@media(max-width:600px){.topbar .shell{gap:8px;align-items:flex-start}.topbar a{font-size:11px}.topbar .control{font-size:11px;padding:7px}.examples,.rev-options{grid-template-columns:1fr}.topic>summary{padding:15px}.topic-body p:not(.source){padding:12px}.footer{flex-direction:column}.access-links a{min-width:0;flex-basis:100%}.hero-question{font-size:17px}}
+@media print{.section-controls,.access-links,.flash-controls,.rev-options input,.rev-state,.rev-feedback,.control{display:none!important}.topic>summary,.flash-card>summary{background:white!important;color:black!important;min-height:0}.topic-body,.flash-card .concept-answer{display:block!important}.topic>summary:after{display:none}details:not([open])>*:not(summary){display:block!important}.topic-body p:not(.source){background:white!important;padding:0}.flash-grid{display:block}.flash-card{break-inside:avoid;margin:12px 0}}
+  </style>
+ </head>
+ <body>
+  <a class="skip" href="#conteudo">
+   Ir ao conteúdo
+  </a>
+  <div class="topbar">
+   <div class="shell">
+    <a href="S-II-4-1-aula-v2.html">
+     SOCIOLOGIA II | Dicionário para não ser trouxa | Prof. Dr. Eliaquim Timóteo
+    </a>
+    <button aria-pressed="false" class="control" id="theme">
+     Modo escuro
+    </button>
+   </div>
+  </div>
+  <div class="shell" id="topo">
+   <header class="hero">
+    <div class="eyebrow">
+     Aula 4.1 · Caderno de conceitos
+    </div>
+    <h1>
+     Indústria cultural, meios de comunicação de massa e sociedade de consumo
+    </h1>
+    <p class="deck">
+     Flashcards
+    </p>
+    <p>
+     <a href="S-II-4-1-aula-v2.html">
+      Voltar à aula
+     </a>
+     ·
+     <a href="S-II-4-1-aula-v2.html#revisao">
+      Revisão da aprendizagem
+     </a>
+    </p>
+   </header>
+   <main id="conteudo">
+    <div class="flash-controls">
+     <label>
+      Pesquisar conceitos
+      <input id="flash-search" placeholder="Nome, definição ou exemplo" type="search"/>
+     </label>
+     <label>
+      Filtrar por tópico
+      <select id="flash-filter">
+       <option value="all">
+        Todos os tópicos
+       </option>
+       <option value="s3">
+        Hegemonia, resistência e arte indígena
+       </option>
+       <option value="s5">
+        Cultura, ideologia e indústria cultural
+       </option>
+       <option value="s6">
+        Meios de comunicação de massa
+       </option>
+       <option value="s7">
+        Walter Benjamin e a sociedade de consumo
+       </option>
+       <option value="s9">
+        Ideologia, escola e desigualdades
+       </option>
+      </select>
+     </label>
+    </div>
+    <p aria-live="polite" class="flash-meta" id="flash-count">
+    </p>
+    <p>
+     Selecione um cartão para consultar sua definição, funcionamento e exemplos.
+    </p>
+    <section class="flash-group palette-0" data-group="s3">
+     <h2>
+      Hegemonia, resistência e arte indígena
+     </h2>
+     <div class="flash-grid">
+      <details class="flash-card" data-concept="1">
+       <summary>
+        <span>
+         SOCIOLOGIA II · 01/08
+        </span>
+        <strong>
+         Hegemonia cultural
+        </strong>
+        <span>
+         Consultar conceito e exemplos
+        </span>
+       </summary>
+       <div class="concept-answer">
+        <h3>
+         O que é?
+        </h3>
+        <p>
+         Para Gramsci, é a direção social de um grupo que se sustenta também na construção do consentimento, e não apenas na coerção.
+        </p>
+        <h3>
+         Como funciona?
+        </h3>
+        <p>
+         Valores e interpretações difundidos em instituições culturais, políticas e educacionais podem parecer interesses de toda a sociedade. O consentimento é disputado e não elimina conflitos.
+        </p>
+        <h3>
+         Exemplos
+        </h3>
+        <div class="examples">
+         <div>
+          <strong>
+           Sucesso individual
+          </strong>
+          <p>
+           Exemplo hipotético: uma campanha apresenta a riqueza apenas como resultado do esforço individual, deixando em segundo plano as oportunidades desiguais.
+          </p>
+         </div>
+         <div>
+          <strong>
+           Modelo de desenvolvimento
+          </strong>
+          <p>
+           Exemplo hipotético: um projeto econômico é apresentado como benéfico a todos, sem que se discutam os interesses e os impactos distintos entre grupos.
+          </p>
+         </div>
+        </div>
+       </div>
+      </details>
+      <details class="flash-card" data-concept="2">
+       <summary>
+        <span>
+         SOCIOLOGIA II · 02/08
+        </span>
+        <strong>
+         Contra-hegemonia
+        </strong>
+        <span>
+         Consultar conceito e exemplos
+        </span>
+       </summary>
+       <div class="concept-answer">
+        <h3>
+         O que é?
+        </h3>
+        <p>
+         Categoria inspirada em Gramsci que designa práticas e projetos que contestam a direção cultural dominante.
+        </p>
+        <h3>
+         Como funciona?
+        </h3>
+        <p>
+         Grupos sociais produzem outras interpretações e formas de organização, disputando o consentimento e a visibilidade pública. Não se reduz a discordâncias individuais.
+        </p>
+        <h3>
+         Exemplos
+        </h3>
+        <div class="examples">
+         <div>
+          <strong>
+           Arte macuxi
+          </strong>
+          <p>
+           Caso do capítulo: Jaider Esbell utiliza a arte contemporânea para questionar o apagamento das produções indígenas e denunciar violências.
+          </p>
+         </div>
+         <div>
+          <strong>
+           Comunicação comunitária
+          </strong>
+          <p>
+           Exemplo hipotético: moradores criam um jornal comunitário para apresentar suas próprias interpretações sobre conflitos territoriais.
+          </p>
+         </div>
+        </div>
+       </div>
+      </details>
+     </div>
+    </section>
+    <section class="flash-group palette-1" data-group="s5">
+     <h2>
+      Cultura, ideologia e indústria cultural
+     </h2>
+     <div class="flash-grid">
+      <details class="flash-card" data-concept="3">
+       <summary>
+        <span>
+         SOCIOLOGIA II · 03/08
+        </span>
+        <strong>
+         Indústria cultural
+        </strong>
+        <span>
+         Consultar conceito e exemplos
+        </span>
+       </summary>
+       <div class="concept-answer">
+        <h3>
+         O que é?
+        </h3>
+        <p>
+         Conceito de Adorno e Horkheimer que analisa a produção e a circulação industrial de bens culturais sob a lógica mercantil do capitalismo.
+        </p>
+        <h3>
+         Como funciona?
+        </h3>
+        <p>
+         A busca de lucro pode favorecer fórmulas padronizadas e integrar entretenimento e publicidade. Na crítica dos autores, isso pode reforçar a adaptação à ordem social, sem exigir que todo público reaja igualmente.
+        </p>
+        <h3>
+         Exemplos
+        </h3>
+        <div class="examples">
+         <div>
+          <strong>
+           Cinema comercial
+          </strong>
+          <p>
+           Exemplo hipotético: um estúdio repete fórmulas narrativas que considera comercialmente seguras para atrair grandes públicos.
+          </p>
+         </div>
+         <div>
+          <strong>
+           Televisão e publicidade
+          </strong>
+          <p>
+           Exemplo hipotético: um programa é planejado para maximizar audiência e vender espaços publicitários.
+          </p>
+         </div>
+        </div>
+       </div>
+      </details>
+      <details class="flash-card" data-concept="4">
+       <summary>
+        <span>
+         SOCIOLOGIA II · 04/08
+        </span>
+        <strong>
+         Cultura de massa
+        </strong>
+        <span>
+         Consultar conceito e exemplos
+        </span>
+       </summary>
+       <div class="concept-answer">
+        <h3>
+         O que é?
+        </h3>
+        <p>
+         Designa formas culturais produzidas ou difundidas em larga escala para públicos numerosos, frequentemente por meios comerciais.
+        </p>
+        <h3>
+         Como funciona?
+        </h3>
+        <p>
+         Rádio, cinema e televisão ampliam a circulação de repertórios comuns. O conceito descreve a escala da difusão; indústria cultural analisa sua organização econômica e ideológica.
+        </p>
+        <h3>
+         Exemplos
+        </h3>
+        <div class="examples">
+         <div>
+          <strong>
+           Rádio
+          </strong>
+          <p>
+           Exemplo hipotético: uma canção é transmitida por várias emissoras e alcança ouvintes de diferentes regiões.
+          </p>
+         </div>
+         <div>
+          <strong>
+           Televisão
+          </strong>
+          <p>
+           Exemplo hipotético: uma novela exibida nacionalmente torna personagens e expressões conhecidos por muitos públicos.
+          </p>
+         </div>
+        </div>
+       </div>
+      </details>
+     </div>
+    </section>
+    <section class="flash-group palette-2" data-group="s6">
+     <h2>
+      Meios de comunicação de massa
+     </h2>
+     <div class="flash-grid">
+      <details class="flash-card" data-concept="5">
+       <summary>
+        <span>
+         SOCIOLOGIA II · 05/08
+        </span>
+        <strong>
+         Esfera pública
+        </strong>
+        <span>
+         Consultar conceito e exemplos
+        </span>
+       </summary>
+       <div class="concept-answer">
+        <h3>
+         O que é?
+        </h3>
+        <p>
+         Na perspectiva de Habermas, é o espaço social de formação e discussão pública de opiniões sobre assuntos coletivos.
+        </p>
+        <h3>
+         Como funciona?
+        </h3>
+        <p>
+         A circulação de argumentos permite debate, mas o acesso desigual aos meios e a influência de interesses privados podem limitar sua pluralidade.
+        </p>
+        <h3>
+         Exemplos
+        </h3>
+        <div class="examples">
+         <div>
+          <strong>
+           Debate local
+          </strong>
+          <p>
+           Exemplo hipotético: moradores discutem propostas de transporte em uma audiência aberta.
+          </p>
+         </div>
+         <div>
+          <strong>
+           Cobertura jornalística
+          </strong>
+          <p>
+           Exemplo hipotético: uma emissora prioriza a exposição de determinados grupos econômicos e restringe a diversidade de posições sobre uma política pública.
+          </p>
+         </div>
+        </div>
+       </div>
+      </details>
+     </div>
+    </section>
+    <section class="flash-group palette-3" data-group="s7">
+     <h2>
+      Walter Benjamin e a sociedade de consumo
+     </h2>
+     <div class="flash-grid">
+      <details class="flash-card" data-concept="6">
+       <summary>
+        <span>
+         SOCIOLOGIA II · 06/08
+        </span>
+        <strong>
+         Mercantilização da cultura
+        </strong>
+        <span>
+         Consultar conceito e exemplos
+        </span>
+       </summary>
+       <div class="concept-answer">
+        <h3>
+         O que é?
+        </h3>
+        <p>
+         Processo pelo qual obras, práticas ou experiências culturais passam a integrar relações de compra, venda e valorização econômica.
+        </p>
+        <h3>
+         Como funciona?
+        </h3>
+        <p>
+         A reprodução e a circulação comercial podem ampliar o acesso às obras e criar mercados. Seu valor econômico não esgota seu valor estético, simbólico ou social.
+        </p>
+        <h3>
+         Exemplos
+        </h3>
+        <div class="examples">
+         <div>
+          <strong>
+           Produtos de museu
+          </strong>
+          <p>
+           Caso do capítulo: objetos com a imagem da Mona Lisa são vendidos em Paris.
+          </p>
+         </div>
+         <div>
+          <strong>
+           Espetáculo cultural
+          </strong>
+          <p>
+           Exemplo hipotético: uma apresentação é organizada como produto turístico, com ingressos e venda de lembranças.
+          </p>
+         </div>
+        </div>
+       </div>
+      </details>
+      <details class="flash-card" data-concept="7">
+       <summary>
+        <span>
+         SOCIOLOGIA II · 07/08
+        </span>
+        <strong>
+         Hiper-realidade
+        </strong>
+        <span>
+         Consultar conceito e exemplos
+        </span>
+       </summary>
+       <div class="concept-answer">
+        <h3>
+         O que é?
+        </h3>
+        <p>
+         Na perspectiva de Baudrillard, situação em que signos e simulacros passam a estruturar a experiência do real, tornando problemática a distinção entre representação e realidade.
+        </p>
+        <h3>
+         Como funciona?
+        </h3>
+        <p>
+         
+        </p>
+        <h3>
+         Exemplos
+        </h3>
+        <div class="examples">
+         <div>
+          <strong>
+           Destino turístico
+          </strong>
+          <p>
+           Exemplo hipotético: imagens promocionais tornam-se o padrão pelo qual visitantes julgam um lugar, mesmo quando a experiência é diferente.
+          </p>
+         </div>
+         <div>
+          <strong>
+           Vida idealizada
+          </strong>
+          <p>
+           Exemplo hipotético: uma sequência de imagens publicitárias constrói um modelo de vida perfeita que orienta expectativas cotidianas.
+          </p>
+         </div>
+        </div>
+       </div>
+      </details>
+     </div>
+    </section>
+    <section class="flash-group palette-4" data-group="s9">
+     <h2>
+      Ideologia, escola e desigualdades
+     </h2>
+     <div class="flash-grid">
+      <details class="flash-card" data-concept="8">
+       <summary>
+        <span>
+         SOCIOLOGIA II · 08/08
+        </span>
+        <strong>
+         Capital cultural
+        </strong>
+        <span>
+         Consultar conceito e exemplos
+        </span>
+       </summary>
+       <div class="concept-answer">
+        <h3>
+         O que é?
+        </h3>
+        <p>
+         Em Bourdieu, são recursos e disposições culturais adquiridos socialmente, como conhecimentos, modos de expressão, bens culturais e títulos reconhecidos.
+        </p>
+        <h3>
+         Como funciona?
+        </h3>
+        <p>
+         As oportunidades de aquisição são desiguais. Quando a escola valoriza determinados repertórios como se todos tivessem acesso a eles, pode contribuir para reproduzir desigualdades.
+        </p>
+        <h3>
+         Exemplos
+        </h3>
+        <div class="examples">
+         <div>
+          <strong>
+           Familiaridade com a leitura
+          </strong>
+          <p>
+           Exemplo hipotético: um estudante teve acesso frequente a livros antes de ingressar na escola, enquanto outro teve poucas oportunidades.
+          </p>
+         </div>
+         <div>
+          <strong>
+           Visitas culturais
+          </strong>
+          <p>
+           Exemplo hipotético: conhecimentos adquiridos em visitas a museus ajudam um estudante em uma atividade escolar que pressupõe essa experiência.
+          </p>
+         </div>
+        </div>
+       </div>
+      </details>
+     </div>
+    </section>
+    <p hidden="" id="flash-empty">
+     Nenhum conceito encontrado.
+    </p>
+    <section class="article" id="referencias">
+     <h2>
+      
+     </h2>
+     <p>
+      
+      <em>
+       
+      </em>
+      
+     </p>
+     <h3>
+      
+     </h3>
+     <ul>
+      <li>
+       ADORNO, Theodor W.; HORKHEIMER, Max.
+       <em>
+        Dialética do esclarecimento
+       </em>
+       . Texto de 1944, conforme o capítulo.
+      </li>
+      <li>
+       CHAUÍ, Marilena.
+       <em>
+        O que é ideologia
+       </em>
+       . São Paulo: Brasiliense, 2008.
+      </li>
+      <li>
+       MANNHEIM, Karl.
+       <em>
+        Ideologia e utopia
+       </em>
+       . 1929.
+      </li>
+      <li>
+       KONDER, Leandro.
+       <em>
+        A questão da ideologia
+       </em>
+       . São Paulo: Companhia das Letras, 2002.
+      </li>
+      <li>
+       BOURDIEU, Pierre; PASSERON, Jean-Claude.
+       <em>
+        A reprodução: elementos para uma teoria do sistema de ensino
+       </em>
+       . 1970.
+      </li>
+      <li>
+       NEVES, Paulo Thadeu Franco das; FAVRETO, Elemar Kleber. Estudo sobre a arte indígena contemporânea de Jaider Esbell e a indústria cultural, citado na página 3.
+      </li>
+      <li>
+       SANTANA, F. Reportagem sobre médicos e vacinação contra a covid-19.
+       <em>
+        Correio 24 Horas
+       </em>
+       , 16 jan. 2021.
+      </li>
+      <li>
+       BRASIL. Ministério da Saúde. Sistema de Informações do Programa Nacional de Imunizações (SI-PNI), DATASUS. Cobertura vacinal, 2015–2022.
+      </li>
+     </ul>
+    </section>
+   </main>
+   <footer class="footer">
+    <span>
+     SOCIOLOGIA II | Dicionário para não ser trouxa | Prof. Dr. Eliaquim Timóteo
+    </span>
+    <a href="#topo">
+     Voltar ao topo ↑
+    </a>
+   </footer>
+  </div>
+  <dialog aria-labelledby="flash-title" id="flash-dialog">
+   <div class="dialog-head">
+    <h2 id="flash-title">
+    </h2>
+    <button class="control" id="flash-close">
+     Fechar ×
+    </button>
+   </div>
+   <div id="flash-content">
+   </div>
+  </dialog>
+  <script>
+   /* 01. Tema de leitura: preferência local, sem dependências */
+const root = document.documentElement;
+const themeButton = document.querySelector('#theme');
+function applyTheme(theme) {
+  root.dataset.theme = theme;
+  themeButton.textContent = theme === 'dark' ? 'Modo claro' : 'Modo escuro';
+  themeButton.setAttribute('aria-pressed', String(theme === 'dark'));
+}
+let savedTheme;
+try { savedTheme = localStorage.getItem('sociologia-41-theme'); } catch (_) {}
+applyTheme(savedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+themeButton.addEventListener('click', () => {
+  const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+  try { localStorage.setItem('sociologia-41-theme', next); } catch (_) {}
+});
+
+/* 02. Pesquisa e filtro combinados, com normalização de acentos */
+const search=document.querySelector('#flash-search'), filter=document.querySelector('#flash-filter');
+const flashCards=[...document.querySelectorAll('.flash-card')];
+const normalize=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function updateFlash(){let n=0;flashCards.forEach(c=>{const visible=normalize(c.textContent).includes(normalize(search.value.trim()))&&(filter.value==='all'||c.closest('.flash-group').dataset.group===filter.value);c.hidden=!visible;if(visible)n++;});document.querySelectorAll('.flash-group').forEach(g=>g.hidden=![...g.querySelectorAll('.flash-card')].some(c=>!c.hidden));document.querySelector('#flash-count').textContent=`${n} de ${flashCards.length} conceitos`;document.querySelector('#flash-empty').hidden=n!==0;}
+search.addEventListener('input',updateFlash);filter.addEventListener('change',updateFlash);updateFlash();
+/* 03. Leitura modal com recuperação do foco; details funciona sem JavaScript */
+const modal=document.querySelector('#flash-dialog');let previous=null;
+if(typeof modal.showModal==='function')flashCards.forEach(c=>c.querySelector('summary').addEventListener('click',e=>{e.preventDefault();previous=e.currentTarget;document.querySelector('#flash-title').textContent=c.querySelector('strong').textContent;const body=document.querySelector('#flash-content');body.replaceChildren(c.querySelector('.concept-answer').cloneNode(true));modal.showModal();}));
+document.querySelector('#flash-close').onclick=()=>modal.close();modal.addEventListener('close',()=>previous?.focus({preventScroll:true}));modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();}});
+  </script>
+ </body>
+</html>
