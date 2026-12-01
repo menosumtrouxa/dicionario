@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flashcards 2.4 | Sociologia II</title><style>
+/* 01. Identidade editorial: edite cores, fontes e medidas aqui. */
+:root { color-scheme:light; --paper:#f2eee5; --sheet:#fffaf1; --ink:#242c29; --muted:#5b625b; --line:#d8d0c1; --green:#193b30; --wine:#80382f; --teal:#285768; --earth:#76512e; --tint:#e8eee5; --quote:#f3e9dc; --focus:#145b83; --heading:Georgia,'Times New Roman',serif; --body:system-ui,-apple-system,'Segoe UI',sans-serif; --width:980px; --space:clamp(1rem,3vw,2.6rem); }
+:root[data-theme="dark"] { color-scheme:dark; --paper:#171d1a; --sheet:#202924; --ink:#eee9dc; --muted:#c2c8bc; --line:#49574e; --green:#a8cfb8; --wine:#e7a59b; --teal:#9ac8d7; --earth:#dfba8d; --tint:#2b3931; --quote:#382e29; --focus:#a6ddff; }
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.75 var(--body)} a{color:var(--teal);overflow-wrap:anywhere} button,summary{font:inherit} button{cursor:pointer} button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:4px} .skip{position:absolute;left:1rem;top:-5rem;background:var(--sheet);padding:.5rem 1rem;z-index:9}.skip:focus{top:1rem}
+/* 02. Cabeçalho e navegação superior */
+.top{background:#193b30;color:#fffaf1;border-bottom:5px solid #b58b58}.top-inner{max-width:var(--width);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 1.2rem}.brand{font-size:.83rem;letter-spacing:.025em;font-weight:750;line-height:1.45;overflow-wrap:anywhere}.top button{flex-shrink:0;border:1px solid #bacabf;background:transparent;color:#fffaf1;border-radius:6px;padding:.4rem .8rem}.hero{max-width:var(--width);margin:auto;padding:clamp(2rem,6vw,4.5rem) 1.2rem 2rem}.eyebrow{font-size:.8rem;text-transform:uppercase;letter-spacing:.13em;color:var(--wine);font-weight:800}.hero h1{font:700 clamp(2.1rem,5.6vw,4rem)/1.1 var(--heading);max-width:850px;margin:.55rem 0 1.1rem;color:var(--green);letter-spacing:-.025em}.hero .lead{font-size:1.11rem;max-width:740px;color:var(--muted);margin:0}.hero-rule{width:90px;height:4px;background:var(--wine);margin:1.4rem 0}.meta{display:flex;flex-wrap:wrap;gap:.5rem 1rem;color:var(--muted);font-size:.85rem}.toolbar{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 1rem}.toolbar button,.back-top,.dialog-close{background:var(--sheet);border:1px solid var(--line);color:var(--green);font-weight:650;border-radius:6px;padding:.55rem .9rem}.toolbar button:hover,.back-top:hover{border-color:var(--green)}
+/* 03. Tópicos retráteis e corpo de leitura */
+main{max-width:var(--width);margin:auto;padding:0 1.2rem 3rem}.topic{--accent:var(--green);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:8px;background:var(--sheet);margin:0 0 .9rem;overflow:clip}.topic:nth-of-type(4n+2){--accent:var(--wine)}.topic:nth-of-type(4n+3){--accent:var(--teal)}.topic:nth-of-type(4n+4){--accent:var(--earth)}.topic>summary{display:grid;grid-template-columns:2.6rem 1fr auto;align-items:center;gap:.9rem;padding:1.15rem var(--space);cursor:pointer;list-style:none;color:var(--accent)}summary::-webkit-details-marker{display:none}.topic>summary:after,.flash>summary:after{content:'+';font:700 1.5rem/1 var(--body)}.topic[open]>summary:after,.flash[open]>summary:after{content:'−'}.topic>summary:hover{background:var(--tint)}.topic .number{font-size:.85rem;letter-spacing:.07em;font-weight:800}.topic h2{font:700 clamp(1.25rem,3vw,1.7rem)/1.25 var(--heading);margin:0}.topic-body{border-top:1px solid var(--line);padding:var(--space);font-family:var(--heading);font-size:clamp(1.05rem,2.2vw,1.22rem);line-height:1.75}.topic-body p{text-align:justify;hyphens:auto;margin:.1rem 0 1.05em}.topic-body h3{font-family:var(--body);color:var(--green);font-size:1.03rem;line-height:1.4;margin:0 0 .6rem}.concept-box,.note,blockquote,.reading{padding:1.15rem 1.3rem;margin:1.5rem 0;border-radius:5px}.concept-box,.note{background:var(--tint);border-left:3px solid var(--green)}.note p:last-child,.concept-box p:last-child{margin-bottom:0}blockquote{background:var(--quote);border-left:3px solid var(--wine)}blockquote cite{display:block;font:normal .82rem/1.6 var(--body);color:var(--muted);overflow-wrap:anywhere}.reading{background:var(--tint);display:grid;grid-template-columns:1fr 120px;gap:1rem;align-items:center}.reading p{text-align:left}.reading figure{margin:0}.reading figcaption{font-size:.68rem}.reading .small-figure{max-width:none}
+/* 04. Figuras e créditos */
+figure{margin:1.65rem auto;max-width:760px}figure.small-figure{max-width:360px}img{display:block;max-width:100%;height:auto;border-radius:3px;margin:auto}.image-button{border:0;background:none;display:block;padding:0;width:100%;cursor:zoom-in}.image-button:hover img{outline:2px solid var(--teal);outline-offset:3px}figcaption{font:.86rem/1.55 var(--body);margin-top:.7rem;color:var(--ink);text-align:left}.credit{display:block;color:var(--muted);font-size:.78rem;margin-top:.3rem}.zoom-dialog{padding:0;border:1px solid var(--line);border-radius:8px;background:var(--sheet);color:var(--ink);max-width:95vw;width:1100px;max-height:95vh}.zoom-dialog::backdrop{background:#000c}.dialog-bar{display:flex;gap:.65rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:.7rem 1rem;background:var(--sheet);border-bottom:1px solid var(--line)}.zoom-area{overflow:auto;height:min(74vh,850px);padding:1rem;background:var(--paper)}.zoom-area img{max-width:none;max-height:none;width:100%;height:auto;margin:0 auto}.dialog-caption{padding:.6rem 1rem;font-size:.82rem}.zoom-tools{display:flex;gap:.4rem;align-items:center}.zoom-tools button{border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:5px;min-width:2.6rem;min-height:2.6rem}
+/* 05. Flashcards: frente tipográfica, expansão sem altura fixa. */
+.flash-area{margin:2rem 0 1.5rem;font: .95rem/1.6 var(--body)}.flash-area>h3{border-bottom:1px solid var(--line);padding-bottom:.65rem}.flash-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;align-items:start}.flash{--fc:var(--green);border:1px solid var(--line);border-top:4px solid var(--fc);border-radius:7px;background:var(--sheet);min-width:0;box-shadow:0 2px 6px #00000008}.flash.tone-1{--fc:var(--wine)}.flash.tone-2{--fc:var(--teal)}.flash.tone-3{--fc:var(--earth)}.flash>summary{cursor:pointer;list-style:none;padding:1rem;min-height:132px;display:grid;align-content:center;gap:.35rem;position:relative;padding-right:2rem}.flash>summary:after{position:absolute;top:1rem;right:.8rem;color:var(--fc)}.flash-num{font-size:.68rem;letter-spacing:.13em;font-weight:800;color:var(--muted)}.flash strong{font:700 1.35rem/1.2 var(--heading);color:var(--fc)}.flash-invite{font-size:.75rem;color:var(--muted)}.flash-answer{padding:1rem;border-top:1px solid var(--line);background:var(--tint);border-radius:0 0 6px 6px}.flash-answer h4{margin:0 0 .25rem;color:var(--fc);font-size:.85rem}.flash-answer p{text-align:left;font-size:.91rem;line-height:1.55;hyphens:none;margin:0 0 .85rem}.examples p{background:var(--sheet);border-left:2px solid var(--fc);padding:.7rem;border-radius:3px}.examples p:last-child{margin:0}
+/* 05A. Flashcards: cores integrais na frente e tons suaves no verso.
+   Edite as quatro famílias cromáticas aqui; textos permanecem no HTML. */
+:root {
+  --card-green:#193b30; --card-wine:#80382f; --card-teal:#285768; --card-earth:#76512e;
+  --card-text:#fffaf1; --card-secondary:#f6ecde;
+  --card-green-soft:#e8eee5; --card-wine-soft:#f5e5e0;
+  --card-teal-soft:#e3edf0; --card-earth-soft:#f3e9dc;
+}
+:root[data-theme="dark"] {
+  --card-green:#244b3e; --card-wine:#713a39; --card-teal:#305465; --card-earth:#694b32;
+  --card-green-soft:#273b31; --card-wine-soft:#3b2a29;
+  --card-teal-soft:#263940; --card-earth-soft:#3b3026;
+}
+.flash { --front:var(--card-green); --back:var(--card-green-soft); border-color:var(--front); overflow:hidden; }
+.flash.tone-1 { --front:var(--card-wine); --back:var(--card-wine-soft); }
+.flash.tone-2 { --front:var(--card-teal); --back:var(--card-teal-soft); }
+.flash.tone-3 { --front:var(--card-earth); --back:var(--card-earth-soft); }
+.flash>summary { background:var(--front); color:var(--card-text); }
+.flash>summary:after,.flash strong { color:var(--card-text); }
+.flash-num,.flash-invite { color:var(--card-secondary); }
+.flash>summary:hover { box-shadow:inset 0 0 0 2px var(--card-secondary); }
+.flash>summary:focus-visible { outline-offset:-5px; outline-color:var(--card-text); }
+.flash-answer { background:var(--back); }
+@media print {
+  .flash>summary { background:white; color:black; }
+  .flash strong,.flash-num { color:black; }
+}
+/* 06. Referências e rodapé */
+.references li{margin:.7rem 0;overflow-wrap:anywhere}.references{font-size:1rem}footer{border-top:1px solid var(--line);padding:1.4rem;text-align:center;font-size:.83rem;color:var(--muted)}.back-top{display:inline-block;text-decoration:none;margin-top:.7rem}
+/* 07. Responsividade, movimento reduzido e impressão */
+@media(max-width:650px){.topic>summary{grid-template-columns:1.7rem 1fr auto;gap:.6rem;padding:1rem .8rem}.topic-body{padding:1rem}.topic-body p{text-align:left}.flash-grid{grid-template-columns:1fr}.flash>summary{min-height:100px}.reading{grid-template-columns:1fr}.reading figure{max-width:140px;justify-self:start}main,.hero{padding-left:.8rem;padding-right:.8rem}.concept-box,.note,blockquote{padding:.85rem}.top-inner{padding:.75rem .8rem}.brand{font-size:.72rem}.top-inner{flex-wrap:wrap}.top-inner .brand{flex:1 1 210px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+@media print{body{background:white;color:black}.top,.toolbar,.back-top,.zoom-dialog,.flash-invite{display:none!important}.hero{padding:0 0 1rem}main{max-width:none;padding:0}.topic{border:0;overflow:visible}.topic>summary{padding:.5rem 0}.topic-body{border:0;padding:0;font-size:11pt}.topic>summary:after,.flash>summary:after{display:none}.topic:not([open])> .topic-body,.flash:not([open])>.flash-answer{display:block!important}.flash-grid{grid-template-columns:1fr 1fr}.flash{break-inside:avoid}.flash>summary{min-height:0}.flash-answer{background:white}.image-button{cursor:default}figure{break-inside:avoid;max-width:70%}footer{border:0}}
+
+
+/* 08. Caderno de conceitos: filtros, grades e janela de leitura. */
+:root { --width:1180px; }
+[hidden] { display:none!important; }
+.study-nav { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; }
+.study-nav a { color:#fffaf1; font-weight:650; }
+.deck-tools { display:grid; grid-template-columns:2fr 1fr; gap:1rem; padding:1rem; border:1px solid var(--line); background:var(--sheet); border-radius:8px; }
+.deck-tools label { display:block; font-size:.8rem; font-weight:750; color:var(--green); margin-bottom:.25rem; }
+.deck-tools input,.deck-tools select { width:100%; padding:.7rem; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:5px; font:inherit; min-width:0; }
+.deck-tools input:focus-visible,.deck-tools select:focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
+.deck-section { margin:2rem 0; }
+.deck-section h2 { font:700 clamp(1.3rem,2.5vw,1.65rem)/1.25 var(--heading); color:var(--green); border-bottom:1px solid var(--line); padding-bottom:.6rem; }
+.deck-section .flash-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.flash>summary { min-height:156px; }
+.flash strong { overflow-wrap:anywhere; }
+.flash-answer .example-title { display:block; margin-bottom:.4rem; color:var(--green); }
+.fc-dialog { width:min(760px,calc(100% - 2rem)); max-width:100%; max-height:88vh; overflow:auto; padding:0; background:var(--sheet); color:var(--ink); border:1px solid var(--line); border-radius:10px; box-shadow:0 15px 60px #0005; }
+.fc-dialog::backdrop { background:#000a; }
+.fc-dialog-head { display:flex; align-items:center; justify-content:space-between; gap:1rem; position:sticky; top:0; padding:1.1rem; border-bottom:4px solid var(--green); background:var(--sheet); }
+.fc-dialog-head h2 { margin:0; font:700 1.6rem/1.15 var(--heading); color:var(--green); overflow-wrap:anywhere; }
+.fc-dialog .flash-answer { background:var(--tint); padding:1.25rem; }
+.fc-dialog .flash-answer p { font-size:1rem; }
+.fc-dialog .flash-answer h4 { font-size:1rem; color:var(--green); }
+.fc-dialog .examples { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.7rem; }
+.fc-dialog .examples p { margin:0; }
+@media(max-width:1000px){.deck-section .flash-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.deck-section .flash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.deck-tools{grid-template-columns:1fr}}
+@media(max-width:480px){.deck-section .flash-grid,.fc-dialog .examples{grid-template-columns:1fr}.flash>summary{min-height:110px}.fc-dialog-head h2{font-size:1.3rem}}
+@media print{.deck-tools,.deck-status,.study-nav,.fc-dialog{display:none!important}.deck-section[hidden],.flash[hidden]{display:block!important}.deck-section .flash-grid{grid-template-columns:1fr 1fr}.flash-answer{display:block!important}.deck-section{break-inside:auto}.flash>summary{background:white!important;color:black!important}.flash>summary strong,.flash-num{color:black!important}.flash{box-shadow:none;break-inside:avoid}}
+</style></head>
+<body id="topo"><a class="skip" href="#conteudo">Ir para os conceitos</a>
+<!-- 01. Cabeçalho, título e navegação. -->
+<header><div class="top"><div class="top-inner"><span class="brand">SOCIOLOGIA II | Dicionário para não ser trouxa | Prof. Dr. Eliaquim Timóteo</span><nav class="study-nav" aria-label="Navegação"><a href="S-II-2-4-relacoes-genero-sexualidade-v5.html">Voltar à aula</a><button id="theme-toggle" type="button" aria-pressed="false">Modo escuro</button></nav></div></div><div class="hero"><div class="eyebrow">Unidade II · Caderno de conceitos</div><h1>Flashcards 2.4</h1><div class="hero-rule"></div><p class="lead">Relações de gênero e sexualidade na sociedade brasileira</p><p><strong id="deck-total">25</strong> conceitos para estudar, relacionar e aplicar.</p></div></header>
+<main id="conteudo">
+<!-- 02. Pesquisa e filtro. -->
+<div class="deck-tools"><div><label for="deck-search">Buscar conceitos, definições ou exemplos</label><input type="search" id="deck-search" placeholder="Ex.: sufragismo, trabalho, identidade"></div><div><label for="deck-filter">Tópico da aula</label><select id="deck-filter"><option value="all">Todas as seções</option><option value="topico-1">Relações de gênero no mundo de hoje</option><option value="topico-2">Sexo, gênero e poder</option><option value="topico-3">Movimentos feministas ao longo da história</option><option value="topico-4">A primeira onda feminista</option><option value="topico-5">A segunda onda feminista</option><option value="topico-6">A terceira onda feminista</option><option value="topico-7">Descolonizando o feminismo</option><option value="topico-8">Machismo, misoginia e sororidade</option><option value="topico-9">O transfeminismo</option><option value="topico-10">Violência contra as mulheres e legislação brasileira</option></select></div></div><p class="deck-status">Selecione um cartão para consultar sua definição, funcionamento e exemplos. Os exemplos sem referência a acontecimentos ou documentos específicos são ilustrativos.</p><p class="deck-status" id="deck-count" aria-live="polite">25 de 25 conceitos encontrados</p>
+<!-- 03. Cartões organizados pelos dez tópicos originais. -->
+<!-- Grupo 01: edite os cartões neste bloco. -->
+<section class="deck-section" data-section="topico-1" aria-labelledby="heading-topico-1"><h2 id="heading-topico-1">01. Relações de gênero no mundo de hoje</h2><p>Reconheça a dimensão de gênero na violência letal.</p><div class="flash-grid"><details class="flash tone-1" id="conceito-01"><summary><span class="flash-num">SOCIOLOGIA II · 01/25</span><strong>Feminicídio</strong><span class="flash-invite">Consultar conceito e exemplos</span></summary><div class="flash-answer"><h4>O que é?</h4><p>Morte de uma mulher por razões da condição do sexo feminino, relacionada à violência doméstica e familiar ou ao menosprezo ou discriminação à condição de mulher.</p>
+<h4>Como funciona?</h4><p>Não se confunde com todo homicídio de mulher. A investigação examina o contexto de gênero; o registro depende também das práticas de classificação dos órgãos públicos.</p>
+<h4>Exemplos</h4><div class="examples"><p><b class="example-title">Violência doméstica</b>Uma mulher é assassinada pelo companheiro em contexto de violência doméstica.</p>
+<p><b class="example-title">Motivação discriminatória</b>Uma mulher é assassinada por motivação discriminatória ligada à sua condição de mulher.</p>
+</div></div></details></div></section>
+<!-- Grupo 02: edite os cartões neste bloco. -->
+<section class="deck-section" data-section="topico-2" aria-labelledby="heading-topico-2"><h2 id="heading-topico-2">02. Sexo, gênero e poder</h2><p>Diferencie as categorias usadas para compreender identidades, papéis sociais e poder.</p><div class="flash-grid"><details class="flash tone-2" id="conceito-02"><summary><span class="flash-num">SOCIOLOGIA II · 02/25</span><strong>Sexo biológico</strong><span class="flash-invite">Consultar conceito e exemplos</span></summary><div class="flash-answer"><h4>O que é?</h4><p>Conjunto de características corporais, como cromossomos, hormônios e anatomia reprodutiva.</p>
+<h4>Como funciona?</h4><p>Essas características apresentam variações. Não determinam, por si, profissões, capacidades sociais ou identidade de gênero.</p>
+<h4>Exemplos</h4><div class="examples"><p><b class="example-title">Características hormonais</b>Uma consulta clínica considera características hormonais relevantes à saúde.</p>
+<p><b class="example-title">Variações intersexo</b>Uma pessoa intersexo apresenta características sexuais que não se encaixam nas definições típicas de masculino ou feminino.</p>
+</div></div></details><details class="flash tone-3" id="conceito-03"><summary><span class="flash-num">SOCIOLOGIA II · 03/25</span><strong>Gênero</strong><span class="flash-invite">Consultar conceito e exemplos</span></summary><div class="flash-answer"><h4>O que é?</h4><p>Categoria que analisa os significados sociais e culturais atribuídos às diferenças de gênero e as relações de poder que os organizam.</p>
+<h4>Como funciona?</h4><p>Na perspectiva de Joan Scott, a categoria permite estudar como instituições e representações produzem distinções e hierarquias, em vez de tomá-las como naturais.</p>
+<h4>Exemplos</h4><div class="examples"><p><b class="example-title">Robótica na escola</b>Uma escola incentiva apenas meninos a participar de robótica.</p>
+<p><b class="example-title">Cuidado familiar</b>Uma família divide o cuidado com crianças entre todos os adultos, questionando a associação do cuidado ao feminino.</p>
+</div></div></details><details class="flash tone-0" id="conceito-04"><summary><span class="flash-num">SOCIOLOGIA II · 04/25</span><strong>Identidade de gênero</strong><span class="flash-invite">Consultar conceito e exemplos</span></summary><div class="flash-answer"><h4>O que é?</h4><p>Modo como uma pessoa reconhece e vivencia seu próprio gênero.</p>
+<h4>Como funciona?</h4><p>A identidade se relaciona à experiência individual e ao contexto social, mas não pode ser inferida pela aparência, pela anatomia ou pela orientação sexual.</p>
+<h4>Exemplos</h4><div class="examples"><p><b class="example-title">Identidade de uma mulher trans</b>Uma estudante trans se reconhece como mulher.</p>
+<p><b class="example-title">Identidade não binária</b>Uma pessoa se identifica como não binária, sem se reconhecer exclusivamente como homem ou mulher.</p>
+</div></div></details><details class="flash tone-1" id="conceito-05"><summary><span class="flash-num">SOCIOLOGIA II · 05/25</span><strong>Papéis de gênero</strong><span class="flash-invite">Consultar conceito e exemplos</span></summary><div class="flash-answer"><h4>O que é?</h4><p>Expectativas sociais sobre comportamentos, atividades e responsabilidades associadas a determinados gêneros.</p>
+<h4>Como funciona?</h4><p>São aprendidos na socialização e podem ser reforçados pela família, escola, mídia e trabalho. Mudam historicamente e podem ser contestados.</p>
+<h4>Exemplos</h4><div class="examples"><p><b class="example-title">Tarefas domésticas</b>Espera-se que uma menina faça tarefas domésticas e que seu irmão não as faça.</p>
+<p><b class="example-title">Expressão das emoções</b>Um rapaz é censurado por demonstrar tristeza, porque se espera que homens não chorem.</p>
+</div></div></details><details class="flash tone-2" id="conceito-06"><summary><span class="flash-num">SOCIOLOGIA II · 06/25</span><strong>Visão binária de gênero</strong><span class="flash-invite">Consultar conceito e exemplos</span></summary><div class="flash-answer"><h4>O que é?</h4><p>Modelo que reconhece apenas dois gêneros, tratados como categorias opostas e excludentes.</p>
+<h4>Como funciona?</h4><p>Quando transformado em norma, pode apagar identidades e experiências que não correspondem à divisão homem/mulher.</p>
+<h4>Exemplos</h4><div class="examples"><p><b class="example-title">Cadastro restritivo</b>Um cadastro obriga uma pessoa não binária a escolher uma identidade que não a representa.</p>
+<p><b class="example-title">Atividades escolares</b>Uma escola pressupõe que todas as atividades devem ser divididas entre meninos e meninas, sem considerar outras experiências.</p>
+</div></div></details><details class="flash tone-3" id="conceito-07"><summary><span class="flash-num">SOCIOLOGIA II · 07/25</span><strong>Patriarcado</strong><span class="flash-invite">Consultar conceito e exemplos</span></summary><div class="flash-answer"><h4>O que é?</h4><p>Organização histórica de relações de poder que privilegia os homens e a autoridade masculina em diferentes instituições.</p>
+<h4>Como funciona?</h4><p>Opera por normas familiares, econômicas, políticas e culturais. Não significa que todos os homens tenham a mesma posição de poder, nem que as mulheres não exerçam resistência.</p>
+<h4>Exemplos</h4><div class="examples"><p><b class="example-title">Controle familiar</b>Um pai controla sozinho o dinheiro e as decisões de toda a família.</p>
+<p><b class="example-title">Liderança e exclusão</b>Mulheres são excluídas de cargos de direção por uma norma informal de que apenas homens devem liderar.</p>
+</div></div></details></div></section>
+<!-- Grupo 03: edite os cartões neste bloco. -->
+<section class="deck-section" data-section="topico-3" aria-labelledby="heading-topico-3"><h2 id="heading-topico-3">03. Movimentos feministas ao longo da história</h2><p>Compreenda os movimentos de contestação às desigualdades de gênero.</p><div class="flash-grid"><details class="flash tone-0" id="conceito-08"><summary><span class="flash-num">SOCIOLOGIA II · 08/25</span><strong>Feminismos</strong><span class="flash-invite">Consultar conceito e exemplos</span></summary><div class="flash-answer"><h4>O que é?</h4><p>Movimentos e perspectivas teóricas que contestam desigualdades e opressões de gênero.</p>
+<h4>Como funciona?</h4><p>Organizam reivindicações coletivas e transformam normas, direitos e práticas sociais. Suas prioridades variam conforme contextos históricos, raça, classe e sexualidade.</p>
+<h4>Exemplos</h4><div class="examples"><p><b class="example-title">Direitos na Revolução Francesa</b>Caso histórico no capítulo: Olympe de Gouges reivindica igualdade de direitos políticos em 1791.</p>
+<p><b class="example-title">Mobilização antirracista</b>Caso histórico no capítulo: mulheres negras articulam lutas contra racismo e desigualdades de gênero.</p>
+</div></div></details></div></section>
+<!-- Grupo 04: edite os cartões neste bloco. -->
+<section class="deck-section" data-section="topico-4" aria-labelledby="heading-topico-4"><h2 id="heading-topico-4">04. A primeira onda feminista</h2><p>Retome as lutas pelos direitos políticos e a crítica ao eterno feminino.</p><div class="flash-grid"><details class="flash tone-1" id="conceito-09"><summary><span class="flash-num">SOCIOLOGIA II · 09/25</span><strong>Sufragismo</strong><span class="flash-invite">Consultar conceito e exemplos</span></summary><div class="flash-answer"><h4>O que é?</h4><p>Movimento político pela conquista do direito de voto, sobretudo das mulheres no contexto estudado.</p>
+<h4>Como funciona?</h4><p>Utiliza campanhas, organizações, petições e protestos para contestar a exclusão das mulheres da cidadania política.</p>
+<h4>Exemplos</h4><div class="examples"><p><b class="example-title">Sufragistas britânicas</b>Caso histórico: as sufragistas britânicas mobilizaram-se pelo voto.</p>
+<p><b class="example-title">Sufrágio no Brasil</b>Caso histórico: Bertha Lutz participou da mobilização pelo sufrágio feminino brasileiro, conquistado em 1932.</p>
+</div></div></details><details class="flash tone-2" id="conceito-10"><summary><span class="flash-num">SOCIOLOGIA II · 10/25</span><strong>Eterno feminino</strong><span class="flash-invite">Consultar conceito e exemplos</span></summary><div class="flash-answer"><h4>O que é?</h4><p>Ideia criticada por Simone de Beauvoir segundo a qual existiria uma natureza feminina universal, fixa e imutável.</p>
+<h4>Como funciona?</h4><p>Apresentar comportamentos socialmente produzidos como naturais ajuda a legitimar a subordinação. Beauvoir enfatiza a liberdade e a construção histórica da experiência das mulheres.</p>
+<h4>Exemplos</h4><div class="examples"><p><b class="example-title">Maternidade como destino</b>Afirmar que toda mulher nasceu para ser mãe.</p>
+<p><b class="example-title">Liderança e fragilidade</b>Dizer que uma mulher não pode liderar por ser supostamente frágil por natureza.</p>
+</div></div></details></div></section>
+<!-- Grupo 05: edite os cartões neste bloco. -->
+<section class="deck-section" data-section="topico-5" aria-labelledby="heading-topico-5"><h2 id="heading-topico-5">05. A segunda onda feminista</h2><p>Examine a autonomia e a igualdade para além dos direitos formais.</p><div class="flash-grid"><details class="flash tone-3" id="conceito-11"><summary><span class="flash-num">SOCIOLOGIA II · 11/25</span><strong>Autonomia das mulheres</strong><span class="flash-invite">Consultar conceito e exemplos</span></summary><div class="flash-answer"><h4>O que é?</h4><p>Possibilidade de decidir sobre a própria vida, corpo, trabalho e participação social.</p>
+<h4>Como funciona?</h4><p>Requer direitos e condições materiais para exercê-los. A segunda onda discutiu a autonomia além da igualdade jurídica formal.</p>
+<h4>Exemplos</h4><div class="examples"><p><b class="example-title">Escolha profissional</b>Uma trabalhadora escolhe sua profissão sem autorização do cônjuge.</p>
+<p><b class="example-title">Decisões reprodutivas</b>Uma mulher busca atendimento de saúde e decide sobre sua vida reprodutiva com informação e sem coerção.</p>
+</div></div></details></div></section>
+<!-- Grupo 06: edite os cartões neste bloco. -->
+<section class="deck-section" data-section="topico-6" aria-labelledby="heading-topico-6"><h2 id="heading-topico-6">06. A terceira onda feminista</h2><p>Conheça a crítica feminista negra à universalização das experiências.</p><div class="flash-grid"><details class="flash tone-0" id="conceito-12"><summary><span class="flash-num">SOCIOLOGIA II · 12/25</span><strong>Feminismo negro</strong><span class="flash-invite">Consultar conceito e exemplos</span></summary><div class="flash-answer"><h4>O que é?</h4><p>Perspectivas e movimentos que enfrentam conjuntamente racismo, sexismo e outras desigualdades.</p>
+<h4>Como funciona?</h4><p>Questionam a ideia de uma experiência feminina universal e destacam as condições específicas de mulheres negras e seu protagonismo político e intelectual.</p>
+<h4>Exemplos</h4><div class="examples"><p><b class="example-title">Pensamento de Lélia Gonzalez</b>Caso documentado no capítulo: Lélia Gonzalez critica o racismo e o machismo na sociedade brasileira.</p>
+<p><b class="example-title">Marcha das Mulheres Negras</b>Caso documentado no capítulo: a Marcha das Mulheres Negras de 2024 torna visíveis reivindicações coletivas.</p>
+</div></div></details></div></section>
+<!-- Grupo 07: edite os cartões neste bloco. -->
+<section class="deck-section" data-section="topico-7" aria-labelledby="heading-topico-7"><h2 id="heading-topico-7">07. Descolonizando o feminismo</h2><p>Relacione raça, classe, gênero e perspectivas decoloniais.</p><div class="flash-grid"><details class="flash tone-1" id="conceito-13"><summary><span class="flash-num">SOCIOLOGIA II · 13/25</span><strong>Interseccionalidade</strong><span class="flash-invite">Consultar conceito e exemplos</span></summary><div class="flash-answer"><h4>O que é?</h4><p>Categoria de análise das relações entre sistemas de opressão, como racismo, sexismo e desigualdades de classe.</p>
+<h4>Como funciona?</h4><p>Esses sistemas se articulam, produzindo experiências específicas que não podem ser compreendidas isolando uma única dimensão.</p>
+<h4>Exemplos</h4><div class="examples"><p><b class="example-title">Seleção profissional</b>Uma mulher negra sofre discriminação racial e de gênero em um processo seletivo.</p>
+<p><b class="example-title">Trabalho, moradia e família</b>Uma trabalhadora pobre e lésbica enfrenta barreiras no emprego, no acesso à moradia e no reconhecimento de sua família.</p>
+</div></div></details><details class="flash tone-2" id="conceito-14"><summary><span class="flash-num">SOCIOLOGIA II · 14/25</span><strong>Descolonização do feminismo</strong><span class="flash-invite">Consultar conceito e exemplos</span></summary><div class="flash-answer"><h4>O que é?</h4><p>Crítica à universalização de experiências femininas brancas e ocidentais como padrão da história de todas as mulheres.</p>
+<h4>Como funciona?</h4><p>Reconhece trajetórias, saberes e mobilizações em diferentes sociedades e questiona hierarquias coloniais na produção do conhecimento.</p>
+<h4>Exemplos</h4><div class="examples"><p><b class="example-title">Currículo plural</b>Um currículo inclui organizações de mulheres negras e indígenas ao tratar da história dos direitos.</p>
+<p><b class="example-title">Pesquisa com quilombolas</b>Uma pesquisa escuta as próprias mulheres quilombolas para compreender suas reivindicações, sem impor prioridades externas.</p>
+</div></div></details></div></section>
+<!-- Grupo 08: edite os cartões neste bloco. -->
+<section class="deck-section" data-section="topico-8" aria-labelledby="heading-topico-8"><h2 id="heading-topico-8">08. Machismo, misoginia e sororidade</h2><p>Distinga hostilidade, desigualdade e práticas de solidariedade.</p><div class="flash-grid"><details class="flash tone-3" id="conceito-15"><summary><span class="flash-num">SOCIOLOGIA II · 15/25</span><strong>Machismo</strong><span class="flash-invite">Consultar conceito e exemplos</span></summary><div class="flash-answer"><h4>O que é?</h4><p>Conjunto de valores, práticas e crenças que naturaliza a superioridade masculina e a desigualdade de gênero.</p>
+<h4>Como funciona?</h4><p>Pode ser reproduzido por pessoas e instituições, por meio de expectativas, privilégios e desvalorização das mulheres.</p>
+<h4>Exemplos</h4><div class="examples"><p><b class="example-title">Seleção de chefias</b>Uma empresa considera homens mais aptos a chefiar sem avaliar as competências das candidatas.</p>
+<p><b class="example-title">Liberdade na família</b>Uma família proíbe a filha de sair, mas concede liberdade ao filho em situação equivalente.</p>
+</div></div></details><details class="flash tone-0" id="conceito-16"><summary><span class="flash-num">SOCIOLOGIA II · 16/25</span><strong>Misoginia</strong><span class="flash-invite">Consultar conceito e exemplos</span></summary><div class="flash-answer"><h4>O que é?</h4><p>Ódio, desprezo ou hostilidade dirigidos às mulheres.</p>
+<h4>Como funciona?</h4><p>Pode punir ou intimidar quem desafia normas de gênero, manifestando-se em ataques, humilhações e violências.</p>
+<h4>Exemplos</h4><div class="examples"><p><b class="example-title">Liderança estudantil</b>Uma mulher recebe insultos sexistas após assumir liderança estudantil.</p>
+<p><b class="example-title">Ameaças na internet</b>Uma criadora de conteúdo recebe ameaças dirigidas a ela por ser mulher.</p>
+</div></div></details><details class="flash tone-1" id="conceito-17"><summary><span class="flash-num">SOCIOLOGIA II · 17/25</span><strong>Red Pill</strong><span class="flash-invite">Consultar conceito e exemplos</span></summary><div class="flash-answer"><h4>O que é?</h4><p>Nome utilizado por comunidades digitais que, em vertentes misóginas, difundem ideias de superioridade masculina e antagonismo às mulheres.</p>
+<h4>Como funciona?</h4><p>Influenciadores e redes de circulação de conteúdo reforçam estereótipos e interpretam direitos das mulheres como ameaça aos homens.</p>
+<h4>Exemplos</h4><div class="examples"><p><b class="example-title">Obediência aos homens</b>Um influenciador divulga que mulheres devem obediência aos homens.</p>
+<p><b class="example-title">Ataques à igualdade</b>Um grupo on-line trata a igualdade de gênero como fraude para justificar a exclusão feminina.</p>
+</div></div></details><details class="flash tone-2" id="conceito-18"><summary><span class="flash-num">SOCIOLOGIA II · 18/25</span><strong>Sororidade</strong><span class="flash-invite">Consultar conceito e exemplos</span></summary><div class="flash-answer"><h4>O que é?</h4><p>Prática de solidariedade e apoio entre mulheres no enfrentamento de desigualdades de gênero.</p>
+<h4>Como funciona?</h4><p>Busca substituir rivalidades impostas por escuta, cooperação e ação coletiva, reconhecendo diferenças entre as próprias mulheres.</p>
+<h4>Exemplos</h4><div class="examples"><p><b class="example-title">Apoio contra o assédio</b>Estudantes apoiam uma colega que denuncia assédio.</p>
+<p><b class="example-title">Rede de trabalhadoras</b>Trabalhadoras organizam uma rede de apoio para reivindicar creches e condições de trabalho.</p>
+</div></div></details></div></section>
+<!-- Grupo 09: edite os cartões neste bloco. -->
+<section class="deck-section" data-section="topico-9" aria-labelledby="heading-topico-9"><h2 id="heading-topico-9">09. O transfeminismo</h2><p>Revise identidades de gênero, sexualidade e reivindicações de direitos.</p><div class="flash-grid"><details class="flash tone-3" id="conceito-19"><summary><span class="flash-num">SOCIOLOGIA II · 19/25</span><strong>Transfeminismo</strong><span class="flash-invite">Consultar conceito e exemplos</span></summary><div class="flash-answer"><h4>O que é?</h4><p>Perspectiva feminista que articula o combate às desigualdades de gênero com os direitos e as experiências de pessoas trans, especialmente mulheres trans e travestis.</p>
+<h4>Como funciona?</h4><p>Questiona a exclusão de identidades trans e reivindica reconhecimento, autonomia, proteção contra violência e acesso a políticas públicas.</p>
+<h4>Exemplos</h4><div class="examples"><p><b class="example-title">Nome social</b>Um coletivo reivindica respeito ao nome social nas escolas.</p>
+<p><b class="example-title">Discriminação no trabalho</b>Organizações feministas e trans atuam juntas contra a discriminação no emprego.</p>
+</div></div></details><details class="flash tone-0" id="conceito-20"><summary><span class="flash-num">SOCIOLOGIA II · 20/25</span><strong>Cisgênero e transgênero</strong><span class="flash-invite">Consultar conceito e exemplos</span></summary><div class="flash-answer"><h4>O que é?</h4><p>Cisgênero designa quem se identifica com o gênero atribuído ao nascer; transgênero, quem não se identifica integralmente com ele.</p>
+<h4>Como funciona?</h4><p>A distinção diz respeito à identidade de gênero, não à orientação sexual. Nenhuma intervenção médica é requisito para uma identidade trans.</p>
+<h4>Exemplos</h4><div class="examples"><p><b class="example-title">Identidade cis</b>Uma pessoa designada menina ao nascer se identifica como mulher.</p>
+<p><b class="example-title">Identidade trans</b>Uma pessoa designada menino ao nascer se identifica como mulher.</p>
+</div></div></details><details class="flash tone-1" id="conceito-21"><summary><span class="flash-num">SOCIOLOGIA II · 21/25</span><strong>Travesti</strong><span class="flash-invite">Consultar conceito e exemplos</span></summary><div class="flash-answer"><h4>O que é?</h4><p>Identidade de gênero com história política e social própria, especialmente na América Latina, adotada por pessoas que assim se reconhecem.</p>
+<h4>Como funciona?</h4><p>A identidade não depende de cirurgias ou hormônios. É importante respeitar a autodenominação, os nomes e os pronomes de cada pessoa.</p>
+<h4>Exemplos</h4><div class="examples"><p><b class="example-title">Reconhecimento escolar</b>Uma travesti reivindica seu nome social na escola.</p>
+<p><b class="example-title">Acesso à saúde</b>Uma associação de travestis atua pelo acesso à saúde sem discriminação.</p>
+</div></div></details><details class="flash tone-2" id="conceito-22"><summary><span class="flash-num">SOCIOLOGIA II · 22/25</span><strong>Heteronormatividade</strong><span class="flash-invite">Consultar conceito e exemplos</span></summary><div class="flash-answer"><h4>O que é?</h4><p>Conjunto de normas que trata a heterossexualidade como padrão esperado, privilegiado ou presumido.</p>
+<h4>Como funciona?</h4><p>Organiza expectativas de família, afeto e comportamento e pode excluir quem não se encaixa nesse padrão. Relaciona-se, mas não se confunde, com normas de identidade de gênero.</p>
+<h4>Exemplos</h4><div class="examples"><p><b class="example-title">Formulários escolares</b>Formulários escolares pressupõem que toda família possui um pai e uma mãe.</p>
+<p><b class="example-title">Expectativas afetivas</b>Colegas presumem que um rapaz necessariamente terá uma namorada.</p>
+</div></div></details><details class="flash tone-3" id="conceito-23"><summary><span class="flash-num">SOCIOLOGIA II · 23/25</span><strong>Orientação sexual</strong><span class="flash-invite">Consultar conceito e exemplos</span></summary><div class="flash-answer"><h4>O que é?</h4><p>Dimensão da sexualidade relacionada à atração afetiva e/ou sexual por outras pessoas, ou à ausência dessa atração.</p>
+<h4>Como funciona?</h4><p>Não se confunde com identidade de gênero nem com características sexuais do corpo. Uma pessoa pode reconhecer e expressar sua orientação sem seguir expectativas sociais.</p>
+<h4>Exemplos</h4><div class="examples"><p><b class="example-title">Mulher lésbica</b>Uma mulher cis se identifica como lésbica.</p>
+<p><b class="example-title">Homem heterossexual</b>Um homem trans se identifica como heterossexual.</p>
+</div></div></details></div></section>
+<!-- Grupo 10: edite os cartões neste bloco. -->
+<section class="deck-section" data-section="topico-10" aria-labelledby="heading-topico-10"><h2 id="heading-topico-10">10. Violência contra as mulheres e legislação brasileira</h2><p>Compreenda mecanismos de violência e de proteção institucional.</p><div class="flash-grid"><details class="flash tone-0" id="conceito-24"><summary><span class="flash-num">SOCIOLOGIA II · 24/25</span><strong>Violência de gênero</strong><span class="flash-invite">Consultar conceito e exemplos</span></summary><div class="flash-answer"><h4>O que é?</h4><p>Violência baseada em relações e desigualdades de gênero, que pode produzir danos físicos, psicológicos, sexuais, morais ou patrimoniais.</p>
+<h4>Como funciona?</h4><p>Pode ocorrer em espaços públicos ou privados, inclusive digitais. A análise considera o contexto de poder e discriminação, não apenas a agressão isolada.</p>
+<h4>Exemplos</h4><div class="examples"><p><b class="example-title">Controle e autonomia</b>Um companheiro controla o dinheiro e os contatos de uma mulher para restringir sua autonomia.</p>
+<p><b class="example-title">Assédio no transporte</b>Uma mulher sofre assédio sexual em um transporte coletivo.</p>
+</div></div></details><details class="flash tone-1" id="conceito-25"><summary><span class="flash-num">SOCIOLOGIA II · 25/25</span><strong>Lei Maria da Penha</strong><span class="flash-invite">Consultar conceito e exemplos</span></summary><div class="flash-answer"><h4>O que é?</h4><p>Lei brasileira de 2006 que estabelece mecanismos de prevenção e enfrentamento da violência doméstica e familiar contra a mulher.</p>
+<h4>Como funciona?</h4><p>Prevê medidas protetivas e articula atendimento, proteção e responsabilização. A violência não precisa ser física para merecer atenção.</p>
+<h4>Exemplos</h4><div class="examples"><p><b class="example-title">Medida protetiva</b>Uma mulher solicita medida protetiva para impedir a aproximação do agressor.</p>
+<p><b class="example-title">Violência psicológica</b>Uma vítima de violência psicológica procura atendimento especializado.</p>
+</div></div></details></div></section>
+<p id="deck-empty" hidden>Nenhum conceito encontrado. Tente outro termo ou selecione todas as seções.</p>
+<!-- 04. Referências e retorno à aula. -->
+<section class="deck-section"><h2>Referências</h2><div class="references">
+<h3>Fonte principal</h3><p>Relações de gênero no mundo de hoje. Capítulo 19 do livro didático fornecido para a aula, p. 310–319. Os textos e registros visuais pertencem ao material de origem. Dados, afirmações históricas e descrições legais devem ser lidos no contexto de publicação do capítulo.</p>
+<h3>Obras e documentos citados no capítulo</h3><ul><li>NICOCELI, A. Brasil registra 1.463 feminicídios em 2023, alta de 1,6% em relação a 2022. G1, [s. l.], 7 mar. 2024. Disponível em: <a href="https://g1.globo.com/politica/noticia/2024/03/07/brasil-feminicidios-em-2023.ghtml" rel="noopener noreferrer" target="_blank">https://g1.globo.com/politica/noticia/2024/03/07/brasil-feminicidios-em-2023.ghtml</a>. Acesso em: 1 out. 2024.</li>
+<li>GOUGES, O. de. Declaração dos direitos da mulher e da cidadã e outros textos. Tradução de Cristian Brayner. Brasília: Câmara dos Deputados/Edições Câmara, 2021. p. 41-43.</li>
+<li>PINTO, C. R. J. Feminismo, história e poder. Revista de Sociologia e Política, Curitiba, v. 18, n. 36, p. 16, jun. 2010.</li>
+<li>RIBEIRO, D. As diversas ondas do feminismo acadêmico. Portal Geledés, [s. l.], 25 nov. 2014. Disponível em: <a href="https://www.geledes.org.br/diversas-ondas-feminismo-academico/" rel="noopener noreferrer" target="_blank">https://www.geledes.org.br/diversas-ondas-feminismo-academico/</a>. Acesso em: 1 out. 2024.</li>
+<li>LORDE, A. Não há hierarquias de opressão. In: Textos escolhidos de Audre Lorde. [S. l.]: Difusão Herética Edições Lesbofeministas Independentes, [2009]. p. 6.</li>
+<li>BEAUVOIR, Simone de. O segundo sexo. 1949.</li>
+<li>FRIEDAN, Betty. A mística feminina. 1963.</li>
+<li>SAFFIOTI, Heleieth. A mulher na sociedade de classes: mito e realidade. 1969.</li>
+<li>BUTLER, Judith. Problemas de gênero: feminismo e subversão da identidade. 1990 (publicação original).</li>
+<li>MARQUES, Teresa Cristina de Novaes. O voto feminino no Brasil. Edições Câmara, 2018.</li>
+<li>RIBEIRO, Djamila. Quem tem medo do feminismo negro? Companhia das Letras, 2018.</li>
+<li>ADICHIE, Chimamanda Ngozi. Sejamos todos feministas. Companhia das Letras, 2015.</li>
+</ul>
+<h3>Legislação mencionada</h3><ul><li>Lei Maria da Penha, Lei nº 11.340/2006.</li><li>Lei nº 13.104/2015, marco histórico da tipificação do feminicídio.</li></ul>
+</div></section><a class="back-top" href="S-II-2-4-relacoes-genero-sexualidade-v5.html">Voltar à aula</a>
+</main><footer>SOCIOLOGIA II | Dicionário para não ser trouxa | Prof. Dr. Eliaquim Timóteo</footer>
+<!-- 05. Janela de leitura, com conteúdo clonado do cartão selecionado. -->
+<dialog id="fc-dialog" class="fc-dialog" aria-labelledby="fc-dialog-title"><header class="fc-dialog-head"><h2 id="fc-dialog-title">Conceito</h2><button class="dialog-close" id="fc-close" type="button" autofocus>Fechar</button></header><div id="fc-dialog-content"></div></dialog>
+<script>
+/* 01. Tema compartilhado com a aula. */
+(() => {
+ const root=document.documentElement, themeButton=document.getElementById('theme-toggle');
+ function setTheme(theme){root.dataset.theme=theme;themeButton.textContent=theme==='dark'?'Modo claro':'Modo escuro';themeButton.setAttribute('aria-pressed',String(theme==='dark'));try{localStorage.setItem('sociologia-ii-2-4-theme',theme)}catch(_){} }
+ let theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';try{theme=localStorage.getItem('sociologia-ii-2-4-theme')||theme}catch(_){} setTheme(theme);
+ themeButton.addEventListener('click',()=>setTheme(root.dataset.theme==='dark'?'light':'dark'));
+ /* 02. Busca e filtro combinados, incluindo o conteúdo revelado. */
+ const sections=[...document.querySelectorAll('.deck-section[data-section]')], cards=[...document.querySelectorAll('.flash')], search=document.getElementById('deck-search'), filter=document.getElementById('deck-filter');
+ const normalize=text=>text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ document.getElementById('deck-total').textContent=cards.length;
+ cards.forEach((card,i)=>card.querySelector('.flash-num').textContent=`SOCIOLOGIA II · ${String(i+1).padStart(2,'0')}/${cards.length}`);
+ function update(){const query=normalize(search.value.trim());let count=0;sections.forEach(section=>{let visible=0;section.querySelectorAll('.flash').forEach(card=>{const match=(filter.value==='all'||filter.value===section.dataset.section)&&normalize(card.textContent).includes(query);card.hidden=!match;visible+=Number(match);});section.hidden=visible===0;count+=visible;});document.getElementById('deck-count').textContent=`${count} de ${cards.length} conceitos encontrados`;document.getElementById('deck-empty').hidden=count!==0;}
+ search.addEventListener('input',update);filter.addEventListener('change',update);update();
+ /* 03. Janela de leitura; o texto permanece em fonte única no cartão. */
+ const dialog=document.getElementById('fc-dialog'), body=document.getElementById('fc-dialog-content');let origin=null;
+ if(typeof dialog.showModal==='function')cards.forEach(card=>{const summary=card.querySelector('summary');summary.addEventListener('click',ev=>{ev.preventDefault();origin=summary;document.getElementById('fc-dialog-title').textContent=summary.querySelector('strong').textContent;body.replaceChildren(card.querySelector('.flash-answer').cloneNode(true));dialog.showModal();dialog.scrollTop=0;});});
+ document.getElementById('fc-close').addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('click',ev=>{if(ev.target===dialog){const r=dialog.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)dialog.close();}});
+ dialog.addEventListener('close',()=>{body.replaceChildren();if(origin)origin.focus();});
+ /* 04. Impressão com todos os cartões e suas explicações. */
+ let printStates=[];window.addEventListener('beforeprint',()=>{printStates=cards.map(c=>[c,c.open]);cards.forEach(c=>c.open=true);});window.addEventListener('afterprint',()=>{printStates.forEach(([c,open])=>c.open=open);printStates=[];});
+})();
+</script></body></html>
