@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html data-theme="light" lang="pt-BR">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <meta content="#f9f9f8" name="theme-color"/>
+  <meta content="Ementa de Sociologia II, 30 horas, com conteúdo programático e critérios de avaliação organizados em seções retráteis." name="description"/>
+  <title>
+   Sociologia II | Ementa | Dicionário para não ser trouxa
+  </title>
+  <style>
+   /* ==============================================================
+   01. TOKENS: cores inspiradas na página index do projeto
+   ============================================================== */
+:root {
+  color-scheme: light;
+  --bg: #fcfcfb;
+  --surface: #fff;
+  --surface-alt: #f7f8f9;
+  --paper: #f6f4ef;
+  --ink: #1d2431;
+  --navy: #102847;
+  --body: #465368;
+  --muted: #667383;
+  --line: #e5e8eb;
+  --accent: #123c38;
+  --accent-hover: #20564e;
+  --gold: #efc35b;
+  --gold-soft: #fff5da;
+  --link: #16365c;
+  --shadow: 0 5px 24px rgba(18,31,45,.045);
+  --frame: 1040px;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #131a21;
+  --surface: #202b34;
+  --surface-alt: #24313b;
+  --paper: #202b32;
+  --ink: #f2f2f0;
+  --navy: #ddeaf6;
+  --body: #c0cbd1;
+  --muted: #aebcc4;
+  --line: #3a4b57;
+  --accent: #75b3a5;
+  --accent-hover: #97d3c3;
+  --gold: #efc35b;
+  --gold-soft: #3a3427;
+  --link: #b9d9fb;
+  --shadow: 0 7px 25px rgba(0,0,0,.16);
+}
+/* ==============================================================
+   02. BASE, CABEÇALHO E INTRODUÇÃO
+   ============================================================== */
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 92px;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.65 Arial,Helvetica,sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: var(--link);
+}
+button {
+  font: inherit;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid #b28b32;
+  outline-offset: 3px;
+}
+.skip {
+  position: absolute;
+  top: -80px;
+  left: 16px;
+  z-index: 80;
+  background: var(--surface);
+  padding: 9px 14px;
+}
+.skip:focus {
+  top: 12px;
+}
+.wrap {
+  max-width: var(--frame);
+  margin-inline: auto;
+  width: calc(100% - 48px);
+}
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 2px 12px #101d2d08;
+}
+.head-inner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 67px;
+}
+.brand {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  line-height: 1.1;
+  min-width: 0;
+}
+.brand strong {
+  font: 800 20px/1 Georgia,serif;
+  letter-spacing: -.4px;
+}
+.brand small {
+  font: 700 12px/1.25 Georgia,serif;
+  margin-top: 3px;
+}
+.header-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.context {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.icon-button {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 7px 11px;
+  min-height: 39px;
+}
+.icon-button:hover {
+  background: var(--surface-alt);
+}
+.home {
+  display: inline-block;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid var(--accent);
+  border-radius: 7px;
+  color: #fff;
+  background: #123c38;
+  padding: 8px 12px;
+  white-space: nowrap;
+}
+.home:hover {
+  background: #20564e;
+}
+.hero {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.hero-inner {
+  padding: 35px 0 32px;
+}
+.eyebrow {
+  font: 800 10px/1.5 Arial,sans-serif;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 9px;
+}
+h1 {
+  font: 700 clamp(39px,5.5vw,64px)/1.06 Georgia,serif;
+  letter-spacing: -1.8px;
+  margin: 0 0 9px;
+  color: var(--navy);
+}
+.hero-desc {
+  font: 400 clamp(17px,2vw,20px)/1.4 Georgia,serif;
+  margin: 0 0 17px;
+  color: var(--body);
+}
+.info-tags {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.tag {
+  font-size: 11px;
+  font-weight: 650;
+  padding: 5px 11px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--body);
+}
+/* ==============================================================
+   03. NAVEGAÇÃO DE SEÇÕES E CONTROLES GLOBAIS
+   ============================================================== */
+.actions {
+  padding: 21px 0 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 22px;
+  flex-wrap: wrap;
+}
+.actions p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.action-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.soft-button {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--accent);
+  border-radius: 8px;
+  padding: 9px 13px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.soft-button:hover {
+  background: var(--gold-soft);
+  border-color: #cfba86;
+}
+.jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 23px;
+}
+.jump-links a {
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  color: var(--body);
+  border-radius: 20px;
+  text-decoration: none;
+  padding: 6px 11px;
+  font-size: 11.5px;
+  font-weight: 650;
+}
+.jump-links a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+/* ==============================================================
+   04. COMPONENTE RETRÁTIL: SEÇÕES, UNIDADES, SUBTÓPICOS
+   ============================================================== */
+.content {
+  padding-bottom: 45px;
+}
+.fold {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 10px;
+  margin: 11px 0;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  scroll-margin-top: 92px;
+}
+.fold>summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  justify-content: space-between;
+  padding: 17px 19px;
+  cursor: pointer;
+  min-height: 62px;
+  transition: background .15s;
+}
+.fold>summary::-webkit-details-marker {
+  display: none;
+}
+.fold>summary:hover {
+  background: var(--surface-alt);
+}
+.fold>summary h2,.fold>summary h3,.fold>summary h4 {
+  min-width: 0;
+  flex: 1;
+  margin: 0;
+  line-height: 1.32;
+}
+.fold-section>summary {
+  border-left: 4px solid var(--accent);
+}
+.fold-section>summary h2 {
+  font: 700 clamp(17px,2.4vw,21px)/1.3 Georgia,serif;
+  color: var(--navy);
+}
+.fold-unit {
+  box-shadow: none;
+  background: var(--surface-alt);
+  margin: 10px 0;
+  border-color: var(--line);
+}
+.fold-unit>summary {
+  padding: 13px 15px;
+  min-height: 52px;
+  border-left: 3px solid #b88d4d;
+}
+.fold-unit>summary h3 {
+  font: 700 16px/1.4 Georgia,serif;
+  color: var(--navy);
+}
+.fold-subsection {
+  box-shadow: none;
+  background: var(--surface-alt);
+}
+.fold-subsection>summary {
+  padding: 14px 16px;
+  min-height: 53px;
+  border-left: 3px solid #83958d;
+}
+.fold-subsection>summary h3 {
+  font: 700 16px/1.4 Georgia,serif;
+  color: var(--navy);
+}
+.fold-topic {
+  box-shadow: none;
+  margin: 7px 0;
+  background: var(--surface);
+}
+.fold-topic>summary {
+  min-height: 48px;
+  padding: 10px 13px;
+}
+.fold-topic>summary h4 {
+  font: 650 13.5px/1.5 Arial,sans-serif;
+  color: var(--body);
+}
+.fold-symbol {
+  position: relative;
+  width: 25px;
+  height: 25px;
+  border: 1px solid var(--line);
+  background: var(--surface-alt);
+  border-radius: 7px;
+  flex: none;
+}
+.fold-symbol:before,.fold-symbol:after {
+  content: "";
+  position: absolute;
+  background: var(--accent);
+  border-radius: 2px;
+  left: 7px;
+  right: 7px;
+  top: 11px;
+  height: 2px;
+}
+.fold-symbol:after {
+  transform: rotate(90deg);
+  transition: transform .15s;
+}
+.fold[open]>summary>.fold-symbol:after {
+  transform: rotate(0);
+}
+.fold[open]>summary {
+  border-bottom: 1px solid var(--line);
+}
+.fold-content {
+  padding: 15px 22px 19px;
+  min-width: 0;
+}
+.fold-content>.fold {
+  margin: 10px 0;
+}
+.fold-unit>.fold-content,.fold-subsection>.fold-content {
+  padding: 11px 15px 15px;
+}
+.fold-topic>.fold-content {
+  padding: 12px 16px 14px;
+}
+.fold-content>p {
+  color: var(--body);
+  margin: 6px 0 11px;
+  max-width: 850px;
+  overflow-wrap: anywhere;
+}
+.fold-content>p:last-child {
+  margin-bottom: 0;
+}
+.lead {
+  font-family: Georgia,serif;
+  font-size: 16px;
+  line-height: 1.8;
+}
+.reading-list,.bibliography-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.reading-list li,.bibliography-list li {
+  padding: 11px 0 11px 22px;
+  position: relative;
+  border-bottom: 1px solid var(--line);
+  color: var(--body);
+}
+.reading-list li:last-child,.bibliography-list li:last-child {
+  border: 0;
+}
+.reading-list li:before {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: 2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.ordered {
+  counter-reset: steps;
+}
+.ordered li {
+  counter-increment: steps;
+}
+.ordered li:before {
+  content: counter(steps);
+  font-size: 11px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  background: var(--gold-soft);
+  width: 19px;
+  height: 19px;
+  top: 13px;
+  left: 0;
+  color: var(--navy);
+}
+.ordered li {
+  padding-left: 29px;
+}
+.bibliography-list li {
+  padding-left: 0;
+  font: 14px/1.65 Georgia,serif;
+}
+.action-link {
+  display: inline-flex;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  text-underline-offset: 4px;
+}
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin: 10px 0;
+}
+.data-table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 460px;
+  font-size: 13px;
+  text-align: left;
+}
+.data-table th {
+  background: var(--surface-alt);
+  color: var(--navy);
+  font-weight: 750;
+}
+.data-table th,.data-table td {
+  padding: 12px 13px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.data-table tr:last-child td,.data-table tfoot tr:last-child th {
+  border-bottom: 0;
+}
+.data-table td {
+  color: var(--body);
+}
+.score-number {
+  text-align: center;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 20px 0 28px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  background: var(--surface-alt);
+}
+.footer strong {
+  color: var(--navy);
+}
+/* ==============================================================
+   05. RESPONSIVIDADE, ACESSIBILIDADE E IMPRESSÃO
+   ============================================================== */
+@media(max-width:650px) {
+  .wrap {
+    width: calc(100% - 28px);
+  }
+  .head-inner {
+    min-height: 61px;
+    gap: 10px;
+  }
+  .brand strong {
+    font-size: 17px;
+  }
+  .brand small {
+    font-size: 10px;
+  }
+  .context {
+    display: none;
+  }
+  .home {
+    padding: 7px 9px;
+  }
+  .icon-button {
+    min-height: 36px;
+  }
+  .hero-inner {
+    padding: 27px 0 25px;
+  }
+  h1 {
+    letter-spacing: -1px;
+  }
+  .hero-desc {
+    font-size: 17px;
+  }
+  .actions {
+    padding-top: 18px;
+  }
+  .action-buttons {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .soft-button {
+    padding: 11px 5px;
+  }
+  .jump-links {
+    gap: 6px;
+  }
+  .fold>summary {
+    padding: 15px 12px;
+    gap: 8px;
+  }
+  .fold-content {
+    padding: 13px 13px 17px;
+  }
+  .fold-unit>summary,.fold-subsection>summary {
+    padding: 12px 11px;
+  }
+  .fold-unit>.fold-content,.fold-subsection>.fold-content {
+    padding: 8px 10px 11px;
+  }
+  .fold-topic>summary {
+    padding: 10px;
+  }
+  .fold-topic>.fold-content {
+    padding: 11px;
+  }
+  .fold-unit>summary h3,.fold-subsection>summary h3 {
+    font-size: 15px;
+  }
+  .fold-topic>summary h4 {
+    font-size: 13px;
+  }
+  .fold-symbol {
+    width: 25px;
+    height: 25px;
+  }
+  .lead {
+    font-size: 15px;
+  }
+}
+@media(max-width:350px) {
+  .brand small {
+    font-size: 9px;
+  }
+  .home {
+    font-size: 11px;
+  }
+  .jump-links a {
+    font-size: 10.5px;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}
+@media print {
+  :root {
+    color-scheme: light;
+  }
+  body {
+    background: #fff;
+    color: #111;
+  }
+  .site-header,.actions,.jump-links,.footer,.fold-symbol {
+    display: none !important;
+  }
+  .wrap {
+    max-width: none;
+    width: 100%;
+  }
+  .hero {
+    background: white;
+    border: 0;
+  }
+  .hero-inner {
+    padding: 8px 0;
+  }
+  .fold {
+    box-shadow: none;
+    break-inside: avoid;
+    margin: 8px 0;
+    border-color: #bbb;
+  }
+  .fold>summary {
+    padding: 9px 12px;
+  }
+  .fold-content {
+    padding: 8px 12px;
+  }
+  .data-table {
+    min-width: 0;
+    font-size: 11px;
+  }
+}
+  </style>
+ </head>
+ <body>
+  <a class="skip" href="#conteudo">
+   Ir para o conteúdo
+  </a>
+  <!-- =============================================================
+     06. CABEÇALHO E NAVEGAÇÃO
+     ============================================================= -->
+  <header class="site-header">
+   <div class="wrap head-inner">
+    <a aria-label="Página inicial do Dicionário para não ser trouxa" class="brand" href="index.html">
+     <strong>
+      Dicionário
+     </strong>
+     <small>
+      para não ser trouxa
+     </small>
+    </a>
+    <div class="header-right">
+     <span class="context">
+      Sociologia II
+     </span>
+     <button aria-label="Ativar modo escuro" class="icon-button" id="theme-toggle" title="Alternar modo claro e escuro" type="button">
+      ☾
+     </button>
+     <a class="home" href="index.html">
+      Página inicial
+     </a>
+    </div>
+   </div>
+  </header>
+  <section aria-labelledby="titulo-pagina" class="hero">
+   <div class="wrap hero-inner">
+    <p class="eyebrow">
+     Dicionário para não ser trouxa / Plano de ensino
+    </p>
+    <h1 id="titulo-pagina">
+     Ementa · Sociologia II
+    </h1>
+    <p class="hero-desc">
+     Organização dos conteúdos, avaliações e referências da disciplina.
+    </p>
+    <div class="info-tags">
+     <span class="tag">
+      Carga horária: 30h
+     </span>
+     <span class="tag">
+      Prof. Eliaquim Timóteo
+     </span>
+     <span class="tag">
+      8 seções
+     </span>
+    </div>
+   </div>
+  </section>
+  <main class="wrap" id="conteudo">
+   <div class="actions">
+    <p>
+     Selecione um título para abrir ou recolher o conteúdo.
+    </p>
+    <div class="action-buttons">
+     <button class="soft-button" id="expand-all" type="button">
+      Expandir tudo
+     </button>
+     <button class="soft-button" id="collapse-all" type="button">
+      Recolher tudo
+     </button>
+    </div>
+   </div>
+   <nav aria-label="Ir para uma seção" class="jump-links">
+    <a href="#ementa">
+     Ementa
+    </a>
+    <a href="#objetivos">
+     Objetivos
+    </a>
+    <a href="#conteudos">
+     Conteúdos
+    </a>
+    <a href="#metodologia">
+     Metodologia
+    </a>
+    <a href="#recursos">
+     Recursos
+    </a>
+    <a href="#avaliacao">
+     Avaliação
+    </a>
+    <a href="#bibliografia">
+     Bibliografia básica
+    </a>
+    <a href="#bibliografia-complementar">
+     Bibliografia complementar
+    </a>
+   </nav>
+   <!-- ===========================================================
+       07. CONTEÚDO PROGRAMÁTICO: ACORDIÕES ANINHADOS
+       =========================================================== -->
+   <!-- Fonte curricular: IFRN, Curso Técnico de Nível Médio em Informática, na forma Integrada, minuta, pp. 91–93. Numeração conforme sumário do projeto. Recursos adicionais e critérios docentes adaptados do modelo Sociologia I. -->
+   <div class="content">
+    <!-- 07.01. EDITAR: Ementa -->
+    <details class="fold fold-section" id="ementa" open="">
+     <summary>
+      <h2>
+       Ementa
+      </h2>
+      <span aria-hidden="true" class="fold-symbol">
+      </span>
+     </summary>
+     <div class="fold-content">
+      <p class="lead">
+       Perspectivas antropológicas sobre o conceito de cultura e a experiência da alteridade. Pluralidade cultural e relações étnico-raciais na sociedade brasileira. Culturas afro-brasileiras e indígenas no Brasil. Gênero e sexualidade em perspectiva socioantropológica. Desenvolvimento sustentável entre os povos e comunidades tradicionais e conflitos socioambientais. Desafios, sociabilidades e identidades na cultura do consumo e digital.
+      </p>
+     </div>
+    </details>
+    <!-- 07.02. EDITAR: 1. Objetivos -->
+    <details class="fold fold-section" id="objetivos">
+     <summary>
+      <h2>
+       1. Objetivos
+      </h2>
+      <span aria-hidden="true" class="fold-symbol">
+      </span>
+     </summary>
+     <div class="fold-content">
+      <ul class="reading-list">
+       <li>
+        Entender o conceito antropológico de cultura e suas implicações científicas, políticas e éticas nos marcos da convivência com as diferenças culturais e sociais;
+       </li>
+       <li>
+        Conhecer aspectos teóricos e metodológicos básicos da perspectiva e da prática socioantropológicas no que se refere ao estudo da alteridade;
+       </li>
+       <li>
+        Desenvolver a sensibilidade antropológica concernente à pluralidade cultural humana;
+       </li>
+       <li>
+        Reconhecer as manifestações da diversidade sexual e de gênero, como também discutir os desafios relativos à discriminação e ao preconceito na sociedade brasileira;
+       </li>
+       <li>
+        Conhecer as manifestações da diversidade cultural e étnica no Brasil, de modo a debater os desafios relativos às relações étnico-raciais na sociedade brasileira;
+       </li>
+       <li>
+        Identificar as potencialidades e complexidades das culturas tradicionais em suas relações com as questões socioambientais na sociedade brasileira;
+       </li>
+       <li>
+        Discutir os desdobramentos da cultura de consumo e das tecnologias de informação e comunicação nas sociabilidades e dinâmicas socioculturais contemporâneas.
+       </li>
+      </ul>
+     </div>
+    </details>
+    <!-- 07.03. EDITAR: 2. Bases científico-tecnológicas (conteúdos) -->
+    <details class="fold fold-section" id="conteudos">
+     <summary>
+      <h2>
+       2. Bases científico-tecnológicas (conteúdos)
+      </h2>
+      <span aria-hidden="true" class="fold-symbol">
+      </span>
+     </summary>
+     <div class="fold-content">
+      <!-- 07.03.1. EDITAR: unidade e seus tópicos -->
+      <details class="fold fold-unit" id="unidade-1">
+       <summary>
+        <h3>
+         Unidade I - Culturas pelo olhar antropológico
+        </h3>
+        <span aria-hidden="true" class="fold-symbol">
+        </span>
+       </summary>
+       <div class="fold-content">
+        <details class="fold fold-topic" id="topico-1-1">
+         <summary>
+          <h4>
+           1.1. Perspectivas antropológicas clássicas
+          </h4>
+          <span aria-hidden="true" class="fold-symbol">
+          </span>
+         </summary>
+         <div class="fold-content">
+          <p>
+           1.1. Perspectivas antropológicas clássicas: o conceito de cultura e a experiência da alteridade.
+          </p>
+         </div>
+        </details>
+        <details class="fold fold-topic" id="topico-1-2">
+         <summary>
+          <h4>
+           1.2. A experiência antropológica
+          </h4>
+          <span aria-hidden="true" class="fold-symbol">
+          </span>
+         </summary>
+         <div class="fold-content">
+          <p>
+           1.2. A experiência antropológica: o etnocentrismo, o relativismo cultural e os métodos etnográficos.
+          </p>
+         </div>
+        </details>
+        <details class="fold fold-topic" id="topico-1-3">
+         <summary>
+          <h4>
+           1.3. Perspectivas antropológicas contemporâneas
+          </h4>
+          <span aria-hidden="true" class="fold-symbol">
+          </span>
+         </summary>
+         <div class="fold-content">
+          <p>
+           1.3. Perspectivas antropológicas contemporâneas.
+          </p>
+         </div>
+        </details>
+       </div>
+      </details>
+      <!-- 07.03.2. EDITAR: unidade e seus tópicos -->
+      <details class="fold fold-unit" id="unidade-2">
+       <summary>
+        <h3>
+         Unidade II - Pluralidade cultural na sociedade brasileira
+        </h3>
+        <span aria-hidden="true" class="fold-symbol">
+        </span>
+       </summary>
+       <div class="fold-content">
+        <details class="fold fold-topic" id="topico-2-1">
+         <summary>
+          <h4>
+           2.1. Culturas e saberes afro-brasileiros e indígenas
+          </h4>
+          <span aria-hidden="true" class="fold-symbol">
+          </span>
+         </summary>
+         <div class="fold-content">
+          <p>
+           2.1. Culturas, práticas e saberes afro-brasileiros e indígenas.
+          </p>
+         </div>
+        </details>
+        <details class="fold fold-topic" id="topico-2-2">
+         <summary>
+          <h4>
+           2.2. Relações étnico-raciais
+          </h4>
+          <span aria-hidden="true" class="fold-symbol">
+          </span>
+         </summary>
+         <div class="fold-content">
+          <p>
+           2.2. Relações étnico-raciais na sociedade brasileira.
+          </p>
+         </div>
+        </details>
+        <details class="fold fold-topic" id="topico-2-3">
+         <summary>
+          <h4>
+           2.3. Identidades, manifestações culturais e religiosidades
+          </h4>
+          <span aria-hidden="true" class="fold-symbol">
+          </span>
+         </summary>
+         <div class="fold-content">
+          <p>
+           2.3. Identidades, manifestações culturais no Brasil contemporâneo, religiosidades, sincretismo e fundamentalismo.
+          </p>
+         </div>
+        </details>
+        <details class="fold fold-topic" id="topico-2-4">
+         <summary>
+          <h4>
+           2.4. Relações de gênero e sexualidade
+          </h4>
+          <span aria-hidden="true" class="fold-symbol">
+          </span>
+         </summary>
+         <div class="fold-content">
+          <p>
+           2.4. Relações de gênero e sexualidade na sociedade brasileira.
+          </p>
+         </div>
+        </details>
+       </div>
+      </details>
+      <!-- 07.03.3. EDITAR: unidade e seus tópicos -->
+      <details class="fold fold-unit" id="unidade-3">
+       <summary>
+        <h3>
+         Unidade III - Culturas e meio ambiente
+        </h3>
+        <span aria-hidden="true" class="fold-symbol">
+        </span>
+       </summary>
+       <div class="fold-content">
+        <details class="fold fold-topic" id="topico-3-1">
+         <summary>
+          <h4>
+           3.1. Biodiversidade, recursos e culturas tradicionais
+          </h4>
+          <span aria-hidden="true" class="fold-symbol">
+          </span>
+         </summary>
+         <div class="fold-content">
+          <p>
+           3.1. Biodiversidade, uso sustentável de recursos, cultura tecnocientífica e culturas tradicionais no capitalismo contemporâneo.
+          </p>
+         </div>
+        </details>
+        <details class="fold fold-topic" id="topico-3-2">
+         <summary>
+          <h4>
+           3.2. Conflitos socioambientais e desenvolvimento sustentável
+          </h4>
+          <span aria-hidden="true" class="fold-symbol">
+          </span>
+         </summary>
+         <div class="fold-content">
+          <p>
+           3.2. Potencialidades, conflitos socioambientais e desenvolvimento sustentável entre os povos e comunidades tradicionais.
+          </p>
+         </div>
+        </details>
+       </div>
+      </details>
+      <!-- 07.03.4. EDITAR: unidade e seus tópicos -->
+      <details class="fold fold-unit" id="unidade-4">
+       <summary>
+        <h3>
+         Unidade IV - Cultura do consumo e tecnologias de informação e comunicação
+        </h3>
+        <span aria-hidden="true" class="fold-symbol">
+        </span>
+       </summary>
+       <div class="fold-content">
+        <details class="fold fold-topic" id="topico-4-1">
+         <summary>
+          <h4>
+           4.1. Indústria cultural e sociedade de consumo
+          </h4>
+          <span aria-hidden="true" class="fold-symbol">
+          </span>
+         </summary>
+         <div class="fold-content">
+          <p>
+           4.1. Indústria cultural, meios de comunicação de massa e sociedade de consumo.
+          </p>
+         </div>
+        </details>
+        <details class="fold fold-topic" id="topico-4-2">
+         <summary>
+          <h4>
+           4.2. Consumo e mídias digitais
+          </h4>
+          <span aria-hidden="true" class="fold-symbol">
+          </span>
+         </summary>
+         <div class="fold-content">
+          <p>
+           4.2. Consumo e mídias digitais: linguagens, comunicação, sociabilidades e identidades.
+          </p>
+         </div>
+        </details>
+       </div>
+      </details>
+     </div>
+    </details>
+    <!-- 07.04. EDITAR: 3. Procedimentos metodológicos -->
+    <details class="fold fold-section" id="metodologia">
+     <summary>
+      <h2>
+       3. Procedimentos metodológicos
+      </h2>
+      <span aria-hidden="true" class="fold-symbol">
+      </span>
+     </summary>
+     <div class="fold-content">
+      <ul class="reading-list">
+       <li>
+        Aulas expositivas e dialogadas; leitura, compreensão e análise de textos; estudo dirigido; seminário e debates; ensino por meio de pesquisas sociológicas; exibições de vídeos seguidos de debates; exposições fotográficas, de poesias e de músicas; criação de ambientes virtuais; aulas de campo, visitas técnicas e produção de diagnósticos sociológicos.
+       </li>
+       <li>
+        O desenvolvimento dos conteúdos pode estar relacionado às demais disciplinas do Ensino Básico e também do Ensino Técnico, permitindo o desenvolvimento de projetos interdisciplinares e integradores de acordo com a realidade de cada curso e campus.
+       </li>
+      </ul>
+     </div>
+    </details>
+    <!-- 07.05. EDITAR: 4. Recursos didáticos -->
+    <details class="fold fold-section" id="recursos">
+     <summary>
+      <h2>
+       4. Recursos didáticos
+      </h2>
+      <span aria-hidden="true" class="fold-symbol">
+      </span>
+     </summary>
+     <div class="fold-content">
+      <ul class="reading-list">
+       <li>
+        Quadro branco, pincéis para quadro branco, livro didático, bibliografia especializada, livros (diversos), revistas, jornais (impressos e on-line), computadores, internet, equipamento multimídia completo.
+       </li>
+       <li>
+        Site
+       </li>
+       <li>
+        Podcast - Menos um trouxa
+       </li>
+       <li>
+        Instagram - @menosumtrouxa
+       </li>
+       <li>
+        GSA
+       </li>
+      </ul>
+      <p><a class="action-link" href="Metodo_Cornell_Sociologia_I_Aula_1_1.html" rel="noopener noreferrer" target="_blank">Sistema de anotações <span aria-hidden="true">↗</span></a></p>
+     </div>
+    </details>
+    <!-- 07.06. EDITAR: 5. Aferição de aprendizagem -->
+    <details class="fold fold-section" id="avaliacao">
+     <summary>
+      <h2>
+       5. Aferição de aprendizagem
+      </h2>
+      <span aria-hidden="true" class="fold-symbol">
+      </span>
+     </summary>
+     <div class="fold-content">
+      <p>
+       O processo avaliativo ocorrerá de forma contínua, diagnóstica, mediadora, formativa e somativa. Nessa perspectiva, como formas de avaliação do aprendizado na disciplina, serão utilizados diferentes instrumentos avaliativos: avaliações escritas e orais; trabalhos escritos individuais e em grupos; participação em seminários, debates, júris simulados; confecção de cadernos temáticos; relatórios de aulas de campo, de visitas técnicas ou de pesquisas.
+      </p>
+      <!-- Critérios de avaliação do plano docente, transferidos de Sociologia I por autorização do professor. Não constam detalhados na minuta do IFRN. -->
+      <p>
+       <strong>
+        Organização das avaliações da disciplina:
+       </strong>
+       os critérios a seguir complementam a ementa curricular.
+      </p>
+      <details class="fold fold-subsection">
+       <summary>
+        <h3>
+         5.1. Primeiro bimestre
+        </h3>
+        <span aria-hidden="true" class="fold-symbol">
+        </span>
+       </summary>
+       <div class="fold-content">
+        <p>
+         Prova 1 [50 pontos] + Prova 2 [50 pontos]
+        </p>
+       </div>
+      </details>
+      <details class="fold fold-subsection">
+       <summary>
+        <h3>
+         5.2. Segundo bimestre
+        </h3>
+        <span aria-hidden="true" class="fold-symbol">
+        </span>
+       </summary>
+       <div class="fold-content">
+        <p>
+         Prova 3 [50 pontos] + Prova 4 [50 pontos]
+        </p>
+       </div>
+      </details>
+      <details class="fold fold-subsection">
+       <summary>
+        <h3>
+         5.3. Exame Final
+        </h3>
+        <span aria-hidden="true" class="fold-symbol">
+        </span>
+       </summary>
+       <div class="fold-content">
+        <p>
+         Exame Final: todo o conteúdo ministrado.
+        </p>
+       </div>
+      </details>
+      <details class="fold fold-subsection">
+       <summary>
+        <h3>
+         5.4. Matriz de critérios avaliativos da redação (25 pontos)
+        </h3>
+        <span aria-hidden="true" class="fold-symbol">
+        </span>
+       </summary>
+       <div class="fold-content">
+        <div aria-label="Tabela de critérios da redação" class="table-scroll" role="region" tabindex="0">
+         <table class="data-table">
+          <thead>
+           <tr>
+            <th>
+             Critério avaliativo
+            </th>
+            <th>
+             Pontuação máxima
+            </th>
+           </tr>
+          </thead>
+          <tbody>
+           <tr>
+            <td>
+             Compreensão do problema escolhido
+            </td>
+            <td class="score-number">
+             5
+            </td>
+           </tr>
+           <tr>
+            <td>
+             Domínio dos conceitos sociológicos
+            </td>
+            <td class="score-number">
+             8
+            </td>
+           </tr>
+           <tr>
+            <td>
+             Argumentação e análise crítica
+            </td>
+            <td class="score-number">
+             6
+            </td>
+           </tr>
+           <tr>
+            <td>
+             Organização textual, coerência, coesão e extensão
+            </td>
+            <td class="score-number">
+             4
+            </td>
+           </tr>
+           <tr>
+            <td>
+             Domínio da escrita (gramática, ortografia e pontuação)
+            </td>
+            <td class="score-number">
+             2
+            </td>
+           </tr>
+          </tbody>
+          <tfoot>
+           <tr>
+            <th>
+             Total
+            </th>
+            <th class="score-number">
+             25 pontos
+            </th>
+           </tr>
+          </tfoot>
+         </table>
+        </div>
+       </div>
+      </details>
+      <details class="fold fold-subsection">
+       <summary>
+        <h3>
+         5.5. Como são as provas de Sociologia?
+        </h3>
+        <span aria-hidden="true" class="fold-symbol">
+        </span>
+       </summary>
+       <div class="fold-content">
+        <p>
+         As provas de Sociologia são inspiradas no modelo interpretativo do ENEM e organizadas a partir de situações-problema, textos, fotografias, documentos históricos, legislações, gráficos e indicadores sociais.
+        </p>
+        <p>
+         O objetivo é avaliar a capacidade de utilizar conhecimentos sociológicos para compreender e analisar a realidade, ultrapassando a simples memorização de conceitos e definições.
+        </p>
+        <p>
+         Cada questão apresenta cinco alternativas, sendo apenas uma correta. As alternativas incorretas são construídas para serem plausíveis, podendo conter informações verdadeiras, mas interpretações inadequadas.
+        </p>
+        <p>
+         A resposta correta não é necessariamente a que apresenta uma informação verdadeira, mas aquela que responde adequadamente ao problema proposto.
+        </p>
+        <details class="fold fold-topic">
+         <summary>
+          <h4>
+           O que é avaliado?
+          </h4>
+          <span aria-hidden="true" class="fold-symbol">
+          </span>
+         </summary>
+         <div class="fold-content">
+          <div aria-label="O que é avaliado?" class="table-scroll" role="region" tabindex="0">
+           <table class="data-table">
+            <thead>
+             <tr>
+              <th>
+               Critério
+              </th>
+              <th>
+               O que se espera do estudante
+              </th>
+             </tr>
+            </thead>
+            <tbody>
+             <tr>
+              <td>
+               Compreensão conceitual
+              </td>
+              <td>
+               Distinguir e utilizar corretamente conceitos sociológicos.
+              </td>
+             </tr>
+             <tr>
+              <td>
+               Aplicação teórica
+              </td>
+              <td>
+               Relacionar autores e teorias a situações históricas e contemporâneas.
+              </td>
+             </tr>
+             <tr>
+              <td>
+               Interpretação documental
+              </td>
+              <td>
+               Analisar textos, imagens, legislações, gráficos e dados sociais.
+              </td>
+             </tr>
+             <tr>
+              <td>
+               Raciocínio analítico
+              </td>
+              <td>
+               Comparar informações, identificar relações e avaliar explicações.
+              </td>
+             </tr>
+             <tr>
+              <td>
+               Pensamento crítico
+              </td>
+              <td>
+               Reconhecer contradições, generalizações e conclusões sem fundamento suficiente.
+              </td>
+             </tr>
+             <tr>
+              <td>
+               Precisão argumentativa
+              </td>
+              <td>
+               Identificar a interpretação mais consistente com os documentos e os conceitos estudados.
+              </td>
+             </tr>
+            </tbody>
+           </table>
+          </div>
+         </div>
+        </details>
+        <details class="fold fold-topic">
+         <summary>
+          <h4>
+           Como funcionam as questões?
+          </h4>
+          <span aria-hidden="true" class="fold-symbol">
+          </span>
+         </summary>
+         <div class="fold-content">
+          <p>
+           Cada questão apresenta cinco alternativas, sendo apenas uma correta. As alternativas incorretas são construídas para serem plausíveis, podendo conter informações verdadeiras, mas interpretações inadequadas.
+          </p>
+          <p>
+           A resposta correta não é necessariamente a que apresenta uma informação verdadeira, mas aquela que responde adequadamente ao problema proposto.
+          </p>
+         </div>
+        </details>
+        <details class="fold fold-topic">
+         <summary>
+          <h4>
+           O que torna as questões difíceis?
+          </h4>
+          <span aria-hidden="true" class="fold-symbol">
+          </span>
+         </summary>
+         <div class="fold-content">
+          <div aria-label="O que torna as questões difíceis?" class="table-scroll" role="region" tabindex="0">
+           <table class="data-table">
+            <thead>
+             <tr>
+              <th>
+               Dificuldade alta
+              </th>
+              <th>
+               Dificuldade muito alta
+              </th>
+             </tr>
+            </thead>
+            <tbody>
+             <tr>
+              <td>
+               Aplicar conceitos a situações concretas.
+              </td>
+              <td>
+               Articular diferentes conceitos e documentos.
+              </td>
+             </tr>
+             <tr>
+              <td>
+               Interpretar e comparar informações.
+              </td>
+              <td>
+               Avaliar explicações concorrentes e parcialmente corretas.
+              </td>
+             </tr>
+             <tr>
+              <td>
+               Identificar erros conceituais e generalizações.
+              </td>
+              <td>
+               Reconhecer limites das evidências e das conclusões.
+              </td>
+             </tr>
+            </tbody>
+           </table>
+          </div>
+         </div>
+        </details>
+        <details class="fold fold-topic">
+         <summary>
+          <h4>
+           Como resolver?
+          </h4>
+          <span aria-hidden="true" class="fold-symbol">
+          </span>
+         </summary>
+         <div class="fold-content">
+          <ol class="reading-list ordered">
+           <li>
+            Identificar o problema apresentado no comando.
+           </li>
+           <li>
+            Interpretar os documentos e mobilizar os conceitos estudados.
+           </li>
+           <li>
+            Examinar todas as alternativas, identificando seus possíveis erros.
+           </li>
+           <li>
+            Selecionar a resposta mais consistente e compreender por que as demais estão incorretas.
+           </li>
+          </ol>
+         </div>
+        </details>
+        <details class="fold fold-topic">
+         <summary>
+          <h4>
+           Princípio da avaliação
+          </h4>
+          <span aria-hidden="true" class="fold-symbol">
+          </span>
+         </summary>
+         <div class="fold-content">
+          <p>
+           Mais importante do que memorizar uma resposta é saber construir e justificar uma interpretação sociológica.
+          </p>
+          <p>
+           A prova avalia a capacidade de pensar sociologicamente: compreender problemas, interpretar evidências e utilizar conceitos com rigor.
+          </p>
+          <p>
+           Exemplo de questão
+          </p>
+         </div>
+        </details>
+        <details class="fold fold-topic">
+         <summary>
+          <h4>
+           Exemplo de questão
+          </h4>
+          <span aria-hidden="true" class="fold-symbol">
+          </span>
+         </summary>
+         <div class="fold-content">
+          <p>
+           <a class="action-link" href="exemplo-questao.html">
+            Abrir o exemplo de questão
+            <span aria-hidden="true">
+             ↗
+            </span>
+           </a>
+          </p>
+         </div>
+        </details>
+       </div>
+      </details>
+     </div>
+    </details>
+    <!-- 07.07. EDITAR: 6. Bibliografia básica -->
+    <details class="fold fold-section" id="bibliografia">
+     <summary>
+      <h2>
+       6. Bibliografia básica
+      </h2>
+      <span aria-hidden="true" class="fold-symbol">
+      </span>
+     </summary>
+     <div class="fold-content">
+      <ul class="bibliography-list">
+       <li>
+        BODART, Cristiano das Neves (Org.). Conceitos e categorias fundamentais do ensino de Antropologia. vol. 1. Maceió: Editora Café com Sociologia, 2021.
+       </li>
+       <li>
+        CASTRO, Celso. Textos básicos de antropologia. Rio de Janeiro: Zahar, 2016.
+       </li>
+       <li>
+        KRENAK, Aílton. Ideias para adiar o fim do mundo. São Paulo: Companhia das Letras, 2019.
+       </li>
+       <li>
+        MOURA, Clóvis. Os quilombos e a rebelião negra. Dandara Editora, 2022.
+       </li>
+       <li>
+        PISCITELLI, Adriana. Gênero: a história de um conceito. In. ALMEIDA, H. B.; SZWAKO, J. E. (Org.). Diferenças, igualdade. São Paulo: Berlendis &amp; Vertecchia, 2009, p. 118-146.
+       </li>
+      </ul>
+     </div>
+    </details>
+    <!-- 07.08. EDITAR: 7. Bibliografia complementar -->
+    <details class="fold fold-section" id="bibliografia-complementar">
+     <summary>
+      <h2>
+       7. Bibliografia complementar
+      </h2>
+      <span aria-hidden="true" class="fold-symbol">
+      </span>
+     </summary>
+     <div class="fold-content">
+      <ul class="bibliography-list">
+       <li>
+        FERDINAND, Malcom. Uma ecologia decolonial: pensar a partir do mundo caribenho. São Paulo: Ubu Editora, 2022.
+       </li>
+       <li>
+        GONZALEZ, Lélia. Primavera das rosas negras: Lélia Gonzalez em primeira pessoa. São Paulo. Diáspora Africana. Editora Filhos da África, 2018.
+       </li>
+       <li>
+        HAN, BYUN. No enxame. Perspectivas do digital. Petrópolis-RJ. Vozes, 2018.
+       </li>
+       <li>
+        LIMULJA, Hanna. O desejo dos outros. Uma etnografia dos sonhos yanomami. São Paulo: Ubu Editora, 2022.
+       </li>
+       <li>
+        LATOUR, Bruno. Diante de Gaia: oito conferências sobre a natureza no Antropoceno. São Paulo: Ubu Editora. 2020.
+       </li>
+      </ul>
+     </div>
+    </details>
+   </div>
+  </main>
+  <footer class="footer">
+   <div class="wrap">
+    <strong>
+     Sociologia II
+    </strong>
+    · Dicionário para não ser trouxa · Prof. Eliaquim Timóteo
+   </div>
+  </footer>
+  <script>
+   'use strict';
+
+/* 08. NAVEGAÇÃO E ACORDEÕES */
+const allFolds = () => Array.from(document.querySelectorAll('details.fold'));
+
+function setAll(open) {
+  allFolds().forEach(item => { item.open = open; });
+}
+
+document.getElementById('expand-all').addEventListener('click', () => setAll(true));
+document.getElementById('collapse-all').addEventListener('click', () => setAll(false));
+
+function openAncestors(node) {
+  for (let el = node; el; el = el.parentElement) {
+    if (el.tagName === 'DETAILS') el.open = true;
+  }
+}
+
+function navigateToSection(id) {
+  const node = document.getElementById(id);
+  if (!node) return;
+  openAncestors(node);
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  requestAnimationFrame(() => node.scrollIntoView({
+    behavior: reducedMotion ? 'auto' : 'smooth',
+    block: 'start'
+  }));
+}
+
+document.querySelectorAll('.jump-links a').forEach(link => {
+  link.addEventListener('click', event => {
+    const id = link.getAttribute('href').slice(1);
+    event.preventDefault();
+    try { history.replaceState(null, '', '#' + id); }
+    catch (error) { location.hash = id; }
+    navigateToSection(id);
+  });
+});
+
+function navigateFromHash() {
+  if (!location.hash) return;
+  try { navigateToSection(decodeURIComponent(location.hash.slice(1))); }
+  catch (error) { /* Ignorar fragmentos malformados. */ }
+}
+requestAnimationFrame(navigateFromHash);
+window.addEventListener('hashchange', navigateFromHash);
+
+/* 09. TEMA: CHAVE COMPARTILHADA COM O SITE */
+const themeBtn = document.getElementById('theme-toggle');
+function applyTheme(theme) {
+  const dark = theme === 'dark';
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  themeBtn.textContent = dark ? '☀' : '☾';
+  themeBtn.setAttribute('aria-label', dark ? 'Ativar modo claro' : 'Ativar modo escuro');
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#131a21' : '#f9f9f8';
+}
+let storedTheme = 'light';
+try { storedTheme = localStorage.getItem('dicionario-theme') || 'light'; }
+catch (error) { /* Leitura local sem armazenamento disponível. */ }
+applyTheme(storedTheme);
+
+themeBtn.addEventListener('click', () => {
+  const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  applyTheme(theme);
+  try { localStorage.setItem('dicionario-theme', theme); }
+  catch (error) { /* A alternância funciona sem armazenamento. */ }
+});
+
+/* 10. IMPRESSÃO: ABRIR E RESTAURAR AS SEÇÕES */
+let previousOpen = [];
+window.addEventListener('beforeprint', () => {
+  previousOpen = allFolds().map(item => item.open);
+  setAll(true);
+});
+window.addEventListener('afterprint', () => {
+  allFolds().forEach((item, index) => { item.open = previousOpen[index] || false; });
+});
+  </script>
+ </body>
+</html>
