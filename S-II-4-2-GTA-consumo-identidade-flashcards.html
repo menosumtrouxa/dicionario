@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+
+<html data-theme="light" lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Flashcards | A sociedade dentro do jogo</title><style>
+/* 01. Identidade editorial e medidas, compartilhadas com a aula. */
+:root {
+  color-scheme:light;
+  --paper:#f3eddf;
+  --surface:#fffaf0;
+  --ink:#222822;
+  --muted:#515d55;
+  --green:#254d40;
+  --blue:#245665;
+  --rust:#a3523b;
+  --ochre:#b18b49;
+  --rule:#d0c5b1;
+  --focus:#245665;
+  --heading:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --body:"EB Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Source Sans 3",system-ui,sans-serif;
+  --pad:clamp(1rem,3vw,3rem);
+}
+
+:root[data-theme="dark"] {
+  color-scheme:dark;
+  --paper:#18251f;
+  --surface:#23342b;
+  --ink:#f3eddf;
+  --muted:#c9cebe;
+  --green:#b6d7c5;
+  --blue:#9acbd6;
+  --rust:#f1ac91;
+  --ochre:#e0c184;
+  --rule:#4c6254;
+  --focus:#e0c184;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font:1.12rem/1.65 var(--body);
+}
+
+a {
+  color:var(--blue);
+  overflow-wrap:anywhere;
+}
+
+button,input,select,summary {
+  font:inherit;
+}
+
+button,summary,select {
+  cursor:pointer;
+}
+
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible {
+  outline:3px solid var(--focus);
+  outline-offset:3px;
+}
+
+[hidden] {
+  display:none!important;
+}
+
+h1,h2,h3 {
+  font-family:var(--heading);
+  line-height:1.2;
+  color:var(--green);
+}
+
+h1 {
+  font-size:clamp(2.25rem,5vw,4rem);
+  margin:.45rem 0;
+}
+
+h2 {
+  font-size:clamp(1.5rem,2.8vw,2rem);
+  margin:0 0 .6rem;
+}
+
+h3 {
+  font-size:1.45rem;
+}
+
+p {
+  margin:.65rem 0 1rem;
+}
+
+.eyebrow {
+  font:700 .76rem/1.4 var(--sans);
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  color:var(--green);
+}
+
+.topbar {
+  display:flex;
+  gap:.75rem;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  background:var(--surface);
+  padding:.8rem var(--pad);
+  border-bottom:1px solid var(--rule);
+  font:600 .85rem/1.5 var(--sans);
+}
+
+.top-actions {
+  display:flex;
+  align-items:center;
+  gap:.8rem;
+  flex-wrap:wrap;
+}
+
+.control {
+  min-height:44px;
+  border:1px solid var(--rule);
+  background:var(--surface);
+  color:var(--ink);
+  border-radius:4px;
+  padding:.55rem .9rem;
+  font:600 .88rem/1.4 var(--sans);
+}
+
+.control:hover {
+  border-color:var(--green);
+}
+
+.skip {
+  position:absolute;
+  left:1rem;
+  top:-10rem;
+  background:var(--surface);
+  padding:.6rem;
+  z-index:10;
+}
+
+.skip:focus {
+  top:1rem;
+}
+
+main {
+  max-width:78rem;
+  margin:auto;
+  padding:var(--pad) var(--pad) 4rem;
+}
+
+.hero {
+  border-top:4px solid var(--rust);
+  padding:1rem 0 1.5rem;
+}
+
+.subtitle {
+  color:var(--muted);
+  font-size:1.15em;
+  max-width:55rem;
+}
+
+
+
+/* 02. Pesquisa, filtro e agrupamento temático. */
+.filter-panel {
+  padding:1rem;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:5px;
+  font-family:var(--sans);
+}
+
+.filters {
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:1rem;
+}
+
+.filters label {
+  display:block;
+  font-weight:600;
+  font-size:.86rem;
+  margin-bottom:.25rem;
+}
+
+.filters input,.filters select {
+  width:100%;
+  min-width:0;
+  min-height:44px;
+  padding:.55rem;
+  border:1px solid var(--rule);
+  border-radius:4px;
+  background:var(--paper);
+  color:var(--ink);
+  font-size:.95rem;
+}
+
+#found-count {
+  margin:.65rem 0 0;
+  font-size:.88rem;
+  color:var(--muted);
+}
+
+.card-group {
+  margin:2rem 0;
+  padding-top:1.25rem;
+  border-top:1px solid var(--rule);
+}
+
+.group-description {
+  color:var(--muted);
+  margin:.3rem 0 1rem;
+}
+
+.card-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:1rem;
+  align-items:start;
+}
+
+/* 03. Fichas editoriais, frentes tipográficas e leitura sem JavaScript. */
+.flashcard {
+  --card-bg:#254d40;
+  --card-fg:#fffaf0;
+  border:1px solid var(--rule);
+  border-radius:6px;
+  background:var(--surface);
+  min-width:0;
+  box-shadow:0 5px 16px #22282212;
+}
+
+.flashcard[data-color="blue"] {
+  --card-bg:#245665;
+}
+
+.flashcard[data-color="rust"] {
+  --card-bg:#a3523b;
+}
+
+.flashcard[data-color="ochre"] {
+  --card-bg:#b18b49;
+  --card-fg:#222822;
+}
+
+.flashcard>summary {
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  min-height:13rem;
+  justify-content:space-between;
+  gap:.7rem;
+  background:var(--card-bg);
+  color:var(--card-fg);
+  border-radius:5px;
+  padding:1rem;
+  border-top:5px solid #fffaf05c;
+  position:relative;
+}
+
+.flashcard>summary::-webkit-details-marker {
+  display:none;
+}
+
+.flashcard>summary::before {
+  content:"";
+  position:absolute;
+  inset:.45rem;
+  border:1px solid currentColor;
+  opacity:.25;
+  pointer-events:none;
+}
+
+.flashcard>summary:hover {
+  filter:brightness(1.05);
+}
+
+.card-id,.card-prompt {
+  font:600 .75rem/1.5 var(--sans);
+}
+
+.card-concept {
+  font:700 clamp(1.25rem,2vw,1.7rem)/1.16 var(--heading);
+  overflow-wrap:anywhere;
+}
+
+.card-prompt {
+  border-top:1px solid currentColor;
+  padding-top:.5rem;
+}
+
+.flashcard .answer-body {
+  padding:1rem;
+}
+
+.answer-body p {
+  text-align:justify;
+  hyphens:auto;
+}
+
+.answer-body p strong {
+  color:var(--green);
+}
+
+.flash-note {
+  color:var(--muted);
+  font:.84rem/1.5 var(--sans);
+}
+
+.flash-examples {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:.7rem;
+  list-style:none;
+  padding:0;
+  margin:.5rem 0 1rem;
+}
+
+.flash-examples li {
+  background:var(--paper);
+  border:1px solid var(--rule);
+  border-left:3px solid var(--ochre);
+  border-radius:4px;
+  padding:.8rem;
+  min-width:0;
+}
+
+.flash-examples li strong {
+  display:block;
+  color:var(--green);
+  margin-bottom:.35rem;
+}
+
+.flashcard[open] {
+  grid-column:1/-1;
+}
+
+.flashcard[open]>summary {
+  min-height:6rem;
+}
+
+.example-note {
+  font:.82rem/1.5 var(--sans);
+  color:var(--muted);
+}
+
+/* 04. Janela de leitura: conteúdo clonado da marcação original, sem duplicação manual. */
+dialog {
+  width:min(48rem,calc(100% - 2rem));
+  max-height:90vh;
+  overflow:auto;
+  padding:clamp(1rem,3vw,2rem);
+  background:var(--surface);
+  color:var(--ink);
+  border:1px solid var(--rule);
+  border-radius:8px;
+  box-shadow:0 15px 50px #0005;
+}
+
+dialog::backdrop {
+  background:#111b18b5;
+}
+
+.modal-head {
+  display:flex;
+  align-items:start;
+  justify-content:space-between;
+  gap:1rem;
+  border-bottom:1px solid var(--rule);
+  padding-bottom:.8rem;
+}
+
+.modal-head h2 {
+  margin:0;
+}
+
+.modal-head button {
+  flex:none;
+}
+
+.modal-content .answer-body {
+  padding:.5rem 0;
+}
+
+.references {
+  padding:1.2rem;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:5px;
+  margin:2rem 0;
+}
+
+.references p {
+  font-size:.96rem;
+  overflow-wrap:anywhere;
+}
+
+footer {
+  border-top:1px solid var(--rule);
+  padding:1.3rem 0;
+  font: .85rem/1.5 var(--sans);
+  color:var(--muted);
+}
+
+/* 05. Adaptação para celular, impressão e movimento reduzido. */
+@media(max-width:1050px) {
+  .card-grid {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+
+}
+
+@media(max-width:760px) {
+  .card-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .filters {
+    grid-template-columns:1fr;
+  }
+
+}
+
+@media(max-width:480px) {
+  .card-grid,.flash-examples {
+    grid-template-columns:1fr;
+  }
+
+  .flashcard>summary {
+    min-height:10rem;
+  }
+
+  .answer-body p {
+    text-align:start;
+  }
+
+  .topbar {
+    align-items:start;
+  }
+
+  .modal-head {
+    flex-wrap:wrap;
+  }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+  * {
+    scroll-behavior:auto!important;
+    animation:none!important;
+    transition:none!important;
+  }
+
+}
+
+@media print {
+  body {
+    background:white;
+    color:black;
+    font-size:10.5pt;
+  }
+
+  .topbar,.filter-panel,.skip,dialog,.card-prompt,#empty {
+    display:none!important;
+  }
+
+  main {
+    max-width:none;
+    padding:0;
+  }
+
+  .card-group[hidden],.flashcard[hidden] {
+    display:block!important;
+  }
+
+  .card-grid {
+    display:block;
+  }
+
+  .flashcard {
+    break-inside:avoid;
+    margin:.5rem 0;
+    box-shadow:none;
+  }
+
+  .flashcard>summary {
+    display:block;
+    min-height:0!important;
+    background:white;
+    color:black;
+    border:0;
+    padding:.5rem;
+  }
+
+  .flashcard>summary::before {
+    display:none;
+  }
+
+  .card-concept {
+    display:block;
+    font-size:14pt;
+  }
+
+  .flashcard:not([open])>.answer-body {
+    display:block!important;
+  }
+
+  .flash-examples {
+    display:block;
+  }
+
+  .flash-examples li {
+    margin:.3rem 0;
+    background:white;
+  }
+
+  h1,h2,h3,.answer-body p strong,.flash-examples li strong {
+    color:black;
+  }
+
+  .references {
+    background:white;
+  }
+
+  a {
+    color:black;
+  }
+
+}
+
+
+/* Revisão 6.0 | Informação sem duplicação visual, disponível a tecnologias assistivas. */
+.editorial-sr-only { position:absolute!important; width:1px!important; height:1px!important; padding:0!important; margin:-1px!important; overflow:hidden!important; clip:rect(0,0,0,0)!important; clip-path:inset(50%)!important; white-space:nowrap!important; border:0!important; }
+
+/* 06. Revisão 7.0 | Grades fluidas, proporcionais ao número de cartões visíveis. */
+:root { --card-gap: 1rem; --card-basis: 14rem; --card-max: 26rem; }
+.card-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: var(--card-gap);
+}
+.card-grid > .flashcard {
+  flex: 1 1 var(--card-basis);
+  max-width: var(--card-max);
+  min-width: 0;
+}
+.card-grid > .flashcard > summary {
+  height: 100%;
+  min-height: 11rem;
+  padding: 1.15rem;
+}
+.card-concept { overflow-wrap: normal; word-break: normal; hyphens: none; }
+.card-grid > .flashcard[open] { flex-basis: 100%; max-width: none; }
+.card-grid > .flashcard[open] > summary { height: auto; min-height: 6rem; }
+/* Evita uma linha de três seguida de um cartão isolado em tablets. */
+@media(min-width:481px) and (max-width:1000px) {
+  .card-grid:has(> .flashcard:not([hidden]) ~ .flashcard:not([hidden]) ~ .flashcard:not([hidden]) ~ .flashcard:not([hidden])) > .flashcard { flex-basis: calc(50% - var(--card-gap)); }
+  .card-grid:has(> .flashcard[open]) > .flashcard[open] { flex-basis: 100%; max-width: none; }
+}
+@media(max-width:480px) {
+  .card-grid > .flashcard { flex-basis: 100%; max-width: none; }
+  .card-grid > .flashcard > summary { min-height: 9rem; }
+}
+@media print {
+  .card-grid { display: block; }
+  .card-grid > .flashcard { max-width: none; }
+  .card-grid > .flashcard > summary { height: auto; min-height: 0!important; }
+}
+</style></head>
+<body><a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<!-- 00. Cabeçalho e navegação -->
+<header class="topbar"><span>Dicionário para não ser trouxa | prof. Eliaquim Timóteo</span><div class="top-actions"><a href="A_sociedade_dentro_do_jogo_v7.html">Voltar à aula</a><button aria-pressed="false" class="control" id="theme-toggle" type="button">Modo escuro</button></div></header>
+<main id="conteudo"><header class="hero"><p class="eyebrow">Sociologia II · Unidade IV · Caderno de conceitos</p><h1>Flashcards: A sociedade dentro do jogo</h1><p class="subtitle">GTA VI, indústria cultural, consumo e sociabilidades digitais</p></header>
+<!-- 01. Pesquisa e filtro de seção -->
+<div class="filter-panel"><div class="filters"><div><label for="card-search">Pesquisar conceitos e exemplos</label><input autocomplete="off" id="card-search" placeholder="Ex.: consumo, identidade, jogos" type="search"/></div><div><label for="card-filter">Seção da aula</label><select id="card-filter"><option value="">Todas as seções</option><option value="3">Indústria cultural e trabalho</option><option value="4">Sociedade de consumo</option><option value="5">Simulação, identidade e representação</option><option value="6">Sociabilidades digitais</option><option value="7">Cultura participativa</option></select></div></div><p aria-live="polite" class="editorial-sr-only" id="found-count" role="status">12 cartões encontrados.</p></div>
+<!-- 02. Inventário conceitual: fonte única dos cartões nesta página. -->
+<!-- SEÇÃO 1. Indústria cultural e trabalho | editar cartões neste grupo. -->
+<section aria-labelledby="fc-group-3" class="card-group" data-group="3"><h2 id="fc-group-3">Indústria cultural e trabalho</h2><p class="group-description">Produção cultural, mercadorias e condições de trabalho.</p><div class="card-grid">
+<details class="flashcard" data-card="1" data-color="green" id="fc-gta-01">
+<summary><span class="card-id">Sociologia II</span><span class="card-concept">Indústria cultural</span><span class="card-prompt">Consultar conceito e exemplos</span></summary>
+<div class="answer-body">
+<p><strong>O que é?</strong><br/>Conceito desenvolvido por Theodor Adorno e Max Horkheimer para analisar a organização da produção cultural segundo interesses econômicos e mecanismos industriais.</p>
+<p><strong>Como funciona?</strong><br/>As empresas produzem e distribuem bens culturais em larga escala, combinando fórmulas reconhecidas pelo público com novidades comerciais. A teoria investiga criticamente como a busca pelo lucro condiciona a criação, a circulação e o consumo da cultura.</p>
+<p><strong>Exemplos</strong></p>
+<p class="example-note">Exemplos didáticos hipotéticos.</p><ul class="flash-examples">
+<li><strong>Franquias de videogames</strong>Uma desenvolvedora lança sucessivas edições de uma franquia de videogames, reutilizando mecanismos conhecidos e introduzindo novidades para atrair consumidores.</li>
+<li><strong>Séries audiovisuais</strong>Uma produtora audiovisual investe em séries com formatos narrativos semelhantes porque considera que essas fórmulas possuem maior potencial comercial.</li>
+</ul>
+<p class="flash-note">Referencial teórico: Adorno e Horkheimer.</p>
+</div>
+</details>
+<details class="flashcard" data-card="2" data-color="blue" id="fc-gta-02">
+<summary><span class="card-id">Sociologia II</span><span class="card-concept">Mercantilização</span><span class="card-prompt">Consultar conceito e exemplos</span></summary>
+<div class="answer-body">
+<p><strong>O que é?</strong><br/>Processo pelo qual bens, serviços, atividades ou experiências passam a ser produzidos ou oferecidos como mercadorias, adquirindo valor de troca.</p>
+<p><strong>Como funciona?</strong><br/>Uma prática cultural ou experiência humana pode ser incorporada a circuitos comerciais. Seu acesso, utilização ou circulação passa a envolver relações de compra, venda ou outras formas de exploração econômica.</p>
+<p><strong>Exemplos</strong></p>
+<p class="example-note">Exemplos didáticos hipotéticos.</p><ul class="flash-examples">
+<li><strong>Venda de experiências ficcionais</strong>Uma empresa comercializa o acesso a um universo ficcional por meio da venda de um videogame.</li>
+<li><strong>Acessórios digitais</strong>Uma plataforma oferece roupas e acessórios digitais que podem ser adquiridos para personalizar personagens.</li>
+</ul>
+<p class="flash-note">Referencial teórico: Economia política e teoria crítica.</p>
+</div>
+</details>
+<details class="flashcard" data-card="3" data-color="rust" id="fc-gta-03">
+<summary><span class="card-id">Sociologia II</span><span class="card-concept">Trabalho digital</span><span class="card-prompt">Consultar conceito e exemplos</span></summary>
+<div class="answer-body">
+<p><strong>O que é?</strong><br/>Conjunto de atividades laborais relacionadas à produção, ao funcionamento e à circulação de tecnologias, serviços e conteúdos digitais.</p>
+<p><strong>Como funciona?</strong><br/>O funcionamento dos ambientes digitais depende de trabalhadores com diferentes especialidades. Essas atividades são organizadas por empresas, contratos, plataformas e relações econômicas que influenciam as condições de trabalho e remuneração.</p>
+<p><strong>Exemplos</strong></p>
+<p class="example-note">Exemplos didáticos hipotéticos.</p><ul class="flash-examples">
+<li><strong>Produção de videogames</strong>Uma equipe de programadores, artistas e profissionais de testes trabalha no desenvolvimento de um videogame.</li>
+<li><strong>Transmissões profissionais</strong>Uma pessoa produz transmissões de jogos profissionalmente, obtendo remuneração mediante publicidade e assinaturas.</li>
+</ul>
+<p class="flash-note">Referencial teórico: Sociologia do trabalho.</p>
+</div>
+</details>
+</div></section>
+<!-- SEÇÃO 2. Sociedade de consumo | editar cartões neste grupo. -->
+<section aria-labelledby="fc-group-4" class="card-group" data-group="4"><h2 id="fc-group-4">Sociedade de consumo</h2><p class="group-description">Apropriação cultural, desejo e disputa pela atenção.</p><div class="card-grid">
+<details class="flashcard" data-card="4" data-color="ochre" id="fc-gta-04">
+<summary><span class="card-id">Sociologia II</span><span class="card-concept">Consumo cultural</span><span class="card-prompt">Consultar conceito e exemplos</span></summary>
+<div class="answer-body">
+<p><strong>O que é?</strong><br/>Conjunto de práticas mediante as quais os indivíduos e grupos sociais se apropriam de bens culturais, utilizam-nos e atribuem significados a eles.</p>
+<p><strong>Como funciona?</strong><br/>O consumo não se limita à compra. Os produtos culturais podem adquirir sentidos relacionados à memória, ao pertencimento, à identidade e às relações sociais. Esses processos também dependem das condições materiais de acesso.</p>
+<p><strong>Exemplos</strong></p>
+<p class="example-note">Exemplos didáticos hipotéticos.</p><ul class="flash-examples">
+<li><strong>Memórias de infância</strong>Um grupo de amigos volta a jogar um videogame antigo porque ele está associado às suas experiências de infância.</li>
+<li><strong>Participação sem posse do jogo</strong>Estudantes que não possuem determinado jogo acompanham suas narrativas por vídeos e discutem os personagens entre si.</li>
+</ul>
+<p class="flash-note">Referencial teórico: Néstor García Canclini e antropologia do consumo.</p>
+</div>
+</details>
+<details class="flashcard" data-card="5" data-color="green" id="fc-gta-05">
+<summary><span class="card-id">Sociologia II</span><span class="card-concept">Economia da atenção</span><span class="card-prompt">Consultar conceito e exemplos</span></summary>
+<div class="answer-body">
+<p><strong>O que é?</strong><br/>Forma de organização de atividades econômicas que disputam a atenção limitada das pessoas e procuram convertê-la em valor econômico.</p>
+<p><strong>Como funciona?</strong><br/>Empresas e plataformas utilizam estratégias para atrair e manter o interesse do público. A atenção pode favorecer receitas publicitárias, vendas e assinaturas, embora os consumidores também desenvolvam interesses próprios.</p>
+<p><strong>Exemplos</strong></p>
+<p class="example-note">Exemplos didáticos hipotéticos.</p><ul class="flash-examples">
+<li><strong>Campanhas de lançamento</strong>Uma empresa divulga trailers e novidades periodicamente para manter o interesse dos consumidores por um lançamento.</li>
+<li><strong>Recomendações em plataformas</strong>Uma plataforma de vídeos recomenda conteúdos relacionados aos interesses do usuário para ampliar seu tempo de permanência e suas oportunidades de exibição de publicidade.</li>
+</ul>
+<p class="flash-note">Referencial teórico: Estudos contemporâneos das mídias.</p>
+</div>
+</details>
+</div></section>
+<!-- SEÇÃO 3. Simulação, identidade e representação | editar cartões neste grupo. -->
+<section aria-labelledby="fc-group-5" class="card-group" data-group="5"><h2 id="fc-group-5">Simulação, identidade e representação</h2><p class="group-description">Papéis ficcionais, representações, identidades e capacidade de ação.</p><div class="card-grid">
+<details class="flashcard" data-card="6" data-color="blue" id="fc-gta-06">
+<summary><span class="card-id">Sociologia II</span><span class="card-concept">Simulação lúdica</span><span class="card-prompt">Consultar conceito e exemplos</span></summary>
+<div class="answer-body">
+<p><strong>O que é?</strong><br/>Prática lúdica na qual os participantes assumem personagens ou experimentam situações imaginárias, agindo temporariamente segundo as convenções de um universo ficcional.</p>
+<p><strong>Como funciona?</strong><br/>Na classificação de Roger Caillois, a mimicry corresponde à experiência de representação e faz de conta. Os participantes aceitam determinadas convenções para interpretar situações diferentes de suas atividades habituais.</p>
+<p><strong>Exemplos</strong></p>
+<p class="example-note">Exemplos didáticos hipotéticos.</p><ul class="flash-examples">
+<li><strong>Motorista em roleplay</strong>Um jogador interpreta um motorista de táxi em uma comunidade de roleplay, seguindo as regras estabelecidas pelos participantes.</li>
+<li><strong>Teatro escolar</strong>Em uma atividade teatral escolar, estudantes representam personagens com comportamentos e responsabilidades diferentes dos seus.</li>
+</ul>
+<p class="flash-note">Referencial teórico: Roger Caillois: mimicry.</p>
+</div>
+</details>
+<details class="flashcard" data-card="7" data-color="rust" id="fc-gta-07">
+<summary><span class="card-id">Sociologia II</span><span class="card-concept">Representação da realidade social</span><span class="card-prompt">Consultar conceito e exemplos</span></summary>
+<div class="answer-body">
+<p><strong>O que é?</strong><br/>Construção simbólica de imagens, narrativas e significados sobre a sociedade, suas instituições, seus grupos e suas relações.</p>
+<p><strong>Como funciona?</strong><br/>Uma produção cultural seleciona e reorganiza elementos da realidade conforme determinadas perspectivas. Essas escolhas podem reproduzir estereótipos, questioná-los ou apresentar interpretações alternativas da vida social.</p>
+<p><strong>Exemplos</strong></p>
+<p class="example-note">Exemplos didáticos hipotéticos.</p><ul class="flash-examples">
+<li><strong>Cidade ficcional</strong>Um jogo representa uma cidade por meio de bairros, estabelecimentos comerciais, instituições públicas e personagens selecionados pelos desenvolvedores.</li>
+<li><strong>Classes sociais em narrativas</strong>Uma série televisiva apresenta trabalhadores de diferentes classes sociais, construindo narrativas sobre desigualdade econômica e condições de vida.</li>
+</ul>
+<p class="flash-note">Referencial teórico: Estudos culturais e sociologia da cultura.</p>
+</div>
+</details>
+<details class="flashcard" data-card="8" data-color="ochre" id="fc-gta-08">
+<summary><span class="card-id">Sociologia II</span><span class="card-concept">Avatar</span><span class="card-prompt">Consultar conceito e exemplos</span></summary>
+<div class="answer-body">
+<p><strong>O que é?</strong><br/>Personagem ou representação digital por meio da qual um usuário pode identificar-se, agir ou interagir em determinado ambiente virtual.</p>
+<p><strong>Como funciona?</strong><br/>O avatar pode ser construído ou personalizado conforme as possibilidades do sistema. Sua aparência e suas ações podem participar da formação de identidades digitais, sem necessariamente corresponder à identidade do usuário fora daquele ambiente.</p>
+<p><strong>Exemplos</strong></p>
+<p class="example-note">Exemplos didáticos hipotéticos.</p><ul class="flash-examples">
+<li><strong>Personalização de personagens</strong>Uma jogadora personaliza a aparência de sua personagem para participar de uma comunidade virtual.</li>
+<li><strong>Ambiente educacional digital</strong>Um estudante utiliza uma representação gráfica de si em um ambiente educacional digital para interagir com os colegas.</li>
+</ul>
+<p class="flash-note">Referencial teórico: Estudos dos jogos e ambientes digitais.</p>
+</div>
+</details>
+<details class="flashcard" data-card="9" data-color="green" id="fc-gta-09">
+<summary><span class="card-id">Sociologia II</span><span class="card-concept">Agência</span><span class="card-prompt">Consultar conceito e exemplos</span></summary>
+<div class="answer-body">
+<p><strong>O que é?</strong><br/>Capacidade dos indivíduos e grupos de agir, realizar escolhas e, em determinadas condições, transformar as circunstâncias nas quais suas ações ocorrem.</p>
+<p><strong>Como funciona?</strong><br/>As ações humanas são condicionadas por normas, instituições, recursos e relações de poder. Entretanto, as pessoas não apenas reproduzem essas condições: também podem interpretá-las, negociar seus limites e participar de sua transformação.</p>
+<p><strong>Exemplos</strong></p>
+<p class="example-note">Exemplos didáticos hipotéticos.</p><ul class="flash-examples">
+<li><strong>Regras de um servidor</strong>Jogadores organizam uma campanha para modificar uma regra de convivência considerada injusta em seu servidor.</li>
+<li><strong>Representação estudantil</strong>Estudantes constituem uma representação estudantil para negociar mudanças nas normas de utilização dos espaços escolares.</li>
+</ul>
+<p class="flash-note">Referencial teórico: Teoria social.</p>
+</div>
+</details>
+</div></section>
+<!-- SEÇÃO 4. Sociabilidades digitais | editar cartões neste grupo. -->
+<section aria-labelledby="fc-group-6" class="card-group" data-group="6"><h2 id="fc-group-6">Sociabilidades digitais</h2><p class="group-description">Relações sociais mediadas por tecnologias.</p><div class="card-grid">
+<details class="flashcard" data-card="10" data-color="blue" id="fc-gta-10">
+<summary><span class="card-id">Sociologia II</span><span class="card-concept">Sociabilidade digital</span><span class="card-prompt">Consultar conceito e exemplos</span></summary>
+<div class="answer-body">
+<p><strong>O que é?</strong><br/>Conjunto de práticas de interação pelas quais os indivíduos constroem, mantêm e transformam relações sociais mediadas por tecnologias digitais.</p>
+<p><strong>Como funciona?</strong><br/>Jogos, redes sociais e plataformas de comunicação possibilitam encontros, conversas, conflitos e experiências compartilhadas. Essas relações podem estabelecer vínculos duradouros e produzir consequências na vida cotidiana.</p>
+<p><strong>Exemplos</strong></p>
+<p class="example-note">Exemplos didáticos hipotéticos.</p><ul class="flash-examples">
+<li><strong>Amizades em jogos online</strong>Participantes de um jogo online desenvolvem amizades e organizam encontros presenciais.</li>
+<li><strong>Grupos de mensagens</strong>Estudantes utilizam um grupo de mensagens para compartilhar experiências, organizar atividades escolares e prestar apoio mútuo.</li>
+</ul>
+<p class="flash-note">Referencial teórico: Sociologia e antropologia digital.</p>
+</div>
+</details>
+</div></section>
+<!-- SEÇÃO 5. Cultura participativa | editar cartões neste grupo. -->
+<section aria-labelledby="fc-group-7" class="card-group" data-group="7"><h2 id="fc-group-7">Cultura participativa</h2><p class="group-description">Criação coletiva, circulação de conteúdos e participação dos públicos.</p><div class="card-grid">
+<details class="flashcard" data-card="11" data-color="rust" id="fc-gta-11">
+<summary><span class="card-id">Sociologia II</span><span class="card-concept">Cultura participativa</span><span class="card-prompt">Consultar conceito e exemplos</span></summary>
+<div class="answer-body">
+<p><strong>O que é?</strong><br/>Contexto cultural no qual os públicos possuem possibilidades de contribuir para a criação, transformação e circulação de conteúdos, conhecimentos e experiências.</p>
+<p><strong>Como funciona?</strong><br/>Os consumidores também podem assumir funções de produtores culturais, compartilhando interpretações, desenvolvendo criações e colaborando em comunidades. Essa participação permanece condicionada pelas tecnologias, pelas normas e pelos interesses das plataformas.</p>
+<p><strong>Exemplos</strong></p>
+<p class="example-note">Exemplos didáticos hipotéticos.</p><ul class="flash-examples">
+<li><strong>Modificações e tutoriais</strong>Fãs de um videogame desenvolvem modificações, produzem tutoriais e compartilham conhecimentos com outros jogadores.</li>
+<li><strong>Criação coletiva de vídeos</strong>Estudantes criam coletivamente vídeos e interpretações sobre uma série televisiva e os divulgam em uma comunidade digital.</li>
+</ul>
+<p class="flash-note">Referencial teórico: Henry Jenkins.</p>
+</div>
+</details>
+<details class="flashcard" data-card="12" data-color="ochre" id="fc-gta-12">
+<summary><span class="card-id">Sociologia II</span><span class="card-concept">Convergência midiática</span><span class="card-prompt">Consultar conceito e exemplos</span></summary>
+<div class="answer-body">
+<p><strong>O que é?</strong><br/>Processo de circulação de conteúdos entre diferentes meios de comunicação, associado às relações entre tecnologias, empresas e práticas culturais dos públicos.</p>
+<p><strong>Como funciona?</strong><br/>Um conteúdo pode circular por jogos, filmes, redes sociais, plataformas de vídeo e outros meios. Essa circulação envolve tanto estratégias empresariais quanto iniciativas dos consumidores, não se reduzindo à reunião de tecnologias em um único aparelho.</p>
+<p><strong>Exemplos</strong></p>
+<p class="example-note">Exemplos didáticos hipotéticos.</p><ul class="flash-examples">
+<li><strong>Circulação de uma franquia</strong>Uma franquia de videogames circula também por trailers, transmissões ao vivo, trilhas sonoras e comunidades de fãs.</li>
+<li><strong>Adaptação de quadrinhos</strong>Uma narrativa originalmente publicada em quadrinhos é adaptada para o cinema e passa a ser discutida e reinterpretada em plataformas digitais.</li>
+</ul>
+<p class="flash-note">Referencial teórico: Henry Jenkins.</p>
+</div>
+</details>
+</div></section>
+<p hidden="" id="empty" role="status">Nenhum cartão encontrado. Experimente outro termo ou selecione todas as seções.</p>
+<!-- 03. Rodapé e retorno à aula; bibliografia disponível na página principal. -->
+<footer><p>Dicionário para não ser trouxa | prof. Eliaquim Timóteo · Sociologia II · Unidade IV</p><a href="A_sociedade_dentro_do_jogo_v7.html">Voltar à aula</a></footer></main>
+<!-- 04. Janela de leitura acessível -->
+<dialog aria-labelledby="modal-title" id="card-dialog"><div class="modal-head"><h2 id="modal-title">Conceito</h2><button class="control" id="modal-close" type="button">Fechar</button></div><div class="modal-content" id="modal-content"></div></dialog>
+<!-- 05. Tema, busca, filtro, janela e impressão -->
+<script>
+// 01. Tema: mesma chave utilizada na aula; armazenamento opcional.
+(() => {
+  const html=document.documentElement, button=document.getElementById('theme-toggle');
+  const getPreference=()=>{try{return localStorage.getItem('atlas-gta-theme');}catch{return null;}};
+  function applyTheme(value){html.dataset.theme=value;button.textContent=value==='dark'?'Modo claro':'Modo escuro';button.setAttribute('aria-pressed',String(value==='dark'));}
+  applyTheme(getPreference()||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+  button.addEventListener('click',()=>{const value=html.dataset.theme==='dark'?'light':'dark';applyTheme(value);try{localStorage.setItem('atlas-gta-theme',value);}catch{}});
+  // 02. Pesquisa integral, insensível a acentos, e filtros combinados.
+  const cards=[...document.querySelectorAll('.flashcard')], groups=[...document.querySelectorAll('.card-group')];
+  const search=document.getElementById('card-search'), filter=document.getElementById('card-filter');
+  const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');
+  const index=cards.map(card=>({card,group:card.closest('.card-group').dataset.group,text:normalize(card.textContent)}));
+  function update(){const terms=normalize(search.value.trim()).split(/\s+/).filter(Boolean);let count=0;
+    index.forEach(({card,group,text})=>{const visible=(!filter.value||group===filter.value)&&terms.every(term=>text.includes(term));card.hidden=!visible;if(visible)count++;});
+    groups.forEach(group=>{group.hidden=![...group.querySelectorAll('.flashcard')].some(card=>!card.hidden);});
+    document.getElementById('found-count').textContent=`${count} de ${cards.length} cartões encontrados.`;document.getElementById('empty').hidden=count!==0;
+  }
+  search.addEventListener('input',update);filter.addEventListener('change',update);update();
+  // 03. Modal nativo com fallback para details/summary e restituição do foco.
+  const dialog=document.getElementById('card-dialog'), content=document.getElementById('modal-content');let previous=null;
+  if(typeof dialog.showModal==='function'){
+    cards.forEach(card=>{const summary=card.querySelector('summary');summary.addEventListener('click',event=>{
+      if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+      event.preventDefault();previous=summary;document.getElementById('modal-title').textContent=card.querySelector('.card-concept').textContent;
+      content.replaceChildren(card.querySelector('.answer-body').cloneNode(true));dialog.showModal();document.getElementById('modal-close').focus();
+    });});
+    document.getElementById('modal-close').addEventListener('click',()=>dialog.close());
+    dialog.addEventListener('click',event=>{if(event.target===dialog){const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close();}});
+    dialog.addEventListener('close',()=>{content.replaceChildren();if(previous)previous.focus();});
+  }
+  // 04. Impressão: todos os cartões e explicações; restaura o estado da leitura.
+  let printState=[];
+  addEventListener('beforeprint',()=>{if(dialog.open)dialog.close();printState=cards.map(card=>[card,card.open,card.hidden]);cards.forEach(card=>{card.open=true;card.hidden=false;});groups.forEach(group=>group.hidden=false);});
+  addEventListener('afterprint',()=>{printState.forEach(([card,open,hidden])=>{card.open=open;card.hidden=hidden;});update();});
+})();
+
+</script></body></html>
