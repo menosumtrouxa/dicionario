@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+
+<!-- GUIA DE EDIÇÃO | FLASHCARDS 1.2
+  CSS: identidade visual e componentes, blocos existentes numerados.
+  HTML: conteúdo principal em seções identificadas; links rápidos em NAVEGAÇÃO.
+  JS: interações nos scripts comentados ao final da página.
+  Mantenha os caminhos relativos e os nomes dos arquivos ao publicar.
+-->
+<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Flashcards | Aula 1.2</title><style>
+/* 01. Identidade editorial e tokens */
+:root{
+  color-scheme:light;
+  --bg:#f3efe5;
+  --paper:#fffcf4;
+  --ink:#292922;
+  --muted:#5e5b51;
+  --green:#234b3c;
+  --wine:#823c35;
+  --ochre:#856239;
+  --line:#d8cdbb;
+  --soft:#f0eadd;
+  --soft2:#e8eee5;
+  --soft3:#f3e5df;
+  --good:#246541;
+  --bad:#922e35;
+  --shadow:0 5px 22px #453b2510;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#171d1b;
+  --paper:#202a25;
+  --ink:#ede9dd;
+  --muted:#c3c5b9;
+  --green:#a8cfb9;
+  --wine:#edb4a5;
+  --ochre:#dfc18c;
+  --line:#45534a;
+  --soft:#27332b;
+  --soft2:#233c32;
+  --soft3:#392c2c;
+  --good:#a7dcb7;
+  --bad:#ffb4b4;
+  --shadow:none}
+*{
+  box-sizing:border-box}
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:5rem}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:18px/1.75 var(--serif)}
+a{
+  color:var(--green);
+  text-underline-offset:3px}
+button,input,select{
+  font:600 .9rem/1.4 var(--sans)}
+button,a.button{
+  border:1px solid var(--green);
+  border-radius:4px;
+  padding:.65rem 1rem;
+  background:var(--green);
+  color:var(--paper);
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px}
+button.secondary{
+  background:transparent;
+  color:var(--green)}
+button:disabled{
+  opacity:.5;
+  cursor:not-allowed}
+:focus-visible{
+  outline:3px solid var(--ochre);
+  outline-offset:3px}
+.skip{
+  position:absolute;
+  left:-10000px}
+.skip:focus{
+  left:1rem;
+  top:1rem;
+  z-index:10;
+  background:var(--paper);
+  padding:1rem}
+/* 02. Marca, navegação e abertura */
+.brand{
+  background:#233d32;
+  color:#fff9ea;
+  border-bottom:4px solid #a56d4a;
+  padding:13px max(20px,calc((100vw - 1180px)/2));
+  font:600 .88rem/1.4 var(--sans);
+  letter-spacing:.015em;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  flex-wrap:wrap}
+.brand button{
+  background:transparent;
+  color:#fff9ea;
+  border-color:#c6d5c9;
+  padding:.4rem .7rem;
+  min-height:36px}
+.hero{
+  background:var(--paper);
+  border-bottom:1px solid var(--line);
+  padding:clamp(2rem,6vw,5.2rem) 1.5rem}
+.hero-inner{
+  max-width:1180px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 215px;
+  gap:2.5rem;
+  align-items:end}
+.eyebrow,.section-index,.small-label{
+  font:700 .76rem/1.5 var(--sans);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--wine)}
+h1,h2,h3,h4{
+  line-height:1.22;
+  color:var(--green);
+  margin:0 0 1rem}
+h1{
+  font-size:clamp(2rem,4.7vw,3.9rem);
+  max-width:900px;
+  letter-spacing:-.035em;
+  margin:.7rem 0 1rem}
+h2{
+  font-size:clamp(1.65rem,3.4vw,2.45rem);
+  letter-spacing:-.025em}
+h3{
+  font-size:1.4rem;
+  margin-top:1.9rem}
+h4{
+  font-size:1.05rem;
+  margin-top:1.2rem;
+  color:var(--wine)}
+.subtitle{
+  font-size:clamp(1.1rem,2vw,1.45rem);
+  color:var(--muted);
+  margin:0;
+  max-width:760px}
+.hero-note{
+  border-left:2px solid var(--wine);
+  padding-left:1.2rem;
+  font: .86rem/1.7 var(--sans);
+  color:var(--muted)}
+.hero-note b{
+  display:block;
+  font:700 3rem/1 var(--serif);
+  color:var(--wine);
+  margin-bottom:.4rem}
+.layout{
+  max-width:1180px;
+  margin:2rem auto;
+  padding:0 1.4rem;
+  display:grid;
+  grid-template-columns:250px minmax(0,1fr);
+  gap:2rem;
+  align-items:start}
+.sidebar{
+  position:sticky;
+  top:1rem;
+  max-height:calc(100vh - 2rem);
+  overflow:auto;
+  border:1px solid var(--line);
+  background:var(--paper);
+  padding:1.15rem;
+  box-shadow:var(--shadow)}
+.sidebar summary{
+  cursor:pointer;
+  font:700 .82rem var(--sans);
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  color:var(--green);
+  margin-bottom:1rem}
+.sidebar ol{
+  list-style:none;
+  padding:0;
+  margin:0}
+.sidebar a{
+  display:block;
+  text-decoration:none;
+  font: .83rem/1.4 var(--sans);
+  padding:.55rem 0;
+  border-bottom:1px solid var(--line)}
+.sidebar a:hover{
+  text-decoration:underline}
+main{
+  min-width:0}
+.chapter{
+  background:var(--paper);
+  padding:clamp(1rem,3.2vw,2.2rem);
+  border:1px solid var(--line);
+  margin-bottom:1.8rem;
+  box-shadow:var(--shadow);
+  border-top:3px solid var(--green);
+  scroll-margin-top:1rem}
+.chapter:nth-of-type(3n+2){
+  border-top-color:var(--wine)}
+.chapter:nth-of-type(3n){
+  border-top-color:var(--ochre)}
+.chapter h2{
+  padding-bottom:.75rem;
+  border-bottom:1px solid var(--line)}
+/* 03. Parágrafos justificados, caixas e destaques tipográficos */
+p{
+  margin:0 0 1rem}
+.prose{
+  padding:1.15rem 1.35rem;
+  background:var(--soft);
+  border-left:3px solid var(--line);
+  border-radius:3px;
+  margin:.65rem 0 1.05rem;
+  text-align:justify;
+  hyphens:auto;
+  overflow-wrap:break-word}
+.prose:nth-of-type(3n+2){
+  background:var(--soft2)}
+.prose:nth-of-type(3n){
+  background:var(--soft3)}
+.prose p:last-child{
+  margin:0}
+.concept{
+  color:var(--green);
+  font-weight:700}
+.relation{
+  color:var(--wine);
+  font-style:italic}
+.thesis{
+  text-decoration:underline;
+  text-decoration-color:var(--ochre);
+  text-decoration-thickness:1px;
+  text-underline-offset:3px}
+.question{
+  background:var(--soft3);
+  border-left:4px solid var(--wine);
+  padding:1rem 1.25rem;
+  margin:1rem 0;
+  color:var(--ink);
+  font-size:1.05em;
+  font-weight:600;
+  text-align:justify}
+.caption,figcaption{
+  font: .83rem/1.5 var(--sans);
+  color:var(--muted);
+  margin:.5rem 0 1.3rem;
+  text-align:left}
+.objectives{
+  background:var(--soft2);
+  padding:1.2rem 1.2rem 1.2rem 2.6rem;
+  border-left:3px solid var(--green);
+  margin:1rem 0}
+.objectives li{
+  padding:.2rem 0}
+.table-wrap{
+  overflow-x:auto;
+  margin:1rem 0;
+  border:1px solid var(--line);
+  border-radius:4px}
+table{
+  border-collapse:collapse;
+  width:100%;
+  font: .92rem/1.5 var(--sans)}
+th,td{
+  text-align:left;
+  vertical-align:top;
+  padding:.75rem .8rem;
+  border-bottom:1px solid var(--line);
+  overflow-wrap:break-word}
+th{
+  background:var(--green);
+  color:var(--paper);
+  font-weight:650}
+tbody tr:nth-child(odd){
+  background:var(--soft)}
+tbody tr:nth-child(even){
+  background:var(--paper)}
+tbody tr:last-child td{
+  border-bottom:0}
+figure{
+  margin:1.5rem 0;
+  background:var(--paper);
+  border:1px solid var(--line);
+  padding:.9rem}
+figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  object-fit:contain;
+  background:#fffaf1}
+figure figcaption{
+  margin:.7rem 0 0}
+figure a{
+  display:block}
+.zoom-note{
+  font: .75rem var(--sans);
+  color:var(--muted);
+  margin:.4rem 0 0}
+.source-note{
+  border:1px solid var(--line);
+  padding:.8rem 1rem;
+  background:var(--soft);
+  font: .85rem/1.5 var(--sans);
+  margin:1rem 0}
+.access{
+  display:flex;
+  gap:1rem;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  background:var(--soft2);
+  border:1px solid var(--line);
+  border-left:4px solid var(--green);
+  padding:1.4rem;
+  margin:1rem 0}
+.access h3{
+  margin:0 0 .3rem}
+.access p{
+  margin:0}
+.footer{
+  max-width:1180px;
+  margin:0 auto;
+  padding:1.8rem;
+  color:var(--muted);
+  font:.85rem var(--sans);
+  border-top:1px solid var(--line)}
+/* 04. Revisão interativa - Modelo C */
+.review-controls{
+  display:flex;
+  gap:.55rem;
+  flex-wrap:wrap;
+  margin:1rem 0}
+.progress-label{
+  font:600 .9rem var(--sans);
+  margin:.8rem 0}
+.progress-track{
+  height:10px;
+  border-radius:8px;
+  background:var(--line);
+  overflow:hidden}
+.progress-fill{
+  width:0;
+  height:100%;
+  background:var(--green);
+  transition:width .2s}
+.quiz-item{
+  border:1px solid var(--line);
+  border-left:3px solid var(--ochre);
+  margin:.65rem 0;
+  background:var(--soft);
+  border-radius:4px}
+.quiz-item:nth-child(even){
+  background:var(--soft2)}
+.quiz-item summary{
+  cursor:pointer;
+  list-style:none;
+  display:flex;
+  align-items:flex-start;
+  gap:.65rem;
+  padding:1rem;
+  font:600 .98rem/1.5 var(--sans)}
+.quiz-item summary::-webkit-details-marker{
+  display:none}
+.quiz-item summary::after{
+  content:'+';
+  margin-left:auto;
+  font-size:1.2rem;
+  color:var(--green)}
+.quiz-item[open] summary::after{
+  content:'−'}
+.qnum{
+  color:var(--wine);
+  font-variant-numeric:tabular-nums}
+.qstate{
+  font-size:.74rem;
+  color:var(--muted);
+  margin-left:auto;
+  white-space:normal;
+  flex-shrink:0;
+  max-width:7rem}
+.qbody{
+  padding:0 1rem 1rem}
+.answers{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:.55rem;
+  border:0;
+  margin:0;
+  padding:0;
+  min-width:0}
+.option{
+  display:flex;
+  align-items:flex-start;
+  gap:.6rem;
+  background:var(--paper);
+  border:1px solid var(--line);
+  padding:.8rem;
+  border-radius:4px;
+  cursor:pointer;
+  font:.9rem/1.5 var(--sans);
+  min-height:60px}
+.option input{
+  accent-color:var(--green);
+  margin:.25rem 0 0;
+  flex:none}
+.option:has(input:checked){
+  border:2px solid var(--green);
+  padding:calc(.8rem - 1px)}
+.option.correct{
+  border:2px solid var(--good);
+  color:var(--good)}
+.option.wrong{
+  border:2px solid var(--bad);
+  color:var(--bad)}
+.option small{
+  display:block;
+  font-weight:700}
+.explanation{
+  font:.9rem/1.55 var(--sans);
+  padding:.8rem;
+  margin-top:.8rem;
+  border-left:3px solid var(--green);
+  background:var(--paper)}
+.quiz-item[data-result=correct]{
+  border-left-color:var(--good)}
+.quiz-item[data-result=wrong]{
+  border-left-color:var(--bad)}
+.results,.key-panel{
+  border:1px solid var(--line);
+  background:var(--soft2);
+  padding:1rem;
+  margin-top:1rem}
+.results h3,.key-panel h3{
+  margin-top:0}
+.result-stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:.5rem}
+.result-stats div{
+  padding:.7rem;
+  border:1px solid var(--line);
+  background:var(--paper);
+  font:.8rem var(--sans)}
+.result-stats b{
+  display:block;
+  font-size:1.5rem;
+  color:var(--green)}
+.key-panel ol{
+  padding-left:1.5rem}
+.key-panel li{
+  margin-bottom:1rem}
+.status{
+  font:.9rem var(--sans);
+  color:var(--wine);
+  margin:.7rem 0}
+.hidden,[hidden]{
+  display:none!important}
+.toplink{
+  position:fixed;
+  bottom:1rem;
+  right:1rem;
+  background:var(--paper);
+  border:1px solid var(--line);
+  padding:.5rem .75rem;
+  font:.8rem var(--sans);
+  box-shadow:var(--shadow);
+  border-radius:4px}
+/* 05. Caderno de conceitos */
+.flash-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:1rem}
+.flash-card{
+  background:var(--soft);
+  border:1px solid var(--line);
+  border-top:4px solid var(--green);
+  border-radius:4px}
+.flash-card:nth-child(3n+2){
+  border-top-color:var(--wine);
+  background:var(--soft3)}
+.flash-card:nth-child(3n){
+  border-top-color:var(--ochre);
+  background:var(--soft2)}
+.flash-card summary{
+  padding:1rem;
+  cursor:pointer;
+  list-style:none;
+  min-height:125px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between}
+.flash-card summary::-webkit-details-marker{
+  display:none}
+.flash-card strong{
+  font-size:1.2rem;
+  line-height:1.3;
+  color:var(--green)}
+.flash-card .front-note{
+  font:.72rem var(--sans);
+  color:var(--muted)}
+.flash-content{
+  padding:1rem;
+  font-size:1rem}
+.flash-content h3{
+  font-size:1.1rem;
+  margin:1rem 0 .3rem}
+.flash-content p{
+  margin-bottom:.65rem}
+.flash-controls{
+  display:flex;
+  gap:.6rem;
+  flex-wrap:wrap;
+  margin:1rem 0}
+.flash-controls input,.flash-controls select{
+  padding:.65rem;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink);
+  min-width:0;
+  border-radius:4px}
+.flash-controls input{
+  flex:1;
+  min-width:180px}
+.flash-section{
+  margin-top:2rem}
+.flash-section h2{
+  font-size:1.65rem}
+.flash-dialog{
+  background:var(--paper);
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-top:4px solid var(--wine);
+  max-width:min(690px,94vw);
+  width:100%;
+  max-height:88vh;
+  padding:1.4rem;
+  overflow:auto}
+.flash-dialog::backdrop{
+  background:#15211dc9}
+.flash-dialog .flash-content{
+  padding:0}
+.flash-dialog header{
+  display:flex;
+  gap:1rem;
+  align-items:start;
+  justify-content:space-between}
+.flash-dialog h2{
+  font-size:1.7rem}
+.flash-dialog button{
+  flex-shrink:0}
+/* 06. Responsividade, acessibilidade e impressão */
+@media(max-width:860px){
+  .hero-inner{
+    grid-template-columns:1fr;
+    gap:1.4rem}
+  .hero-note{
+    display:none}
+  .layout{
+    grid-template-columns:minmax(0,1fr);
+    gap:1rem;
+    margin:1rem auto}
+  .sidebar{
+    position:static;
+    max-height:none}
+  .sidebar ol{
+    columns:2;
+    column-gap:1rem}
+  .sidebar a{
+    break-inside:avoid}
+  .flash-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+@media(max-width:560px){
+  body{
+    font-size:16px}
+  .layout{
+    padding:0 .65rem}
+  .hero{
+    padding:2rem 1rem}
+  .sidebar ol{
+    columns:1}
+  .chapter{
+    padding:1rem}
+  .prose,.question{
+    padding:.85rem .9rem}
+  .answers,.flash-grid{
+    grid-template-columns:1fr}
+  .result-stats{
+    grid-template-columns:repeat(2,1fr)}
+  .qstate{
+    max-width:5rem;
+    font-size:.67rem}
+  .qbody{
+    padding:0 .65rem .7rem}
+  .quiz-item summary{
+    padding:.8rem .65rem}
+  .toplink{
+    bottom:.5rem;
+    right:.5rem}
+  .review-controls button{
+    flex:1}
+  .table-wrap table{
+    min-width:340px}
+  .access{
+    padding:1rem}
+  .flash-card summary{
+    min-height:100px}
+  }
+@media(prefers-reduced-motion:reduce){
+  *{
+    scroll-behavior:auto!important;
+    transition:none!important}
+  }
+@media print{
+  body{
+    background:white;
+    color:black;
+    font-size:11pt}
+  .brand,.sidebar,.toplink,.review-controls,.flash-controls,.zoom-note,.access a{
+    display:none!important}
+  .hero,.chapter{
+    border:0;
+    box-shadow:none;
+    padding:0;
+    margin:0 0 1rem;
+    background:white}
+  .layout{
+    display:block;
+    max-width:none;
+    margin:0;
+    padding:0}
+  .hero-inner{
+    display:block}
+  .hero-note{
+    display:none}
+  .prose,.question{
+    background:white!important;
+    border-left:1px solid #777;
+    padding:.3rem}
+  .chapter h2{
+    break-after:avoid}
+  figure,table,.quiz-item{
+    break-inside:avoid}
+  .flash-grid{
+    display:block}
+  .flash-card{
+    break-inside:avoid;
+    margin:.5rem 0}
+  .flash-content{
+    display:block!important}
+  a{
+    color:black}
+  .flash-card summary{
+    min-height:0}
+  .flash-card:not([open])>.flash-content{
+    display:block!important}
+  }
+
+
+/* V06 — CAPAS DOS FLASHCARDS: cores fortes da paleta, com contraste em ambos os temas */
+:root{
+  --card-green:#234b3c;
+  --card-wine:#823c35;
+  --card-ochre:#856239;
+  --card-front-ink:#fffcf4}
+.inline-concept,.flash-card{
+  --card-color:var(--card-green)}
+.inline-concept[data-tone="wine"],.flash-card[data-tone="wine"]{
+  --card-color:var(--card-wine)}
+.inline-concept[data-tone="ochre"],.flash-card[data-tone="ochre"]{
+  --card-color:var(--card-ochre)}
+.inline-concept[data-tone],.flash-card[data-tone]{
+  border-color:var(--card-color);
+  background:var(--paper)}
+.inline-concept[data-tone]>summary,.flash-card[data-tone]>summary{
+  background:var(--card-color);
+  color:var(--card-front-ink);
+  border-radius:2px 2px 0 0}
+.inline-concept[data-tone]>summary strong,.flash-card[data-tone]>summary strong,.inline-concept[data-tone]>summary .inline-label,.inline-concept[data-tone]>summary .inline-cue,.flash-card[data-tone]>summary .small-label,.flash-card[data-tone]>summary .front-note,.inline-concept[data-tone]>summary::after{
+  color:var(--card-front-ink)}
+.inline-concept[data-tone]>summary:hover,.flash-card[data-tone]>summary:hover{
+  background:var(--card-color);
+  filter:brightness(1.10)}
+.inline-concept[data-tone]>summary:focus-visible,.flash-card[data-tone]>summary:focus-visible{
+  outline:3px solid var(--card-front-ink);
+  outline-offset:-5px}
+.inline-concept-content,.flash-content{
+  background:var(--paper);
+  color:var(--ink)}
+@media print{
+  .inline-concept[data-tone]>summary,.flash-card[data-tone]>summary{
+    background:transparent!important;
+    color:#222!important;
+    filter:none!important}
+  .inline-concept[data-tone]>summary strong,.flash-card[data-tone]>summary strong,.inline-concept[data-tone]>summary .inline-label,.flash-card[data-tone]>summary .small-label,.flash-card[data-tone]>summary .front-note{
+    color:#222!important}
+  }
+</style><style>
+/* V08 — revisão editorial: espectro de tons da paleta, texto justificado e imagens sem compressão */
+:root{
+  --ed-wine:#823c35;
+  --ed-terracotta:#9b5138;
+  --ed-ochre:#856239;
+  --ed-olive:#686b39;
+  --ed-moss:#416347;
+  --ed-green:#234b3c;
+  --ed-teal:#315b59;
+  --ed-slate:#44586a;
+  --ed-plum:#685064;
+  --ed-earth:#654838;
+  --ed-light:#fffcf4}
+main>section.chapter{
+  --topic:var(--ed-green);
+  --topic-tint:#e6ece3;
+  --topic-tint-dark:#24362d;
+  border-top-color:var(--topic)}
+main>section#sec-3{
+  --topic:var(--ed-wine);
+  --topic-tint:#f2e3dd;
+  --topic-tint-dark:#392b2a}
+main>section#sec-4{
+  --topic:var(--ed-terracotta);
+  --topic-tint:#f4e6dc;
+  --topic-tint-dark:#3a2d26}
+main>section#sec-5{
+  --topic:var(--ed-ochre);
+  --topic-tint:#f1e9d9;
+  --topic-tint-dark:#372f22}
+main>section#sec-6{
+  --topic:var(--ed-olive);
+  --topic-tint:#ebecd9;
+  --topic-tint-dark:#303625}
+main>section#sec-7{
+  --topic:var(--ed-moss);
+  --topic-tint:#e6ece1;
+  --topic-tint-dark:#26372b}
+main>section#sec-8{
+  --topic:var(--ed-green);
+  --topic-tint:#e1ebe3;
+  --topic-tint-dark:#23392f}
+main>section#sec-9{
+  --topic:var(--ed-teal);
+  --topic-tint:#e1ebea;
+  --topic-tint-dark:#233737}
+main>section#sec-10{
+  --topic:var(--ed-slate);
+  --topic-tint:#e5e9ef;
+  --topic-tint-dark:#29343e}
+main>section#sec-11{
+  --topic:var(--ed-plum);
+  --topic-tint:#eee6ed;
+  --topic-tint-dark:#352c37}
+main>section#sec-12{
+  --topic:var(--ed-earth);
+  --topic-tint:#eee5dc;
+  --topic-tint-dark:#382e27}
+:root[data-theme=dark] main>section.chapter{
+  --topic-tint:var(--topic-tint-dark)}
+.chapter>.chapter-fold>summary{
+  background:var(--topic);
+  color:var(--ed-light);
+  border-radius:3px 3px 0 0}
+.chapter>.chapter-fold>summary h2,.chapter>.chapter-fold>summary::after,.chapter>.chapter-fold>summary .section-index{
+  color:var(--ed-light)}
+.chapter>.chapter-fold>summary:hover{
+  background:var(--topic);
+  filter:brightness(1.08)}
+.sub-fold>summary{
+  background:var(--topic-tint);
+  border-left:4px solid var(--topic)}
+.prose,.prose:nth-of-type(3n+2),.prose:nth-of-type(3n){
+  background:var(--topic-tint,var(--soft));
+  border-left-color:var(--topic,var(--line));
+  padding:clamp(.9rem,2.5vw,1.35rem);
+  text-align:justify;
+  hyphens:auto}
+.prose p,.inline-concept-content p,.flash-content p,.editorial-text p,.concept-recall-panel p{
+  text-align:justify;
+  hyphens:auto;
+  line-height:1.68}
+.prose strong.concept,.inline-concept-content strong,.flash-content strong{
+  color:var(--green);
+  font-weight:700}
+.prose em,.prose .relation{
+  color:var(--wine);
+  font-style:italic}
+.key-underlined,.prose .key-underlined strong{
+  color:var(--wine);
+  text-decoration:underline;
+  text-decoration-color:var(--ochre);
+  text-underline-offset:.16em;
+  text-decoration-thickness:1.5px}
+.editorial-pair{
+  display:grid;
+  grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);
+  gap:clamp(.8rem,2vw,1.6rem);
+  align-items:start;
+  margin:.2rem 0 .7rem}
+.editorial-pair.photo-left{
+  grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.editorial-pair.photo-left>.document-photo{
+  grid-column:1;
+  grid-row:1}
+.editorial-pair.photo-left>.editorial-text{
+  grid-column:2;
+  grid-row:1}
+.editorial-pair.photo-right{
+  grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.editorial-pair .document-photo{
+  display:block;
+  margin:0;
+  padding:0;
+  background:transparent;
+  border:0;
+  min-width:0}
+.editorial-pair .document-photo figcaption{
+  margin-top:.65rem}
+.editorial-text{
+  min-width:0;
+  align-self:center}
+.document-photo.photo-wide{
+  display:grid;
+  grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);
+  gap:1.1rem;
+  margin:1rem 0;
+  border:0;
+  background:transparent;
+  padding:0}
+.document-photo-link{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:4px}
+.document-photo .document-photo-link img{
+  width:100%;
+  height:auto;
+  max-height:none;
+  object-fit:contain}
+.document-photo figcaption{
+  line-height:1.55}
+.document-photo figcaption .photo-note{
+  display:block;
+  margin:.4rem 0}
+.source-complement,.author-source{
+  font: .85rem/1.5 var(--sans);
+  color:var(--muted);
+  margin:.45rem 0;
+  text-align:left!important}
+.author-strip:has(.author-source){
+  align-items:start}
+.author-source{
+  flex-basis:100%}
+.video-context{
+  padding:1rem;
+  background:var(--topic-tint);
+  border-left:4px solid var(--topic);
+  margin:1rem 0}
+.video-context p{
+  text-align:justify}
+.inline-concept-content,.flash-content{
+  padding:1rem;
+  background:var(--paper)}
+.inline-concept-content h3,.flash-content h3{
+  color:var(--wine)}
+.inline-concept-content p,.flash-content p{
+  background:var(--soft);
+  border-left:3px solid var(--line);
+  padding:.65rem .8rem;
+  margin:.4rem 0 1rem;
+  border-radius:3px}
+.inline-concept-content li,.flash-content li{
+  margin:.45rem 0;
+  text-align:justify}
+.example-label{
+  color:var(--wine);
+  font-weight:700}
+.flash-content em,.inline-concept-content em{
+  color:var(--green)}
+.inline-concept[data-tone]>summary,.flash-card[data-tone]>summary{
+  color:var(--ed-light)}
+@media(max-width:800px){
+  .editorial-pair,.editorial-pair.photo-left,.editorial-pair.photo-right,.document-photo.photo-wide{
+    grid-template-columns:1fr}
+  .editorial-pair.photo-left>.document-photo,.editorial-pair.photo-left>.editorial-text{
+    grid-column:auto;
+    grid-row:auto}
+  .editorial-pair .document-photo{
+    width:100%}
+  .document-photo .document-photo-link img{
+    max-height:none}
+  .prose{
+    padding:.9rem}
+  }
+@media print{
+  .chapter>.chapter-fold>summary{
+    background:white!important}
+  .chapter>.chapter-fold>summary h2{
+    color:#222!important}
+  .document-photo .document-photo-link img{
+    max-height:240px}
+  .editorial-pair{
+    display:block}
+  .source-complement{
+    font-size:8pt}
+  }
+</style><style>/* V08 — organização da busca e contraste cromático das seções do caderno */
+.flash-section{--group-color:#823c35}.flash-section:nth-of-type(2){--group-color:#856239}.flash-section:nth-of-type(3){--group-color:#416347}.flash-section:nth-of-type(4){--group-color:#315b59}.flash-section:nth-of-type(5){--group-color:#685064}.flash-section>h2{background:var(--group-color);color:#fffcf4;padding:.65rem .9rem;border-radius:3px;line-height:1.35}.flash-content .example-label{color:var(--wine)}
+@media(max-width:640px){.flash-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:.35rem;align-items:stretch}.flash-controls input,.flash-controls select{width:100%;max-width:100%;min-width:0}.flash-controls label{margin-top:.35rem}.flash-section>h2{font-size:1.25rem}}
+@media print{.flash-section>h2{background:white!important;color:#222!important}}
+</style>
+<style>
+/* NAVEGAÇÃO INTEGRADA | links rápidos, com as cores da página */
+.st-integracao-nav { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin:.8rem 0 1.2rem; font:600 .86rem/1.5 system-ui,sans-serif; }
+.st-integracao-nav a { display:inline-block; padding:.55rem .85rem; border:1px solid currentColor; border-radius:4px; text-decoration:none; }
+.st-integracao-nav a:hover { text-decoration:underline; }
+@media print { .st-integracao-nav { display:none; } }
+</style>
+</head><body>
+<a class="skip" href="#main">Ir ao conteúdo</a>
+<!-- HTML | Cabeçalho e navegação -->
+<header class="brand" id="topo"><span>Dicionário para não ser trouxa | prof. Eliaquim Timóteo</span><button aria-pressed="false" id="theme" type="button">Modo escuro</button></header><section class="hero"><div class="hero-inner"><div><div class="eyebrow">Sociologia do Trabalho · Aula 1.2</div><h1>Flashcards da aula 1.2</h1><p class="subtitle">Capitalismo moderno, colonialidade e trabalho</p></div><div class="hero-note"><b>24</b>Conceitos para estudo</div></div></section>
+<!-- HTML 03 | Conteúdo principal: textos, imagens, conceitos, revisão e referências -->
+<main id="main" style="max-width:1180px;margin:2rem auto;padding:0 1.2rem">
+<!-- NAVEGAÇÃO | Edite os dois destinos abaixo se os arquivos forem renomeados. -->
+<nav class="st-integracao-nav" aria-label="Navegação da disciplina">
+  <a href="sociologia-do-trabalho.html#plano-unidade-i">Voltar ao sumário da disciplina</a>
+  <a href="S-T-1-2-capitalismo-colonialidade-aula.html">Voltar à aula</a>
+</nav>
+
+<!-- HTML 03.01 | chapter -->
+<section class="chapter"><a href="S-T-1-2-capitalismo-colonialidade-aula.html">← Voltar à aula</a><div class="prose"><p>Selecione um cartão para consultar sua definição, explicação e exemplos. Utilize a busca ou o filtro para localizar os conceitos.</p><p>As situações sem referência a uma fonte ou acontecimento histórico ilustram os conceitos.</p></div><div class="flash-controls"><label class="small-label" for="search">Buscar</label><input id="search" placeholder="Pesquisar conceitos e exemplos" type="search"/><label class="small-label" for="filter">Seção</label><select id="filter"><option value="">Todas as seções</option><option>Formação histórica</option><option>Dependência, técnica e espaço</option><option>Direitos e exploração</option><option>Raça, gênero e mercado de trabalho</option><option>Democracia e alternativas</option></select></div><p class="caption" id="count" role="status"></p><p hidden="" id="empty">Nenhum conceito encontrado.</p><section class="flash-section"><h2>Formação histórica</h2><div class="flash-grid">
+<details class="flash-card" data-group="Formação histórica" data-tone="green"><summary><span class="small-label">Conceito</span><strong>Modernidade</strong><span class="front-note">Consultar conceito e exemplos</span></summary><div class="flash-content"><h3>O que é?</h3><p>Processo histórico de transformação das instituições, da economia e do conhecimento. Weber enfatiza a racionalização; Dussel, Quijano e Mignolo relacionam a modernidade à expansão colonial.</p><h3>Como funciona?</h3><p>A administração sistemática, a ciência e a expansão comercial reorganizam a vida social. O pensamento decolonial investiga a articulação dessas transformações com a colonização e as hierarquias raciais.</p><h3>Exemplos</h3><ul><li><strong class="example-label">Exemplo:</strong> um órgão público organiza decisões por normas, formulários e registros.</li><li><strong class="example-label">Exemplo:</strong> a produção colonial de mercadorias articulou-se à expansão comercial europeia.</li></ul></div></details>
+<details class="flash-card" data-group="Formação histórica" data-tone="wine"><summary><span class="small-label">Conceito</span><strong>Racionalização</strong><span class="front-note">Consultar conceito e exemplos</span></summary><div class="flash-content"><h3>O que é?</h3><p>Na sociologia de Max Weber, processo pelo qual atividades sociais passam a ser organizadas crescentemente por cálculo, regras, procedimentos e previsão de resultados.</p><h3>Como funciona?</h3><p>A administração sistemática e a padronização tornam determinadas ações mais previsíveis. A racionalização não significa que toda decisão seja justa ou que todos os aspectos da vida sejam controláveis.</p><h3>Exemplos</h3><ul><li><strong class="example-label">Exemplo:</strong> uma escola organiza matrículas e registros acadêmicos por critérios, prazos e procedimentos definidos.</li><li><strong class="example-label">Exemplo:</strong> uma fábrica planeja etapas de produção, calcula tempos e controla estoques para prever a quantidade produzida.</li></ul></div></details>
+<details class="flash-card" data-group="Formação histórica" data-tone="wine"><summary><span class="small-label">Conceito</span><strong>Colonialismo</strong><span class="front-note">Consultar conceito e exemplos</span></summary><div class="flash-content"><h3>O que é?</h3><p>Dominação política, econômica e territorial exercida sobre outros povos e sociedades.</p><h3>Como funciona?</h3><p>O poder colonizador impõe instituições e controla recursos e territórios, reorganizando relações de trabalho segundo seus interesses. Os povos colonizados também desenvolvem estratégias de negociação e resistência.</p><h3>Exemplos</h3><ul><li><strong class="example-label">Exemplo:</strong> administrações coloniais subordinadas às metrópoles europeias nas Américas.</li><li><strong class="example-label">Exemplo:</strong> a expropriação de terras indígenas durante a expansão colonial.</li></ul></div></details>
+<details class="flash-card" data-group="Formação histórica" data-tone="ochre"><summary><span class="small-label">Conceito</span><strong>Colonialidade</strong><span class="front-note">Consultar conceito e exemplos</span></summary><div class="flash-content"><h3>O que é?</h3><p>Padrão de poder que, segundo Quijano, se constitui com a modernidade colonial e pode persistir após o fim do colonialismo formal.</p><h3>Como funciona?</h3><p>Hierarquias raciais, econômicas e de conhecimento são reproduzidas por instituições e práticas sociais em contextos novos. A independência jurídica não as elimina automaticamente.</p><h3>Exemplos</h3><ul><li><strong class="example-label">Exemplo:</strong> uma antiga colônia torna-se independente, mas mantém uma estrutura fundiária concentrada.</li><li><strong class="example-label">Exemplo:</strong> o boletim do MTE de 2024 registra diferenças raciais de remuneração e informalidade; a colonialidade é uma chave interpretativa dessas desigualdades, não uma causa demonstrada pelo indicador isolado.</li></ul></div></details>
+<details class="flash-card" data-group="Formação histórica" data-tone="wine"><summary><span class="small-label">Conceito</span><strong>Eurocentrismo</strong><span class="front-note">Consultar conceito e exemplos</span></summary><div class="flash-content"><h3>O que é?</h3><p>Perspectiva que toma experiências históricas europeias como padrão universal para interpretar outras sociedades.</p><h3>Como funciona?</h3><p>Na crítica decolonial, esse enquadramento transforma trajetórias particulares em medida de todas as demais, podendo apagar as contribuições e experiências dos povos colonizados.</p><h3>Exemplos</h3><ul><li><strong class="example-label">Exemplo:</strong> explicar a modernidade exclusivamente por acontecimentos internos à Europa.</li><li><strong class="example-label">Exemplo:</strong> classificar técnicas construtivas tradicionais como inferiores apenas por não seguirem um padrão europeu.</li></ul></div></details>
+<details class="flash-card" data-group="Formação histórica" data-tone="green"><summary><span class="small-label">Conceito</span><strong>Matriz colonial do poder</strong><span class="front-note">Consultar conceito e exemplos</span></summary><div class="flash-content"><h3>O que é?</h3><p>Categoria associada a Quijano e Mignolo que articula o controle da economia, da autoridade, da subjetividade e do conhecimento, atravessado por classificações raciais.</p><h3>Como funciona?</h3><p>Essas dimensões se reforçam: a posição atribuída aos grupos sociais pode condicionar o acesso ao trabalho, aos recursos e às instituições que legitimam conhecimentos.</p><h3>Exemplos</h3><ul><li><strong class="example-label">Exemplo:</strong> um sistema produtivo centraliza decisões e desvaloriza conhecimentos de trabalhadores locais.</li><li><strong class="example-label">Exemplo:</strong> direitos políticos formalmente iguais coexistem com barreiras econômicas e raciais de participação.</li></ul></div></details>
+<details class="flash-card" data-group="Formação histórica" data-tone="ochre"><summary><span class="small-label">Conceito</span><strong>Subalternidade</strong><span class="front-note">Consultar conceito e exemplos</span></summary><div class="flash-content"><h3>O que é?</h3><p>Posição de grupos sociais subordinados em relações de poder. Gramsci analisa a subordinação; Spivak problematiza as condições de fala e representação.</p><h3>Como funciona?</h3><p>A posição subalterna restringe o acesso a recursos e aos espaços de decisão, mas não elimina a capacidade de ação dos sujeitos.</p><h3>Exemplos</h3><ul><li><strong class="example-label">Exemplo:</strong> feirantes com pouco acesso às decisões municipais organizam uma associação para defender seu espaço.</li><li><strong class="example-label">Exemplo:</strong> trabalhadores pouco ouvidos em uma instituição criam uma representação coletiva para apresentar suas reivindicações.</li></ul></div></details></div></section><section class="flash-section"><h2>Dependência, técnica e espaço</h2><div class="flash-grid">
+<details class="flash-card" data-group="Dependência, técnica e espaço" data-tone="green"><summary><span class="small-label">Conceito</span><strong>Capitalismo dependente</strong><span class="front-note">Consultar conceito e exemplos</span></summary><div class="flash-content"><h3>O que é?</h3><p>Na tradição marxista da dependência, forma de desenvolvimento capitalista constituída em relações de subordinação na economia mundial.</p><h3>Como funciona?</h3><p>A dependência não se reduz ao atraso interno ou à simples importação. Pode envolver especialização produtiva, transferência de valor e controle desigual de tecnologias e recursos.</p><h3>Exemplos</h3><ul><li><strong class="example-label">Exemplo:</strong> uma economia exporta poucos produtos primários e fica vulnerável aos preços internacionais.</li><li><strong class="example-label">Exemplo:</strong> empresas dependem de tecnologia controlada por grupos estrangeiros e transferem parte dos ganhos ao exterior.</li></ul></div></details>
+<details class="flash-card" data-group="Dependência, técnica e espaço" data-tone="wine"><summary><span class="small-label">Conceito</span><strong>Hegemonia</strong><span class="front-note">Consultar conceito e exemplos</span></summary><div class="flash-content"><h3>O que é?</h3><p>Em Gramsci, direção intelectual e moral que produz consentimento social, articulada às relações de força.</p><h3>Como funciona?</h3><p>Uma concepção de mundo torna-se dominante quando instituições e práticas cotidianas a fazem parecer natural ou universal. No estudo da arquitetura, o conceito é aplicado à supremacia de uma racionalidade técnica.</p><h3>Exemplos</h3><ul><li><strong class="example-label">Exemplo:</strong> uma escola de arquitetura apresenta uma única técnica como solução válida e exclui alternativas sem avaliação.</li><li><strong class="example-label">Exemplo:</strong> um método de gestão é aceito como inevitável, embora existam outras formas de organizar a produção.</li></ul></div></details>
+<details class="flash-card" data-group="Dependência, técnica e espaço" data-tone="ochre"><summary><span class="small-label">Conceito</span><strong>Epistemicídio</strong><span class="front-note">Consultar conceito e exemplos</span></summary><div class="flash-content"><h3>O que é?</h3><p>Processo de destruição, silenciamento ou desqualificação de conhecimentos e de suas condições de transmissão.</p><h3>Como funciona?</h3><p>Hierarquias de saber podem excluir conhecimentos de grupos subordinados, comprometendo sua continuidade e seu reconhecimento. Não significa que toda substituição técnica seja epistemicídio.</p><h3>Exemplos</h3><ul><li><strong class="example-label">Exemplo:</strong> técnicas tradicionais são descartadas por preconceito, sem avaliar sua adequação ao território.</li><li><strong class="example-label">Exemplo:</strong> uma instituição impede a transmissão de conhecimentos comunitários por considerá-los culturalmente inferiores.</li></ul></div></details>
+<details class="flash-card" data-group="Dependência, técnica e espaço" data-tone="wine"><summary><span class="small-label">Conceito</span><strong>Superexploração do trabalho</strong><span class="front-note">Consultar conceito e exemplos</span></summary><div class="flash-content"><h3>O que é?</h3><p>Na teoria marxista da dependência de Marini, exploração que compromete a reprodução da força de trabalho pela apropriação de parte do fundo necessário a ela.</p><h3>Como funciona?</h3><p>Pode envolver remuneração inferior ao valor da força de trabalho, jornadas prolongadas ou intensificação sem reposição do desgaste. Não equivale automaticamente ao crime de trabalho análogo à escravidão.</p><h3>Exemplos</h3><ul><li><strong class="example-label">Exemplo:</strong> jornadas prolongadas impedem a recuperação física necessária ao trabalho, sem compensação suficiente.</li><li><strong class="example-label">Exemplo:</strong> a remuneração habitual é insuficiente para os meios de subsistência necessários à reprodução da força de trabalho.</li></ul></div></details>
+<details class="flash-card" data-group="Dependência, técnica e espaço" data-tone="ochre"><summary><span class="small-label">Conceito</span><strong>Questão social</strong><span class="front-note">Consultar conceito e exemplos</span></summary><div class="flash-content"><h3>O que é?</h3><p>Na tradição crítica marxista, conjunto de desigualdades e conflitos ligados às contradições entre capital e trabalho.</p><h3>Como funciona?</h3><p>No Brasil, sua formação deve ser investigada em relação à escravidão, à racialização, às desigualdades de classe e gênero e às disputas por proteção social.</p><h3>Exemplos</h3><ul><li><strong class="example-label">Exemplo:</strong> trabalhadores que constroem moradias não conseguem pagar uma habitação adequada.</li><li><strong class="example-label">Exemplo:</strong> trabalhadores sem proteção suficiente organizam reivindicações por direitos sociais.</li></ul></div></details></div></section><section class="flash-section"><h2>Direitos e exploração</h2><div class="flash-grid">
+<details class="flash-card" data-group="Direitos e exploração" data-tone="wine"><summary><span class="small-label">Conceito</span><strong>Cidadania formal</strong><span class="front-note">Consultar conceito e exemplos</span></summary><div class="flash-content"><h3>O que é?</h3><p>Reconhecimento jurídico da condição de cidadão e dos direitos previstos em lei.</p><h3>Como funciona?</h3><p>O reconhecimento legal é indispensável, mas não garante por si só os recursos ou as condições sociais necessários para exercer esses direitos.</p><h3>Exemplos</h3><ul><li><strong class="example-label">Exemplo:</strong> uma pessoa possui documentação e direito de votar, mas enfrenta dificuldades de deslocamento até a seção eleitoral.</li><li><strong class="example-label">Exemplo:</strong> um trabalhador tem direitos legalmente assegurados, mas encontra obstáculos para exigir seu cumprimento.</li></ul></div></details>
+<details class="flash-card" data-group="Direitos e exploração" data-tone="ochre"><summary><span class="small-label">Conceito</span><strong>Cidadania social</strong><span class="front-note">Consultar conceito e exemplos</span></summary><div class="flash-content"><h3>O que é?</h3><p>Dimensão da cidadania relativa aos direitos sociais e às condições materiais necessárias à participação na vida coletiva.</p><h3>Como funciona?</h3><p>Relaciona direitos reconhecidos à possibilidade efetiva de acesso à educação, à saúde, à previdência e à proteção social.</p><h3>Exemplos</h3><ul><li><strong class="example-label">Exemplo:</strong> uma família consegue acessar serviços públicos de saúde quando precisa deles.</li><li><strong class="example-label">Exemplo:</strong> um trabalhador resgatado recebe apoio temporário e encaminhamento à rede de assistência social.</li></ul></div></details>
+<details class="flash-card" data-group="Direitos e exploração" data-tone="green"><summary><span class="small-label">Conceito</span><strong>Trabalho análogo à escravidão</strong><span class="front-note">Consultar conceito e exemplos</span></summary><div class="flash-content"><h3>O que é?</h3><p>Crime previsto no artigo 149 do Código Penal brasileiro, caracterizado por trabalho forçado, jornada exaustiva, condições degradantes ou restrição da locomoção em razão de dívida, entre outras condutas legalmente previstas.</p><h3>Como funciona?</h3><p>Essas situações podem caracterizar o crime mesmo isoladamente, conforme os requisitos legais. Ausência de carteira assinada ou informalidade, por si sós, não bastam para essa classificação.</p><h3>Exemplos</h3><ul><li><strong class="example-label">Exemplo:</strong> um empregador impede a saída de um trabalhador por meio de coerção e servidão por dívida.</li><li><strong class="example-label">Exemplo:</strong> trabalhadores são submetidos a condições degradantes de trabalho incompatíveis com sua dignidade.</li></ul></div></details></div></section><section class="flash-section"><h2>Raça, gênero e mercado de trabalho</h2><div class="flash-grid">
+<details class="flash-card" data-group="Raça, gênero e mercado de trabalho" data-tone="green"><summary><span class="small-label">Conceito</span><strong>Racialização do trabalho</strong><span class="front-note">Consultar conceito e exemplos</span></summary><div class="flash-content"><h3>O que é?</h3><p>Processo social e histórico pelo qual classificações raciais participam da distribuição das ocupações, oportunidades, remuneração e proteção.</p><h3>Como funciona?</h3><p>A desigualdade é produzida por relações sociais e instituições, não por características naturais dos grupos. É preciso distinguir indicadores de desigualdade dos mecanismos específicos que os explicam.</p><h3>Exemplos</h3><ul><li><strong class="example-label">Exemplo:</strong> no boletim do MTE de 2024, a informalidade é maior entre homens negros do que entre homens não negros.</li><li><strong class="example-label">Exemplo:</strong> no mesmo boletim, mulheres negras recebem, em média, menor rendimento por hora que homens não negros.</li></ul></div></details>
+<details class="flash-card" data-group="Raça, gênero e mercado de trabalho" data-tone="green"><summary><span class="small-label">Conceito</span><strong>Divisão sexual do trabalho</strong><span class="front-note">Consultar conceito e exemplos</span></summary><div class="flash-content"><h3>O que é?</h3><p>Distribuição e hierarquização social das atividades produtivas, domésticas e de cuidado conforme relações de gênero.</p><h3>Como funciona?</h3><p>A atribuição desigual de responsabilidades pode limitar o tempo, as oportunidades de emprego e a autonomia econômica de determinados grupos. Essas atribuições não são naturais.</p><h3>Exemplos</h3><ul><li><strong class="example-label">Exemplo:</strong> numa família, uma mulher assume a maior parte das tarefas domésticas não remuneradas.</li><li><strong class="example-label">Exemplo:</strong> em uma empresa, a direção reserva funções de cuidado às mulheres e funções técnicas aos homens, mesmo quando possuem qualificações equivalentes.</li></ul></div></details>
+<details class="flash-card" data-group="Raça, gênero e mercado de trabalho" data-tone="ochre"><summary><span class="small-label">Conceito</span><strong>Segmentação ocupacional</strong><span class="front-note">Consultar conceito e exemplos</span></summary><div class="flash-content"><h3>O que é?</h3><p>Distribuição desigual de grupos sociais entre setores, ocupações e posições profissionais.</p><h3>Como funciona?</h3><p>A concentração de grupos em empregos com diferentes requisitos, vínculos e níveis de proteção pode contribuir para desigualdades de remuneração.</p><h3>Exemplos</h3><ul><li><strong class="example-label">Exemplo:</strong> em uma empresa, um grupo se concentra em funções terceirizadas, enquanto outro ocupa postos permanentes.</li><li><strong class="example-label">Exemplo:</strong> barreiras de contratação dificultam a entrada de determinados grupos em ocupações de maior remuneração.</li></ul></div></details>
+<details class="flash-card" data-group="Raça, gênero e mercado de trabalho" data-tone="wine"><summary><span class="small-label">Conceito</span><strong>Informalidade</strong><span class="front-note">Consultar conceito e exemplos</span></summary><div class="flash-content"><h3>O que é?</h3><p>Categoria estatística que identifica formas de ocupação sem determinados requisitos de formalização, conforme os critérios da pesquisa.</p><h3>Como funciona?</h3><p>Permite investigar inserção profissional e proteção social. Trabalho informal não é sinônimo automático de precariedade extrema, desemprego ou trabalho análogo à escravidão.</p><h3>Exemplos</h3><ul><li><strong class="example-label">Exemplo:</strong> um empregado do setor privado trabalha sem carteira assinada.</li><li><strong class="example-label">Exemplo:</strong> uma pessoa exerce atividade por conta própria sem CNPJ, nas condições consideradas pelo indicador do IBGE.</li></ul></div></details></div></section><section class="flash-section"><h2>Democracia e alternativas</h2><div class="flash-grid">
+<details class="flash-card" data-group="Democracia e alternativas" data-tone="green"><summary><span class="small-label">Conceito</span><strong>Integração seletiva</strong><span class="front-note">Consultar conceito e exemplos</span></summary><div class="flash-content"><h3>O que é?</h3><p>Incorporação desigual de indivíduos e grupos às instituições econômicas e políticas, conforme a interpretação desenvolvida na aula a partir de Saraiva.</p><h3>Como funciona?</h3><p>O acesso a certos direitos ou oportunidades pode se ampliar enquanto persistem diferenças de renda, poder e proteção. A integração não corresponde necessariamente à igualdade substantiva.</p><h3>Exemplos</h3><ul><li><strong class="example-label">Exemplo:</strong> uma sociedade reduz a pobreza, mas mantém elevada concentração de renda.</li><li><strong class="example-label">Exemplo:</strong> pessoas participam de eleições, porém enfrentam acesso insuficiente à proteção social.</li></ul></div></details>
+<details class="flash-card" data-group="Democracia e alternativas" data-tone="green"><summary><span class="small-label">Conceito</span><strong>Economia popular</strong><span class="front-note">Consultar conceito e exemplos</span></summary><div class="flash-content"><h3>O que é?</h3><p>Conjunto de arranjos econômicos constituídos por sujeitos e redes populares para produzir renda e sustentar a vida.</p><h3>Como funciona?</h3><p>Essas atividades articulam comercialização, trabalho, conhecimentos e vínculos sociais. Podem combinar autonomia e vulnerabilidade, não sendo necessariamente solidárias ou informais.</p><h3>Exemplos</h3><ul><li><strong class="example-label">Exemplo:</strong> na feira popular analisada por Lazaro, trabalho e circulação de mercadorias coexistem com relações de confiança.</li><li><strong class="example-label">Exemplo:</strong> famílias articulam atividades produtivas e redes de vizinhança para obter renda.</li></ul></div></details>
+<details class="flash-card" data-group="Democracia e alternativas" data-tone="ochre"><summary><span class="small-label">Conceito</span><strong>Economia solidária</strong><span class="front-note">Consultar conceito e exemplos</span></summary><div class="flash-content"><h3>O que é?</h3><p>Organização coletiva de atividades econômicas orientada pela cooperação, solidariedade e autogestão.</p><h3>Como funciona?</h3><p>Os participantes compartilham decisões e responsabilidades. Políticas de fomento podem fortalecer esses empreendimentos sem eliminar automaticamente suas dificuldades econômicas.</p><h3>Exemplos</h3><ul><li><strong class="example-label">Exemplo:</strong> produtores organizam uma associação e decidem coletivamente os preços e a comercialização de alimentos.</li><li><strong class="example-label">Exemplo:</strong> trabalhadores de uma cooperativa definem em assembleia as tarefas e a distribuição dos resultados.</li></ul></div></details>
+<details class="flash-card" data-group="Democracia e alternativas" data-tone="wine"><summary><span class="small-label">Conceito</span><strong>Sociabilidade</strong><span class="front-note">Consultar conceito e exemplos</span></summary><div class="flash-content"><h3>O que é?</h3><p>Formas de convivência, interação e construção de vínculos sociais.</p><h3>Como funciona?</h3><p>Relações de confiança, reconhecimento e apoio mútuo participam da organização cotidiana do trabalho e da reprodução da vida.</p><h3>Exemplos</h3><ul><li><strong class="example-label">Exemplo:</strong> feirantes e compradores constroem relações de confiança ao longo de encontros semanais.</li><li><strong class="example-label">Exemplo:</strong> colegas de trabalho compartilham experiências e oportunidades em uma rede de apoio.</li></ul></div></details>
+<details class="flash-card" data-group="Democracia e alternativas" data-tone="ochre"><summary><span class="small-label">Conceito</span><strong>Decolonialidade</strong><span class="front-note">Consultar conceito e exemplos</span></summary><div class="flash-content"><h3>O que é?</h3><p>Perspectiva crítica e prática de transformação de hierarquias de poder, conhecimento e existência constituídas na modernidade colonial.</p><h3>Como funciona?</h3><p>Em autores como Mignolo, Walsh e Lugones, a crítica envolve disputas por autonomia, reconhecimento dos saberes e transformação das relações sociais. Não se limita à independência territorial.</p><h3>Exemplos</h3><ul><li><strong class="example-label">Exemplo:</strong> um museu negocia a restituição de bens culturais apropriados durante a colonização, com participação das comunidades envolvidas.</li><li><strong class="example-label">Exemplo:</strong> uma instituição de ensino inclui conhecimentos construtivos territoriais em diálogo com seus detentores, sem impor uma hierarquia cultural.</li></ul></div></details></div></section></section></main><dialog aria-labelledby="modal-title" class="flash-dialog" id="flash-dialog"><header><h2 id="modal-title"></h2><button class="secondary" id="close-dialog">Fechar</button></header><div id="modal-body"></div></dialog>
+<!-- HTML | Rodapé -->
+<footer class="footer">Dicionário para não ser trouxa · Sociologia do Trabalho · Aula 1.2</footer><a class="toplink" href="#topo">Voltar ao topo ↑</a>
+<script>
+/* TEMA: preferência local, compartilhada entre os dois arquivos */
+(()=>{const root=document.documentElement, btn=document.querySelector('#theme');
+  function apply(t){root.dataset.theme=t;
+    btn.textContent=t==='dark'?'Modo claro':'Modo escuro';
+    btn.setAttribute('aria-pressed',String(t==='dark'));
+    }let t;
+  try{t=localStorage.getItem('dicionario-tema');
+    }catch(e){}apply(t==='dark'||t==='light'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+  btn.addEventListener('click',()=>{const next=root.dataset.theme==='dark'?'light':'dark';
+    apply(next);
+    try{localStorage.setItem('dicionario-tema',next);
+      }catch(e){}});
+  })();
+/* Pesquisa, filtro, modal acessível e impressão */
+(()=>{let cards=[...document.querySelectorAll('.flash-card')], sections=[...document.querySelectorAll('.flash-section')], search=document.querySelector('#search'), filter=document.querySelector('#filter'), count=document.querySelector('#count'), modal=document.querySelector('#flash-dialog'), modalTitle=document.querySelector('#modal-title'), modalBody=document.querySelector('#modal-body'), last;
+  function norm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+    }function update(){let q=norm(search.value.trim()),f=filter.value,n=0;
+    cards.forEach(c=>{let visible=(!f||c.dataset.group===f)&&norm(c.textContent).includes(q);
+      c.hidden=!visible;
+      n+=Number(visible);
+      });
+    sections.forEach(s=>s.hidden=![...s.querySelectorAll('.flash-card')].some(c=>!c.hidden));
+    count.textContent=`${n} de ${cards.length} conceitos encontrados`;
+    document.querySelector('#empty').hidden=n!==0;
+    }search.addEventListener('input',update);
+  filter.addEventListener('change',update);
+  cards.forEach(c=>{let s=c.querySelector('summary');
+    s.addEventListener('click',e=>{if(typeof modal.showModal!=='function')return;
+      e.preventDefault();
+      last=s;
+      modalTitle.textContent=s.querySelector('strong').textContent;
+      modalBody.replaceChildren(c.querySelector('.flash-content').cloneNode(true));
+      modal.showModal();
+      });
+    });
+  document.querySelector('#close-dialog').onclick=()=>modal.close();
+  modal.addEventListener('click',e=>{if(e.target===modal){let r=modal.getBoundingClientRect();
+      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();
+      }});
+  modal.addEventListener('close',()=>last?.focus());
+  window.addEventListener('beforeprint',()=>cards.forEach(c=>{c.dataset.oldOpen=String(c.open);
+    c.open=true;
+    }));
+  window.addEventListener('afterprint',()=>cards.forEach(c=>c.open=c.dataset.oldOpen==='true'));
+  update();
+  })();
+</script></body></html>

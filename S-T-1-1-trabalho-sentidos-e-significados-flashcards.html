@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+
+<!-- GUIA DE EDIÇÃO | FLASHCARDS 1.1
+  CSS: identidade visual e componentes, blocos existentes numerados.
+  HTML: conteúdo principal em seções identificadas; links rápidos em NAVEGAÇÃO.
+  JS: interações nos scripts comentados ao final da página.
+  Mantenha os caminhos relativos e os nomes dos arquivos ao publicar.
+-->
+<html data-theme="light" lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Flashcards da aula 1.1 de Sociologia do Trabalho" name="description"/>
+<title>Flashcards | Trabalho: sentidos e significados</title>
+<style>
+
+/* 01 | IDENTIDADE EDITORIAL: PALETA E TIPOGRAFIA */
+:root{
+  color-scheme:light;
+  --paper:#f7f5ef;
+  --white:#fffdf8;
+  --ink:#303c40;
+  --muted:#596464;
+  --blue:#214b5a;
+  --terra:#a1593d;
+  --ochre:#c4a16c;
+  --rule:#c7d0cb;
+  --blue-box:#e9efee;
+  --terra-box:#f2e7df;
+  --sand-box:#f0eadb;
+  --nav:#f7f5ef;
+  --shadow:0 4px 18px #214b5a0b;
+  --title:'Playfair Display',Georgia,'Times New Roman',serif;
+  --body:'EB Garamond',Georgia,'Times New Roman',serif;
+  --ui:Inter,Arial,sans-serif;
+  --max:1080px;
+  --gap:1.2rem}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#1d272a;
+  --white:#253236;
+  --ink:#eae6da;
+  --muted:#c3cdca;
+  --blue:#91c2cc;
+  --terra:#e4a383;
+  --ochre:#dbbc86;
+  --rule:#4e6266;
+  --blue-box:#293e43;
+  --terra-box:#403330;
+  --sand-box:#39392e;
+  --nav:#202c30;
+  --shadow:none}
+*{
+  box-sizing:border-box}
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:105px}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:clamp(19px,1.55vw,22px);
+  line-height:1.58}
+a{
+  color:var(--blue);
+  text-underline-offset:.2em;
+  overflow-wrap:anywhere}
+button,summary{
+  font:inherit;
+  cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
+  outline:3px solid var(--terra);
+  outline-offset:4px}
+button{
+  color:inherit}
+button,summary,a{
+  -webkit-tap-highlight-color:transparent}
+[hidden]{
+  display:none!important}
+p{
+  margin:0 0 .8em}
+p:last-child{
+  margin-bottom:0}
+h1,h2,h3,h4{
+  font-family:var(--title);
+  line-height:1.18;
+  font-weight:600;
+  color:var(--blue);
+  margin:0;
+  overflow-wrap:break-word}
+h2{
+  font-size:clamp(1.45rem,3.1vw,2.25rem)}
+h3{
+  font-size:clamp(1.3rem,2.6vw,1.75rem);
+  margin:2rem 0 .85rem}
+h4{
+  font-size:1.25rem;
+  margin:1.5rem 0 .7rem}
+figure{
+  margin:0}
+img{
+  display:block;
+  max-width:100%;
+  height:auto}
+.kicker,.micro,.caption,.brand,.brand-sub,.source-note,figcaption,small{
+  font-family:var(--ui)}
+.kicker,.micro{
+  font-size:.72rem;
+  font-weight:650;
+  letter-spacing:.095em;
+  text-transform:uppercase;
+  color:var(--terra);
+  line-height:1.5}
+.micro{
+  display:block;
+  margin-bottom:.35rem}
+.source-note,figcaption,small{
+  font-size:.82rem;
+  line-height:1.55;
+  color:var(--muted)}
+.source-note{
+  margin:.45rem 0 1.2rem;
+  overflow-wrap:anywhere}
+.skip{
+  position:absolute;
+  top:-100px;
+  left:1rem;
+  padding:.6rem;
+  background:var(--white);
+  z-index:20}
+.skip:focus{
+  top:1rem}
+/* 02 | CABEÇALHO E SUMÁRIO HORIZONTAL (SEM BARRA LATERAL) */
+.masthead{
+  border-bottom:1px solid var(--rule);
+  background:var(--paper)}
+.mast-inner,.nav-inner,.footer-inner{
+  max-width:var(--max);
+  margin:auto;
+  padding:1rem 1.5rem}
+.mast-inner{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:1rem}
+.brand{
+  font-size:.9rem;
+  letter-spacing:.14em;
+  font-weight:700;
+  color:var(--blue);
+  display:block}
+.brand-sub{
+  display:block;
+  font-size:.72rem;
+  color:var(--muted);
+  margin-top:.25rem}
+.mast-inner button{
+  font-family:var(--ui);
+  font-size:.78rem;
+  font-weight:600;
+  padding:.55rem .85rem;
+  border:1px solid var(--rule);
+  border-radius:3px;
+  background:var(--white);
+  white-space:nowrap}
+.top-nav{
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:var(--nav);
+  border-bottom:1px solid var(--rule)}
+.nav-inner{
+  padding:.5rem 1.5rem}
+.chapter-nav summary{
+  font-family:var(--ui);
+  font-size:.83rem;
+  color:var(--blue);
+  font-weight:650;
+  padding:.35rem 0;
+  list-style:none;
+  display:flex;
+  justify-content:space-between}
+.chapter-nav summary::-webkit-details-marker{
+  display:none}
+.nav-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.35rem .65rem;
+  font-family:var(--ui);
+  font-size:.77rem;
+  padding:.5rem 0}
+.nav-links a{
+  text-decoration:none;
+  padding:.35rem .5rem;
+  border-bottom:2px solid transparent}
+.nav-links a:hover,.nav-links a:focus-visible{
+  border-bottom-color:var(--terra)}
+.reading-track{
+  height:3px;
+  background:var(--rule)}
+#reading-progress{
+  height:100%;
+  background:var(--terra);
+  width:0}
+.container{
+  max-width:var(--max);
+  margin:auto;
+  padding:1.5rem 1.5rem 4rem}
+/* 03 | ABERTURA, ENSAIO VISUAL E CAIXAS DE TEXTO */
+.hero{
+  display:grid;
+  grid-template-columns:1.25fr .75fr;
+  align-items:center;
+  gap:1.5rem;
+  padding:clamp(1.6rem,4vw,3.25rem);
+  background:#214b5a;
+  color:#f7f5ef;
+  border-radius:3px;
+  position:relative;
+  overflow:hidden;
+  border-top:5px solid #c4a16c}
+.hero .kicker{
+  color:#e8d2a8}
+.hero h1{
+  color:#fffdf8;
+  font-size:clamp(2.1rem,5vw,4rem);
+  letter-spacing:-.035em;
+  margin:1rem 0 .8rem;
+  line-height:1.06}
+.subtitle{
+  font-size:clamp(1.16rem,2.5vw,1.55rem);
+  color:#e9efee}
+.hero-meta{
+  font-family:var(--ui);
+  font-size:.78rem;
+  line-height:1.5;
+  color:#e0d8c6;
+  display:block;
+  margin-top:1.1rem}
+.hero-figure figcaption{
+  font-size:.7rem;
+  color:#e0d8c6;
+  text-align:center}
+.hero-art{
+  display:block;
+  width:100%;
+  height:auto}
+.guiding{
+  padding:1.5rem 1.8rem;
+  background:var(--sand-box);
+  border-bottom:1px solid var(--rule);
+  border-left:5px solid var(--ochre);
+  margin-top:1rem}
+.guiding p{
+  font-family:var(--title);
+  font-size:clamp(1.25rem,2.7vw,1.8rem);
+  color:var(--blue);
+  line-height:1.35;
+  margin-top:.5rem}
+.chapter{
+  margin-top:3.4rem;
+  scroll-margin-top:1rem}
+.intro{
+  margin-top:2rem}
+.intro h2{
+  margin:1.7rem 0 .85rem}
+.chapter-heading{
+  display:flex;
+  align-items:baseline;
+  gap:.8rem;
+  padding-bottom:.7rem;
+  border-bottom:2px solid var(--blue);
+  margin-bottom:1rem}
+.chapter-num{
+  font:600 clamp(2.5rem,5vw,3.8rem)/1 var(--title);
+  color:var(--terra);
+  letter-spacing:-.04em}
+.chapter-heading h2{
+  font-size:clamp(1.5rem,3.4vw,2.45rem)}
+.objectives{
+  background:var(--white);
+  border:1px solid var(--rule);
+  padding:1.1rem 1.5rem 1.1rem 2.7rem;
+  margin:0;
+  columns:2;
+  column-gap:2.2rem}
+.objectives li{
+  margin-bottom:.4rem;
+  break-inside:avoid}
+.text-box{
+  padding:clamp(1rem,2.4vw,1.6rem);
+  border:1px solid var(--rule);
+  border-left:3px solid var(--ochre);
+  border-radius:3px;
+  margin:.65rem 0 1rem;
+  box-shadow:var(--shadow)}
+.text-box p,.reflection p,.card-answer p{
+  text-align:justify;
+  hyphens:auto;
+  overflow-wrap:break-word}
+.tone-blue{
+  background:var(--blue-box);
+  border-left-color:var(--blue)}
+.tone-sand{
+  background:var(--sand-box);
+  border-left-color:var(--ochre)}
+.tone-terra{
+  background:var(--terra-box);
+  border-left-color:var(--terra)}
+.reflection{
+  background:var(--white);
+  border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+  border-left:4px solid var(--terra);
+  padding:1.15rem 1.35rem;
+  margin:1.25rem 0}
+.reflection p{
+  font-family:var(--title);
+  font-size:1.12rem;
+  line-height:1.5;
+  color:var(--blue)}
+/* 04 | QUADROS COMPARATIVOS E CONCEITOS RETRÁTEIS */
+.table-scroll{
+  overflow-x:auto;
+  margin:1.15rem 0;
+  border:1px solid var(--rule);
+  border-radius:3px;
+  background:var(--white)}
+table{
+  border-collapse:collapse;
+  width:100%;
+  font-family:var(--ui);
+  font-size:.9rem;
+  line-height:1.55}
+th,td{
+  padding:.85rem 1rem;
+  text-align:left;
+  vertical-align:top;
+  border-bottom:1px solid var(--rule)}
+thead th{
+  background:#214b5a;
+  color:#fffdf8;
+  font-weight:600}
+tbody th{
+  color:var(--blue);
+  font-weight:600}
+tbody tr:nth-child(even){
+  background:var(--blue-box)}
+tbody tr:last-child>*{
+  border-bottom:0}
+.concept-panel{
+  margin:1.3rem 0 1.8rem}
+.concept-panel>.kicker{
+  margin:0 0 .55rem}
+.flash-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));
+  gap:.75rem}
+.flashcard{
+  border:1px solid var(--rule);
+  border-top:3px solid var(--blue);
+  background:var(--white);
+  border-radius:3px;
+  min-width:0}
+.flashcard:nth-child(even){
+  border-top-color:var(--terra)}
+.flashcard summary{
+  padding:1rem;
+  display:flex;
+  flex-direction:column;
+  gap:.55rem;
+  list-style:none;
+  min-height:122px}
+.flashcard summary::-webkit-details-marker{
+  display:none}
+.card-number{
+  font:600 .68rem/1.4 var(--ui);
+  letter-spacing:.06em;
+  color:var(--muted)}
+.card-name{
+  font-family:var(--title);
+  font-size:1.22rem;
+  line-height:1.25;
+  color:var(--blue)}
+.reveal{
+  font:500 .73rem/1.4 var(--ui);
+  color:var(--terra);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:.6rem;
+  margin-top:auto}
+.flashcard[open] .reveal span{
+  transform:rotate(45deg)}
+.card-answer{
+  border-top:1px solid var(--rule);
+  padding:.9rem 1rem;
+  font-size:1.05rem;
+  background:var(--blue-box)}
+.example{
+  border-top:1px solid var(--rule);
+  padding-top:.7rem}
+.concept-diagram{
+  border:1px solid var(--rule);
+  background:var(--white);
+  padding:1.2rem;
+  margin:1.2rem 0}
+.concept-diagram figcaption,.chart figcaption{
+  font-weight:650;
+  font-size:1rem;
+  color:var(--blue);
+  margin-bottom:1rem}
+.diagram-outer{
+  background:var(--sand-box);
+  padding:1rem;
+  border:1px solid var(--ochre)}
+.diagram-title,.core{
+  background:#214b5a;
+  color:#fffdf8;
+  padding:.7rem 1rem;
+  font-family:var(--ui);
+  font-weight:600;
+  text-align:center;
+  max-width:100%;
+  border-radius:3px}
+.diagram-branch{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:.75rem;
+  margin:1rem 0}
+.diagram-branch>div,.satellites>span{
+  border:1px solid var(--rule);
+  padding:.75rem;
+  text-align:center;
+  background:var(--blue-box);
+  font-family:var(--ui);
+  font-size:.85rem;
+  color:var(--ink)}
+.diagram-foot{
+  border:1px dashed var(--terra);
+  padding:.7rem;
+  text-align:center;
+  font:500 .86rem/1.5 var(--ui)}
+.constellation .core{
+  max-width:360px;
+  margin:auto}
+.satellites{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:.55rem;
+  margin:1rem 0 .6rem}
+.concept-diagram small{
+  display:block;
+  margin-top:.65rem}
+/* 05 | RETRATOS E CATÁLOGO CULTURAL */
+.author{
+  margin:1.8rem 0;
+  border-top:1px solid var(--rule);
+  padding-top:.1rem}
+.author-body{
+  display:flow-root}
+.portrait{
+  float:right;
+  width:clamp(155px,24%,245px);
+  margin:0 0 1rem 1rem;
+  padding:.7rem;
+  border:1px solid var(--rule);
+  background:var(--white)}
+.portrait img{
+  max-height:260px;
+  width:100%;
+  object-fit:contain;
+  background:var(--white)}
+.portrait figcaption{
+  font-size:.72rem;
+  margin-top:.5rem}
+.portrait figcaption a{
+  display:inline-block}
+.photo-fallback{
+  padding:.8rem;
+  background:var(--sand-box);
+  font:500 .8rem/1.5 var(--ui)}
+.document-link{
+  border:1px solid var(--rule);
+  padding:.85rem 1rem;
+  background:var(--white);
+  font-family:var(--ui);
+  font-size:.9rem;
+  margin:0 0 1rem}
+.document-link a{
+  font-weight:600}
+.author .text-box{
+  overflow:hidden}
+.author .source-note{
+  overflow-wrap:break-word}
+/* 06 | INFOGRAFIA: INDICADORES E GRÁFICOS COM ESCALA COMUM */
+.stat-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:.85rem;
+  margin:1rem 0}
+.stat{
+  min-width:0;
+  padding:1.2rem;
+  background:var(--blue-box);
+  border-top:3px solid var(--blue)}
+.stat:nth-child(2),.stat:nth-child(3){
+  background:var(--sand-box);
+  border-top-color:var(--terra)}
+.stat-number{
+  font:600 clamp(2rem,5vw,3.6rem)/1.1 var(--title);
+  color:var(--blue);
+  display:block;
+  letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums}
+.stat-label{
+  display:block;
+  font:500 .85rem/1.4 var(--ui);
+  margin-top:.65rem;
+  color:var(--ink)}
+.charts{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));
+  gap:.9rem;
+  margin:1.1rem 0}
+.chart{
+  background:var(--white);
+  padding:1.1rem;
+  border:1px solid var(--rule);
+  border-radius:3px}
+.bar-row{
+  display:grid;
+  grid-template-columns:minmax(95px,1.15fr) minmax(90px,2fr) auto;
+  align-items:center;
+  gap:.55rem;
+  font:500 .77rem/1.4 var(--ui);
+  margin:.9rem 0}
+.bar-value{
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+  font-weight:650}
+.bar-track{
+  height:16px;
+  background:var(--blue-box);
+  border-left:1px solid var(--muted)}
+.bar{
+  height:100%;
+  background:#214b5a}
+.bar.terra{
+  background:#a1593d}
+html[data-theme="dark"] .bar{
+  background:#91c2cc}
+html[data-theme="dark"] .bar.terra{
+  background:#e4a383}
+.axis{
+  display:flex;
+  justify-content:space-between;
+  font:400 .7rem/1.4 var(--ui);
+  color:var(--muted)}
+/* 07 | RODAPÉ E NAVEGAÇÃO */
+.footer{
+  border-top:3px solid var(--blue);
+  background:var(--blue-box);
+  padding:1rem 0}
+.footer-inner{
+  font-family:var(--ui);
+  font-size:.8rem}
+.footer-inner span{
+  font-weight:700;
+  color:var(--blue);
+  letter-spacing:.08em}
+.footer-inner p{
+  margin:.5rem 0}
+.back-top{
+  position:fixed;
+  bottom:1rem;
+  right:1rem;
+  background:#214b5a;
+  color:#fffdf8;
+  text-decoration:none;
+  border:1px solid #c4a16c;
+  border-radius:50%;
+  width:46px;
+  height:46px;
+  display:grid;
+  place-items:center;
+  z-index:12;
+  font-family:var(--ui);
+  box-shadow:0 4px 12px #0003}
+/* 08 | RESPONSIVIDADE, IMPRESSÃO E ACESSIBILIDADE */
+@media(min-width:900px){
+  .chapter-nav:not([open])>.nav-links{
+    display:flex}
+  .chapter-nav summary{
+    display:none}
+  .nav-links{
+    padding:0;
+    justify-content:space-between;
+    gap:.1rem}
+  .nav-links a{
+    padding:.45rem .3rem;
+    font-size:.74rem}
+  }
+@media(max-width:700px){
+  html{
+    scroll-padding-top:78px}
+  .mast-inner,.nav-inner{
+    padding:.7rem 1rem}
+  .container{
+    padding:1rem 1rem 3rem}
+  .brand{
+    font-size:.73rem;
+    letter-spacing:.075em}
+  .brand-sub{
+    font-size:.65rem}
+  .mast-inner button{
+    font-size:.7rem;
+    padding:.45rem .6rem}
+  .hero{
+    grid-template-columns:1fr;
+    padding:1.45rem;
+    gap:.6rem}
+  .hero-figure{
+    max-width:290px;
+    margin:auto}
+  .wide-break{
+    display:none}
+  .objectives{
+    columns:1;
+    padding-left:2rem}
+  .chapter{
+    margin-top:2.6rem}
+  .text-box{
+    padding:1rem}
+  .chapter-heading{
+    gap:.6rem}
+  .portrait{
+    float:none;
+    width:min(100%,220px);
+    margin:0 auto 1rem}
+  .author .text-box{
+    overflow:visible}
+  .stat-grid{
+    gap:.5rem}
+  .stat{
+    padding:.9rem}
+  .stat-number{
+    font-size:clamp(1.5rem,7vw,2.7rem)}
+  .stat-label{
+    font-size:.73rem}
+  .bar-row{
+    grid-template-columns:1fr auto;
+    gap:.35rem}
+  .bar-track{
+    grid-row:2;
+    grid-column:1/-1}
+  .bar-value{
+    grid-column:2;
+    grid-row:1}
+  .nav-links{
+    max-height:55vh;
+    overflow:auto}
+  .table-scroll table{
+    min-width:360px}
+  th,td{
+    padding:.65rem .7rem}
+  .chapter-num{
+    font-size:2.3rem}
+  .reflection p{
+    font-size:1.08rem}
+  .text-box p{
+    font-size:1.03em}
+  .flash-grid{
+    grid-template-columns:1fr 1fr}
+  .flashcard summary{
+    min-height:112px;
+    padding:.8rem}
+  .card-name{
+    font-size:1.05rem}
+  .reveal{
+    font-size:.68rem}
+  }
+@media(max-width:360px){
+  .flash-grid{
+    grid-template-columns:1fr}
+  .stat-grid{
+    grid-template-columns:1fr}
+  .mast-inner{
+    align-items:flex-start}
+  .brand-sub{
+    max-width:180px}
+  }
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    transition:none!important;
+    animation:none!important}
+  }
+@media print{
+  html{
+    color-scheme:light!important}
+  body{
+    background:white!important;
+    color:#111!important;
+    font-family:Georgia,serif;
+    font-size:11pt}
+  .top-nav,.back-top,#theme-toggle,.skip{
+    display:none!important}
+  .container,.mast-inner,.footer-inner{
+    max-width:none;
+    padding:0}
+  .hero{
+    color:#111!important;
+    background:white!important;
+    border:2px solid #214b5a;
+    display:block;
+    padding:1rem}
+  .hero h1,.hero .subtitle,.hero .kicker,.hero-meta{
+    color:#111!important}
+  .hero-figure{
+    display:none}
+  .chapter{
+    margin-top:1.5rem}
+  .text-box,.reflection,.stat,.concept-diagram,.chart,.objectives{
+    background:white!important;
+    color:#111!important;
+    box-shadow:none;
+    break-inside:avoid}
+  .chapter-heading,h2,h3,h4{
+    break-after:avoid;
+    color:#111!important}
+  .table-scroll{
+    overflow:visible}
+  thead th{
+    background:#e6e6e6!important;
+    color:#111!important}
+  table{
+    font-size:9pt}
+  tr{
+    break-inside:avoid}
+  .flash-grid{
+    display:block}
+  .flashcard{
+    margin:.5rem 0;
+    break-inside:avoid}
+  .flashcard summary{
+    min-height:0;
+    padding:.45rem}
+  .flashcard>.card-answer{
+    display:block!important;
+    color:#111!important;
+    background:white!important}
+  .reveal{
+    display:none}
+  .portrait{
+    float:none;
+    max-width:140px;
+    break-inside:avoid}
+  .bar,.bar.terra{
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact}
+  .source-note,small,figcaption{
+    color:#333!important}
+  .footer{
+    background:white!important}
+  .document-link{
+    break-inside:avoid}
+  }
+
+/* 09 | VISUALIZADOR DE IMAGENS COM MELHORIA PROGRESSIVA */
+#photo-dialog{
+  width:min(900px,92vw);
+  max-height:90vh;
+  border:1px solid var(--rule);
+  background:var(--white);
+  color:var(--ink);
+  padding:1.2rem;
+  overflow:auto;
+  box-shadow:0 10px 60px #0005}
+#photo-dialog::backdrop{
+  background:#101b20cc}
+.dialog-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  margin-bottom:1rem}
+.dialog-header h2{
+  font-size:1.4rem}
+#close-photo{
+  font:600 .8rem/1.4 var(--ui);
+  padding:.6rem .8rem;
+  background:var(--paper);
+  border:1px solid var(--rule);
+  border-radius:3px}
+#expanded-photo{
+  max-height:62vh;
+  width:auto;
+  max-width:100%;
+  margin:0 auto 1rem;
+  object-fit:contain}
+#photo-source{
+  font-family:var(--ui);
+  font-size:.8rem}
+.photo-link{
+  display:block}
+#photo-dialog:not([open]){
+  display:none}
+@media print{
+  #photo-dialog{
+    display:none!important}
+  }
+
+/* 10 | VERSÃO 1.1: TÓPICOS RETRÁTEIS E CONTROLES */
+.brand{
+  letter-spacing:.02em;
+  font-size:1rem}
+.brand-sub{
+  font-size:.76rem}
+.chapter-controls{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.65rem;
+  margin:2rem 0 .6rem}
+.chapter-controls button{
+  border:1px solid var(--rule);
+  background:var(--white);
+  border-radius:4px;
+  padding:.6rem .85rem;
+  font:600 .78rem/1.4 var(--ui);
+  color:var(--blue)}
+.chapter-controls+.chapter{
+  margin-top:1rem}
+.chapter-toggle{
+  border:1px solid var(--rule);
+  border-radius:5px;
+  background:var(--white)}
+.chapter-summary{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.75rem;
+  padding:1.1rem 1.25rem;
+  list-style:none;
+  background:var(--blue-box);
+  border-radius:4px;
+  min-width:0}
+.chapter-summary::-webkit-details-marker{
+  display:none}
+.chapter-summary .chapter-heading{
+  margin:0;
+  padding:0;
+  border:0;
+  flex:1;
+  min-width:0}
+.chapter-summary .chapter-heading h2{
+  font-size:clamp(1.25rem,2.65vw,1.9rem)}
+.chapter-indicator{
+  flex:0 0 1.5rem;
+  font:500 1.5rem/1 var(--ui);
+  text-align:center;
+  color:var(--blue)}
+.chapter-indicator::before{
+  content:'+'}
+.chapter-toggle[open]>.chapter-summary{
+  border-bottom:1px solid var(--rule);
+  border-radius:4px 4px 0 0}
+.chapter-toggle[open]>.chapter-summary .chapter-indicator::before{
+  content:'−'}
+.chapter-content{
+  padding:1.2rem 1.3rem}
+.chapter:has(.chapter-toggle){
+  margin-top:1.25rem}
+.chapter-toggle:not([open]) .chapter-content{
+  display:none}
+/* 11 | FLASHCARDS: CAPAS INTENSAS, SEM NUMERAÇÃO, TEXTO EXPANSÍVEL */
+.flash-grid{
+  align-items:start}
+.flashcard{
+  border-top-width:1px;
+  overflow:hidden;
+  border-radius:5px}
+.flashcard summary{
+  min-height:145px;
+  background:var(--cover);
+  color:var(--cover-ink);
+  padding:1rem}
+.flashcard.cover-0{
+  --cover:#214b5a;
+  --cover-ink:#fffdf8}
+.flashcard.cover-1{
+  --cover:#a1593d;
+  --cover-ink:#fffdf8}
+.flashcard.cover-2{
+  --cover:#c4a16c;
+  --cover-ink:#282c2c}
+.flashcard.cover-3{
+  --cover:#454b4b;
+  --cover-ink:#fffdf8}
+.card-label{
+  font:600 .64rem/1.4 var(--ui);
+  letter-spacing:.035em;
+  color:var(--cover-ink)}
+.flashcard .card-name,.flashcard .reveal{
+  color:var(--cover-ink)}
+.flashcard .reveal{
+  font-size:.71rem}
+.card-answer{
+  background:var(--white);
+  height:auto;
+  overflow:visible}
+.card-answer h4{
+  font:650 .8rem/1.4 var(--ui);
+  margin:1rem 0 .4rem;
+  color:var(--blue)}
+.card-answer h4:first-child{
+  margin-top:0}
+.card-answer .example{
+  background:var(--sand-box);
+  border:0;
+  padding:.65rem .8rem;
+  border-radius:3px}
+.card-answer small{
+  display:block;
+  margin-top:.6rem}
+.card-answer p{
+  font-size:1rem}
+.flashcard[open]{
+  grid-column:1/-1}
+.flashcard[open] .card-answer{
+  max-width:none}
+/* 12 | DOCUMENTOS VISUAIS: FOTOGRAFIAS INTEGRAIS E LEITURA RETRÁTIL */
+.visual-essay{
+  padding:1.15rem;
+  background:var(--white);
+  border:1px solid var(--rule);
+  border-top:3px solid var(--ochre);
+  margin:1.3rem 0}
+.visual-essay h4{
+  margin:.45rem 0 1rem}
+.photo-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));
+  gap:1rem;
+  align-items:start}
+.document-photo{
+  min-width:0}
+.document-photo img{
+  width:100%;
+  max-height:400px;
+  object-fit:contain;
+  background:var(--paper)}
+.document-photo figcaption{
+  margin-top:.55rem;
+  font-size:.78rem}
+.visual-reading{
+  margin:.85rem 0;
+  border:1px solid var(--rule);
+  border-radius:4px;
+  background:var(--sand-box)}
+.visual-reading summary{
+  padding:.8rem;
+  font:600 .86rem/1.55 var(--ui);
+  color:var(--blue)}
+.visual-reading .text-box{
+  margin:0 .65rem .65rem;
+  box-shadow:none}
+.visual-reading .text-box p{
+  font-size:1.05rem}
+.document-link{
+  margin:.65rem 0 1.1rem}
+.photo-fallback{
+  min-height:80px;
+  display:grid;
+  place-items:center;
+  text-align:center}
+.chapter-content .text-box p{
+  text-align:justify}
+@media(max-width:700px){
+  .chapter-summary{
+    padding:.85rem .65rem;
+    gap:.45rem}
+  .chapter-content{
+    padding:.85rem .65rem}
+  .chapter-summary .chapter-num{
+    font-size:1.65rem}
+  .chapter-controls button{
+    flex:1 1 140px}
+  .flashcard summary{
+    min-height:142px}
+  .flashcard .card-name{
+    font-size:1.08rem}
+  .visual-essay{
+    padding:.8rem}
+  .card-answer p{
+    text-align:left}
+  .brand-sub{
+    font-size:.67rem}
+  }
+@media print{
+  .chapter-controls,.chapter-indicator{
+    display:none!important}
+  .chapter-toggle:not([open]) .chapter-content{
+    display:block!important}
+  .chapter-toggle,.chapter-summary{
+    background:white!important;
+    border:0!important;
+    padding:0}
+  .chapter-content{
+    padding:0}
+  .flashcard summary{
+    background:white!important;
+    color:#111!important;
+    min-height:0}
+  .flashcard .card-name,.flashcard .card-label{
+    color:#111!important}
+  .visual-reading>div{
+    display:block!important}
+  .visual-essay{
+    break-inside:avoid}
+  .document-photo img{
+    max-height:200px}
+  }
+
+
+/* 13 | MOSAICO DOCUMENTAL E LINKS DE ESTUDO */
+.hero-mosaic{
+  display:grid;
+  grid-template-columns:1.55fr .95fr;
+  grid-template-rows:repeat(4,68px);
+  gap:12px;
+  min-height:320px;
+  align-items:stretch}
+.hero-mosaic.small{
+  grid-template-rows:repeat(4,56px);
+  min-height:248px}
+.mosaic-tile{
+  border:1px solid rgba(247,245,239,.22);
+  background-image:var(--tile-image);
+  background-size:cover;
+  background-repeat:no-repeat;
+  background-color:#173944;
+  box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.lesson-mosaic .tile-main{
+  grid-row:1 / span 4;
+  background-position:center center}
+.lesson-mosaic .tile-a{
+  background-position:center center}
+.lesson-mosaic .tile-b{
+  background-position:center top}
+.lesson-mosaic .tile-c{
+  background-position:center center}
+.lesson-mosaic .tile-d{
+  background-position:center center}
+.study-links{
+  margin-top:1.1rem}
+.study-card{
+  padding:1.2rem 1.25rem;
+  border:1px solid var(--rule);
+  border-top:4px solid var(--terra);
+  background:var(--white)}
+.continue-box{
+  border-top-color:var(--ochre)}
+.study-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.75rem;
+  margin-top:1rem}
+.study-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:.75rem 1rem;
+  border-radius:4px;
+  background:var(--blue);
+  color:#fffdf8;
+  text-decoration:none;
+  font:600 .82rem/1.4 var(--ui);
+  border:1px solid var(--blue)}
+.study-button.ghost{
+  background:transparent;
+  color:var(--blue)}
+.nav-links-fixed{
+  justify-content:flex-start}
+.cards-page .chapter-heading{
+  margin-bottom:1.2rem}
+.cards-page .flashcard[open]{
+  grid-column:auto}
+.cards-page .flashcard summary{
+  min-height:138px}
+
+/* 14 | REVISÃO DA APRENDIZAGEM */
+.review-shell{
+  display:grid;
+  gap:1rem}
+.review-progress{
+  padding:.95rem 1rem;
+  background:var(--sand-box);
+  border:1px solid var(--rule)}
+.review-progress p{
+  font-family:var(--ui);
+  font-size:.88rem;
+  margin:0 0 .55rem}
+.review-progress-bar{
+  height:14px;
+  background:var(--white);
+  border:1px solid var(--rule);
+  overflow:hidden}
+.review-progress-bar>div{
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--blue),var(--terra))}
+.review-controls-top,.review-actions,.review-key-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.65rem}
+.review-controls-top button,.review-actions button,.review-key-actions button{
+  border:1px solid var(--rule);
+  background:var(--white);
+  border-radius:4px;
+  padding:.65rem .9rem;
+  font:600 .8rem/1.4 var(--ui);
+  color:var(--blue)}
+.review-actions button[disabled],.review-key-actions button[disabled]{
+  opacity:.55;
+  cursor:not-allowed}
+.quiz-list,.review-shell #quiz-list{
+  display:grid;
+  gap:.85rem}
+.quiz-item{
+  border:1px solid var(--rule);
+  background:var(--white);
+  border-radius:5px;
+  overflow:hidden}
+.quiz-item summary{
+  list-style:none;
+  padding:1rem 1rem;
+  background:var(--blue-box);
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:.75rem}
+.quiz-item summary::-webkit-details-marker{
+  display:none}
+.quiz-item-title{
+  display:flex;
+  gap:.9rem;
+  align-items:flex-start}
+.quiz-number{
+  flex:0 0 auto;
+  font:700 .82rem/1.45 var(--ui);
+  background:var(--blue);
+  color:#fffdf8;
+  padding:.2rem .45rem;
+  border-radius:999px}
+.quiz-title-text{
+  font:600 .97rem/1.5 var(--ui);
+  color:var(--blue)}
+.quiz-badge{
+  flex:0 0 auto;
+  font:600 .72rem/1.4 var(--ui);
+  padding:.25rem .5rem;
+  border:1px solid var(--rule);
+  border-radius:999px;
+  color:var(--muted);
+  background:var(--white)}
+.quiz-item.is-answered .quiz-badge{
+  color:var(--blue);
+  border-color:var(--blue)}
+.quiz-item.is-correct .quiz-badge{
+  color:#23543a;
+  border-color:#23543a;
+  background:#e7f2e9}
+.quiz-item.is-incorrect .quiz-badge{
+  color:#7b2f2f;
+  border-color:#7b2f2f;
+  background:#f6e6e6}
+.quiz-item-body{
+  padding:1rem}
+.quiz-topic{
+  display:block;
+  margin-bottom:.8rem}
+.quiz-options{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:.7rem}
+.quiz-option{
+  display:flex;
+  align-items:flex-start;
+  gap:.65rem;
+  padding:.8rem .85rem;
+  border:1px solid var(--rule);
+  border-radius:4px;
+  background:var(--white)}
+.quiz-option input{
+  margin-top:.15rem}
+.quiz-option .option-letter{
+  font:700 .78rem/1.4 var(--ui);
+  color:var(--blue);
+  min-width:1.1rem}
+.quiz-option.correct-answer{
+  border-color:#23543a;
+  background:#e7f2e9}
+.quiz-option.wrong-answer{
+  border-color:#7b2f2f;
+  background:#f6e6e6}
+.quiz-option.selected-before{
+  border-color:var(--terra);
+  box-shadow:inset 0 0 0 1px var(--terra)}
+.quiz-option .result-text{
+  display:block;
+  margin-top:.35rem;
+  font:600 .72rem/1.4 var(--ui)}
+.quiz-option.correct-answer .result-text{
+  color:#23543a}
+.quiz-option.wrong-answer .result-text{
+  color:#7b2f2f}
+.quiz-justification{
+  margin-top:.8rem;
+  padding:.8rem .9rem;
+  background:var(--sand-box);
+  border-left:4px solid var(--ochre)}
+.review-feedback,.review-result,.review-key{
+  padding:1rem;
+  border:1px solid var(--rule);
+  background:var(--white)}
+.review-feedback{
+  background:var(--terra-box)}
+.review-result-bar{
+  height:14px;
+  background:var(--paper);
+  border:1px solid var(--rule);
+  margin:.7rem 0}
+.review-result-bar>div{
+  height:100%;
+  background:linear-gradient(90deg,var(--blue),var(--ochre));
+  width:0}
+.review-key-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:1rem;
+  margin-bottom:1rem}
+.key-item{
+  padding:.85rem 0;
+  border-top:1px solid var(--rule)}
+.key-item:first-child{
+  border-top:0;
+  padding-top:0}
+.key-item h4{
+  margin:.1rem 0 .35rem;
+  font-size:1.02rem}
+.key-item p{
+  font-size:1rem}
+.key-item .source-note{
+  margin-top:.25rem}
+.quiz-item[open] summary{
+  border-bottom:1px solid var(--rule)}
+@media(max-width:700px){
+  .hero-mosaic{
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:repeat(4,72px);
+    min-height:unset}
+  .lesson-mosaic .tile-main{
+    grid-column:1 / -1;
+    grid-row:1 / span 2;
+    background-position:center}
+  .quiz-options{
+    grid-template-columns:1fr}
+  .review-key-header{
+    flex-direction:column}
+  .study-actions,.review-controls-top,.review-actions,.review-key-actions{
+    flex-direction:column}
+  .study-button,.review-controls-top button,.review-actions button,.review-key-actions button{
+    width:100%}
+  .quiz-title-text{
+    font-size:.9rem}
+  }
+@media print{
+  .study-links,.review-controls-top,.review-actions,.review-key-actions,.quiz-badge,.review-progress-bar,.review-progress,.review-feedback{
+    display:none!important}
+  .quiz-item{
+    break-inside:avoid}
+  .quiz-item summary{
+    background:white!important;
+    border:0!important;
+    padding:0 0 .5rem}
+  .quiz-item-body{
+    padding:0}
+  .quiz-options{
+    grid-template-columns:1fr}
+  }
+
+
+
+/* 16 | REVISÃO EDITORIAL: CORES POR TÓPICO, DOCUMENTOS E ANÁLISES */
+.chapter {
+  --chapter-accent:#214b5a;
+  --chapter-tint:#e9efee}
+#s2,#s6,#s10{
+  --chapter-accent:#914a30;
+  --chapter-tint:#f2e7df}
+#s3,#s7,#s11{
+  --chapter-accent:#735326;
+  --chapter-tint:#f0eadb}
+#s4,#s8{
+  --chapter-accent:#454b4b;
+  --chapter-tint:#e6e9e7}
+html[data-theme=dark] .chapter{
+  --chapter-accent:#91c2cc;
+  --chapter-tint:#293e43}
+html[data-theme=dark] :is(#s2,#s6,#s10){
+  --chapter-accent:#e4a383;
+  --chapter-tint:#403330}
+html[data-theme=dark] :is(#s3,#s7,#s11){
+  --chapter-accent:#dbbc86;
+  --chapter-tint:#39392e}
+html[data-theme=dark] :is(#s4,#s8){
+  --chapter-accent:#c4d0ce;
+  --chapter-tint:#303b3b}
+.chapter-summary{
+  background:var(--chapter-tint);
+  border-left:6px solid var(--chapter-accent)}
+.chapter-summary h2,.chapter-summary .chapter-num,.chapter-summary .chapter-indicator,.chapter-content>h3{
+  color:var(--chapter-accent)}
+.chapter-content>h3{
+  border-bottom:1px solid var(--rule);
+  padding-bottom:.4rem}
+.text-box p,.card-answer p,.study-card p{
+  text-align:justify;
+  hyphens:auto;
+  overflow-wrap:break-word}
+.editorial-pair{
+  display:grid;
+  grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
+  align-items:center;
+  gap:1.2rem;
+  margin:1.5rem 0;
+  min-width:0}
+.editorial-pair:nth-of-type(even){
+  grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}
+.editorial-pair:nth-of-type(even)>figure{
+  grid-column:2;
+  grid-row:1}
+.editorial-pair:nth-of-type(even)>.editorial-analysis{
+  grid-column:1;
+  grid-row:1}
+.editorial-analysis{
+  background:var(--chapter-tint);
+  border-left-color:var(--chapter-accent);
+  margin:0}
+.document-photo img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:none;
+  object-fit:contain}
+.document-photo figcaption{
+  line-height:1.55;
+  margin:.7rem 0 0}
+.portrait{
+  width:clamp(190px,30%,285px)}
+.portrait img{
+  max-height:none;
+  height:auto}
+.hero-mosaic-v15{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:.65rem;
+  align-items:center}
+.mosaic-photo{
+  display:block;
+  color:#f7f5ef;
+  text-decoration:none;
+  min-width:0}
+.mosaic-photo img{
+  width:100%;
+  height:auto;
+  max-height:180px;
+  object-fit:contain;
+  background:#173944}
+.mosaic-photo span{
+  display:block;
+  font:.67rem/1.4 var(--ui);
+  padding:.25rem 0;
+  color:#e0d8c6}
+.synthesis-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1rem}
+.synthesis-grid figure:last-child{
+  grid-column:1/-1;
+  max-width:75%;
+  margin:auto}
+.synthesis-photos{
+  margin:1.3rem 0}
+.archive-links,.data-details{
+  border:1px solid var(--rule);
+  margin:.8rem 0;
+  padding:.75rem;
+  background:var(--white)}
+.archive-links summary,.data-details summary{
+  font:600 .83rem/1.5 var(--ui);
+  color:var(--blue)}
+.archive-links ul{
+  font-size:.9rem}
+.flashcard.cover-1{
+  --cover:#914a30}
+.flashcard.cover-2{
+  --cover:#8b642d;
+  --cover-ink:#fffdf8}
+.flashcard.cover-3{
+  --cover:#454b4b}
+.concept-panel{
+  margin:1rem 0 1.3rem}
+.flash-grid:has(>.flashcard:only-child){
+  grid-template-columns:1fr}
+.flash-grid:has(>.flashcard:only-child) .flashcard summary{
+  min-height:90px}
+.card-answer .example{
+  padding:.8rem}
+.satellites small{
+  font-weight:400;
+  font-size:.78rem;
+  text-align:left;
+  line-height:1.45}
+@media(max-width:700px){
+  .editorial-pair,.editorial-pair:nth-of-type(even){
+    grid-template-columns:1fr}
+  .editorial-pair:nth-of-type(even)>figure,.editorial-pair:nth-of-type(even)>.editorial-analysis{
+    grid-column:auto;
+    grid-row:auto}
+  .hero-figure{
+    width:100%;
+    max-width:none}
+  .portrait{
+    width:min(100%,285px)}
+  .synthesis-grid{
+    grid-template-columns:1fr}
+  .synthesis-grid figure:last-child{
+    max-width:none}
+  .card-answer p{
+    text-align:justify}
+  }
+@media print{
+  .editorial-pair{
+    display:block}
+  .document-photo img{
+    max-height:320px}
+  .archive-links,.data-details{
+    break-inside:avoid}
+  .editorial-analysis{
+    background:white!important}
+  }
+
+.mosaic-unavailable{
+  border:1px solid #c4a16c;
+  padding:.7rem;
+  background:#173944;
+  min-height:65px}
+.mosaic-unavailable span{
+  font-size:.78rem}
+</style>
+
+<style>
+/* NAVEGAÇÃO INTEGRADA | links rápidos, com as cores da página */
+.st-integracao-nav { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin:.8rem 0 1.2rem; font:600 .86rem/1.5 system-ui,sans-serif; }
+.st-integracao-nav a { display:inline-block; padding:.55rem .85rem; border:1px solid currentColor; border-radius:4px; text-decoration:none; }
+.st-integracao-nav a:hover { text-decoration:underline; }
+@media print { .st-integracao-nav { display:none; } }
+</style>
+</head>
+<body class="cards-page">
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+<!-- HTML | Cabeçalho e navegação -->
+<header class="masthead" id="topo"><div class="mast-inner"><div><span class="brand">Sociologia do Trabalho</span><span class="brand-sub">Dicionário para não ser trouxa | Prof. Dr. Eliaquim Timóteo</span></div><button aria-pressed="false" id="theme-toggle" type="button">Modo escuro</button></div></header>
+<nav aria-label="Navegação da página de cards" class="top-nav"><div class="nav-inner"><div class="nav-links nav-links-fixed"><a href="S-T-1-1-trabalho-sentidos-e-significados-aula.html">Voltar para a aula</a><a href="S-T-1-1-trabalho-sentidos-e-significados-aula.html#s10">Ir para as 10 questões</a><a href="#conteudo">Cards</a></div></div></nav>
+
+<!-- HTML 03 | Conteúdo principal: textos, imagens, conceitos, revisão e referências -->
+<main class="container" id="conteudo">
+<!-- NAVEGAÇÃO | Edite os dois destinos abaixo se os arquivos forem renomeados. -->
+<nav class="st-integracao-nav" aria-label="Navegação da disciplina">
+  <a href="sociologia-do-trabalho.html#plano-unidade-i">Voltar ao sumário da disciplina</a>
+  <a href="S-T-1-1-trabalho-sentidos-e-significados-aula.html">Voltar à aula</a>
+</nav>
+
+
+<!-- HTML 03.01 | hero cards-hero -->
+<section class="hero cards-hero"><div class="hero-copy"><div class="kicker light">PÁGINA DE FLASHCARDS · AULA 1.1</div><h1>Cards de revisão</h1><p class="subtitle">Trabalho, sentidos e significados</p><span class="hero-meta">18 conceitos para estudar, revisar e retomar antes da atividade final.</span></div><figure class="hero-figure"><div class="hero-mosaic-v15"><a class="mosaic-photo" href="https://commons.wikimedia.org/wiki/File:Trabalhadores_em_Obras_de_Funda%C3%A7%C3%A3o_da_Constru%C3%A7%C3%A3o_da_Via_F%C3%A9rrea_-_484,_Acervo_do_Museu_Paulista_da_USP.jpg" title="Fundação de uma via férrea | 1910, Museu Paulista da USP; autoria não identificada nesta consulta | Domínio público"><img alt="Fundação de uma via férrea" loading="eager" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Trabalhadores_em_Obras_de_Funda%C3%A7%C3%A3o_da_Constru%C3%A7%C3%A3o_da_Via_F%C3%A9rrea_-_484,_Acervo_do_Museu_Paulista_da_USP.jpg/960px-Trabalhadores_em_Obras_de_Funda%C3%A7%C3%A3o_da_Constru%C3%A7%C3%A3o_da_Via_F%C3%A9rrea_-_484,_Acervo_do_Museu_Paulista_da_USP.jpg"/><span>Fundação de uma via férrea</span></a><a class="mosaic-photo" href="https://commons.wikimedia.org/wiki/File:Women_working_on_quilt.jpg" title="Mulheres confeccionando uma colcha | Dorothea Lange, Oregon, outubro de 1939, Library of Congress | Domínio público"><img alt="Mulheres confeccionando uma colcha" loading="eager" src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Women_working_on_quilt.jpg"/><span>Mulheres confeccionando uma colcha</span></a><a class="mosaic-photo" href="https://commons.wikimedia.org/wiki/File:Marc_Ferrez_-_Vendedora_de_miudezas.jpg" title="Vendedora de miudezas | Marc Ferrez, c. 1899, Wikimedia Commons | Domínio público"><img alt="Vendedora de miudezas" loading="eager" src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Marc_Ferrez_-_Vendedora_de_miudezas.jpg"/><span>Vendedora de miudezas</span></a><a class="mosaic-photo" href="https://commons.wikimedia.org/wiki/File:Street_market_with_a_bicycle_in_Rio_de_Janeiro,_Brazil.jpg" title="Mercado de rua no Rio de Janeiro | Wilfredor, 16 de junho de 2024, Wikimedia Commons | CC0 1.0, dedicação ao domínio público"><img alt="Mercado de rua no Rio de Janeiro" loading="eager" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Street_market_with_a_bicycle_in_Rio_de_Janeiro,_Brazil.jpg/960px-Street_market_with_a_bicycle_in_Rio_de_Janeiro,_Brazil.jpg"/><span>Mercado de rua no Rio de Janeiro</span></a></div><figcaption>Formas de trabalho em diferentes épocas. Cada imagem remete à ficha documental.</figcaption></figure></section>
+
+<!-- HTML 03.02 | study-links -->
+<section class="study-links"><div class="study-card study-main"><span class="kicker">Como usar</span><h2>Revisão conceitual</h2><p>Abra os cartões para consultar definição, funcionamento e exemplos. Ao final, retorne à <a href="S-T-1-1-trabalho-sentidos-e-significados-aula.html#s10">revisão da aprendizagem</a> para responder às 10 questões objetivas. Os exemplos são situações ilustrativas.</p><div class="study-actions"><a class="study-button" href="S-T-1-1-trabalho-sentidos-e-significados-aula.html#s10">Ir para as 10 questões</a><a class="study-button ghost" href="S-T-1-1-trabalho-sentidos-e-significados-aula.html">Voltar para a aula</a></div></div></section>
+
+<!-- HTML 03.03 | cards -->
+<section class="chapter" id="cards"><div class="chapter-heading"><h2>Caderno de conceitos</h2></div><div class="concept-panel"><div class="kicker">Flashcards da aula</div><div class="flash-grid">
+<details class="flashcard cover-0" id="conceito-01"><summary><span class="card-label">SOCIOLOGIA DO TRABALHO</span><span class="card-name">Trabalho</span><span class="reveal">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary><div class="card-answer"><h4>O que é?</h4><p>Atividade humana, física ou intelectual, orientada à produção de bens, à prestação de serviços, à transformação da natureza e à reprodução da vida social.</p><h4>Como funciona?</h4><p>Na perspectiva de Marx, os seres humanos planejam suas atividades, mobilizam conhecimentos e utilizam instrumentos para transformar suas condições de existência. O trabalho pode ocorrer em relações assalariadas, familiares, comunitárias ou de subsistência, independentemente da existência de remuneração.</p><h4>Exemplos</h4><p class="example">Uma comunidade organiza coletivamente o cultivo de alimentos, mobilizando conhecimentos sobre o solo, as plantas e os ciclos da natureza.</p><p class="example">Uma pessoa prepara refeições, limpa a residência e cuida de familiares, contribuindo para a manutenção da vida cotidiana sem receber salário.</p></div></details>
+<details class="flashcard cover-1" id="conceito-02"><summary><span class="card-label">SOCIOLOGIA DO TRABALHO</span><span class="card-name">Emprego</span><span class="reveal">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary><div class="card-answer"><h4>O que é?</h4><p>Forma específica de trabalho caracterizada por uma relação entre empregado e empregador, envolvendo prestação pessoal de serviços, remuneração, subordinação e não eventualidade.</p><h4>Como funciona?</h4><p>O empregador organiza a atividade e assume os riscos do empreendimento, enquanto o empregado realiza suas tarefas em troca de remuneração. A ausência de carteira assinada não elimina necessariamente a existência de uma relação de emprego, que depende das condições concretas em que o trabalho é realizado.</p><h4>Exemplos</h4><p class="example">Uma trabalhadora contratada por um supermercado recebe salário e cumpre horários e atribuições estabelecidos pela empresa.</p><p class="example">Um trabalhador presta serviços regularmente a uma oficina, recebe pagamento e segue as ordens do proprietário, embora não tenha carteira assinada. Essa situação pode configurar uma relação de emprego não formalizada.</p></div></details>
+<details class="flashcard cover-2" id="conceito-03"><summary><span class="card-label">SOCIOLOGIA DO TRABALHO</span><span class="card-name">Profissão</span><span class="reveal">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary><div class="card-answer"><h4>O que é?</h4><p>Atividade socialmente reconhecida, associada a um conjunto de conhecimentos, competências e práticas especializadas.</p><h4>Como funciona?</h4><p>O exercício profissional pode envolver formação acadêmica, aprendizagem prática, experiência ou habilitação legal. A profissão também participa da construção da identidade social e pode estabelecer vínculos de pertencimento entre pessoas que compartilham conhecimentos e responsabilidades.</p><h4>Exemplos</h4><p class="example">Uma enfermeira exerce uma profissão regulamentada, que exige formação específica e habilitação profissional.</p><p class="example">Um artesão desenvolve conhecimentos especializados sobre materiais, instrumentos e técnicas de produção, adquiridos ao longo de sua experiência profissional.</p></div></details>
+<details class="flashcard cover-3" id="conceito-04"><summary><span class="card-label">SOCIOLOGIA DO TRABALHO</span><span class="card-name">Ocupação</span><span class="reveal">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary><div class="card-answer"><h4>O que é?</h4><p>Atividade ou conjunto de tarefas que uma pessoa efetivamente desempenha em sua inserção no mundo do trabalho.</p><h4>Como funciona?</h4><p>A ocupação identifica o trabalho realizado em determinado momento, independentemente da formação profissional ou do tipo de contratação. Uma pessoa pode mudar de ocupação ao longo da vida sem necessariamente abandonar sua formação anterior.</p><h4>Exemplos</h4><p class="example">Uma pessoa formada em História trabalha como atendente de uma loja. Sua formação está relacionada à História, mas sua ocupação atual é a de atendente comercial.</p><p class="example">Uma mesma pessoa pode trabalhar como agricultora durante parte do ano e realizar serviços de construção civil em outro período, alternando suas ocupações.</p></div></details>
+<details class="flashcard cover-0" id="conceito-05"><summary><span class="card-label">SOCIOLOGIA DO TRABALHO</span><span class="card-name">Dimensão econômica do trabalho</span><span class="reveal">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary><div class="card-answer"><h4>O que é?</h4><p>Dimensão relacionada à produção, circulação, apropriação e distribuição dos bens, serviços e riquezas produzidos pelo trabalho.</p><h4>Como funciona?</h4><p>A análise econômica do trabalho investiga quem possui os recursos produtivos, quem realiza as atividades e como seus resultados são distribuídos. No capitalismo, trabalhadores e proprietários dos meios de produção ocupam posições distintas nesse processo.</p><h4>Exemplos</h4><p class="example">Em uma fábrica de roupas, os trabalhadores produzem mercadorias e recebem salários, enquanto os proprietários controlam a comercialização e os resultados econômicos do empreendimento.</p><p class="example">Agricultores organizados em uma cooperativa compartilham equipamentos e estabelecem coletivamente critérios para comercializar a produção e distribuir seus resultados.</p></div></details>
+<details class="flashcard cover-0" id="conceito-14"><summary><span class="card-label">SOCIOLOGIA DO TRABALHO</span><span class="card-name">Força de trabalho</span><span class="reveal">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary><div class="card-answer"><h4>O que é?</h4><p>Na teoria marxiana, é o conjunto das capacidades físicas e intelectuais que uma pessoa possui e pode mobilizar para realizar uma atividade produtiva.</p><h4>Como funciona?</h4><p>Marx distingue força de trabalho, que corresponde à capacidade de trabalhar, de trabalho, que é o exercício efetivo dessa capacidade. No capitalismo, o trabalhador assalariado vende temporariamente sua força de trabalho, cujo uso no processo produtivo pode gerar valor superior ao necessário para sua reprodução.</p><h4>Exemplos</h4><p class="example">Uma operária contratada por uma indústria disponibiliza sua habilidade para operar máquinas. As mercadorias produzidas durante a jornada pertencem à empresa.</p><p class="example">Uma programadora assalariada mobiliza seus conhecimentos para desenvolver um sistema comercializado pela empresa. Sua capacidade de programar constitui sua força de trabalho; o desenvolvimento do sistema corresponde ao trabalho realizado.</p></div></details>
+<details class="flashcard cover-1" id="conceito-06"><summary><span class="card-label">SOCIOLOGIA DO TRABALHO</span><span class="card-name">Dimensão cultural do trabalho</span><span class="reveal">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary><div class="card-answer"><h4>O que é?</h4><p>Conjunto de valores, normas, crenças e representações sociais por meio dos quais diferentes atividades de trabalho são interpretadas e avaliadas.</p><h4>Como funciona?</h4><p>As sociedades constroem expectativas sobre quais atividades merecem prestígio e quem deveria realizá-las. Essas classificações são históricas e podem legitimar hierarquias profissionais e desigualdades de classe, raça e gênero.</p><h4>Exemplos</h4><p class="example">Uma família considera determinadas profissões mais prestigiosas do que atividades manuais, embora ambas mobilizem conhecimentos especializados.</p><p class="example">Uma comunidade considera inadequado que homens realizem atividades de cuidado infantil, reproduzindo valores culturais que atribuem essas responsabilidades exclusivamente às mulheres.</p></div></details>
+<details class="flashcard cover-2" id="conceito-07"><summary><span class="card-label">SOCIOLOGIA DO TRABALHO</span><span class="card-name">Dimensão subjetiva do trabalho</span><span class="reveal">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary><div class="card-answer"><h4>O que é?</h4><p>Dimensão que compreende os sentimentos, as expectativas, as experiências e as interpretações construídas pelos indivíduos em suas relações com o trabalho.</p><h4>Como funciona?</h4><p>As experiências subjetivas são influenciadas pela trajetória pessoal e pelas condições sociais em que o trabalho é realizado. Mudanças na autonomia, nas relações hierárquicas e no reconhecimento podem modificar a maneira como uma pessoa experimenta sua atividade.</p><h4>Exemplos</h4><p class="example">Uma professora sente satisfação ao acompanhar o desenvolvimento intelectual de seus estudantes e perceber os resultados de sua atividade.</p><p class="example">Um trabalhador que anteriormente gostava de sua profissão passa a experimentar ansiedade quando a empresa estabelece metas excessivas e intensifica a vigilância sobre suas tarefas.</p></div></details>
+<details class="flashcard cover-3" id="conceito-08"><summary><span class="card-label">SOCIOLOGIA DO TRABALHO</span><span class="card-name">Sentido do trabalho</span><span class="reveal">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary><div class="card-answer"><h4>O que é?</h4><p>Relação construída entre a atividade realizada e aquilo que ela representa para quem trabalha, considerando suas experiências, expectativas e projetos de vida.</p><h4>Como funciona?</h4><p>O sentido não é uma propriedade fixa da profissão. Ele se modifica conforme as possibilidades de autonomia, aprendizagem, sobrevivência, realização e reconhecimento. As condições de trabalho podem fortalecer ou enfraquecer essa relação.</p><h4>Exemplos</h4><p class="example">Uma jovem trabalha em um supermercado para financiar seus estudos. Embora não pretenda permanecer nessa ocupação, atribui ao trabalho o sentido de alcançar autonomia financeira.</p><p class="example">Um marceneiro encontra realização ao criar objetos, desenvolver técnicas e acompanhar o resultado de sua produção, atribuindo ao trabalho um sentido de realização criativa.</p></div></details>
+<details class="flashcard cover-0" id="conceito-09"><summary><span class="card-label">SOCIOLOGIA DO TRABALHO</span><span class="card-name">Significado do trabalho</span><span class="reveal">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary><div class="card-answer"><h4>O que é?</h4><p>Conjunto de representações e interpretações individuais e coletivas sobre o que o trabalho representa na vida social.</p><h4>Como funciona?</h4><p>Os significados são aprendidos e transformados nas relações familiares, escolares, profissionais e institucionais. Embora a literatura científica nem sempre diferencie sentido e significado, essa distinção analítica ajuda a relacionar experiências pessoais e valores socialmente compartilhados.</p><h4>Exemplos</h4><p class="example">Em determinado ambiente familiar, conseguir um emprego remunerado é interpretado como uma passagem para a vida adulta e a independência econômica.</p><p class="example">Em uma comunidade agrícola, cultivar a terra pode representar a continuidade de conhecimentos, vínculos familiares e formas coletivas de organização da vida.</p></div></details>
+<details class="flashcard cover-1" id="conceito-10"><summary><span class="card-label">SOCIOLOGIA DO TRABALHO</span><span class="card-name">Reconhecimento</span><span class="reveal">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary><div class="card-answer"><h4>O que é?</h4><p>Processo social pelo qual as capacidades, os conhecimentos e as contribuições de uma pessoa são identificados e valorizados por outras pessoas, grupos ou instituições.</p><h4>Como funciona?</h4><p>O reconhecimento pode ocorrer por meio do respeito, da consideração pelas competências profissionais, da valorização material e da participação nas decisões. Sua ausência produz uma contradição quando atividades indispensáveis à sociedade recebem pouco prestígio ou valorização.</p><h4>Exemplos</h4><p class="example">Uma equipe de manutenção consulta uma trabalhadora experiente antes de decidir como reparar um equipamento, reconhecendo os conhecimentos adquiridos em sua trajetória profissional.</p><p class="example">Uma escola inclui os profissionais da limpeza nas discussões sobre a organização dos espaços e assegura condições adequadas de trabalho, reconhecendo sua contribuição para o funcionamento institucional.</p></div></details>
+<details class="flashcard cover-2" id="conceito-11"><summary><span class="card-label">SOCIOLOGIA DO TRABALHO</span><span class="card-name">Alienação</span><span class="reveal">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary><div class="card-answer"><h4>O que é?</h4><p>Na teoria marxiana, relação social de estranhamento pela qual o produto e a própria atividade do trabalhador se apresentam como algo exterior, submetido ao controle de outros.</p><h4>Como funciona?</h4><p>Nos Manuscritos econômico-filosóficos de 1844, Marx relaciona a alienação à separação entre o trabalhador, o produto, a atividade produtiva, suas capacidades humanas e suas relações com outras pessoas. Não se trata simplesmente de desconhecer o que se produz ou de estar insatisfeito, mas de uma relação social que limita o controle sobre a própria atividade.</p><h4>Exemplos</h4><p class="example">Uma trabalhadora produz móveis durante toda a jornada, mas não decide sobre o processo produtivo nem sobre a utilização ou comercialização dos objetos que fabrica.</p><p class="example">Um trabalhador de uma plataforma digital classifica fragmentos de informações segundo regras estabelecidas pela empresa, sem poder interferir na finalidade ou na apropriação dos resultados dessa atividade.</p></div></details>
+<details class="flashcard cover-3" id="conceito-12"><summary><span class="card-label">SOCIOLOGIA DO TRABALHO</span><span class="card-name">Sofrimento no trabalho</span><span class="reveal">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary><div class="card-answer"><h4>O que é?</h4><p>Experiência de tensão, desgaste e sofrimento psíquico associada às condições materiais, às exigências e às relações sociais presentes no trabalho.</p><h4>Como funciona?</h4><p>Na psicodinâmica do trabalho de Dejours, o sofrimento pode surgir no confronto entre as exigências da organização e as possibilidades concretas de realizar a atividade. A cooperação, a autonomia e o reconhecimento podem contribuir para sua transformação, enquanto a humilhação e a falta de recursos podem agravá-lo. Sofrimento não equivale necessariamente a adoecimento.</p><h4>Exemplos</h4><p class="example">Uma atendente precisa cumprir metas de atendimento incompatíveis com o tempo necessário para solucionar os problemas dos clientes, vivendo um conflito entre a qualidade do serviço e as exigências da empresa.</p><p class="example">Uma profissional da saúde é responsabilizada por dificuldades no atendimento, embora a instituição não disponibilize equipamentos e pessoal suficientes para a realização adequada das tarefas.</p></div></details>
+<details class="flashcard cover-1" id="conceito-13"><summary><span class="card-label">SOCIOLOGIA DO TRABALHO</span><span class="card-name">Divisão social do trabalho</span><span class="reveal">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary><div class="card-answer"><h4>O que é?</h4><p>Processo de diferenciação e distribuição das atividades produtivas e sociais entre indivíduos e grupos de uma sociedade.</p><h4>Como funciona?</h4><p>Para Durkheim, a especialização das funções amplia a interdependência entre pessoas que realizam atividades distintas, podendo constituir a base da solidariedade orgânica. Entretanto, essa integração depende de condições adequadas de regulação das relações sociais; a especialização também pode coexistir com conflitos e desigualdades.</p><h4>Exemplos</h4><p class="example">O funcionamento de um hospital depende da articulação entre profissionais da medicina, enfermagem, alimentação, limpeza, administração e manutenção de equipamentos.</p><p class="example">A disponibilização de alimentos em uma cidade envolve agricultores, profissionais do transporte, trabalhadores de armazenamento, comerciantes e outros serviços especializados.</p></div></details>
+<details class="flashcard cover-2" id="conceito-15"><summary><span class="card-label">SOCIOLOGIA DO TRABALHO</span><span class="card-name">Centralidade absoluta do trabalho</span><span class="reveal">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary><div class="card-answer"><h4>O que é?</h4><p>Grau de importância atribuído ao trabalho na vida de um indivíduo, considerado independentemente de sua comparação com outras esferas da existência.</p><h4>Como funciona?</h4><p>A centralidade absoluta procura identificar quanto o trabalho representa para uma pessoa. Pode ser investigada perguntando diretamente sobre sua importância, sem exigir que o indivíduo estabeleça prioridades entre trabalho, família, lazer ou outras atividades.</p><h4>Exemplos</h4><p class="example">Em um questionário com uma escala de importância de zero a dez, uma trabalhadora atribui nota nove ao trabalho. Sua resposta expressa uma centralidade absoluta elevada.</p><p class="example">Outro trabalhador atribui nota quatro à importância do trabalho, considerando sua atividade principalmente um meio de obtenção de renda. Sua resposta indica menor centralidade absoluta nessa escala.</p></div></details>
+<details class="flashcard cover-3" id="conceito-16"><summary><span class="card-label">SOCIOLOGIA DO TRABALHO</span><span class="card-name">Centralidade relativa do trabalho</span><span class="reveal">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary><div class="card-answer"><h4>O que é?</h4><p>Importância atribuída ao trabalho em comparação com outras esferas da vida, como família, lazer, religião e participação comunitária.</p><h4>Como funciona?</h4><p>A centralidade relativa investiga a posição do trabalho na organização das prioridades individuais. Uma pessoa pode atribuir grande importância ao trabalho em termos absolutos e, simultaneamente, considerá-lo menos importante do que outras dimensões de sua existência.</p><h4>Exemplos</h4><p class="example">Uma trabalhadora considera sua profissão importante, mas recusa uma jornada adicional porque prioriza o tempo de convivência familiar.</p><p class="example">Em uma pesquisa que solicita a ordenação de diferentes esferas da vida, um participante coloca a família em primeiro lugar, a participação comunitária em segundo e o trabalho em terceiro.</p></div></details>
+<details class="flashcard cover-0" id="conceito-17"><summary><span class="card-label">SOCIOLOGIA DO TRABALHO</span><span class="card-name">Centralidade social do trabalho</span><span class="reveal">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary><div class="card-answer"><h4>O que é?</h4><p>Importância do trabalho como elemento estruturante das relações sociais e como categoria explicativa da organização da sociedade.</p><h4>Como funciona?</h4><p>Na discussão desenvolvida por Cardoso e Antunes, a centralidade social não depende apenas da importância pessoal atribuída ao emprego. O trabalho participa da produção da riqueza, da formação das classes sociais, da organização do tempo e da distribuição desigual de recursos. Mudanças tecnológicas podem transformar essas relações sem eliminar sua importância.</p><h4>Exemplos</h4><p class="example">Uma cidade organiza horários do transporte coletivo, do comércio e de diversos serviços em função das jornadas de trabalho de sua população.</p><p class="example">Uma indústria automatiza parte da produção e reduz determinadas ocupações, mas continua dependendo de trabalhadores responsáveis pela manutenção, programação, logística e circulação das mercadorias.</p></div></details>
+<details class="flashcard cover-1" id="conceito-18"><summary><span class="card-label">SOCIOLOGIA DO TRABALHO</span><span class="card-name">Invisibilidade do trabalho</span><span class="reveal">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary><div class="card-answer"><h4>O que é?</h4><p>Processo social pelo qual atividades efetivamente realizadas permanecem insuficientemente reconhecidas, valorizadas ou identificadas como trabalho.</p><h4>Como funciona?</h4><p>A invisibilização decorre de classificações sociais que atribuem importância desigual às atividades humanas. Relações históricas de classe, raça e gênero podem contribuir para naturalizar determinadas responsabilidades, ocultando o tempo, os conhecimentos e os esforços necessários à sua realização.</p><h4>Exemplos</h4><p class="example">Uma mulher dedica várias horas diárias à preparação de alimentos e ao cuidado de familiares, mas é considerada uma pessoa que não trabalha porque não possui emprego remunerado.</p><p class="example">Em uma instituição, as atividades de limpeza são percebidas apenas quando deixam de ser realizadas, enquanto o esforço cotidiano de seus profissionais permanece pouco reconhecido.</p></div></details></div></div></section>
+</main>
+
+<!-- HTML | Rodapé -->
+<footer class="footer"><div class="footer-inner"><span>Sociologia do Trabalho</span><p>Página de flashcards · Aula 1.1 · Dicionário para não ser trouxa | Prof. Eliaquim Timóteo</p><a href="#topo">Voltar ao topo ↑</a></div></footer>
+<a aria-label="Voltar ao topo" class="back-top" hidden="" href="#topo" id="back-top">↑</a>
+<script>
+
+/* 01 | TEMA DE LEITURA E COMPONENTES GERAIS */
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const button = document.getElementById('theme-toggle');
+  const key = 'atlas-trabalho-aula11-tema';
+  let saved;
+  try { saved = localStorage.getItem(key);
+     } catch (_) { /* leitura local restrita */ }
+  function applyTheme(theme) {
+    root.dataset.theme = theme;
+    const dark = theme === 'dark';
+    if (button) {
+      button.textContent = dark ? 'Modo claro' : 'Modo escuro';
+      button.setAttribute('aria-pressed', String(dark));
+    }
+  }
+  applyTheme(saved === 'dark' ? 'dark' : 'light');
+  if (button) {
+    button.addEventListener('click', () => {
+      const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(theme);
+      try { localStorage.setItem(key, theme);
+         } catch (_) { /* sem persistência */ }
+    });
+  }
+
+  const nav = document.getElementById('chapter-nav');
+  if (nav) {
+    const wide = window.matchMedia('(min-width: 900px)');
+    function syncNav() { nav.open = wide.matches;
+       }
+    syncNav();
+    if (wide.addEventListener) wide.addEventListener('change', syncNav);
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { if (!wide.matches) nav.open = false;
+       }));
+  }
+
+  const progress = document.getElementById('reading-progress');
+  const top = document.getElementById('back-top');
+  let pending = false;
+  function updateScroll() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    if (progress) progress.style.width = (max > 0 ? Math.max(0, Math.min(100, 100 * scrollY / max)) : 100) + '%';
+    if (top) top.hidden = scrollY < 650;
+    pending = false;
+  }
+  window.addEventListener('scroll', () => { if (!pending) { pending = true;
+       requestAnimationFrame(updateScroll);
+       } }, {passive:true});
+  window.addEventListener('resize', updateScroll);
+  updateScroll();
+
+  document.querySelectorAll('.remote-photo').forEach(img => {
+    const fallback = img.parentElement.querySelector('.photo-fallback');
+    const fail = () => { img.hidden = true;
+       if (fallback) fallback.hidden = false;
+       };
+    img.addEventListener('error', fail);
+    if (img.complete && img.naturalWidth === 0) fail();
+  });
+
+  const dialog = document.getElementById('photo-dialog');
+  const expanded = document.getElementById('expanded-photo');
+  let lastPhotoLink = null;
+  if (dialog && expanded) {
+    document.querySelectorAll('.photo-link').forEach(link => {
+      link.addEventListener('click', event => {
+        const img = link.querySelector('img');
+        if (!img || !img.naturalWidth || img.hidden || typeof dialog.showModal !== 'function') return;
+        event.preventDefault();
+        lastPhotoLink = link;
+        expanded.src = img.currentSrc || img.src;
+        expanded.alt = img.alt;
+        const title = document.getElementById('photo-dialog-title');
+        const credit = document.getElementById('photo-credit');
+        const source = document.getElementById('photo-source');
+        if (title) title.textContent = img.alt;
+        if (credit) credit.textContent = link.parentElement.querySelector('figcaption').textContent;
+        if (source) source.href = link.href;
+        dialog.showModal();
+        const close = document.getElementById('close-photo');
+        if (close) close.focus();
+      });
+    });
+    const closeBtn = document.getElementById('close-photo');
+    if (closeBtn) closeBtn.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => { if (lastPhotoLink) lastPhotoLink.focus();
+       });
+  }
+
+  let printStates = [];
+  window.addEventListener('beforeprint', () => {
+    printStates = Array.from(document.querySelectorAll('.flashcard, .chapter-toggle, .visual-reading, .quiz-item'), el => [el, el.open]);
+    printStates.forEach(([el]) => { el.open = true;
+       });
+  });
+  window.addEventListener('afterprint', () => printStates.forEach(([el, open]) => { el.open = open;
+     }));
+
+  const chapters = [...document.querySelectorAll('.chapter-toggle')];
+  const expandChapters = document.getElementById('expand-chapters');
+  const collapseChapters = document.getElementById('collapse-chapters');
+  if (expandChapters) expandChapters.addEventListener('click', () => { chapters.forEach(d => d.open = true);
+     updateScroll();
+     });
+  if (collapseChapters) collapseChapters.addEventListener('click', () => { chapters.forEach(d => d.open = false);
+     updateScroll();
+     });
+  function revealTarget(hash) {
+    if (!hash || hash === '#') return;
+    let target;
+     try { target = document.getElementById(decodeURIComponent(hash.slice(1)));
+       } catch (_) { return;
+       }
+    if (!target) return;
+    const own = target.querySelector('.chapter-toggle');
+     if (own) own.open = true;
+    for (let node = target; node; node = node.parentElement) if (node.tagName === 'DETAILS') node.open = true;
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', () => revealTarget(a.hash)));
+  window.addEventListener('hashchange', () => revealTarget(location.hash));
+  revealTarget(location.hash);
+  chapters.forEach(d => d.addEventListener('toggle', updateScroll));
+
+  /* 02 | REVISÃO DA APRENDIZAGEM */
+  const quizMount = document.getElementById('quiz-list');
+  if (quizMount) {
+    const questions = [{"topic": "1. O que é trabalho?", "question": "Qual alternativa distingue corretamente trabalho e emprego, conforme a aula?", "options": ["Trabalho e emprego são sinônimos e indicam apenas atividades remuneradas.", "Trabalho é uma categoria ampla; emprego é uma forma específica de trabalho com remuneração e subordinação.", "Emprego é qualquer atividade produtiva, enquanto trabalho se restringe ao serviço doméstico.", "Trabalho existe apenas quando há carteira assinada."], "answer": 1, "justification": "A aula diferencia trabalho como categoria ampla e emprego como uma relação específica marcada por remuneração e subordinação."}, {"topic": "2. As dimensões sociais do trabalho", "question": "A dimensão cultural do trabalho refere-se principalmente a:", "options": ["Taxas de desocupação e distribuição da renda.", "Sentimentos individuais desvinculados das relações sociais.", "Valores, normas e representações socialmente atribuídos às atividades de trabalho.", "Diferenças biológicas entre trabalhadores."], "answer": 2, "justification": "A dimensão cultural envolve prestígio, normas, valores e representações construídas socialmente sobre o trabalho."}, {"topic": "3. Sentidos e significados do trabalho", "question": "Na aula, o sentido do trabalho é entendido como:", "options": ["A relação entre a atividade realizada e aquilo que ela representa para quem trabalha.", "O salário pago por uma atividade profissional.", "A legislação que regula uma profissão.", "A posição de uma ocupação na escala salarial."], "answer": 0, "justification": "O sentido do trabalho está ligado à experiência do sujeito com sua atividade: utilidade, autonomia, reconhecimento e outros elementos."}, {"topic": "3.3 Reconhecimento", "question": "Qual situação expressa melhor a ideia de reconhecimento no trabalho?", "options": ["Apenas o aumento da carga horária sem consulta aos trabalhadores.", "A substituição de todas as tarefas por máquinas.", "A negação da experiência acumulada por uma equipe.", "A valorização das capacidades e da contribuição de quem trabalha."], "answer": 3, "justification": "Reconhecimento envolve validação social das capacidades, da experiência e da contribuição dos trabalhadores."}, {"topic": "3.4 Alienação", "question": "Na tradição marxiana, a alienação ocorre quando:", "options": ["Todo trabalho é necessariamente prazeroso e criativo.", "O trabalhador controla plenamente o processo e o produto do trabalho.", "O trabalhador se estranha em relação à atividade e aos resultados do próprio trabalho.", "As jornadas são sempre curtas e flexíveis."], "answer": 2, "justification": "Alienação diz respeito ao estranhamento em relação à atividade, ao processo produtivo e ao produto do trabalho."}, {"topic": "4.2 Durkheim", "question": "Para Durkheim, a divisão social do trabalho ajuda a compreender:", "options": ["Como valores religiosos geraram o espírito do capitalismo.", "Como a especialização amplia a interdependência entre indivíduos e pode favorecer a solidariedade.", "A substituição completa do trabalho humano pela tecnologia.", "A inexistência de conflitos nas sociedades modernas."], "answer": 1, "justification": "Durkheim analisa a diferenciação das funções sociais e a interdependência crescente entre indivíduos e grupos."}, {"topic": "4.3 Weber", "question": "Na aula, Max Weber é mobilizado para discutir sobretudo:", "options": ["A condição operária nas fábricas francesas.", "O sofrimento produzido pela organização do trabalho.", "O papel da ética protestante na formação de valores ligados ao trabalho e à disciplina.", "A defesa do fim das profissões."], "answer": 2, "justification": "Weber é apresentado a partir da relação entre ética protestante, vocação, racionalização e trabalho disciplinado."}, {"topic": "5. Centralidade do trabalho", "question": "A centralidade relativa do trabalho investiga:", "options": ["A importância do trabalho em comparação com outras esferas da vida, como família e lazer.", "Apenas o rendimento mensal de uma pessoa.", "A quantidade de máquinas presentes no ambiente de trabalho.", "Somente a opinião dos empregadores sobre os empregados."], "answer": 0, "justification": "A centralidade relativa compara o valor atribuído ao trabalho com outras esferas da existência."}, {"topic": "6.2 Plataformas digitais", "question": "Segundo os dados apresentados na aula, os trabalhadores plataformizados, em comparação aos não plataformizados, apresentavam:", "options": ["Jornada menor e rendimento por hora maior.", "Jornada semanal maior e rendimento médio por hora menor.", "Jornada e rendimento idênticos.", "Maior sindicalização e menor tempo de trabalho."], "answer": 1, "justification": "A aula destaca que os plataformizados trabalhavam mais horas por semana e recebiam, em média, menos por hora."}, {"topic": "6.3 Desigualdades e invisibilidade", "question": "A discussão sobre invisibilidade do trabalho ajuda a compreender que:", "options": ["Somente o trabalho industrial deve ser considerado trabalho.", "As atividades de cuidado e de manutenção cotidiana são naturalmente menos importantes.", "Atividades indispensáveis, como cuidado e afazeres domésticos, podem ser socialmente desvalorizadas e pouco reconhecidas.", "Desigualdades de gênero e raça não interferem no mundo do trabalho."], "answer": 2, "justification": "A invisibilidade do trabalho mostra como atividades necessárias à vida social podem receber pouco reconhecimento econômico e social."}];
+    const alphabet = ['A', 'B', 'C', 'D'];
+    const state = { corrected: false };
+    const progressText = document.getElementById('review-progress-text');
+    const progressFill = document.getElementById('review-progress-fill');
+    const pendingBox = document.getElementById('review-pending');
+    const resultBox = document.getElementById('review-result');
+    const keyBox = document.getElementById('review-key');
+    const keyContent = document.getElementById('review-key-content');
+    const showKeyBtn = document.getElementById('review-show-key');
+
+    questions.forEach((q, idx) => {
+      const wrapper = document.createElement('details');
+      wrapper.className = 'quiz-item';
+      wrapper.open = idx === 0;
+      wrapper.dataset.index = String(idx);
+      const options = q.options.map((option, optIdx) => `
+        <label class="quiz-option" data-option="${optIdx}">
+          <input type="radio" name="quiz-${idx}" value="${optIdx}" />
+          <span><span class="option-letter">${alphabet[optIdx]}</span> ${option}</span>
+        </label>`).join('');
+      wrapper.innerHTML = `
+        <summary>
+          <span class="quiz-item-title">
+            <span class="quiz-number">${String(idx + 1).padStart(2, '0')}</span>
+            <span class="quiz-title-text">${q.question}</span>
+          </span>
+          <span class="quiz-badge">Não respondida</span>
+        </summary>
+        <div class="quiz-item-body">
+          <span class="kicker quiz-topic">Tópico relacionado: ${q.topic}</span>
+          <div class="quiz-options">${options}</div>
+          <div class="quiz-justification" hidden></div>
+        </div>`;
+      quizMount.appendChild(wrapper);
+    });
+
+    const items = [...quizMount.querySelectorAll('.quiz-item')];
+
+    function answeredCount() {
+      return items.filter((item, idx) => item.querySelector(`input[name="quiz-${idx}"]:checked`)).length;
+    }
+    function updateProgress() {
+      const count = answeredCount();
+      const percent = Math.round((count / questions.length) * 100);
+      progressText.textContent = `${count} de ${questions.length} questões respondidas | ${percent}% concluído.`;
+      progressFill.style.width = `${percent}%`;
+      items.forEach((item, idx) => {
+        const badge = item.querySelector('.quiz-badge');
+        const checked = item.querySelector(`input[name="quiz-${idx}"]:checked`);
+        if (!state.corrected) {
+          item.classList.toggle('is-answered', !!checked);
+          if (!item.classList.contains('is-correct') && !item.classList.contains('is-incorrect')) {
+            badge.textContent = checked ? 'Respondida' : 'Não respondida';
+          }
+        }
+      });
+    }
+
+    items.forEach((item, idx) => {
+      item.querySelectorAll('input').forEach(input => input.addEventListener('change', () => {
+        if (state.corrected) return;
+        updateProgress();
+      }));
+    });
+    updateProgress();
+
+    document.getElementById('review-expand-all').addEventListener('click', () => items.forEach(item => item.open = true));
+    document.getElementById('review-collapse-all').addEventListener('click', () => items.forEach(item => item.open = false));
+
+    document.getElementById('review-check').addEventListener('click', () => {
+      const unanswered = items.map((item, idx) => ({ item, idx, checked: item.querySelector(`input[name="quiz-${idx}"]:checked`) })).filter(x => !x.checked);
+      if (unanswered.length) {
+        pendingBox.hidden = false;
+        pendingBox.innerHTML = `<p><strong>Faltam ${unanswered.length} questão(ões).</strong> Pendentes: ${unanswered.map(x => String(x.idx + 1).padStart(2, '0')).join(', ')}.</p>`;
+        unanswered[0].item.open = true;
+        unanswered[0].item.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      pendingBox.hidden = true;
+      state.corrected = true;
+      let hits = 0;
+      items.forEach((item, idx) => {
+        item.open = true;
+        const q = questions[idx];
+        const checked = item.querySelector(`input[name="quiz-${idx}"]:checked`);
+        const chosen = Number(checked.value);
+        const correct = q.answer;
+        const badge = item.querySelector('.quiz-badge');
+        const options = [...item.querySelectorAll('.quiz-option')];
+        options.forEach((label, optIdx) => {
+          label.classList.remove('selected-before', 'correct-answer', 'wrong-answer');
+          let result = label.querySelector('.result-text');
+          if (result) result.remove();
+          if (optIdx === chosen) label.classList.add('selected-before');
+          if (optIdx === correct) {
+            label.classList.add('correct-answer');
+            result = document.createElement('span');
+            result.className = 'result-text';
+            result.textContent = 'Resposta correta';
+            label.querySelector('span:last-child').appendChild(result);
+          }
+          if (optIdx === chosen && chosen !== correct) {
+            label.classList.add('wrong-answer');
+            result = document.createElement('span');
+            result.className = 'result-text';
+            result.textContent = 'Resposta incorreta';
+            label.querySelector('span:last-child').appendChild(result);
+          }
+          label.querySelector('input').disabled = true;
+        });
+        const just = item.querySelector('.quiz-justification');
+        just.hidden = false;
+        just.innerHTML = `<p><strong>Justificativa:</strong> ${q.justification}</p>`;
+        if (chosen === correct) {
+          hits += 1;
+          item.classList.add('is-correct');
+          item.classList.remove('is-incorrect');
+          badge.textContent = 'Resposta correta';
+        } else {
+          item.classList.add('is-incorrect');
+          item.classList.remove('is-correct');
+          badge.textContent = 'Resposta incorreta';
+        }
+      });
+      const errors = questions.length - hits;
+      const score = Math.round((hits / questions.length) * 100);
+      let guidance = 'Boa compreensão geral. Retome os conteúdos que ainda apresentam dificuldades.';
+      if (hits <= 3) guidance = 'Retome os conceitos fundamentais e refaça a atividade.';
+      else if (hits <= 6) guidance = 'Revise os tópicos relacionados às questões incorretas.';
+      else if (hits >= 9) guidance = 'Excelente compreensão do conteúdo. Utilize o gabarito para consolidar a aprendizagem.';
+      resultBox.hidden = false;
+      resultBox.innerHTML = `
+        <h3>Resultado geral</h3>
+        <p>Total de questões: 10 · Acertos: ${hits} · Erros: ${errors} · Aproveitamento: ${score}%.</p>
+        <div class="review-result-bar" aria-hidden="true"><div style="width:${score}%"></div></div>
+        <p>${guidance}</p>`;
+      showKeyBtn.disabled = false;
+      buildKey();
+    });
+
+    function buildKey() {
+      keyContent.innerHTML = questions.map((q, idx) => {
+        const correctLetter = alphabet[q.answer];
+        return `
+          <article class="key-item">
+            <h4>${String(idx + 1).padStart(2, '0')} · ${correctLetter} · ${q.options[q.answer]}</h4>
+            <p>${q.justification}</p>
+            <p class="source-note">Tópico: ${q.topic}</p>
+          </article>`;
+      }).join('');
+    }
+
+    showKeyBtn.addEventListener('click', () => { keyBox.hidden = false;
+       keyBox.scrollIntoView({behavior:'smooth', block:'start'});
+       });
+    document.getElementById('review-hide-key').addEventListener('click', () => { keyBox.hidden = true;
+       });
+    document.getElementById('review-copy-key').addEventListener('click', async () => {
+      const text = questions.map((q, idx) => `${String(idx + 1).padStart(2,'0')} - ${alphabet[q.answer]} - ${q.options[q.answer]}\nJustificativa: ${q.justification}\nTópico: ${q.topic}`).join('\n\n');
+      try {
+        await navigator.clipboard.writeText(text);
+        const btn = document.getElementById('review-copy-key');
+        const prev = btn.textContent;
+        btn.textContent = 'Gabarito copiado';
+        setTimeout(() => btn.textContent = prev, 1800);
+      } catch (_) { /* sem suporte */ }
+    });
+
+    document.getElementById('review-reset').addEventListener('click', () => {
+      state.corrected = false;
+      pendingBox.hidden = true;
+      resultBox.hidden = true;
+      keyBox.hidden = true;
+      showKeyBtn.disabled = true;
+      items.forEach((item, idx) => {
+        item.classList.remove('is-answered', 'is-correct', 'is-incorrect');
+        item.open = idx === 0;
+        item.querySelector('.quiz-badge').textContent = 'Não respondida';
+        item.querySelectorAll('input').forEach(input => { input.checked = false;
+           input.disabled = false;
+           });
+        item.querySelectorAll('.quiz-option').forEach(label => {
+          label.classList.remove('selected-before', 'correct-answer', 'wrong-answer');
+          const result = label.querySelector('.result-text');
+          if (result) result.remove();
+        });
+        const just = item.querySelector('.quiz-justification');
+        just.hidden = true;
+        just.innerHTML = '';
+      });
+      updateProgress();
+    });
+  }
+})();
+
+
+
+/* 03 | Mosaico: manter o acesso à fonte quando a imagem remota falhar. */
+document.querySelectorAll(".mosaic-photo img").forEach(img=>{const fail=()=>{img.hidden=true;
+    img.parentElement.classList.add("mosaic-unavailable")};
+  img.addEventListener("error",fail);
+  if(img.complete&&!img.naturalWidth)fail()});
+</script>
+</body></html>
