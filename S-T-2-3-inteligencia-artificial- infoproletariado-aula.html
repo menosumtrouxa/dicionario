@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aula 2.3 | Sociologia do Trabalho</title><!-- CSS | identidade visual, componentes e responsividade -->
+<style>
+/* 01. Identidade Cobalto e cobre, leitura e contraste */
+:root {
+  color-scheme: light;
+  --bg: #E9EEF4;
+  --paper: #F8FAFC;
+  --ink: #263344;
+  --muted: #4E5D70;
+  --primary: #254E82;
+  --copper: #98512F;
+  --line: #CAD5E2;
+  --soft: #E4EAF3;
+  --mark: #655582;
+  --serif: 'Source Serif 4',Georgia,'Times New Roman',serif;
+  --sans: 'Source Sans 3',system-ui,sans-serif;
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --bg: #151E2C;
+  --paper: #202D40;
+  --ink: #E6ECF5;
+  --muted: #B8C7D8;
+  --primary: #A8C9F5;
+  --copper: #F0B38C;
+  --line: #42556D;
+  --soft: #29394F;
+  --mark: #D6C1F1;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 18px;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 18px/1.78 var(--serif);
+}
+a {
+  color: var(--primary);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+button,input,select {
+  font: 600 15px/1.4 var(--sans);
+  color: var(--ink);
+}
+button,.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-height: 44px;
+  padding: .65rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--primary);
+  cursor: pointer;
+  text-decoration: none;
+  font: 600 15px/1.4 var(--sans);
+}
+button:hover,.button:hover {
+  border-color: var(--primary);
+}
+button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+button.primary,.button.primary {
+  background: #254E82;
+  color: white;
+  border-color: #254E82;
+}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible {
+  outline: 3px solid var(--copper);
+  outline-offset: 4px;
+}
+h1,h2,h3,h4 {
+  line-height: 1.25;
+  margin: 0;
+  color: var(--primary);
+}
+h1 {
+  font-size: clamp(2rem,4.1vw,3.4rem);
+  letter-spacing: -.035em;
+  max-width: 1080px;
+}
+h2 {
+  font-size: clamp(1.45rem,2.7vw,2.05rem);
+}
+h3 {
+  font-size: clamp(1.18rem,2vw,1.46rem);
+}
+h4 {
+  font-size: 1.05rem;
+}
+p {
+  margin: 0 0 .85em;
+}
+p:last-child {
+  margin-bottom: 0;
+}
+.caption,figcaption,small {
+  font: 14px/1.6 var(--sans);
+  color: var(--muted);
+}
+.eyebrow {
+  font: 700 12px/1.5 var(--sans);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--copper);
+}
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  background: var(--paper);
+  z-index: 20;
+  padding: 1rem;
+}
+
+/* 02. Marca, abertura e navegação */
+.brand {
+  background: #254E82;
+  color: #fff;
+  border-bottom: 4px solid #98512F;
+}
+.brand-inner {
+  max-width: 1200px;
+  margin: auto;
+  padding: .8rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font: 600 14px var(--sans);
+}
+.brand button,.brand a {
+  background: transparent;
+  color: #fff;
+  border-color: #9DB8DA;
+}
+.hero {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.hero-inner {
+  max-width: 1200px;
+  margin: auto;
+  padding: clamp(2rem,5vw,4rem) 1.5rem;
+}
+.hero h1 {
+  margin: .75rem 0 1rem;
+}
+.subtitle {
+  font-size: 1.25rem;
+  color: var(--muted);
+  margin-bottom: 1.3rem;
+}
+.question {
+  border-left: 5px solid var(--copper);
+  background: var(--soft);
+  padding: 1.1rem 1.4rem;
+  max-width: 1000px;
+}
+.question p {
+  font-size: 1.13rem;
+}
+.toolbar {
+  display: flex;
+  gap: .6rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 1rem auto;
+}
+.toc {
+  max-width: 1000px;
+  margin: 1.5rem auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  text-align: center;
+  padding: .9rem 1rem;
+}
+.toc summary {
+  font: 700 16px var(--sans);
+  color: var(--primary);
+  cursor: pointer;
+}
+.toc nav {
+  padding: 1rem 0;
+  display: grid;
+  gap: .45rem;
+}
+.toc a {
+  text-decoration: none;
+  font: 600 15px/1.55 var(--sans);
+}
+.toc .subnav {
+  font-size: 13px;
+  font-weight: 400;
+}
+.wrap {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 1.5rem 2rem;
+}
+.chapter {
+  background: var(--paper);
+  margin: 1.4rem 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  --tone: #254E82;
+  --tint: #E4EAF3;
+  --dtint: #29394F;
+  --lighttone: #A8C9F5;
+}
+.chapter>summary {
+  background: var(--tone);
+  color: white;
+  padding: 1.15rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+  list-style: none;
+}
+.chapter>summary h2 {
+  color: white;
+  flex: 1;
+}
+.chapter>summary:after,.sub>summary:after,.inline-card>summary:after,.q>summary:after {
+  content: '+';
+  font: 700 23px var(--sans);
+  margin-left: auto;
+}
+.chapter[open]>summary:after,.sub[open]>summary:after,.inline-card[open]>summary:after,.q[open]>summary:after {
+  content: '−';
+}
+.chapter-body {
+  padding: clamp(1rem,3vw,2rem);
+}
+.sub {
+  margin: 1rem 0 1.4rem;
+}
+.sub>summary {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  cursor: pointer;
+  list-style: none;
+  background: var(--tint);
+  border-left: 4px solid var(--tone);
+  padding: .8rem 1rem;
+  border-radius: 3px;
+}
+.sub>summary h3 {
+  color: var(--tone);
+  flex: 1;
+}
+.sub-body {
+  padding: 1rem 0 0;
+}
+.chapter summary::-webkit-details-marker,.sub summary::-webkit-details-marker,.inline-card summary::-webkit-details-marker,.q summary::-webkit-details-marker {
+  display: none;
+}
+
+/* 03. Texto justificado e revisão tipográfica seletiva */
+.prose {
+  background: var(--tint);
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 1rem 1.25rem;
+  margin: 0 0 .85rem;
+  min-width: 0;
+}
+.prose:nth-of-type(even) {
+  background: color-mix(in srgb,var(--tint) 58%,var(--paper));
+}
+.prose p,.note p,.analysis p {
+  text-align: justify;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+.concept {
+  color: var(--primary);
+  font-weight: 700;
+}
+.interpret {
+  color: var(--copper);
+  font-style: italic;
+}
+.argument {
+  color: var(--mark);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.note {
+  border-left: 4px solid var(--tone);
+  background: var(--tint);
+  padding: 1rem 1.2rem;
+  margin: 1rem 0;
+}
+.note.reflection {
+  border-color: var(--copper);
+}
+.caption {
+  margin: .4rem 0 1rem;
+}
+.tablewrap {
+  overflow: auto;
+  border: 1px solid var(--line);
+  margin: 1rem 0;
+  border-radius: 4px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font: 15px/1.6 var(--sans);
+}
+th,td {
+  padding: .75rem .9rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  color: #fff;
+  background: var(--tone);
+}
+tbody tr:nth-child(odd) {
+  background: var(--tint);
+}
+li {
+  margin: .35rem 0;
+}
+.objectives {
+  padding: 1rem 1.5rem 1rem 2.3rem;
+  background: var(--tint);
+}
+
+/* 04. Composições documentais e infografias */
+figure {
+  margin: 0;
+  min-width: 0;
+}
+.document {
+  margin: 1.2rem 0;
+}
+.document a.image-link {
+  display: block;
+  text-decoration: none;
+}
+.document img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  max-height: 660px;
+  background: var(--soft);
+  border-radius: 3px;
+}
+.document figcaption {
+  padding: .7rem 0 .15rem;
+}
+.document figcaption strong {
+  display: block;
+  color: var(--ink);
+}
+.document .fallback {
+  display: none;
+  padding: 1.1rem;
+  border: 1px dashed var(--line);
+  background: var(--soft);
+  font: 15px/1.5 var(--sans);
+}
+.document.unavailable .fallback {
+  display: block;
+}
+.document.unavailable img {
+  display: none;
+}
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);
+  gap: 1.4rem;
+  align-items: start;
+  margin: 1rem 0;
+}
+.pair.reverse {
+  grid-template-columns: minmax(0,1fr) minmax(0,1.05fr);
+}
+.pair .document {
+  margin: 0;
+}
+.duo {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 1.4rem;
+  margin: 1rem 0;
+}
+.duo .document {
+  margin: 0;
+}
+.wide {
+  max-width: 100%;
+  margin: 1.2rem auto;
+}
+.infographic {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  padding: 1.25rem;
+  margin: 1.2rem 0;
+  border-radius: 5px;
+}
+.infographic h4 {
+  margin: 0 0 .9rem;
+  color: var(--primary);
+}
+.barrow {
+  display: grid;
+  grid-template-columns: minmax(100px,180px) 1fr 55px;
+  gap: .65rem;
+  align-items: center;
+  font: 15px/1.4 var(--sans);
+  margin: .7rem 0;
+}
+.bartrack {
+  height: 20px;
+  background: var(--soft);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.bar {
+  height: 100%;
+  background: var(--tone);
+  border-radius: 3px;
+}
+.bar.copper {
+  background: #98512F;
+}
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: .6rem;
+  justify-content: center;
+}
+.flow span {
+  flex: 1 1 140px;
+  padding: .8rem;
+  background: var(--tint);
+  border: 1px solid var(--line);
+  text-align: center;
+  font: 600 15px/1.4 var(--sans);
+  border-top: 4px solid var(--tone);
+}
+.flow .arrow {
+  flex: 0 0 16px;
+  border: 0;
+  background: none;
+  padding: .5rem 0;
+  color: var(--primary);
+  align-self: center;
+}
+.map-root,.map-bottom {
+  background: var(--tone);
+  color: white;
+  padding: 1rem;
+  text-align: center;
+  font: 700 17px/1.4 var(--sans);
+  border-radius: 4px;
+}
+.map-connector {
+  text-align: center;
+  font: 600 14px/1.4 var(--sans);
+  color: var(--muted);
+  padding: .5rem;
+}
+.map-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.map-node {
+  background: var(--tint);
+  border: 1px solid var(--line);
+  padding: 1rem;
+  text-align: center;
+}
+.map-node strong {
+  display: block;
+  color: var(--primary);
+}
+.map-bottom {
+  background: #98512F;
+}
+.map-note {
+  margin-top: .75rem;
+}
+.stat {
+  font: 700 2.1rem/1.2 var(--sans);
+  color: var(--primary);
+}
+
+/* 05. Flashcards e caderno independente */
+.inline-card {
+  margin: .8rem 0 1.3rem;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.inline-card>summary {
+  background: var(--card-tone,#98512F);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  padding: .9rem 1.15rem;
+  cursor: pointer;
+  list-style: none;
+  font: 700 17px/1.4 var(--sans);
+  gap: .8rem;
+}
+.inline-card>summary small {
+  color: white;
+  opacity: .9;
+  font-size: 12px;
+}
+.card-body {
+  padding: 1.2rem;
+  background: var(--paper);
+}
+.card-body h4 {
+  color: var(--primary);
+  margin: .3rem 0 .5rem;
+}
+.examples {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .75rem;
+  margin: .6rem 0;
+}
+.examples p {
+  background: var(--soft);
+  padding: .9rem;
+  margin: 0;
+  border-radius: 4px;
+}
+.filterbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  background: var(--paper);
+  padding: 1rem;
+  border: 1px solid var(--line);
+  margin: 1rem 0;
+}
+.filterbar label {
+  flex: 1 1 250px;
+  font: 600 14px/1.4 var(--sans);
+}
+.filterbar input,.filterbar select {
+  display: block;
+  margin-top: .4rem;
+  padding: .7rem;
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 1rem;
+  margin: 1rem 0 2rem;
+}
+.card-front {
+  min-height: 150px;
+  background: var(--card-tone,#98512F);
+  color: white;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+  gap: .7rem;
+  box-shadow: 0 3px 8px #0001;
+  font-size: 20px;
+}
+.card-front small {
+  color: white;
+  font-size: 12px;
+}
+.card-front:hover {
+  filter: brightness(1.1);
+}
+dialog {
+  max-width: min(760px,calc(100vw - 32px));
+  max-height: 90vh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 16px 80px #0005;
+}
+dialog::backdrop {
+  background: #101827bb;
+}
+.dialog-head {
+  position: sticky;
+  top: 0;
+  background: #254E82;
+  color: white;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.dialog-head h2 {
+  font-size: 1.45rem;
+  color: white;
+}
+.dialog-head button {
+  background: transparent;
+  color: white;
+  border-color: #adc6e7;
+}
+.access {
+  display: block;
+  background: #98512F;
+  color: white;
+  padding: 1.25rem;
+  text-align: center;
+  border-radius: 5px;
+  text-decoration: none;
+  font: 700 20px var(--sans);
+  margin: 1.5rem 0;
+}
+.access:hover {
+  background: #814027;
+}
+
+/* 06. Revisão formativa */
+.q {
+  margin: .9rem 0;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.q>summary {
+  display: flex;
+  gap: .8rem;
+  background: var(--tone);
+  color: #fff;
+  cursor: pointer;
+  padding: 1rem;
+  list-style: none;
+  font: 600 16px/1.5 var(--sans);
+}
+.q-body {
+  padding: 1rem;
+  background: var(--tint);
+}
+.q label {
+  display: flex;
+  gap: .6rem;
+  align-items: start;
+  padding: .8rem;
+  background: var(--paper);
+  margin: .55rem 0;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.q input {
+  accent-color: #254E82;
+  width: 19px;
+  height: 19px;
+  flex: none;
+  margin-top: .25rem;
+}
+.q label.right {
+  border: 2px solid #398057;
+}
+.q label.wrong {
+  border: 2px solid #AE5358;
+}
+.feedback {
+  padding: .85rem;
+  background: var(--paper);
+  border-left: 4px solid var(--primary);
+  margin-top: 1rem;
+}
+.controls {
+  display: flex;
+  gap: .6rem;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+}
+.progress {
+  height: 10px;
+  background: var(--soft);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+  width: 0;
+}
+.result {
+  background: var(--soft);
+  padding: 1rem;
+  margin: 1rem 0;
+  border-radius: 5px;
+}
+.refs p {
+  text-align: left;
+  overflow-wrap: anywhere;
+  font-size: 16px;
+  padding: .65rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.footer {
+  padding: 1.2rem 1.5rem;
+  color: var(--muted);
+  font: 14px var(--sans);
+  max-width: 1200px;
+  margin: auto;
+  border-top: 1px solid var(--line);
+}
+.top {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: .55rem .9rem;
+  border-radius: 5px;
+  font: 600 13px var(--sans);
+  text-decoration: none;
+  box-shadow: 0 2px 8px #0002;
+  z-index: 3;
+}
+[hidden] {
+  display: none!important;
+}
+
+/* 07. Temas e telas menores */
+[data-theme=dark] .chapter,[data-theme=dark] .q {
+  --tint: var(--dtint);
+}
+[data-theme=dark] .sub>summary h3,[data-theme=dark] .sub>summary:after {
+  color: var(--lighttone);
+}
+[data-theme=dark] .sub>summary {
+  border-color: var(--lighttone);
+}
+[data-theme=dark] .bar {
+  background: var(--lighttone);
+}
+[data-theme=dark] .bar.copper {
+  background: #F0B38C;
+}
+[data-theme=dark] .note {
+  border-color: var(--lighttone);
+}
+@media(max-width:1000px) {
+  .card-grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+}
+@media(max-width:740px) {
+  body {
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  .wrap,.hero-inner {
+    padding-left: .8rem;
+    padding-right: .8rem;
+  }
+  .toc {
+    margin: 1rem .8rem;
+  }
+  .chapter>summary {
+    padding: 1rem;
+  }
+  .chapter-body {
+    padding: .9rem;
+  }
+  .prose {
+    padding: .9rem;
+  }
+  .pair,.pair.reverse,.duo,.examples,.map-pair {
+    grid-template-columns: 1fr;
+  }
+  .pair.reverse .analysis {
+    order: 2;
+  }
+  .card-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .document img {
+    max-height: none;
+  }
+  .barrow {
+    grid-template-columns: minmax(80px,110px) 1fr 44px;
+    font-size: 13px;
+  }
+  .tablewrap table {
+    min-width: 440px;
+  }
+  .top {
+    position: static;
+    display: inline-block;
+    margin: 0 1rem 1rem;
+  }
+}
+@media(max-width:460px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+  .flow .arrow {
+    display: none;
+  }
+  .card-front {
+    min-height: 110px;
+  }
+  .brand-inner {
+    padding: .7rem .8rem;
+  }
+  .controls button {
+    flex: 1;
+  }
+  .hero-inner h1 {
+    font-size: 1.9rem;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  * {
+    scroll-behavior: auto!important;
+    transition: none!important;
+  }
+}
+@media print {
+  body {
+    background: white;
+    color: #111;
+    font-size: 11pt;
+  }
+  .brand,.toc,.toolbar,.top,.controls,.access,.skip,dialog {
+    display: none!important;
+  }
+  .wrap,.hero-inner {
+    max-width: none;
+    padding: 0;
+  }
+  .chapter {
+    border: 0;
+    overflow: visible;
+  }
+  .chapter>summary,.sub>summary {
+    background: white!important;
+    color: #111!important;
+    border-bottom: 1px solid #aaa;
+    padding: .4rem 0;
+  }
+  .chapter>summary h2,.sub>summary h3 {
+    color: #111;
+  }
+  .chapter-body {
+    padding: .3rem;
+  }
+  .prose,.note {
+    background: white!important;
+    border: 0;
+    padding: 0;
+  }
+  .document img {
+    max-height: 330px;
+  }
+  figure,.infographic,.tablewrap {
+    break-inside: avoid;
+  }
+  .footer {
+    padding: 0;
+  }
+  a {
+    color: #111;
+  }
+}
+
+/* 08. Auditoria cromática dos cartões: cor própria, independente do capítulo. */
+.inline-card {
+  border-color: color-mix(in srgb,var(--card-tone,#98512F) 65%,var(--line));
+}
+[data-theme=dark] .inline-card,[data-theme=dark] .card-front {
+  outline: 1px solid color-mix(in srgb,var(--card-tone,#98512F) 60%,white);
+}
+.card-body .example-note {
+  margin: .2rem 0 .6rem;
+}
+
+/* 09. Curadoria audiovisual | Modelo C: notas compactas, sem reprodutor. */
+.av-note {
+  --av-bg: #F5E9E1;
+  --av-accent: #98512F;
+  --av-meta: #755B4C;
+  margin: 1.05rem 0;
+  padding: .85rem 1rem;
+  background: var(--av-bg);
+  border-radius: 5px;
+  font-family: var(--sans);
+  line-height: 1.45;
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb,var(--av-accent) 22%,transparent);
+  break-inside: avoid;
+}
+.av-note.av-blue {
+  --av-bg: #E4EAF3;
+  --av-accent: #254E82;
+  --av-meta: #4E5D70;
+}
+.av-label {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  color: var(--av-accent);
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: .35rem;
+}
+.av-icon {
+  flex: none;
+  display: block;
+}
+.av-title {
+  font-size: 17px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.av-meta {
+  font-size: 13px;
+  color: var(--av-meta);
+  margin: .16rem 0 .35rem;
+}
+.av-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem 1.2rem;
+  font-size: 14px;
+}
+.av-link {
+  color: var(--av-accent);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.av-link:focus-visible {
+  outline: 2px solid var(--av-accent);
+  outline-offset: 4px;
+}
+.av-episode small {
+  color: var(--av-meta);
+  font-size: 12px;
+}
+[data-theme=dark] .av-note {
+  --av-bg: #482F26;
+  --av-accent: #F0B38C;
+  --av-meta: #E4C9B9;
+}
+[data-theme=dark] .av-note.av-blue {
+  --av-bg: #29394F;
+  --av-accent: #A8C9F5;
+  --av-meta: #B8C7D8;
+}
+@media(max-width:460px) {
+  .av-note {
+    padding: .75rem .85rem;
+  }
+  .av-links {
+    gap: .3rem .75rem;
+  }
+}
+@media print {
+  .av-note {
+    background: white!important;
+    border: 1px solid #aaa;
+  }
+  .av-note * {
+    color: #111!important;
+  }
+}
+
+</style>
+</head>
+<body id="topo">
+<a class="skip" href="#main">Ir ao conteúdo</a>
+<!-- 00. Cabeçalho | marca e controle de tema -->
+<header class="brand"><div class="brand-inner"><span>Dicionário para não ser trouxa | prof. Eliaquim Timóteo</span><div class="controls" style="margin:0"><button id="theme" aria-pressed="false" type="button">Modo escuro</button></div></div></header>
+<!-- 01. Abertura | título e apresentação -->
+<div class="hero"><div class="hero-inner"><div class="eyebrow">Sociologia do Trabalho · Unidade II · Aula 2.3</div><h1>Inovações tecnológicas, inteligência artificial e infoproletarização: desdobramentos nas sociabilidades e subjetividades contemporâneas</h1><p class="subtitle">Trabalho, poder e subjetividade na era dos algoritmos</p><div class="question"><div class="eyebrow">Questão orientadora</div><p>Se as tecnologias permitem produzir mais com menos trabalho humano, por que a ampliação da produtividade não resulta necessariamente em mais tempo livre, autonomia e melhores condições de vida?</p></div></div></div>
+<!-- 02. Conteúdo principal | edição de textos e recursos -->
+<main id="main" class="wrap"><div class="toolbar"><button type="button" id="expand-all">Expandir tópicos</button><button type="button" id="collapse-all">Recolher tópicos</button></div><!-- Tópico 1 --><details class="chapter" id="topico-1" style="--tone:#254E82;--tint:#E4EAF3;--dtint:#29394F;--lighttone:#A8C9F5" open><summary><h2>1. Objetivos da aula</h2></summary><div class="chapter-body">
+<ul class="objectives">
+<li>Compreender a tecnologia como produção histórica e social, superando interpretações deterministas sobre a inovação tecnológica.</li>
+<li>Analisar as transformações das ocupações e das atividades profissionais decorrentes da automação e da inteligência artificial.</li>
+<li>Compreender os processos de infoproletarização e a participação do trabalho humano na produção das tecnologias digitais.</li>
+<li>Identificar mecanismos de gestão algorítmica, dataficação, vigilância e reprodução automatizada das desigualdades.</li>
+<li>Investigar as transformações das sociabilidades, das identidades profissionais e das subjetividades contemporâneas.</li>
+<li>Refletir sobre as relações entre desenvolvimento tecnológico, produtividade, autonomia e direitos dos trabalhadores.</li>
+</ul>
+
+<!-- Subtópico sub-1-1 | título, texto e recursos -->
+<details class="sub" id="sub-1-1" open><summary><h3>1.1. Temáticas prioritárias para o ENEM e vestibulares</h3></summary><div class="sub-body">
+<div class="prose"><p>Com base nas questões examinadas, na pertinência curricular e na bibliografia científica, a comissão propõe a seguinte hierarquia pedagógica.</p></div>
+<div class="prose"><p>A prioridade indicada não corresponde a uma frequência estatística de questões, mas a uma avaliação qualitativa da relevância dos conteúdos.</p></div>
+
+<!-- Tabela | cabeçalho e dados -->
+<div class="tablewrap"><table><thead><tr><th scope="col">Temática</th><th scope="col">Prioridade pedagógica</th><th scope="col">Evidência nas provas examinadas</th></tr></thead><tbody><tr><td>Trabalho humano invisível na inteligência artificial</td><td>Muito alta</td><td>ENEM 2023</td></tr><tr><td>Gestão e controle algorítmico</td><td>Muito alta</td><td>ENEM 2025</td></tr><tr><td>Neutralidade e determinismo tecnológico</td><td>Muito alta</td><td>UNICAMP 2026</td></tr><tr><td>Reprodução algorítmica das desigualdades</td><td>Muito alta</td><td>UNESP 2026</td></tr><tr><td>Relações entre humanos e sistemas de IA</td><td>Alta</td><td>UNESP 2026</td></tr><tr><td>Automação e transformação das ocupações</td><td>Alta</td><td>Relação com ENEM 2023</td></tr><tr><td>Infoproletarização</td><td>Alta</td><td>Fundamentação curricular e científica</td></tr><tr><td>Dataficação e vigilância digital</td><td>Alta</td><td>Relação com ENEM 2025</td></tr><tr><td>Produção da subjetividade neoliberal</td><td>Alta</td><td>Fundamentação curricular e científica</td></tr><tr><td>Transformações das sociabilidades profissionais</td><td>Alta</td><td>Relação com UNESP 2026</td></tr><tr><td>Capitalismo de plataformas</td><td>Complementar</td><td>Relação com ENEM 2025</td></tr><tr><td>Materialidade e impactos ambientais da IA</td><td>Complementar</td><td>UNESP 2026</td></tr></tbody></table></div>
+<div class="prose"><p>Uma tendência observável nessa amostra é a formulação de questões que exigem a compreensão crítica das tecnologias, em vez da simples memorização de conceitos técnicos.</p></div>
+</div></details>
+</div></details>
+<!-- Tópico 2 --><details class="chapter" id="topico-2" style="--tone:#456C9B;--tint:#E8EEF6;--dtint:#263A51;--lighttone:#B3CEEE" open><summary><h2>2. Introdução: o que existe por trás de uma máquina inteligente?</h2></summary><div class="chapter-body">
+
+<!-- Subtópico sub-turco | título, texto e recursos -->
+<details class="sub" id="sub-turco" open><summary><h3>O Turco Mecânico</h3></summary><div class="sub-body">
+<div class="prose"><p>Autômato de xadrez apresentado em 1770 por Wolfgang von Kempelen.</p></div>
+<div class="pair">
+<!-- Imagem vis-01 | endereço, legenda, autoria e licença -->
+<figure class="document" id="vis-01"><a class="image-link" href="https://upload.wikimedia.org/wikipedia/commons/f/ff/Racknitz_-_The_Turk_1.jpg" target="_blank" rel="noopener noreferrer" aria-label="Ampliar O autômato de xadrez em reconstrução histórica."><img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Racknitz_-_The_Turk_1.jpg" data-local="imagens/vis-01.jpg" data-remote="https://upload.wikimedia.org/wikipedia/commons/f/ff/Racknitz_-_The_Turk_1.jpg" loading="lazy" decoding="async" alt="O autômato de xadrez em reconstrução histórica."></a><div class="fallback">Imagem temporariamente indisponível. <a href="https://commons.wikimedia.org/wiki/File:Racknitz_-_The_Turk_1.jpg" target="_blank" rel="noopener noreferrer">Consultar documento no acervo</a>.</div><figcaption><strong>O autômato de xadrez em reconstrução histórica.</strong>Joseph Racknitz, 1789; Biblioteca da Universidade Humboldt. Domínio público. <a href="https://commons.wikimedia.org/wiki/File:Racknitz_-_The_Turk_1.jpg" target="_blank" rel="noopener noreferrer">Ficha do acervo e licença</a>.</figcaption></figure><div class="prose"><p>Durante décadas, uma máquina despertou a curiosidade do público europeu por sua capacidade de disputar partidas de xadrez contra jogadores humanos. Seu funcionamento, entretanto, escondia a presença de um enxadrista no interior do equipamento.</p></div></div>
+<div class="pair reverse"><div class="prose"><p>A aparente inteligência da máquina dependia de uma atividade humana que permanecia invisível aos espectadores. O que parecia ser uma realização autônoma de um mecanismo era, na realidade, resultado de uma combinação entre <strong class="concept">trabalho humano</strong>, conhecimentos técnicos e engenhosidade mecânica.</p></div>
+<!-- Imagem vis-02 | endereço, legenda, autoria e licença -->
+<figure class="document" id="vis-02"><a class="image-link" href="https://upload.wikimedia.org/wikipedia/commons/e/eb/Racknitz_-_The_Turk_2.jpg" target="_blank" rel="noopener noreferrer" aria-label="Ampliar Reconstrução interpretativa do mecanismo de Kempelen."><img src="https://upload.wikimedia.org/wikipedia/commons/e/eb/Racknitz_-_The_Turk_2.jpg" data-local="imagens/vis-02.jpg" data-remote="https://upload.wikimedia.org/wikipedia/commons/e/eb/Racknitz_-_The_Turk_2.jpg" loading="lazy" decoding="async" alt="Reconstrução interpretativa do mecanismo de Kempelen."></a><div class="fallback">Imagem temporariamente indisponível. <a href="https://commons.wikimedia.org/wiki/File:Racknitz_-_The_Turk_2.jpg" target="_blank" rel="noopener noreferrer">Consultar documento no acervo</a>.</div><figcaption><strong>Reconstrução interpretativa do mecanismo de Kempelen.</strong>Joseph Racknitz, 1789; Biblioteca da Universidade Humboldt. Domínio público. <a href="https://commons.wikimedia.org/wiki/File:Racknitz_-_The_Turk_2.jpg" target="_blank" rel="noopener noreferrer">Ficha do acervo e licença</a>.</figcaption></figure></div>
+<div class="prose"><p>Mais de dois séculos depois, a <strong class="concept">inteligência artificial</strong> apresenta um problema sociológico que, embora tecnicamente distinto, guarda alguma semelhança com essa experiência histórica.</p></div>
+<div class="prose"><p>Quando utilizamos uma ferramenta de <strong class="concept">inteligência artificial</strong> para produzir textos, gerar imagens, traduzir documentos ou desenvolver códigos de programação, raramente percebemos a quantidade de atividades humanas necessárias para que esses sistemas funcionem.</p></div>
+<div class="pair">
+<!-- Imagem vis-03 | endereço, legenda, autoria e licença -->
+<figure class="document" id="vis-03"><a class="image-link" href="https://upload.wikimedia.org/wikipedia/commons/8/8c/Two_women_operating_ENIAC_(full_resolution).jpg" target="_blank" rel="noopener noreferrer" aria-label="Ampliar Programadoras preparam o ENIAC para demonstração em fevereiro de 1946."><img src="https://upload.wikimedia.org/wikipedia/commons/8/8c/Two_women_operating_ENIAC_(full_resolution).jpg" data-local="imagens/vis-03.jpg" data-remote="https://upload.wikimedia.org/wikipedia/commons/8/8c/Two_women_operating_ENIAC_(full_resolution).jpg" loading="lazy" decoding="async" alt="Programadoras preparam o ENIAC para demonstração em fevereiro de 1946."></a><div class="fallback">Imagem temporariamente indisponível. <a href="https://commons.wikimedia.org/wiki/File:Two_women_operating_ENIAC_(full_resolution).jpg" target="_blank" rel="noopener noreferrer">Consultar documento no acervo</a>.</div><figcaption><strong>Programadoras preparam o ENIAC para demonstração em fevereiro de 1946.</strong>Exército dos EUA, fotógrafo não identificado, 1946. Domínio público nos EUA. <a href="https://commons.wikimedia.org/wiki/File:Two_women_operating_ENIAC_(full_resolution).jpg" target="_blank" rel="noopener noreferrer">Ficha do acervo e licença</a>.</figcaption></figure><div class="prose"><p>Além dos pesquisadores, engenheiros e programadores, existem trabalhadores responsáveis pela preparação de dados, classificação de informações, avaliação de respostas, manutenção de equipamentos e funcionamento das infraestruturas digitais.</p></div></div>
+<div class="prose"><p><span class="argument">A aparência de autonomia tecnológica pode ocultar relações sociais de produção.</span></p></div>
+
+<!-- Flashcard conceito-7 | definição, funcionamento e exemplos -->
+<details class="inline-card" id="conceito-7" style="--card-tone:#98512F"><summary>Trabalho invisível<small>Consultar conceito</small></summary><div class="card-body"><h4>O que é?</h4><p>Trabalho humano indispensável à produção ou manutenção de um serviço, mas pouco reconhecido ou ocultado na apresentação do resultado final.</p><h4>Como funciona?</h4><p>A aparência de funcionamento autônomo de uma tecnologia pode encobrir atividades de preparação, avaliação e manutenção. O trabalho pode ser remunerado e ainda permanecer invisível para quem utiliza o serviço.</p><h4>Exemplos</h4><p class="caption example-note">Situações hipotéticas para aplicar o conceito.</p><div class="examples"><p>Treinamento de IA: pessoas identificam objetos em fotografias usadas para desenvolver um sistema de classificação; o usuário vê apenas a resposta do sistema.</p><p>Moderação: profissionais examinam publicações denunciadas para manter uma plataforma funcionando; quem navega pela rede raramente conhece esse trabalho.</p></div><p class="caption">Base conceitual: Casilli (2019); Gray e Suri (2019).</p></div></details>
+<p class="caption">Da inteligência aparente ao trabalho invisível</p>
+
+<!-- Tabela | cabeçalho e dados -->
+<div class="tablewrap"><table><thead><tr><th scope="col">Século XVIII</th><th scope="col">Século XXI</th></tr></thead><tbody><tr><td>O Turco Mecânico: trabalho humano ocultado no interior de um mecanismo.</td><td>Sistemas de inteligência artificial: atividades humanas distribuídas em cadeias de produção tecnológica.</td></tr></tbody></table></div>
+<div class="prose"><p>A analogia não significa que os sistemas atuais sejam fraudes mecânicas. Ela permite questionar a invisibilidade do <strong class="concept">trabalho humano</strong> diante dos produtos tecnológicos.</p></div>
+<!-- Curadoria audiovisual AV-01 | Modelo C --><aside class="av-note" id="av-01" aria-labelledby="av-01-title"><div class="av-label"><svg class="av-icon" viewBox="0 0 48 36" width="26" height="20" aria-hidden="true" focusable="false"><rect width="48" height="36" rx="9" fill="#C4302B"/><path d="M19 10 L33 18 L19 26 Z" fill="white"/></svg><span>Para aprofundar</span></div><div class="av-title" id="av-01-title">O Turco Mecânico e o lado oculto da IA</div><div class="av-meta">Estranha História · Apresentação: Henrique Caldeira; edição: Dener Yukio · 28 out. 2026 · 22min19s</div><div class="av-links"><a class="av-link" href="https://www.youtube.com/watch?v=4qvG8MKBBnw" target="_blank" rel="noopener noreferrer" aria-label="Acessar vídeo: O Turco Mecânico e o lado oculto da IA (abre em nova aba)">Acessar vídeo <span aria-hidden="true">↗</span></a></div></aside>
+<div class="prose"><p>A Sociologia do Trabalho procura investigar precisamente aquilo que não aparece imediatamente quando observamos uma tecnologia: as relações de trabalho, os interesses econômicos, as formas de controle e os conhecimentos socialmente produzidos que tornam possível sua existência.</p></div>
+</div></details>
+</div></details>
+<!-- Tópico 3 --><details class="chapter" id="topico-3" style="--tone:#386B80;--tint:#E5EFF2;--dtint:#223E48;--lighttone:#A4D5E4" open><summary><h2>3. A tecnologia é neutra? Uma interpretação sociológica da inovação tecnológica</h2></summary><div class="chapter-body">
+
+<!-- Subtópico sub-3-1 | título, texto e recursos -->
+<details class="sub" id="sub-3-1" open><summary><h3>3.1. A tecnologia como produção histórica e social</h3></summary><div class="sub-body">
+<div class="prose"><p>O desenvolvimento tecnológico costuma ser apresentado como uma força autônoma, responsável por transformar a sociedade independentemente das decisões humanas. Nessa interpretação, as mudanças no trabalho decorreriam inevitavelmente do aparecimento de máquinas, computadores, robôs e sistemas de <strong class="concept">inteligência artificial</strong>.</p></div>
+<div class="prose"><p>Essa perspectiva é denominada <strong class="concept">determinismo tecnológico</strong>.</p></div>
+
+<!-- Flashcard conceito-1 | definição, funcionamento e exemplos -->
+<details class="inline-card" id="conceito-1" style="--card-tone:#655582"><summary>Determinismo tecnológico<small>Consultar conceito</small></summary><div class="card-body"><h4>O que é?</h4><p>Interpretação segundo a qual as inovações técnicas seriam a força principal das transformações sociais, produzindo efeitos independentemente das escolhas humanas.</p><h4>Como funciona?</h4><p>Na crítica de Vieira Pinto, a tecnologia é produzida em condições históricas e sociais. Uma mesma inovação pode ter consequências diferentes conforme quem controla seu uso e como seus benefícios são distribuídos.</p><h4>Exemplos</h4><p class="caption example-note">Situações hipotéticas para aplicar o conceito.</p><div class="examples"><p>Robôs na fábrica: supor que a instalação de um robô obrigatoriamente elimina empregos, sem considerar a possibilidade de reorganizar tarefas ou reduzir a jornada.</p><p>Internet na escola: atribuir automaticamente a melhoria da aprendizagem à chegada de computadores, sem considerar formação docente, acesso e condições de ensino.</p></div><p class="caption">Base conceitual: Vieira Pinto (2005), como referência crítica.</p></div></details>
+<div class="pair">
+<!-- Imagem vis-04 | endereço, legenda, autoria e licença -->
+<figure class="document" id="vis-04"><a class="image-link" href="https://upload.wikimedia.org/wikipedia/commons/4/4a/Humanoid_robot_is_being_programmed.jpg" target="_blank" rel="noopener noreferrer" aria-label="Ampliar Programação de um robô humanoide."><img src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Humanoid_robot_is_being_programmed.jpg" data-local="imagens/vis-04.jpg" data-remote="https://upload.wikimedia.org/wikipedia/commons/4/4a/Humanoid_robot_is_being_programmed.jpg" loading="lazy" decoding="async" alt="Programação de um robô humanoide."></a><div class="fallback">Imagem temporariamente indisponível. <a href="https://commons.wikimedia.org/wiki/File:Humanoid_robot_is_being_programmed.jpg" target="_blank" rel="noopener noreferrer">Consultar documento no acervo</a>.</div><figcaption><strong>Programação de um robô humanoide.</strong>ZhanatKappassov, 2025. CC0. <a href="https://commons.wikimedia.org/wiki/File:Humanoid_robot_is_being_programmed.jpg" target="_blank" rel="noopener noreferrer">Ficha do acervo e licença</a>.</figcaption></figure><div class="prose"><p><em class="interpret">O filósofo brasileiro Álvaro Vieira Pinto (2005), em sua obra O conceito de tecnologia, oferece uma interpretação distinta.</em> A técnica e a tecnologia devem ser compreendidas como produtos da atividade humana, constituídas em determinadas condições históricas e sociais.</p></div></div>
+<aside class="note"><p>Álvaro Vieira Pinto (1909–1987) | Filosofia da tecnologia. Sua contribuição permite compreender a tecnologia como resultado da capacidade humana de transformar a realidade, produzir conhecimentos e desenvolver instrumentos para atender a necessidades historicamente constituídas.</p></aside>
+<div class="pair reverse"><div class="prose"><p>Nessa perspectiva, não basta perguntar o que uma tecnologia é capaz de realizar. É necessário investigar quem a desenvolveu, quais necessidades orientaram sua criação, quem controla sua utilização e como são distribuídos os benefícios de sua aplicação.</p></div>
+<!-- Imagem vis-05 | endereço, legenda, autoria e licença -->
+<figure class="document" id="vis-05"><a class="image-link" href="https://upload.wikimedia.org/wikipedia/commons/2/2a/Technician_with_laptop_working_on_server_rack_at_NERSC.jpg" target="_blank" rel="noopener noreferrer" aria-label="Ampliar Técnico trabalha na infraestrutura de servidores do NERSC."><img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Technician_with_laptop_working_on_server_rack_at_NERSC.jpg" data-local="imagens/vis-05.jpg" data-remote="https://upload.wikimedia.org/wikipedia/commons/2/2a/Technician_with_laptop_working_on_server_rack_at_NERSC.jpg" loading="lazy" decoding="async" alt="Técnico trabalha na infraestrutura de servidores do NERSC."></a><div class="fallback">Imagem temporariamente indisponível. <a href="https://commons.wikimedia.org/wiki/File:Technician_with_laptop_working_on_server_rack_at_NERSC.jpg" target="_blank" rel="noopener noreferrer">Consultar documento no acervo</a>.</div><figcaption><strong>Técnico trabalha na infraestrutura de servidores do NERSC.</strong>Derrick Coetzee, 2011. CC0. <a href="https://commons.wikimedia.org/wiki/File:Technician_with_laptop_working_on_server_rack_at_NERSC.jpg" target="_blank" rel="noopener noreferrer">Ficha do acervo e licença</a>.</figcaption></figure></div>
+<div class="prose"><p>Uma tecnologia capaz de duplicar a <strong class="concept">produtividade</strong> de uma empresa, por exemplo, poderia ser empregada para reduzir a jornada dos trabalhadores, ampliar a produção, aumentar os lucros empresariais ou combinar essas diferentes possibilidades.</p></div>
+<div class="prose"><p><span class="argument">O resultado não está determinado exclusivamente pelas características da tecnologia, mas pelas relações sociais nas quais ela é empregada.</span></p></div>
+<p class="caption">Possíveis consequências sociais de uma inovação tecnológica</p>
+<figure class="infographic"><h4>Uma inovação, diferentes possibilidades sociais</h4><div class="flow"><span>Inovação tecnológica</span><span class="arrow" aria-hidden="true">→</span><span>Decisões econômicas, políticas e institucionais</span><span class="arrow" aria-hidden="true">→</span><span>Redução do tempo de trabalho / ampliação da produção / intensificação do controle</span></div><figcaption>Possibilidades, não consequências inevitáveis.</figcaption></figure>
+
+<!-- Tabela | cabeçalho e dados -->
+<div class="tablewrap"><table><thead><tr><th scope="col">Processo</th><th scope="col">Possibilidades</th></tr></thead><tbody><tr><td>Inovação tecnológica → decisões econômicas, políticas e institucionais</td><td>Redução do tempo de trabalho; ampliação da produção e dos lucros; intensificação das metas e do controle.</td></tr></tbody></table></div>
+<p class="caption">Elaboração didática fundamentada na perspectiva de Vieira Pinto (2005).</p>
+</div></details>
+
+<!-- Subtópico sub-3-2 | título, texto e recursos -->
+<details class="sub" id="sub-3-2" open><summary><h3>3.2. Tecnochauvinismo e a crença na superioridade das máquinas</h3></summary><div class="sub-body">
+<div class="prose"><p><em class="interpret">Meredith Broussard, pesquisadora de inteligência artificial e jornalismo de dados, utiliza, em More Than a Glitch (2023), o conceito de tecnochauvinismo para problematizar a crença de que as soluções computacionais são intrinsecamente superiores às demais formas de decisão e resolução de problemas.</em></p></div>
+
+<!-- Flashcard conceito-2 | definição, funcionamento e exemplos -->
+<details class="inline-card" id="conceito-2" style="--card-tone:#98512F"><summary>Tecnochauvinismo<small>Consultar conceito</small></summary><div class="card-body"><h4>O que é?</h4><p>Crença, criticada por Meredith Broussard, de que soluções computacionais são superiores às decisões humanas simplesmente por utilizarem tecnologia.</p><h4>Como funciona?</h4><p>Confunde precisão do cálculo com justiça ou qualidade da decisão. Um programa pode aplicar corretamente suas regras e ainda produzir resultados inadequados se os dados, critérios ou objetivos forem problemáticos.</p><h4>Exemplos</h4><p class="caption example-note">Situações hipotéticas para aplicar o conceito.</p><div class="examples"><p>Seleção profissional: confiar em um programa de recrutamento apenas por ele calcular notas, sem investigar se seus critérios excluem injustamente candidatos.</p><p>Avaliação escolar: considerar uma nota automática mais confiável que a análise de um professor, sem verificar se o sistema consegue interpretar o contexto da resposta.</p></div><p class="caption">Base conceitual: Broussard (2023).</p></div></details>
+<div class="pair">
+<!-- Imagem vis-06 | endereço, legenda, autoria e licença -->
+<figure class="document" id="vis-06"><a class="image-link" href="https://upload.wikimedia.org/wikipedia/commons/6/62/Josephine_Jue_NASA.jpg" target="_blank" rel="noopener noreferrer" aria-label="Ampliar Josephine Jue, matemática e programadora."><img src="https://upload.wikimedia.org/wikipedia/commons/6/62/Josephine_Jue_NASA.jpg" data-local="imagens/vis-06.jpg" data-remote="https://upload.wikimedia.org/wikipedia/commons/6/62/Josephine_Jue_NASA.jpg" loading="lazy" decoding="async" alt="Josephine Jue, matemática e programadora."></a><div class="fallback">Imagem temporariamente indisponível. <a href="https://commons.wikimedia.org/wiki/File:Josephine_Jue_NASA.jpg" target="_blank" rel="noopener noreferrer">Consultar documento no acervo</a>.</div><figcaption><strong>Josephine Jue, matemática e programadora.</strong>NASA; data original não confirmada. Domínio público nos EUA. <a href="https://commons.wikimedia.org/wiki/File:Josephine_Jue_NASA.jpg" target="_blank" rel="noopener noreferrer">Ficha do acervo e licença</a>.</figcaption></figure><div class="prose"><p>A utilização de cálculos matemáticos e sistemas computacionais não garante, por si só, decisões imparciais. Os algoritmos são desenvolvidos a partir de escolhas humanas, critérios de classificação, objetivos institucionais e informações produzidas em sociedades marcadas por desigualdades.</p></div></div>
+<div class="prose"><p>Um sistema automatizado de avaliação escolar, por exemplo, pode apresentar resultados matematicamente consistentes com seus próprios critérios e, ainda assim, produzir decisões injustas.</p></div>
+<div class="prose"><p>A questão não consiste em negar a utilidade dos algoritmos, mas em reconhecer seus limites e investigar as <strong class="concept">relações de poder</strong> inscritas em seu funcionamento.</p></div>
+<aside class="note"><p>CONEXÃO COM OS VESTIBULARES | UNICAMP 2026, segunda fase, questão 7. A prova mobilizou o conceito de tecnochauvinismo para analisar a utilização de algoritmos na atribuição de notas escolares no Reino Unido. O problema apresentado envolve a crença de que as avaliações computacionais seriam mais confiáveis que aquelas realizadas pelos professores. <a href="https://guiadoestudante.abril.com.br/wp-content/uploads/sites/4/2026/11/Unicamp_2-fase-2026-prova-comentada-comum.pdf#page=17" target="_blank" rel="noopener noreferrer">Consultar a questão e a prova comentada</a>.</p></aside>
+<aside class="note reflection"><p>Questão para reflexão: uma decisão automatizada é necessariamente mais justa do que uma decisão humana? O que seria necessário conhecer para avaliar essa afirmação?</p></aside>
+</div></details>
+</div></details>
+<!-- Tópico 4 --><details class="chapter" id="topico-4" style="--tone:#495B91;--tint:#E9ECF7;--dtint:#303951;--lighttone:#BBC9F5" open><summary><h2>4. Automação e inteligência artificial: o trabalho vai desaparecer?</h2></summary><div class="chapter-body">
+
+<!-- Subtópico sub-4-1 | título, texto e recursos -->
+<details class="sub" id="sub-4-1" open><summary><h3>4.1. Da automação física à automação cognitiva</h3></summary><div class="sub-body">
+
+<!-- Tabela | cabeçalho e dados -->
+<div class="tablewrap"><table><thead><tr><th scope="col">Automação de atividades físicas</th><th scope="col">Automação de atividades cognitivas</th></tr></thead><tbody><tr><td>Execução mecanizada de atividades de fabricação, montagem e movimentação de materiais.</td><td>Processamento de informações, produção textual, programação e análise de documentos.</td></tr></tbody></table></div>
+<div class="prose"><p>A <strong class="concept">automação</strong> consiste na transferência de determinadas atividades para sistemas técnicos capazes de executá-las com menor intervenção humana direta.</p></div>
+
+<!-- Flashcard conceito-3 | definição, funcionamento e exemplos -->
+<details class="inline-card" id="conceito-3" style="--card-tone:#80536E"><summary>Automação<small>Consultar conceito</small></summary><div class="card-body"><h4>O que é?</h4><p>Transferência da execução de tarefas para máquinas ou programas capazes de realizá-las com menor intervenção humana direta.</p><h4>Como funciona?</h4><p>Um sistema executa etapas de uma atividade, enquanto pessoas podem continuar responsáveis por programar, supervisionar, corrigir ou realizar outras tarefas. Automatizar parte de uma ocupação não equivale a eliminar a profissão.</p><h4>Exemplos</h4><p class="caption example-note">Situações hipotéticas para aplicar o conceito.</p><div class="examples"><p>Produção de alimentos: uma máquina envasa produtos em sequência, enquanto trabalhadores supervisionam a operação e verificam a qualidade.</p><p>Rotina administrativa: um programa encaminha formulários conforme regras predefinidas, enquanto a equipe resolve solicitações que exigem análise individual.</p></div><p class="caption">Base conceitual: OIT (2025).</p></div></details>
+<div class="pair">
+<!-- Imagem vis-07 | endereço, legenda, autoria e licença -->
+<figure class="document" id="vis-07"><a class="image-link" href="https://upload.wikimedia.org/wikipedia/commons/4/4c/Mechatronics_engineer_working_with_a_FANUC_robot_at_a_manufacturing_plant.png" target="_blank" rel="noopener noreferrer" aria-label="Ampliar Engenharia mecatrônica e robótica industrial, iniciativa Women in Robotics Peru."><img src="https://upload.wikimedia.org/wikipedia/commons/4/4c/Mechatronics_engineer_working_with_a_FANUC_robot_at_a_manufacturing_plant.png" data-local="imagens/vis-07.png" data-remote="https://upload.wikimedia.org/wikipedia/commons/4/4c/Mechatronics_engineer_working_with_a_FANUC_robot_at_a_manufacturing_plant.png" loading="lazy" decoding="async" alt="Engenharia mecatrônica e robótica industrial, iniciativa Women in Robotics Peru."></a><div class="fallback">Imagem temporariamente indisponível. <a href="https://commons.wikimedia.org/wiki/File:Mechatronics_engineer_working_with_a_FANUC_robot_at_a_manufacturing_plant.png" target="_blank" rel="noopener noreferrer">Consultar documento no acervo</a>.</div><figcaption><strong>Engenharia mecatrônica e robótica industrial, iniciativa Women in Robotics Peru.</strong>Jayden1127, 2026. CC0. <a href="https://commons.wikimedia.org/wiki/File:Mechatronics_engineer_working_with_a_FANUC_robot_at_a_manufacturing_plant.png" target="_blank" rel="noopener noreferrer">Ficha do acervo e licença</a>.</figcaption></figure><div class="prose"><p>Embora a <strong class="concept">automação</strong> industrial já tenha transformado profundamente o trabalho físico, o desenvolvimento contemporâneo da <strong class="concept">inteligência artificial</strong> amplia sua aplicação às atividades cognitivas, incluindo tarefas relacionadas à linguagem, à análise de informações e à produção de conteúdos.</p></div></div>
+<div class="prose"><p>A <strong class="concept">inteligência artificial generativa</strong> constitui uma modalidade de IA capaz de produzir conteúdos como textos, imagens, códigos computacionais e outros materiais a partir de modelos previamente desenvolvidos.</p></div>
+
+<!-- Flashcard conceito-4 | definição, funcionamento e exemplos -->
+<details class="inline-card" id="conceito-4" style="--card-tone:#386B80"><summary>Inteligência artificial<small>Consultar conceito</small></summary><div class="card-body"><h4>O que é?</h4><p>Conjunto de tecnologias computacionais que, a partir de informações recebidas, produzem resultados como previsões, classificações, recomendações ou conteúdos. A IA generativa é uma de suas modalidades.</p><h4>Como funciona?</h4><p>Modelos computacionais processam informações segundo métodos definidos ou aprendidos durante seu desenvolvimento. Seus resultados dependem dos dados, dos objetivos e da infraestrutura; podem exigir avaliação e correção humanas.</p><h4>Exemplos</h4><p class="caption example-note">Situações hipotéticas para aplicar o conceito.</p><div class="examples"><p>Controle de qualidade: um sistema analisa imagens de embalagens para sinalizar possíveis defeitos, que são conferidos pela equipe.</p><p>Produção textual: uma estudante utiliza IA generativa para obter sugestões de estrutura de um texto, depois verifica as informações e decide o que aproveitar.</p></div><p class="caption">Base conceitual: OIT (2025); estudos sociais da tecnologia.</p></div></details>
+<div class="prose"><p>Essas transformações atingem ocupações que, durante muito tempo, foram consideradas relativamente protegidas da <strong class="concept">automação</strong> por exigirem conhecimentos especializados ou capacidades intelectuais.</p></div>
+<div class="prose"><p><span class="argument">Entretanto, automatizar uma tarefa não significa necessariamente eliminar uma profissão.</span></p></div>
+<div class="prose"><p>Uma ocupação é constituída por diferentes atividades. Algumas podem ser automatizadas, outras podem ser auxiliadas por sistemas computacionais e outras continuam dependendo de julgamento, responsabilidade, experiência e interação humana.</p></div>
+</div></details>
+
+<!-- Subtópico sub-4-2 | título, texto e recursos -->
+<details class="sub" id="sub-4-2" open><summary><h3>4.2. Substituição, complementação e reorganização das atividades profissionais</h3></summary><div class="sub-body">
+
+<!-- Tabela | cabeçalho e dados -->
+<div class="tablewrap"><table><thead><tr><th scope="col">Possibilidade</th><th scope="col">Descrição e exemplo didático</th></tr></thead><tbody><tr><td>Substituição</td><td>Uma tarefa anteriormente realizada por uma pessoa passa a ser executada por um sistema. Exemplo: classificação automatizada de documentos.</td></tr><tr><td>Complementação</td><td>A tecnologia amplia ou auxilia as capacidades do trabalhador. Exemplo: um programador utiliza IA para identificar possíveis erros em códigos.</td></tr><tr><td>Reorganização</td><td>O conteúdo de uma ocupação é modificado ou novas atividades são constituídas. Exemplo: profissionais passam a avaliar e revisar resultados produzidos por IA.</td></tr></tbody></table></div>
+<div class="prose"><p>As três possibilidades podem coexistir em uma mesma empresa ou ocupação. Uma tecnologia pode substituir determinadas tarefas enquanto amplia a importância de outras.</p></div>
+<div class="duo">
+<!-- Imagem vis-08 | endereço, legenda, autoria e licença -->
+<figure class="document" id="vis-08"><a class="image-link" href="https://upload.wikimedia.org/wikipedia/commons/2/2a/OSAM-1_robot_arm_(GSFC_20240417_OSAM1_031872).jpg" target="_blank" rel="noopener noreferrer" aria-label="Ampliar Braço robótico do projeto OSAM-1."><img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/OSAM-1_robot_arm_(GSFC_20240417_OSAM1_031872).jpg" data-local="imagens/vis-08.jpg" data-remote="https://upload.wikimedia.org/wikipedia/commons/2/2a/OSAM-1_robot_arm_(GSFC_20240417_OSAM1_031872).jpg" loading="lazy" decoding="async" alt="Braço robótico do projeto OSAM-1."></a><div class="fallback">Imagem temporariamente indisponível. <a href="https://commons.wikimedia.org/wiki/File:OSAM-1_robot_arm_(GSFC_20240417_OSAM1_031872).jpg" target="_blank" rel="noopener noreferrer">Consultar documento no acervo</a>.</div><figcaption><strong>Braço robótico do projeto OSAM-1.</strong>NASA, 17 abr. 2024. Domínio público nos EUA. <a href="https://commons.wikimedia.org/wiki/File:OSAM-1_robot_arm_(GSFC_20240417_OSAM1_031872).jpg" target="_blank" rel="noopener noreferrer">Ficha do acervo e licença</a>.</figcaption></figure>
+<!-- Imagem vis-09 | endereço, legenda, autoria e licença -->
+<figure class="document" id="vis-09"><a class="image-link" href="https://upload.wikimedia.org/wikipedia/commons/e/e9/NASA_Goddard_Space_Flight_Center_(GSFC_20241004_OSAM1_064451).jpg" target="_blank" rel="noopener noreferrer" aria-label="Ampliar Desenvolvimento de sistemas robóticos no projeto OSAM-1."><img src="https://upload.wikimedia.org/wikipedia/commons/e/e9/NASA_Goddard_Space_Flight_Center_(GSFC_20241004_OSAM1_064451).jpg" data-local="imagens/vis-09.jpg" data-remote="https://upload.wikimedia.org/wikipedia/commons/e/e9/NASA_Goddard_Space_Flight_Center_(GSFC_20241004_OSAM1_064451).jpg" loading="lazy" decoding="async" alt="Desenvolvimento de sistemas robóticos no projeto OSAM-1."></a><div class="fallback">Imagem temporariamente indisponível. <a href="https://commons.wikimedia.org/wiki/File:NASA_Goddard_Space_Flight_Center_(GSFC_20241004_OSAM1_064451).jpg" target="_blank" rel="noopener noreferrer">Consultar documento no acervo</a>.</div><figcaption><strong>Desenvolvimento de sistemas robóticos no projeto OSAM-1.</strong>Michael Guinto/NASA, 2024. Domínio público nos EUA. <a href="https://commons.wikimedia.org/wiki/File:NASA_Goddard_Space_Flight_Center_(GSFC_20241004_OSAM1_064451).jpg" target="_blank" rel="noopener noreferrer">Ficha do acervo e licença</a>.</figcaption></figure></div>
+<div class="prose"><p>Por isso, o debate sobre o futuro do trabalho não pode ser reduzido à oposição entre seres humanos e máquinas. É necessário compreender como as organizações decidem utilizar essas tecnologias e distribuir os resultados da <strong class="concept">produtividade</strong>.</p></div>
+</div></details>
+
+<!-- Subtópico sub-4-3 | título, texto e recursos -->
+<details class="sub" id="sub-4-3" open><summary><h3>4.3. O que dizem os dados? Inteligência artificial e emprego mundial</h3></summary><div class="sub-body">
+<div class="prose"><p>Em 2025, a Organização Internacional do Trabalho (OIT), em colaboração com o instituto polonês NASK, publicou um estudo sobre a exposição das ocupações à <strong class="concept">inteligência artificial generativa</strong>.</p></div>
+<aside class="note"><p>Um em cada quatro trabalhadores do mundo encontra-se em uma ocupação com algum grau de exposição potencial à inteligência artificial generativa.</p></aside>
+<figure class="infographic"><h4>Emprego potencialmente exposto à IA generativa, 2025</h4><div class="barrow"><span>Países de renda alta</span><div class="bartrack" aria-hidden="true"><div class="bar " style="width:34%"></div></div><strong>34%</strong></div><div class="barrow"><span>Média mundial</span><div class="bartrack" aria-hidden="true"><div class="bar copper" style="width:25%"></div></div><strong>25%</strong></div><div class="barrow"><span>Países de renda baixa</span><div class="bartrack" aria-hidden="true"><div class="bar " style="width:11%"></div></div><strong>11%</strong></div><figcaption>OIT/NASK (2025). Percentual do emprego total; não representa desemprego.</figcaption></figure>
+
+<!-- Tabela | cabeçalho e dados -->
+<div class="tablewrap"><table><thead><tr><th scope="col">Grupo de países</th><th scope="col">Emprego potencialmente exposto (%)</th></tr></thead><tbody><tr><td>Países de renda alta</td><td>34</td></tr><tr><td>Média mundial</td><td>25</td></tr><tr><td>Países de renda baixa</td><td>11</td></tr></tbody></table></div>
+<p class="caption">Percentual do emprego total com algum grau de exposição potencial à IA generativa. Fonte: <a href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure" target="_blank" rel="noopener noreferrer">Generative AI and Jobs, OIT/NASK (2025)</a>.</p>
+<div class="prose"><p><em class="interpret">O estudo indica que, em razão da continuidade da necessidade de intervenção humana, a transformação das ocupações tende a ser mais abrangente do que sua eliminação completa.</em></p></div>
+<div class="prose"><p><span class="argument">É fundamental interpretar corretamente esse indicador: exposição potencial à inteligência artificial não equivale a desemprego efetivo.</span></p></div>
+<div class="prose"><p>Na América Latina e no Caribe, uma pesquisa anterior da OIT e do Banco Mundial, publicada em 2024, estimou que entre 26% e 38% dos empregos poderiam ser afetados pela <strong class="concept">inteligência artificial generativa</strong>. O estudo também destacou que as desigualdades de acesso à infraestrutura digital podem limitar os benefícios dessas tecnologias.</p></div>
+<div class="prose"><p>As pesquisas utilizam metodologias distintas e não devem ser comparadas como se constituíssem uma série histórica.</p></div>
+</div></details>
+
+<!-- Subtópico sub-4-4 | título, texto e recursos -->
+<details class="sub" id="sub-4-4" open><summary><h3>4.4. A incorporação desigual das tecnologias pelas empresas brasileiras</h3></summary><div class="sub-body">
+<div class="prose"><p>O desenvolvimento de uma tecnologia não implica sua distribuição homogênea na sociedade. As empresas dispõem de diferentes recursos financeiros, infraestruturas, conhecimentos especializados e capacidades de investimento.</p></div>
+<div class="prose"><p>A pesquisa TIC Empresas, realizada pelo Cetic.br, permite observar essa desigualdade.</p></div>
+<figure class="infographic"><h4>Empresas que utilizavam inteligência artificial</h4><div class="barrow"><span>Total do universo pesquisado · 2024</span><div class="bartrack" aria-hidden="true"><div class="bar " style="width:13%"></div></div><strong>13%</strong></div><div class="barrow"><span>Total do universo pesquisado · 2025</span><div class="bartrack" aria-hidden="true"><div class="bar copper" style="width:17%"></div></div><strong>17%</strong></div><div class="barrow"><span>Pequenas (10 a 49 pessoas ocupadas) · 2024</span><div class="bartrack" aria-hidden="true"><div class="bar " style="width:10%"></div></div><strong>10%</strong></div><div class="barrow"><span>Pequenas (10 a 49 pessoas ocupadas) · 2025</span><div class="bartrack" aria-hidden="true"><div class="bar copper" style="width:15%"></div></div><strong>15%</strong></div><div class="barrow"><span>Grandes (250 ou mais pessoas ocupadas) · 2024</span><div class="bartrack" aria-hidden="true"><div class="bar " style="width:38%"></div></div><strong>38%</strong></div><div class="barrow"><span>Grandes (250 ou mais pessoas ocupadas) · 2025</span><div class="bartrack" aria-hidden="true"><div class="bar copper" style="width:50%"></div></div><strong>50%</strong></div><figcaption>TIC Empresas 2025, indicador H9.</figcaption></figure>
+
+<!-- Tabela | cabeçalho e dados -->
+<div class="tablewrap"><table><thead><tr><th scope="col">Empresas que utilizavam IA</th><th scope="col">2024</th><th scope="col">2025</th></tr></thead><tbody><tr><td>Total do universo pesquisado</td><td>13%</td><td>17%</td></tr><tr><td>Pequenas (10 a 49 pessoas ocupadas)</td><td>10%</td><td>15%</td></tr><tr><td>Grandes (250 ou mais pessoas ocupadas)</td><td>38%</td><td>50%</td></tr></tbody></table></div>
+<p class="caption">A pesquisa abrange empresas com dez ou mais pessoas ocupadas nos setores investigados. Fonte: <a href="https://cetic.br/pt/tics/pesquisa/2025/empresas/H9/expandido/" target="_blank" rel="noopener noreferrer">TIC Empresas 2025, indicador H9</a>.</p>
+<div class="prose"><p>Em 2025, metade das grandes empresas pesquisadas utilizava algum tipo de <strong class="concept">inteligência artificial</strong>, enquanto a proporção entre as pequenas empresas era de 15%.</p></div>
+<div class="prose"><p>Essa diferença permite compreender que as oportunidades geradas pelas inovações tecnológicas não são distribuídas igualmente. O acesso à tecnologia também depende da distribuição prévia dos recursos econômicos.</p></div>
+<aside class="note reflection"><p>Questão para reflexão: se as empresas possuem capacidades desiguais de investimento tecnológico, a inteligência artificial poderá contribuir para ampliar a concentração econômica?</p></aside>
+</div></details>
+</div></details>
+<!-- Tópico 5 --><details class="chapter" id="topico-5" style="--tone:#655582;--tint:#EEEAF4;--dtint:#373047;--lighttone:#D6C1F1" open><summary><h2>5. Infoproletarização: a classe trabalhadora na era digital</h2></summary><div class="chapter-body">
+
+<!-- Subtópico sub-5-1 | título, texto e recursos -->
+<details class="sub" id="sub-5-1" open><summary><h3>5.1. O trabalho intelectual supera a condição proletária?</h3></summary><div class="sub-body">
+<div class="prose"><p>A expansão das tecnologias da informação produziu expectativas de que o trabalho intelectual, criativo e especializado substituiria formas tradicionais de exploração do trabalho.</p></div>
+<div class="prose"><p>O crescimento das atividades relacionadas à informática, à comunicação e à produção de conhecimentos foi associado, em determinadas interpretações, à constituição de uma sociedade que estaria superando os conflitos de classe característicos do capitalismo industrial.</p></div>
+<div class="pair">
+<!-- Imagem vis-10 | endereço, legenda, autoria e licença -->
+<figure class="document" id="vis-10"><a class="image-link" href="https://upload.wikimedia.org/wikipedia/commons/7/7c/Callcentre.jpg" target="_blank" rel="noopener noreferrer" aria-label="Ampliar Central de teleatendimento em Lakeland, Flórida."><img src="https://upload.wikimedia.org/wikipedia/commons/7/7c/Callcentre.jpg" data-local="imagens/vis-10.jpg" data-remote="https://upload.wikimedia.org/wikipedia/commons/7/7c/Callcentre.jpg" loading="lazy" decoding="async" alt="Central de teleatendimento em Lakeland, Flórida."></a><div class="fallback">Imagem temporariamente indisponível. <a href="https://commons.wikimedia.org/wiki/File:Callcentre.jpg" target="_blank" rel="noopener noreferrer">Consultar documento no acervo</a>.</div><figcaption><strong>Central de teleatendimento em Lakeland, Flórida.</strong>Petiatil, 2006. Domínio público por decisão do autor. <a href="https://commons.wikimedia.org/wiki/File:Callcentre.jpg" target="_blank" rel="noopener noreferrer">Ficha do acervo e licença</a>.</figcaption></figure><div class="prose"><p><em class="interpret">Ricardo Antunes e Ruy Braga questionam essa interpretação.</em></p></div></div>
+
+<!-- Tabela | cabeçalho e dados -->
+<div class="tablewrap"><table><thead><tr><th scope="col">Obra</th><th scope="col">Contribuição</th></tr></thead><tbody><tr><td>Infoproletários (2009), Ricardo Antunes e Ruy Braga (org.)</td><td>Investigação das contradições do trabalho mediado pelas tecnologias informacionais.</td></tr><tr><td>O privilégio da servidão (2018), Ricardo Antunes</td><td>Análise da expansão do proletariado de serviços no capitalismo contemporâneo.</td></tr></tbody></table></div>
+<div class="prose"><p>Para esses autores, a utilização de tecnologias avançadas não elimina necessariamente a subordinação do trabalho ao capital. Os trabalhadores podem realizar atividades intelectuais, utilizar equipamentos sofisticados e possuir formação especializada, permanecendo submetidos à organização empresarial da produção.</p></div>
+<div class="prose"><p>O conceito de <strong class="concept">infoproletariado</strong> permite identificar segmentos da classe trabalhadora inseridos em atividades informacionais cuja força de trabalho permanece subordinada às relações capitalistas de produção.</p></div>
+
+<!-- Flashcard conceito-5 | definição, funcionamento e exemplos -->
+<details class="inline-card" id="conceito-5" style="--card-tone:#254E82"><summary>Infoproletariado<small>Consultar conceito</small></summary><div class="card-body"><h4>O que é?</h4><p>Categoria da Sociologia crítica do Trabalho, mobilizada por Antunes e Braga, para analisar segmentos da classe trabalhadora que realizam atividades informacionais sob relações capitalistas de produção.</p><h4>Como funciona?</h4><p>O uso de conhecimentos especializados não elimina a dependência do trabalhador em relação a quem organiza e controla a produção. A categoria não se aplica automaticamente a qualquer pessoa que utilize um computador.</p><h4>Exemplos</h4><p class="caption example-note">Situações hipotéticas para aplicar o conceito.</p><div class="examples"><p>Teleatendimento: uma operadora utiliza sistemas de informação para atender clientes, seguindo metas e procedimentos definidos pela empresa.</p><p>Programação: um desenvolvedor assalariado cria soluções técnicas, mas a empresa determina os objetivos do projeto e se apropria dos resultados.</p></div><p class="caption">Base conceitual: Antunes e Braga (2009).</p></div></details>
+<div class="prose"><p>A <strong class="concept">infoproletarização</strong>, por sua vez, designa o processo de expansão dessas relações no trabalho mediado por tecnologias da informação e da comunicação.</p></div>
+
+<!-- Flashcard conceito-6 | definição, funcionamento e exemplos -->
+<details class="inline-card" id="conceito-6" style="--card-tone:#98512F"><summary>Infoproletarização<small>Consultar conceito</small></summary><div class="card-body"><h4>O que é?</h4><p>Processo de expansão ou aprofundamento das relações de subordinação do trabalho ao capital em atividades informacionais e intelectuais.</p><h4>Como funciona?</h4><p>Enquanto infoproletariado designa segmentos de trabalhadores, infoproletarização designa um processo. Atividades antes dotadas de maior autonomia podem passar a ser organizadas segundo metas, divisão de tarefas e controle empresarial.</p><h4>Exemplos</h4><p class="caption example-note">Situações hipotéticas para aplicar o conceito.</p><div class="examples"><p>Tradução: uma atividade antes organizada pelo próprio profissional passa a ser distribuída em pequenos trechos, com prazos e critérios definidos por uma empresa.</p><p>Design digital: uma equipe que decidia métodos e ritmos de criação passa a executar etapas padronizadas sob metas e avaliações definidas pela direção.</p></div><p class="caption">Base conceitual: Antunes e Braga (2009); Antunes (2018).</p></div></details>
+<div class="prose"><p><span class="argument">O elemento definidor não é simplesmente a utilização de um computador, mas a posição do trabalhador nas relações de produção.</span></p></div>
+<!-- Curadoria audiovisual AV-02 | Modelo C --><aside class="av-note" id="av-02" aria-labelledby="av-02-title"><div class="av-label"><svg class="av-icon" viewBox="0 0 48 36" width="26" height="20" aria-hidden="true" focusable="false"><rect width="48" height="36" rx="9" fill="#C4302B"/><path d="M19 10 L33 18 L19 26 Z" fill="white"/></svg><span>Para aprofundar</span></div><div class="av-title" id="av-02-title">O novo proletariado da era digital</div><div class="av-meta">TV Boitempo · Ricardo Antunes; curso O privilégio da servidão, aula 2 · 2018–2019 · duração não confirmada</div><div class="av-links"><a class="av-link" href="https://www.youtube.com/watch?v=aJMuvpqwuBc" target="_blank" rel="noopener noreferrer" aria-label="Acessar vídeo: O novo proletariado da era digital (abre em nova aba)">Acessar vídeo <span aria-hidden="true">↗</span></a></div></aside>
+</div></details>
+
+<!-- Subtópico sub-5-2 | título, texto e recursos -->
+<details class="sub" id="sub-5-2" open><summary><h3>5.2. Quem são os trabalhadores do mundo digital?</h3></summary><div class="sub-body">
+
+<!-- Tabela | cabeçalho e dados -->
+<div class="tablewrap"><table><thead><tr><th scope="col">Ocupação</th><th scope="col">Atividade</th></tr></thead><tbody><tr><td>Operadores de teleatendimento</td><td>Utilizam sistemas informacionais para realizar atendimentos, registrar informações e cumprir metas de produtividade.</td></tr><tr><td>Desenvolvedores de software</td><td>Realizam atividades intelectuais e criativas que podem estar subordinadas a prazos, metas, hierarquias e objetivos empresariais.</td></tr><tr><td>Anotadores de dados</td><td>Classificam informações, imagens e textos utilizados no desenvolvimento e aperfeiçoamento de sistemas computacionais.</td></tr><tr><td>Moderadores de conteúdo</td><td>Avaliam publicações e materiais que circulam nas plataformas digitais, aplicando critérios de classificação e regras institucionais.</td></tr></tbody></table></div>
+
+<!-- Imagem vis-12 | endereço, legenda, autoria e licença -->
+<figure class="document" id="vis-12"><a class="image-link" href="https://upload.wikimedia.org/wikipedia/commons/1/15/ComputerProgrammer.jpg" target="_blank" rel="noopener noreferrer" aria-label="Ampliar Trabalho de programação (fotografia ilustrativa)."><img src="https://upload.wikimedia.org/wikipedia/commons/1/15/ComputerProgrammer.jpg" data-local="imagens/vis-12.jpg" data-remote="https://upload.wikimedia.org/wikipedia/commons/1/15/ComputerProgrammer.jpg" loading="lazy" decoding="async" alt="Trabalho de programação (fotografia ilustrativa)."></a><div class="fallback">Imagem temporariamente indisponível. <a href="https://commons.wikimedia.org/wiki/File:ComputerProgrammer.jpg" target="_blank" rel="noopener noreferrer">Consultar documento no acervo</a>.</div><figcaption><strong>Trabalho de programação (fotografia ilustrativa).</strong>Free-Photos/Pixabay, 2015. CC0. <a href="https://commons.wikimedia.org/wiki/File:ComputerProgrammer.jpg" target="_blank" rel="noopener noreferrer">Ficha do acervo e licença</a>.</figcaption></figure>
+<div class="pair reverse"><div class="prose"><p>Essas ocupações possuem condições de trabalho, remunerações, níveis de especialização e graus de <strong class="concept">autonomia</strong> distintos.</p></div>
+<!-- Imagem vis-11 | endereço, legenda, autoria e licença -->
+<figure class="document" id="vis-11"><a class="image-link" href="https://upload.wikimedia.org/wikipedia/commons/c/c7/A_woman_working_on_a_call_centre.jpg" target="_blank" rel="noopener noreferrer" aria-label="Ampliar Trabalhadora de teleatendimento em Zoetermeer, Países Baixos."><img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/A_woman_working_on_a_call_centre.jpg" data-local="imagens/vis-11.jpg" data-remote="https://upload.wikimedia.org/wikipedia/commons/c/c7/A_woman_working_on_a_call_centre.jpg" loading="lazy" decoding="async" alt="Trabalhadora de teleatendimento em Zoetermeer, Países Baixos."></a><div class="fallback">Imagem temporariamente indisponível. <a href="https://commons.wikimedia.org/wiki/File:A_woman_working_on_a_call_centre.jpg" target="_blank" rel="noopener noreferrer">Consultar documento no acervo</a>.</div><figcaption><strong>Trabalhadora de teleatendimento em Zoetermeer, Países Baixos.</strong>Lex van Lieshout, 2009. CC0. <a href="https://commons.wikimedia.org/wiki/File:A_woman_working_on_a_call_centre.jpg" target="_blank" rel="noopener noreferrer">Ficha do acervo e licença</a>.</figcaption></figure></div>
+<div class="prose"><p><span class="argument">Por isso, o conceito de infoproletariado não deve ser aplicado indistintamente a todas as pessoas que trabalham com tecnologias digitais.</span></p></div>
+<div class="prose"><p>Lima e Oliveira (2017), ao investigarem trabalhadores da indústria brasileira de informática, identificaram a importância da criatividade, da formação permanente e dos conhecimentos especializados na constituição das identidades profissionais desses trabalhadores.</p></div>
+<div class="prose"><p>A pesquisa evidencia que a relativa estabilidade contratual, a criatividade e a subordinação às exigências empresariais não são necessariamente condições incompatíveis.</p></div>
+</div></details>
+
+<!-- Subtópico sub-5-3 | título, texto e recursos -->
+<details class="sub" id="sub-5-3" open><summary><h3>5.3. O trabalho humano invisível na inteligência artificial</h3></summary><div class="sub-body">
+<div class="prose"><p>Uma das contradições mais expressivas das tecnologias contemporâneas reside no fato de que sistemas apresentados como autônomos continuam dependendo de atividades humanas.</p></div>
+<div class="prose"><p><em class="interpret">Casilli (2019), Gray e Suri (2019) investigam a existência de trabalhadores que participam da produção, manutenção e aperfeiçoamento das infraestruturas digitais, embora sua presença frequentemente permaneça invisível aos usuários.</em></p></div>
+<div class="pair">
+<!-- Imagem vis-13 | endereço, legenda, autoria e licença -->
+<figure class="document" id="vis-13"><a class="image-link" href="https://upload.wikimedia.org/wikipedia/commons/7/75/Data-entry-clerk.jpg" target="_blank" rel="noopener noreferrer" aria-label="Ampliar Entrada de dados. Não documenta especificamente anotação para IA."><img src="https://upload.wikimedia.org/wikipedia/commons/7/75/Data-entry-clerk.jpg" data-local="imagens/vis-13.jpg" data-remote="https://upload.wikimedia.org/wikipedia/commons/7/75/Data-entry-clerk.jpg" loading="lazy" decoding="async" alt="Entrada de dados. Não documenta especificamente anotação para IA."></a><div class="fallback">Imagem temporariamente indisponível. <a href="https://commons.wikimedia.org/wiki/File:Data-entry-clerk.jpg" target="_blank" rel="noopener noreferrer">Consultar documento no acervo</a>.</div><figcaption><strong>Entrada de dados. Não documenta especificamente anotação para IA.</strong>A1949123, 2011. CC0. <a href="https://commons.wikimedia.org/wiki/File:Data-entry-clerk.jpg" target="_blank" rel="noopener noreferrer">Ficha do acervo e licença</a>.</figcaption></figure><div class="prose"><p>Uma ferramenta de reconhecimento de imagens, por exemplo, pode depender de informações previamente classificadas por pessoas. Sistemas de geração textual podem ser submetidos a processos de avaliação nos quais trabalhadores analisam a qualidade, a pertinência e a adequação de suas respostas.</p></div></div>
+<p class="caption">A cadeia humana de produção da inteligência artificial</p>
+<figure class="infographic"><h4>Cadeia humana de produção da IA</h4><div class="flow"><span>Infraestrutura material</span><span>Preparação dos dados</span><span>Desenvolvimento tecnológico</span><span>Avaliação e supervisão</span><span>Disponibilização dos sistemas</span></div><figcaption>Dimensões articuladas: podem ocorrer simultaneamente.</figcaption></figure>
+
+<!-- Tabela | cabeçalho e dados -->
+<div class="tablewrap"><table><thead><tr><th scope="col">Etapa</th><th scope="col">Atividades</th></tr></thead><tbody><tr><td>01. Infraestrutura material</td><td>Produção de equipamentos, extração mineral, fornecimento de energia, redes e centros de dados.</td></tr><tr><td>02. Preparação dos dados</td><td>Coleta, seleção, classificação e tratamento das informações.</td></tr><tr><td>03. Desenvolvimento tecnológico</td><td>Pesquisa, engenharia, programação e treinamento dos modelos.</td></tr><tr><td>04. Avaliação e supervisão</td><td>Testes, análise de respostas, correções e manutenção.</td></tr><tr><td>05. Disponibilização dos sistemas</td><td>Utilização das tecnologias por empresas, instituições e usuários.</td></tr></tbody></table></div>
+<p class="caption">Representação didática simplificada a partir dos estudos sobre trabalho digital. Os processos podem variar e ocorrer simultaneamente.</p>
+<div class="prose"><p>A cadeia produtiva também evidencia a <strong class="concept">materialidade da inteligência artificial</strong>. Apesar de seus produtos serem apresentados em interfaces digitais, seu funcionamento depende de equipamentos físicos, energia, redes de comunicação e atividades humanas distribuídas geograficamente.</p></div>
+<div class="prose"><p>Crawford (2021) enfatiza justamente a necessidade de compreender a <strong class="concept">inteligência artificial</strong> em relação às infraestruturas materiais, aos recursos naturais, ao trabalho e ao poder econômico que sustentam sua existência.</p></div>
+<!-- Curadoria audiovisual AV-03 | Modelo C --><aside class="av-note" id="av-03" aria-labelledby="av-03-title"><div class="av-label"><svg class="av-icon" viewBox="0 0 48 36" width="26" height="20" aria-hidden="true" focusable="false"><rect width="48" height="36" rx="9" fill="#C4302B"/><path d="M19 10 L33 18 L19 26 Z" fill="white"/></svg><span>Para aprofundar</span></div><div class="av-title" id="av-03-title">ChatGPT: o que você não vê</div><div class="av-meta">BBC News Brasil · Reportagem: Luiz Fernando Toledo · 15 jul. 2025 · aprox. 7 min</div><div class="av-links"><a class="av-link" href="https://www.youtube.com/watch?v=HEwY0WKeKjc" target="_blank" rel="noopener noreferrer" aria-label="Acessar vídeo: ChatGPT: o que você não vê (abre em nova aba)">Acessar vídeo <span aria-hidden="true">↗</span></a></div></aside>
+</div></details>
+
+<!-- Subtópico sub-5-4 | título, texto e recursos -->
+<details class="sub" id="sub-5-4" open><summary><h3>5.4. Microtrabalho digital e fragmentação das atividades</h3></summary><div class="sub-body">
+<div class="prose"><p>O <strong class="concept">microtrabalho digital</strong> corresponde à decomposição de atividades em pequenas tarefas distribuídas por meios digitais.</p></div>
+
+<!-- Flashcard conceito-8 | definição, funcionamento e exemplos -->
+<details class="inline-card" id="conceito-8" style="--card-tone:#386B80"><summary>Microtrabalho digital<small>Consultar conceito</small></summary><div class="card-body"><h4>O que é?</h4><p>Forma de organização do trabalho em que uma atividade ampla é dividida em pequenas tarefas executadas por diferentes pessoas por meio de sistemas digitais.</p><h4>Como funciona?</h4><p>Cada trabalhador recebe uma parte delimitada do processo, normalmente segundo instruções da organização contratante. A fragmentação pode reduzir sua visão sobre o produto final; não significa que as tarefas sejam executadas sem esforço ou conhecimento.</p><h4>Exemplos</h4><p class="caption example-note">Situações hipotéticas para aplicar o conceito.</p><div class="examples"><p>Transcrição: diferentes pessoas recebem trechos curtos de um áudio extenso e entregam suas transcrições separadamente, que serão reunidas depois.</p><p>Fazenda de cliques: trabalhadores recebem pequenas tarefas remuneradas, como seguir perfis ou curtir publicações, que compõem um serviço vendido a clientes.</p></div><p class="caption">Base conceitual: Casilli (2019).</p></div></details>
+<div class="prose"><p>Em vez de uma única pessoa realizar integralmente determinado trabalho, diferentes indivíduos podem executar partes específicas do processo, como identificar objetos em fotografias, transcrever pequenos trechos de áudio ou classificar respostas.</p></div>
+<div class="prose"><p>Essa fragmentação possibilita distribuir atividades entre trabalhadores situados em diferentes regiões e países.</p></div>
+<div class="prose"><p>O produto final aparece como resultado do funcionamento de um sistema tecnológico, enquanto os trabalhadores que contribuíram para sua produção nem sempre são reconhecidos pelos usuários.</p></div>
+<aside class="note"><p>CONEXÃO COM O ENEM | ENEM 2023: trabalho invisível na inteligência artificial. A questão 90 apresentou o trabalho de profissionais responsáveis pela classificação de dados utilizados no funcionamento de sistemas de inteligência artificial. A interpretação sociológica exige reconhecer que a aparente autonomia tecnológica depende de atividades humanas pouco visíveis. <a href="https://download.inep.gov.br/enem/provas_e_gabaritos/2023_PV_impresso_D1_CD10_superampliada.pdf#page=95" target="_blank" rel="noopener noreferrer">Consultar a prova do INEP, caderno 10</a>.</p></aside>
+<aside class="note reflection"><p>Questão para reflexão: por que reconhecemos as empresas responsáveis pelas ferramentas digitais, mas raramente conhecemos os trabalhadores que participaram de sua produção?</p></aside>
+</div></details>
+</div></details>
+<!-- Tópico 6 --><details class="chapter" id="topico-6" style="--tone:#80536E;--tint:#F2E9EF;--dtint:#432D3C;--lighttone:#E9B9D6" open><summary><h2>6. Quando o algoritmo se torna gestor: novas formas de controle do trabalho</h2></summary><div class="chapter-body">
+
+<!-- Subtópico sub-6-1 | título, texto e recursos -->
+<details class="sub" id="sub-6-1" open><summary><h3>6.1. Gestão algorítmica</h3></summary><div class="sub-body">
+<div class="prose"><p>Nas formas tradicionais de organização empresarial, determinadas funções de comando, distribuição de tarefas, avaliação e supervisão eram exercidas diretamente por administradores e supervisores.</p></div>
+<div class="prose"><p>A expansão das tecnologias digitais possibilitou que parte dessas funções fosse transferida para sistemas computacionais.</p></div>
+<div class="prose"><p>A <strong class="concept">gestão algorítmica</strong> consiste na utilização de algoritmos e sistemas informacionais para organizar, distribuir, acompanhar, avaliar e controlar atividades profissionais.</p></div>
+
+<!-- Flashcard conceito-9 | definição, funcionamento e exemplos -->
+<details class="inline-card" id="conceito-9" style="--card-tone:#254E82"><summary>Gestão algorítmica<small>Consultar conceito</small></summary><div class="card-body"><h4>O que é?</h4><p>Utilização de algoritmos para organizar, distribuir, acompanhar e avaliar atividades profissionais, auxiliando ou executando funções de gestão.</p><h4>Como funciona?</h4><p>A organização estabelece critérios que o sistema aplica a registros de trabalho, como prazos, produtividade e avaliações. A autoridade empresarial permanece, mesmo quando decisões são executadas por programas; nem todo algoritmo utiliza IA.</p><h4>Exemplos</h4><p class="caption example-note">Situações hipotéticas para aplicar o conceito.</p><div class="examples"><p>Logística: um programa distribui pedidos e ordena as tarefas dos funcionários conforme prioridades estabelecidas pela empresa.</p><p>Teleatendimento: um sistema calcula indicadores de desempenho que podem influenciar a avaliação profissional e o pagamento de bonificações.</p></div><p class="caption">Base conceitual: Kellogg, Valentine e Christin (2020).</p></div></details>
+<div class="prose"><p>É importante distinguir algoritmo de <strong class="concept">inteligência artificial</strong>. Nem todo algoritmo constitui um sistema de IA. Uma sequência de regras computacionais relativamente simples também pode ser utilizada para distribuir tarefas ou avaliar indicadores de desempenho.</p></div>
+<div class="pair">
+<!-- Imagem vis-14 | endereço, legenda, autoria e licença -->
+<figure class="document" id="vis-14"><a class="image-link" href="https://upload.wikimedia.org/wikipedia/commons/0/0d/FEMA_-_24316_-_Photograph_by_Liz_Roll_taken_on_05-11-2006_in_Texas.jpg" target="_blank" rel="noopener noreferrer" aria-label="Ampliar Inventário com leitor de código de barras em centro logístico da FEMA, Fort Worth."><img src="https://upload.wikimedia.org/wikipedia/commons/0/0d/FEMA_-_24316_-_Photograph_by_Liz_Roll_taken_on_05-11-2006_in_Texas.jpg" data-local="imagens/vis-14.jpg" data-remote="https://upload.wikimedia.org/wikipedia/commons/0/0d/FEMA_-_24316_-_Photograph_by_Liz_Roll_taken_on_05-11-2006_in_Texas.jpg" loading="lazy" decoding="async" alt="Inventário com leitor de código de barras em centro logístico da FEMA, Fort Worth."></a><div class="fallback">Imagem temporariamente indisponível. <a href="https://commons.wikimedia.org/wiki/File:FEMA_-_24316_-_Photograph_by_Liz_Roll_taken_on_05-11-2006_in_Texas.jpg" target="_blank" rel="noopener noreferrer">Consultar documento no acervo</a>.</div><figcaption><strong>Inventário com leitor de código de barras em centro logístico da FEMA, Fort Worth.</strong>Liz Roll/FEMA, 11 maio 2006. Domínio público nos EUA. <a href="https://commons.wikimedia.org/wiki/File:FEMA_-_24316_-_Photograph_by_Liz_Roll_taken_on_05-11-2006_in_Texas.jpg" target="_blank" rel="noopener noreferrer">Ficha do acervo e licença</a>.</figcaption></figure><div class="prose"><p>O diferencial sociológico da <strong class="concept">gestão algorítmica</strong> consiste na reorganização das relações de autoridade. O trabalhador pode receber instruções, avaliações e recompensas por meio de uma interface digital, sem manter contato direto com as pessoas responsáveis pelos critérios empregados.</p></div></div>
+</div></details>
+
+<!-- Subtópico sub-6-2 | título, texto e recursos -->
+<details class="sub" id="sub-6-2" open><summary><h3>6.2. Os seis mecanismos do controle algorítmico</h3></summary><div class="sub-body">
+<div class="prose"><p>Kellogg, Valentine e Christin (2020), a partir de uma revisão interdisciplinar da literatura científica, identificam seis mecanismos pelos quais os algoritmos podem exercer controle sobre o trabalho.</p></div>
+<figure class="infographic"><h4>Seis mecanismos de controle algorítmico</h4><div class="flow"><span>Restringir</span><span>Recomendar</span><span>Registrar</span><span>Classificar</span><span>Substituir</span><span>Recompensar</span></div><figcaption>Kellogg, Valentine e Christin (2020). Mecanismos distintos, não etapas sucessivas.</figcaption></figure>
+
+<!-- Tabela | cabeçalho e dados -->
+<div class="tablewrap"><table><thead><tr><th scope="col">Mecanismo</th><th scope="col">Descrição e exemplo didático</th></tr></thead><tbody><tr><td>1. Restringir</td><td>Limitar as possibilidades de ação dos trabalhadores. Um sistema impede que determinadas etapas sejam executadas fora da sequência estabelecida.</td></tr><tr><td>2. Recomendar</td><td>Orientar tarefas, decisões e comportamentos. Um programa indica qual pedido deve ser processado primeiro.</td></tr><tr><td>3. Registrar</td><td>Coletar informações sobre a execução das atividades. Um software registra os tempos de atendimento.</td></tr><tr><td>4. Classificar</td><td>Avaliar trabalhadores por indicadores, notas ou categorias. Uma empresa organiza classificações de desempenho.</td></tr><tr><td>5. Substituir</td><td>Possibilitar a remoção ou substituição de trabalhadores. Um sistema sinaliza trabalhadores para desligamento conforme critérios definidos.</td></tr><tr><td>6. Recompensar</td><td>Distribuir incentivos de acordo com resultados mensurados. Um programa calcula bonificações por metas alcançadas.</td></tr></tbody></table></div>
+<p class="caption">Adaptado de Kellogg, Valentine e Christin (2020). <a href="https://doi.org/10.5465/annals.2018.0174" target="_blank" rel="noopener noreferrer">Algorithms at Work: The New Contested Terrain of Control</a>.</p>
+<div class="prose"><p><span class="argument">A gestão algorítmica não elimina a autoridade empresarial. Ela pode deslocar parte de sua execução para sistemas computacionais, cujos critérios de funcionamento nem sempre são transparentes para os trabalhadores.</span></p></div>
+<div class="prose"><p>Os trabalhadores, entretanto, não são inteiramente passivos diante desses mecanismos. Eles podem desenvolver conhecimentos sobre o funcionamento dos sistemas, questionar avaliações, compartilhar informações e construir estratégias coletivas de negociação e contestação.</p></div>
+</div></details>
+
+<!-- Subtópico sub-6-3 | título, texto e recursos -->
+<details class="sub" id="sub-6-3" open><summary><h3>6.3. Dataficação e vigilância digital</h3></summary><div class="sub-body">
+<div class="prose"><p><em class="interpret">Rafael Grohmann (2020) propõe compreender a plataformização do trabalho a partir da articulação entre dataficação, financeirização e racionalidade neoliberal.</em></p></div>
+<div class="prose"><p>A <strong class="concept">dataficação</strong> consiste na transformação de atividades, comportamentos e relações sociais em dados passíveis de armazenamento, processamento e análise.</p></div>
+
+<!-- Flashcard conceito-10 | definição, funcionamento e exemplos -->
+<details class="inline-card" id="conceito-10" style="--card-tone:#98512F"><summary>Dataficação<small>Consultar conceito</small></summary><div class="card-body"><h4>O que é?</h4><p>Processo pelo qual atividades, comportamentos e relações sociais são convertidos em dados que podem ser armazenados, comparados e processados computacionalmente.</p><h4>Como funciona?</h4><p>A organização seleciona aspectos da realidade que serão registrados e transforma essas informações em indicadores. Esses registros podem orientar planejamento ou controle, mas não representam toda a experiência humana nem implicam necessariamente venda de dados.</p><h4>Exemplos</h4><p class="caption example-note">Situações hipotéticas para aplicar o conceito.</p><div class="examples"><p>Atendimento: horários e duração das chamadas são registrados e convertidos em indicadores de produtividade.</p><p>Ensino: uma plataforma registra acessos e entregas de tarefas; esses dados ajudam a acompanhar participação, mas não medem sozinhos a aprendizagem.</p></div><p class="caption">Base conceitual: Grohmann (2020).</p></div></details>
+<div class="prose"><p>Quando um trabalhador utiliza um sistema digital, determinadas características de suas atividades podem ser convertidas em registros: horários de acesso, quantidade de tarefas realizadas, tempo de execução, avaliações recebidas e outros indicadores.</p></div>
+<div class="pair reverse"><div class="prose"><p>Esses registros podem auxiliar o planejamento da produção, mas também podem ser utilizados como instrumentos de vigilância e controle.</p></div>
+<!-- Imagem vis-15 | endereço, legenda, autoria e licença -->
+<figure class="document" id="vis-15"><a class="image-link" href="https://upload.wikimedia.org/wikipedia/commons/e/e5/Closed-circuit_television_(CCTV)_cameras.jpg" target="_blank" rel="noopener noreferrer" aria-label="Ampliar Infraestrutura de vigilância por câmeras."><img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/Closed-circuit_television_(CCTV)_cameras.jpg" data-local="imagens/vis-15.jpg" data-remote="https://upload.wikimedia.org/wikipedia/commons/e/e5/Closed-circuit_television_(CCTV)_cameras.jpg" loading="lazy" decoding="async" alt="Infraestrutura de vigilância por câmeras."></a><div class="fallback">Imagem temporariamente indisponível. <a href="https://commons.wikimedia.org/wiki/File:Closed-circuit_television_(CCTV)_cameras.jpg" target="_blank" rel="noopener noreferrer">Consultar documento no acervo</a>.</div><figcaption><strong>Infraestrutura de vigilância por câmeras.</strong>Fourhazzy, 2025. CC0. <a href="https://commons.wikimedia.org/wiki/File:Closed-circuit_television_(CCTV)_cameras.jpg" target="_blank" rel="noopener noreferrer">Ficha do acervo e licença</a>.</figcaption></figure></div>
+
+<!-- Flashcard conceito-11 | definição, funcionamento e exemplos -->
+<details class="inline-card" id="conceito-11" style="--card-tone:#386B80"><summary>Vigilância digital<small>Consultar conceito</small></summary><div class="card-body"><h4>O que é?</h4><p>Monitoramento de atividades e comportamentos de pessoas ou grupos mediante tecnologias digitais.</p><h4>Como funciona?</h4><p>Registros de localização, acesso ou uso de sistemas permitem que uma instituição acompanhe determinadas ações. A vigilância envolve a utilização dessas informações para observar pessoas, e não apenas a existência de dados.</p><h4>Exemplos</h4><p class="caption example-note">Situações hipotéticas para aplicar o conceito.</p><div class="examples"><p>Computador corporativo: a empresa acompanha horários de acesso e utilização de programas durante o expediente.</p><p>Centro de distribuição: a organização utiliza dispositivos de localização para acompanhar deslocamentos dos funcionários durante as tarefas.</p></div><p class="caption">Base conceitual: Grohmann (2020); Kellogg et al. (2020).</p></div></details>
+<p class="caption">Dataficação e gestão algorítmica</p>
+<figure class="infographic"><h4>Da atividade aos dados e às decisões</h4><div class="flow"><span>Atividade humana</span><span class="arrow" aria-hidden="true">→</span><span>Produção de dados</span><span class="arrow" aria-hidden="true">→</span><span>Processamento</span><span class="arrow" aria-hidden="true">→</span><span>Decisões empresariais</span><span class="arrow" aria-hidden="true">→</span><span>Controle e valor econômico</span></div><figcaption>Elaboração didática a partir de Grohmann (2020).</figcaption></figure>
+
+<!-- Tabela | cabeçalho e dados -->
+<div class="tablewrap"><table><thead><tr><th scope="col">Etapa</th><th scope="col">Descrição</th></tr></thead><tbody><tr><td>Atividade humana</td><td>Trabalhar, comunicar, produzir.</td></tr><tr><td>Produção de dados</td><td>Tempos, registros e avaliações.</td></tr><tr><td>Processamento</td><td>Comparação e identificação de padrões.</td></tr><tr><td>Decisões empresariais</td><td>Metas, classificações e recompensas.</td></tr><tr><td>Controle e valor econômico</td><td>Organização da produção e uso dos dados.</td></tr></tbody></table></div>
+<p class="caption">Esquema de elaboração didática fundamentado em Grohmann (2020).</p>
+<!-- Curadoria audiovisual AV-04 | Modelo C --><aside class="av-note" id="av-04" aria-labelledby="av-04-title"><div class="av-label"><svg class="av-icon" viewBox="0 0 48 36" width="26" height="20" aria-hidden="true" focusable="false"><rect width="48" height="36" rx="9" fill="#C4302B"/><path d="M19 10 L33 18 L19 26 Z" fill="white"/></svg><span>Para aprofundar</span></div><div class="av-title" id="av-04-title">Câmeras registram o trabalho de operários para treinar robôs que podem substituí-los</div><div class="av-meta">DW Brasil · Reportagem (Shorts) · 13 jul. 2026 · duração não confirmada</div><div class="av-links"><a class="av-link" href="https://www.youtube.com/watch?v=hcO8EWKG5Ew" target="_blank" rel="noopener noreferrer" aria-label="Acessar vídeo: Câmeras registram o trabalho de operários para treinar robôs que podem substituí-los (abre em nova aba)">Acessar vídeo <span aria-hidden="true">↗</span></a></div></aside>
+<div class="prose"><p>Os dados tornam-se recursos importantes para a organização empresarial. Seu controle pode conferir às empresas a capacidade de conhecer padrões de comportamento, reorganizar processos produtivos e interferir nas atividades dos trabalhadores.</p></div>
+<div class="prose"><p>O <strong class="concept">capitalismo de plataformas</strong>, analisado por Srnicek (2017), está relacionado à importância econômica das infraestruturas digitais que intermedeiam atividades sociais e produtivas, concentrando informações e capacidades de processamento.</p></div>
+<div class="prose"><p><span class="argument">Nem toda coleta de dados significa comercialização de informações. É preciso investigar a propriedade dos dados, as finalidades e o poder decorrente de sua utilização.</span></p></div>
+<aside class="note"><p>CONEXÃO COM O ENEM | ENEM 2025, reaplicação, questão 62. A questão analisa a utilização de mecanismos computacionais para coordenar e gerenciar a força de trabalho. O conceito fundamental é a gestão algorítmica, que permite compreender como as tecnologias modificam as relações de comando e controle. <a href="https://download.inep.gov.br/enem/provas_e_gabaritos/2025_PV_impresso_D5_CD4.pdf#page=25" target="_blank" rel="noopener noreferrer">Consultar a prova do INEP</a>.</p></aside>
+</div></details>
+
+<!-- Subtópico sub-6-4 | título, texto e recursos -->
+<details class="sub" id="sub-6-4" open><summary><h3>6.4. Racismo algorítmico e reprodução automatizada das desigualdades</h3></summary><div class="sub-body">
+<div class="prose"><p><em class="interpret">Tarcízio Silva (2022) investiga como sistemas tecnológicos podem atualizar e reproduzir relações históricas de dominação racial.</em></p></div>
+<div class="prose"><p>A aparência de neutralidade dos sistemas automatizados pode ocultar a reprodução de desigualdades sociais.</p></div>
+<div class="prose"><p>O <strong class="concept">racismo algorítmico</strong> não resulta necessariamente da intenção explicitamente racista de um programador. Ele pode decorrer das informações utilizadas no desenvolvimento dos sistemas, dos critérios de classificação empregados e das estruturas institucionais nas quais essas tecnologias operam.</p></div>
+
+<!-- Flashcard conceito-12 | definição, funcionamento e exemplos -->
+<details class="inline-card" id="conceito-12" style="--card-tone:#495B91"><summary>Racismo algorítmico<small>Consultar conceito</small></summary><div class="card-body"><h4>O que é?</h4><p>Reprodução ou ampliação de desigualdades e relações históricas de dominação racial por meio de sistemas e infraestruturas tecnológicas, conforme a análise de Tarcízio Silva.</p><h4>Como funciona?</h4><p>Dados, regras de classificação e decisões institucionais podem incorporar padrões de exclusão racial. A discriminação pode ocorrer mesmo sem intenção racista explícita ou informação racial diretamente utilizada pelo sistema.</p><h4>Exemplos</h4><p class="caption example-note">Situações hipotéticas para aplicar o conceito.</p><div class="examples"><p>Recrutamento: um programa desenvolvido com dados de contratações marcadas por exclusão racial passa a reproduzir desvantagens para candidatos negros.</p><p>Reconhecimento facial: uma ferramenta apresenta erros mais frequentes na identificação de pessoas negras e é empregada em decisões institucionais sem verificação adequada, ampliando riscos de tratamento discriminatório.</p></div><p class="caption">Base conceitual: Silva (2022).</p></div></details>
+<div class="prose"><p>Imagine uma empresa que utiliza dados de contratações anteriores para desenvolver um sistema automatizado de seleção profissional.</p></div>
+<div class="pair">
+<!-- Imagem vis-16 | endereço, legenda, autoria e licença -->
+<figure class="document" id="vis-16"><a class="image-link" href="https://upload.wikimedia.org/wikipedia/commons/9/9e/Biometric_Facial_Recognition_at_Houston_International_Airport_(40772879301).jpg" target="_blank" rel="noopener noreferrer" aria-label="Ampliar Reconhecimento facial no aeroporto de Houston. O registro não comprova, isoladamente, discriminação."><img src="https://upload.wikimedia.org/wikipedia/commons/9/9e/Biometric_Facial_Recognition_at_Houston_International_Airport_(40772879301).jpg" data-local="imagens/vis-16.jpg" data-remote="https://upload.wikimedia.org/wikipedia/commons/9/9e/Biometric_Facial_Recognition_at_Houston_International_Airport_(40772879301).jpg" loading="lazy" decoding="async" alt="Reconhecimento facial no aeroporto de Houston. O registro não comprova, isoladamente, discriminação."></a><div class="fallback">Imagem temporariamente indisponível. <a href="https://commons.wikimedia.org/wiki/File:Biometric_Facial_Recognition_at_Houston_International_Airport_(40772879301).jpg" target="_blank" rel="noopener noreferrer">Consultar documento no acervo</a>.</div><figcaption><strong>Reconhecimento facial no aeroporto de Houston. O registro não comprova, isoladamente, discriminação.</strong>Donna Burton/CBP, 2018. Domínio público nos EUA. <a href="https://commons.wikimedia.org/wiki/File:Biometric_Facial_Recognition_at_Houston_International_Airport_(40772879301).jpg" target="_blank" rel="noopener noreferrer">Ficha do acervo e licença</a>.</figcaption></figure><div class="prose"><p>Se seu histórico de contratações expressa <strong class="concept">desigualdades raciais</strong> e discriminações, determinados critérios aprendidos pelo sistema podem reproduzir esses padrões, mesmo que a identificação racial dos candidatos não seja diretamente utilizada.</p></div></div>
+<p class="caption">Como uma desigualdade histórica pode ser reproduzida por um algoritmo?</p>
+<figure class="infographic"><h4>Possível reprodução de desigualdades</h4><div class="flow"><span>Desigualdades historicamente constituídas</span><span class="arrow" aria-hidden="true">→</span><span>Produção de dados históricos</span><span class="arrow" aria-hidden="true">→</span><span>Desenvolvimento do sistema</span><span class="arrow" aria-hidden="true">→</span><span>Decisões automatizadas</span></div><figcaption>Modelo hipotético; não descreve uma causalidade necessária.</figcaption></figure>
+
+<!-- Tabela | cabeçalho e dados -->
+<div class="tablewrap"><table><thead><tr><th scope="col">Etapa</th><th scope="col">Descrição</th></tr></thead><tbody><tr><td>Desigualdades historicamente constituídas</td><td>Oportunidades distribuídas de maneira desigual.</td></tr><tr><td>Produção de dados históricos</td><td>Os registros refletem práticas e decisões institucionais anteriores.</td></tr><tr><td>Desenvolvimento do sistema</td><td>Os dados são utilizados na definição ou aprendizagem de critérios.</td></tr><tr><td>Decisões automatizadas</td><td>O sistema pode reproduzir padrões discriminatórios.</td></tr></tbody></table></div>
+<p class="caption">Modelo explicativo hipotético. A ocorrência de discriminação depende das características dos sistemas e das condições de sua implementação.</p>
+<div class="prose"><p>O problema, portanto, não é exclusivamente computacional. Trata-se de compreender como relações sociais historicamente constituídas podem adquirir novas formas de reprodução por meio das tecnologias.</p></div>
+<aside class="note"><p>FONTE DOCUMENTAL | FIOCRUZ. O racismo algorítmico é uma espécie de atualização do racismo estrutural. Entrevista concedida por Tarcízio Silva ao Centro de Estudos Estratégicos da Fiocruz, em 30 de março de 2023. O documento permite compreender as relações entre tecnologia, desigualdades raciais e estruturas sociais de dominação. <a href="https://cee.fiocruz.br/tarcizio-silva-o-racismo-algoritmico-e-uma-especie-de-atualizacao-do-racismo-estrutural/" target="_blank" rel="noopener noreferrer">Ler a entrevista original</a>.</p></aside>
+<div class="prose"><p>Essa entrevista foi utilizada na questão 60 do vestibular UNESP 2026, evidenciando a pertinência do debate sobre a reprodução tecnológica das desigualdades.</p></div>
+<!-- Curadoria audiovisual AV-06 | Modelo C --><aside class="av-note" id="av-06" aria-labelledby="av-06-title"><div class="av-label"><svg class="av-icon" viewBox="0 0 48 36" width="26" height="20" aria-hidden="true" focusable="false"><rect width="48" height="36" rx="9" fill="#C4302B"/><path d="M19 10 L33 18 L19 26 Z" fill="white"/></svg><span>Para aprofundar</span></div><div class="av-title" id="av-06-title">Racismo algorítmico: tudo o que você precisa saber</div><div class="av-meta">Opera Mundi · Entrevista com Tarcízio Silva; programa 20 Minutos · jun. 2024 · duração não confirmada</div><div class="av-links"><a class="av-link" href="https://www.youtube.com/watch?v=GSXUIu3RMjY" target="_blank" rel="noopener noreferrer" aria-label="Acessar vídeo: Racismo algorítmico: tudo o que você precisa saber (abre em nova aba)">Acessar vídeo <span aria-hidden="true">↗</span></a></div></aside>
+</div></details>
+
+<!-- Subtópico sub-6-5 | título, texto e recursos -->
+<details class="sub" id="sub-6-5" open><summary><h3>6.5. Proteção de dados e direitos diante das decisões automatizadas</h3></summary><div class="sub-body">
+<div class="prose"><p>A ampliação das capacidades de monitoramento e processamento de informações produz novos desafios para a proteção dos direitos dos trabalhadores.</p></div>
+<div class="prose"><p>No Brasil, alguns instrumentos jurídicos permitem problematizar essas questões.</p></div>
+
+<!-- Tabela | cabeçalho e dados -->
+<div class="tablewrap"><table><thead><tr><th scope="col">Instrumento jurídico</th><th scope="col">Conteúdo</th></tr></thead><tbody><tr><td>Constituição Federal de 1988, art. 7º, XXVII</td><td>Prevê a proteção do trabalhador em face da automação, na forma da lei.</td></tr><tr><td>Lei nº 13.709/2018 (LGPD), art. 6º</td><td>Estabelece princípios para o tratamento de dados pessoais, incluindo finalidade, necessidade, transparência e não discriminação.</td></tr><tr><td>Lei nº 13.709/2018 (LGPD), art. 20</td><td>Garante o direito de solicitar a revisão de decisões tomadas exclusivamente com base no tratamento automatizado de dados pessoais que afetem os interesses do titular.</td></tr><tr><td>Projeto de Lei nº 2.338/2023</td><td>Propõe a regulamentação do desenvolvimento e da utilização responsável da inteligência artificial no Brasil.</td></tr></tbody></table></div>
+<div class="prose"><p>A Lei Geral de Proteção de Dados Pessoais (LGPD) possui especial importância quando sistemas automatizados são utilizados para construir perfis profissionais e realizar classificações que afetam oportunidades de trabalho.</p></div>
+<div class="prose"><p>Uma pessoa prejudicada por uma decisão exclusivamente automatizada baseada em seus dados pessoais pode, nas condições previstas pela legislação, solicitar a revisão dessa decisão. A lei não determina expressamente que essa revisão deva ser realizada por uma pessoa humana.</p></div>
+<div class="prose"><p>O Projeto de Lei nº 2.338/2023 permanece em tramitação, conforme consulta à Câmara dos Deputados em dezembro de 2026. Portanto, não deve ser confundido com uma lei vigente.</p></div>
+<div class="prose"><p>Fontes: <a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm" target="_blank" rel="noopener noreferrer">Constituição Federal</a>, <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm" target="_blank" rel="noopener noreferrer">LGPD</a> e <a href="https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2487262" target="_blank" rel="noopener noreferrer">Câmara dos Deputados</a>.</p></div>
+</div></details>
+</div></details>
+<!-- Tópico 7 --><details class="chapter" id="topico-7" style="--tone:#98512F;--tint:#F5E9E1;--dtint:#482F26;--lighttone:#F0B38C" open><summary><h2>7. O trabalhador conectado: transformações das sociabilidades contemporâneas</h2></summary><div class="chapter-body">
+
+<!-- Subtópico sub-7-1 | título, texto e recursos -->
+<details class="sub" id="sub-7-1" open><summary><h3>7.1. O que são sociabilidades?</h3></summary><div class="sub-body">
+<div class="prose"><p>A <strong class="concept">sociabilidade</strong> compreende as formas pelas quais os indivíduos estabelecem relações, interagem, constroem vínculos e participam da vida coletiva.</p></div>
+
+<!-- Flashcard conceito-13 | definição, funcionamento e exemplos -->
+<details class="inline-card" id="conceito-13" style="--card-tone:#254E82"><summary>Sociabilidade<small>Consultar conceito</small></summary><div class="card-body"><h4>O que é?</h4><p>Formas pelas quais as pessoas interagem, constroem vínculos e participam da vida coletiva, em relações de cooperação, convivência ou conflito.</p><h4>Como funciona?</h4><p>As sociabilidades se constituem em espaços como escola, família e trabalho. Os meios digitais podem reorganizar a comunicação e a cooperação, sem necessariamente destruir os vínculos existentes.</p><h4>Exemplos</h4><p class="caption example-note">Situações hipotéticas para aplicar o conceito.</p><div class="examples"><p>Projeto escolar: estudantes de diferentes bairros colaboram em um trabalho por mensagens e reuniões virtuais, construindo relações de cooperação.</p><p>Solidariedade profissional: trabalhadores usam um grupo de mensagens para compartilhar conhecimentos e discutir dificuldades comuns do trabalho.</p></div><p class="caption">Base conceitual: Castells (1996).</p></div></details>
+<div class="prose"><p>O trabalho constitui um dos principais espaços de produção das sociabilidades modernas. É por meio dele que muitas pessoas estabelecem amizades, compartilham conhecimentos, constroem identidades coletivas e desenvolvem experiências de cooperação e conflito.</p></div>
+<div class="prose"><p>A expansão das tecnologias digitais modifica os espaços e os instrumentos por meio dos quais essas relações são constituídas.</p></div>
+
+<!-- Tabela | cabeçalho e dados -->
+<div class="tablewrap"><table><thead><tr><th scope="col">Sociabilidades presenciais</th><th scope="col">Sociabilidades mediadas digitalmente</th></tr></thead><tbody><tr><td>Convivência em espaços físicos compartilhados, interações diretas e experiências coletivas.</td><td>Comunicação em rede, colaboração a distância e novas formas de presença social.</td></tr></tbody></table></div>
+<div class="prose"><p><em class="interpret">Em sua análise da sociedade em rede, Castells (1996) investiga como as tecnologias informacionais participam da reorganização das atividades econômicas, das relações sociais e das formas de comunicação.</em></p></div>
+<div class="pair">
+<!-- Imagem vis-17 | endereço, legenda, autoria e licença -->
+<figure class="document" id="vis-17"><a class="image-link" href="https://upload.wikimedia.org/wikipedia/commons/f/ff/GoogleHangoutsMeeting.jpg" target="_blank" rel="noopener noreferrer" aria-label="Ampliar Reunião mediada por videoconferência."><img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/GoogleHangoutsMeeting.jpg" data-local="imagens/vis-17.jpg" data-remote="https://upload.wikimedia.org/wikipedia/commons/f/ff/GoogleHangoutsMeeting.jpg" loading="lazy" decoding="async" alt="Reunião mediada por videoconferência."></a><div class="fallback">Imagem temporariamente indisponível. <a href="https://commons.wikimedia.org/wiki/File:GoogleHangoutsMeeting.jpg" target="_blank" rel="noopener noreferrer">Consultar documento no acervo</a>.</div><figcaption><strong>Reunião mediada por videoconferência.</strong>Raysonho/Open Grid Scheduler, 2015. CC0. <a href="https://commons.wikimedia.org/wiki/File:GoogleHangoutsMeeting.jpg" target="_blank" rel="noopener noreferrer">Ficha do acervo e licença</a>.</figcaption></figure><div class="prose"><p>A proximidade física deixa de constituir uma condição indispensável para determinadas formas de cooperação profissional. Trabalhadores situados em diferentes cidades ou países podem participar de um mesmo projeto, compartilhar informações e desenvolver atividades coletivas.</p></div></div>
+<div class="prose"><p><span class="argument">Essa transformação não significa, necessariamente, o desaparecimento dos vínculos sociais, mas sua reorganização.</span></p></div>
+</div></details>
+
+<!-- Subtópico sub-7-2 | título, texto e recursos -->
+<details class="sub" id="sub-7-2" open><summary><h3>7.2. As transformações das relações profissionais</h3></summary><div class="sub-body">
+
+<!-- Tabela | cabeçalho e dados -->
+<div class="tablewrap"><table><thead><tr><th scope="col">Dimensão</th><th scope="col">Transformações contemporâneas</th></tr></thead><tbody><tr><td>Espaço</td><td>Equipes profissionais distribuídas geograficamente.</td></tr><tr><td>Comunicação</td><td>Mensagens instantâneas, reuniões virtuais e assistentes digitais.</td></tr><tr><td>Tempo</td><td>Expectativas de disponibilidade e comunicação fora dos horários convencionais.</td></tr><tr><td>Cooperação</td><td>Produção colaborativa, compartilhamento de informações e projetos em rede.</td></tr><tr><td>Reconhecimento</td><td>Reputação profissional mediada por avaliações, indicadores e perfis digitais.</td></tr><tr><td>Vínculos coletivos</td><td>Comunidades profissionais digitais, redes de solidariedade e compartilhamento de conhecimentos.</td></tr><tr><td>Autoridade</td><td>Relações profissionais mediadas por sistemas automatizados.</td></tr></tbody></table></div>
+<div class="pair reverse"><div class="prose"><p>Essas transformações apresentam possibilidades contraditórias. As tecnologias podem ampliar o acesso ao conhecimento, facilitar a cooperação e fortalecer redes profissionais, mas também podem reduzir determinadas formas de convivência e ampliar as expectativas de disponibilidade.</p></div>
+<!-- Imagem vis-18 | endereço, legenda, autoria e licença -->
+<figure class="document" id="vis-18"><a class="image-link" href="https://upload.wikimedia.org/wikipedia/commons/2/2d/Contributors_are_working_together_Day-1.1.jpg" target="_blank" rel="noopener noreferrer" aria-label="Ampliar Colaboração digital em Guwahati, Índia."><img src="https://upload.wikimedia.org/wikipedia/commons/2/2d/Contributors_are_working_together_Day-1.1.jpg" data-local="imagens/vis-18.jpg" data-remote="https://upload.wikimedia.org/wikipedia/commons/2/2d/Contributors_are_working_together_Day-1.1.jpg" loading="lazy" decoding="async" alt="Colaboração digital em Guwahati, Índia."></a><div class="fallback">Imagem temporariamente indisponível. <a href="https://commons.wikimedia.org/wiki/File:Contributors_are_working_together_Day-1.1.jpg" target="_blank" rel="noopener noreferrer">Consultar documento no acervo</a>.</div><figcaption><strong>Colaboração digital em Guwahati, Índia.</strong>Nayan j Nath, 2024. CC0. <a href="https://commons.wikimedia.org/wiki/File:Contributors_are_working_together_Day-1.1.jpg" target="_blank" rel="noopener noreferrer">Ficha do acervo e licença</a>.</figcaption></figure></div>
+<div class="prose"><p><span class="argument">A tecnologia modifica não apenas o lugar onde se trabalha, mas também as maneiras pelas quais se estabelecem relações com colegas, gestores e clientes.</span></p></div>
+</div></details>
+
+<!-- Subtópico sub-7-3 | título, texto e recursos -->
+<details class="sub" id="sub-7-3" open><summary><h3>7.3. Quando a interação social se transforma em trabalho: as fazendas de cliques</h3></summary><div class="sub-body">
+<div class="prose"><p>Curtidas, comentários, visualizações e seguidores são frequentemente interpretados como manifestações espontâneas das relações sociais nas redes digitais.</p></div>
+<div class="prose"><p>Entretanto, determinadas interações podem constituir atividades profissionais remuneradas.</p></div>
+<div class="prose"><p>Grohmann et al. (2022), em pesquisa sobre plataformas de fazendas de cliques no Brasil, investigaram trabalhadores que realizam pequenas tarefas relacionadas à produção de interações nas redes sociais.</p></div>
+<div class="prose"><p>A pesquisa foi desenvolvida entre outubro de 2020 e janeiro de 2022 e envolveu entrevistas com trabalhadores, observações de plataformas digitais e acompanhamento de grupos e canais de comunicação.</p></div>
+<div class="prose"><p>As fazendas de cliques articulam mercados de trabalho, plataformas de comunicação e clientes interessados na aquisição de indicadores de popularidade digital.</p></div>
+<div class="prose"><p>Esse fenômeno permite compreender uma dimensão particular das sociabilidades contemporâneas: determinados sinais de reconhecimento social podem ser produzidos como mercadorias.</p></div>
+<div class="prose"><p>Uma curtida pode representar uma manifestação espontânea de interesse, mas também pode ser o resultado de uma atividade realizada mediante remuneração.</p></div>
+<div class="prose"><p>Nesse caso, trabalho, comunicação e <strong class="concept">sociabilidade</strong> tornam-se dimensões de um mesmo processo econômico.</p></div>
+<!-- Curadoria audiovisual AV-05 | Modelo C --><aside class="av-note av-blue" id="av-05" aria-labelledby="av-05-title"><div class="av-label"><svg class="av-icon" viewBox="0 0 48 36" width="26" height="20" aria-hidden="true" focusable="false"><rect width="48" height="36" rx="9" fill="#C4302B"/><path d="M19 10 L33 18 L19 26 Z" fill="white"/></svg><span>Para aprofundar</span></div><div class="av-title" id="av-05-title">Trabalho em Fazendas de Clique</div><div class="av-meta">DigiLabour · Animação de divulgação de pesquisa sociológica · abr. 2022</div><div class="av-links"><span class="av-episode"><a class="av-link" href="https://www.youtube.com/watch?v=y2sYvvSOo3A" target="_blank" rel="noopener noreferrer" aria-label="Episódio 1: Trabalho em Fazendas de Clique: episódio 1 (abre em nova aba)">Episódio 1 <span aria-hidden="true">↗</span></a><small> · 2min32s</small></span><span class="av-episode"><a class="av-link" href="https://www.youtube.com/watch?v=JhbPKLnKcgg" target="_blank" rel="noopener noreferrer" aria-label="Episódio 2: Trabalho em Fazendas de Clique: episódio 2 (abre em nova aba)">Episódio 2 <span aria-hidden="true">↗</span></a><small> · duração não confirmada</small></span></div></aside>
+<div class="prose"><p>Fonte científica: <a href="https://www.scielo.br/j/gal/a/kW4Xg4Y4jQBcfmYcQq34vmQ/?lang=pt" target="_blank" rel="noopener noreferrer">Plataformas de fazendas de cliques: condições de trabalho, materialidades e formas de organização</a>.</p></div>
+</div></details>
+
+<!-- Subtópico sub-7-4 | título, texto e recursos -->
+<details class="sub" id="sub-7-4" open><summary><h3>7.4. Inteligência artificial e interações cotidianas</h3></summary><div class="sub-body">
+<div class="prose"><p>A <strong class="concept">inteligência artificial</strong> também participa da reorganização das formas de comunicação, aprendizagem e produção de conhecimentos.</p></div>
+<div class="prose"><p>Segundo a pesquisa TIC Domicílios 2025, aproximadamente 50 milhões de brasileiros de dez anos ou mais haviam utilizado ferramentas de <strong class="concept">inteligência artificial generativa</strong> nos três meses anteriores à realização da pesquisa.</p></div>
+<figure class="infographic"><h4>Uso de IA generativa entre usuários de internet, 2025</h4><div class="barrow"><span>Usuários de internet</span><div class="bartrack" aria-hidden="true"><div class="bar " style="width:32%"></div></div><strong>32%</strong></div><figcaption>TIC Domicílios 2025. Uso nos três meses anteriores à pesquisa.</figcaption></figure>
+<aside class="note"><p>TIC Domicílios 2025 | 50 milhões de pessoas utilizavam ferramentas de inteligência artificial generativa no Brasil. O percentual de 32% refere-se aos usuários de internet, e não à população brasileira total. <a href="https://cetic.br/pt/pesquisa/domicilios/indicadores/" target="_blank" rel="noopener noreferrer">Fonte: indicadores sobre IA generativa</a>.</p></aside>
+<div class="pair">
+<!-- Imagem vis-19 | endereço, legenda, autoria e licença -->
+<figure class="document" id="vis-19"><a class="image-link" href="https://upload.wikimedia.org/wikipedia/commons/4/4d/Mobile_phone_overuse.jpg" target="_blank" rel="noopener noreferrer" aria-label="Ampliar Uso de dispositivos móveis (fotografia ilustrativa)."><img src="https://upload.wikimedia.org/wikipedia/commons/4/4d/Mobile_phone_overuse.jpg" data-local="imagens/vis-19.jpg" data-remote="https://upload.wikimedia.org/wikipedia/commons/4/4d/Mobile_phone_overuse.jpg" loading="lazy" decoding="async" alt="Uso de dispositivos móveis (fotografia ilustrativa)."></a><div class="fallback">Imagem temporariamente indisponível. <a href="https://commons.wikimedia.org/wiki/File:Mobile_phone_overuse.jpg" target="_blank" rel="noopener noreferrer">Consultar documento no acervo</a>.</div><figcaption><strong>Uso de dispositivos móveis (fotografia ilustrativa).</strong>Rawpixel.com, 2018. CC0. <a href="https://commons.wikimedia.org/wiki/File:Mobile_phone_overuse.jpg" target="_blank" rel="noopener noreferrer">Ficha do acervo e licença</a>.</figcaption></figure><div class="prose"><p>A presença dessas ferramentas em atividades educacionais, profissionais e pessoais evidencia que suas consequências ultrapassam os ambientes empresariais.</p></div></div>
+<div class="prose"><p>As interações com sistemas computacionais suscitam questões sobre confiança, comunicação, autoria, aprendizagem e os limites entre relações humanas e interações tecnologicamente mediadas.</p></div>
+<div class="prose"><p>As tecnologias participam da transformação das relações humanas, sem necessariamente substituí-las integralmente.</p></div>
+</div></details>
+</div></details>
+<!-- Tópico 8 --><details class="chapter" id="topico-8" style="--tone:#8A633E;--tint:#F3EDE4;--dtint:#44392D;--lighttone:#E9C69B" open><summary><h2>8. A empresa de si mesmo: trabalho e subjetividades contemporâneas</h2></summary><div class="chapter-body">
+
+<!-- Subtópico sub-8-1 | título, texto e recursos -->
+<details class="sub" id="sub-8-1" open><summary><h3>8.1. O que é subjetividade?</h3></summary><div class="sub-body">
+<div class="prose"><p>Se a <strong class="concept">sociabilidade</strong> diz respeito às formas pelas quais estabelecemos relações sociais, a <strong class="concept">subjetividade</strong> compreende as maneiras pelas quais percebemos a nós mesmos, interpretamos nossas experiências, formulamos expectativas e atribuímos sentidos às nossas ações.</p></div>
+
+<!-- Flashcard conceito-14 | definição, funcionamento e exemplos -->
+<details class="inline-card" id="conceito-14" style="--card-tone:#655582"><summary>Subjetividade<small>Consultar conceito</small></summary><div class="card-body"><h4>O que é?</h4><p>Conjunto de maneiras pelas quais uma pessoa percebe a si mesma, interpreta suas experiências, atribui sentidos às ações e constrói expectativas sobre a própria vida.</p><h4>Como funciona?</h4><p>A subjetividade é constituída nas relações sociais e nas experiências individuais. No trabalho, avaliações, vínculos e expectativas podem influenciar identidades e percepções de valor pessoal, sem determinar de modo uniforme as reações dos indivíduos.</p><h4>Exemplos</h4><p class="caption example-note">Situações hipotéticas para aplicar o conceito.</p><div class="examples"><p>Metas profissionais: uma pessoa passa a considerar seu valor pessoal dependente dos indicadores de desempenho divulgados pela empresa.</p><p>Experiência coletiva: uma trabalhadora reconhece suas capacidades a partir da cooperação com colegas, mesmo quando indicadores individuais não expressam essa contribuição.</p></div><p class="caption">Base conceitual: Dardot e Laval (2016); Sennett (1999).</p></div></details>
+<div class="prose"><p>A <strong class="concept">subjetividade</strong> não constitui uma dimensão exclusivamente individual. Ela é produzida nas relações sociais, nas experiências familiares, nas instituições educacionais, nas práticas culturais e nas relações de trabalho.</p></div>
+
+<!-- Tabela | cabeçalho e dados -->
+<div class="tablewrap"><table><thead><tr><th scope="col">Sociabilidade</th><th scope="col">Subjetividade</th></tr></thead><tbody><tr><td>Relações estabelecidas com outras pessoas.</td><td>Relações que o indivíduo estabelece consigo mesmo.</td></tr><tr><td>Cooperação, comunicação e convivência.</td><td>Identidade, desejos, expectativas e percepções.</td></tr><tr><td>Vínculos e experiências coletivas.</td><td>Sentidos atribuídos às experiências sociais.</td></tr></tbody></table></div>
+<div class="prose"><p><span class="argument">Essas duas dimensões estão profundamente relacionadas. As formas de organização da sociedade participam da constituição das maneiras pelas quais os indivíduos compreendem a si mesmos.</span></p></div>
+</div></details>
+
+<!-- Subtópico sub-8-2 | título, texto e recursos -->
+<details class="sub" id="sub-8-2" open><summary><h3>8.2. A racionalidade neoliberal e a produção de sujeitos competitivos</h3></summary><div class="sub-body">
+<div class="prose"><p><em class="interpret">Pierre Dardot e Christian Laval, em A nova razão do mundo (2016), investigam o neoliberalismo não apenas como um conjunto de políticas econômicas, mas como uma racionalidade que modifica as instituições, as relações sociais e as formas de constituição dos indivíduos.</em></p></div>
+<div class="prose"><p>Para Dardot e Laval (2016), a <strong class="concept">racionalidade neoliberal</strong> amplia a concorrência como princípio de organização da vida social.</p></div>
+<div class="prose"><p>O indivíduo é incentivado a administrar sua formação, seu tempo, suas relações e suas capacidades como investimentos destinados à valorização de si mesmo.</p></div>
+<div class="prose"><p>Nessa perspectiva, o trabalhador passa a ser estimulado a compreender sua própria existência segundo princípios empresariais, constituindo-se como uma <strong class="concept">empresa de si mesmo</strong>.</p></div>
+
+<!-- Flashcard conceito-15 | definição, funcionamento e exemplos -->
+<details class="inline-card" id="conceito-15" style="--card-tone:#254E82"><summary>Empresa de si mesmo<small>Consultar conceito</small></summary><div class="card-body"><h4>O que é?</h4><p>Categoria da análise de Dardot e Laval sobre a racionalidade neoliberal, segundo a qual o indivíduo é incentivado a administrar a própria existência como uma empresa.</p><h4>Como funciona?</h4><p>A concorrência passa a orientar escolhas de formação, tempo e relações pessoais, tratadas como investimentos na valorização individual. O sucesso ou fracasso tende a ser atribuído ao esforço pessoal, deixando em segundo plano condições sociais e oportunidades desiguais.</p><h4>Exemplos</h4><p class="caption example-note">Situações hipotéticas para aplicar o conceito.</p><div class="examples"><p>Formação: um profissional passa a escolher cursos exclusivamente pelo retorno esperado no mercado, desconsiderando outros interesses e finalidades do conhecimento.</p><p>Tempo livre: uma pessoa sente que todo período de descanso deveria ser convertido em atividade produtiva para não perder competitividade profissional.</p></div><p class="caption">Base conceitual: Dardot e Laval (2016).</p></div></details>
+<div class="prose"><p><span class="argument">Essa concepção desloca para o indivíduo parte da responsabilidade por seu sucesso ou fracasso profissional.</span></p></div>
+<div class="prose"><p>A formação contínua, por exemplo, pode constituir uma experiência importante de ampliação do conhecimento e da <strong class="concept">autonomia</strong>. Entretanto, quando subordinada exclusivamente à exigência de competitividade, pode também ser transformada em uma obrigação permanente de valorização profissional.</p></div>
+</div></details>
+
+<!-- Subtópico sub-8-3 | título, texto e recursos -->
+<details class="sub" id="sub-8-3" open><summary><h3>8.3. Da vigilância externa à autovigilância</h3></summary><div class="sub-body">
+<div class="prose"><p>Nas relações contemporâneas de trabalho, o controle não ocorre exclusivamente por meio de ordens externas.</p></div>
+<div class="pair reverse"><div class="prose"><p>A utilização de metas, indicadores, avaliações e classificações profissionais pode induzir os trabalhadores a incorporarem determinados critérios empresariais às próprias maneiras de avaliar suas atividades.</p></div>
+<!-- Imagem vis-21 | endereço, legenda, autoria e licença -->
+<figure class="document" id="vis-21"><a class="image-link" href="https://upload.wikimedia.org/wikipedia/commons/d/d8/Media_multitasking.jpg" target="_blank" rel="noopener noreferrer" aria-label="Ampliar Uso simultâneo de dispositivos (fotografia ilustrativa)."><img src="https://upload.wikimedia.org/wikipedia/commons/d/d8/Media_multitasking.jpg" data-local="imagens/vis-21.jpg" data-remote="https://upload.wikimedia.org/wikipedia/commons/d/d8/Media_multitasking.jpg" loading="lazy" decoding="async" alt="Uso simultâneo de dispositivos (fotografia ilustrativa)."></a><div class="fallback">Imagem temporariamente indisponível. <a href="https://commons.wikimedia.org/wiki/File:Media_multitasking.jpg" target="_blank" rel="noopener noreferrer">Consultar documento no acervo</a>.</div><figcaption><strong>Uso simultâneo de dispositivos (fotografia ilustrativa).</strong>William Iven, 2017. CC0. <a href="https://commons.wikimedia.org/wiki/File:Media_multitasking.jpg" target="_blank" rel="noopener noreferrer">Ficha do acervo e licença</a>.</figcaption></figure></div>
+<div class="prose"><p>A <strong class="concept">autovigilância</strong> corresponde, nesse contexto, ao monitoramento que o indivíduo realiza sobre si mesmo, orientado por expectativas, normas e padrões socialmente constituídos.</p></div>
+<figure class="infographic"><h4>Circuito da subjetividade do desempenho</h4><div class="flow"><span>Metas e exigências</span><span class="arrow" aria-hidden="true">→</span><span>Avaliações e classificações</span><span class="arrow" aria-hidden="true">→</span><span>Autovigilância e autocobrança</span><span class="arrow" aria-hidden="true">→</span><span>Busca contínua de produtividade</span><span class="arrow" aria-hidden="true">→</span><span>Novas metas</span></div><figcaption>Possível circuito de incorporação subjetiva das exigências.</figcaption></figure>
+<aside class="note"><p>Subjetividade do desempenho: metas e exigências de desempenho → avaliações e classificações → autovigilância e autocobrança → busca contínua de produtividade → novas metas.</p></aside>
+<p class="caption">Possível circuito de incorporação subjetiva das exigências de desempenho. Elaboração didática a partir de Dardot e Laval (2016).</p>
+<div class="prose"><p>A vigilância externa e a <strong class="concept">autovigilância</strong> podem coexistir. Enquanto uma empresa acompanha indicadores de <strong class="concept">produtividade</strong>, o próprio trabalhador pode passar a organizar suas atividades em função dessas métricas.</p></div>
+<div class="prose"><p>Isso não significa que os indivíduos simplesmente aceitem todas as exigências institucionais. Eles podem questioná-las, estabelecer limites e desenvolver outros sentidos para suas atividades profissionais.</p></div>
+</div></details>
+
+<!-- Subtópico sub-8-4 | título, texto e recursos -->
+<details class="sub" id="sub-8-4" open><summary><h3>8.4. Identidade profissional e a obrigação de atualização permanente</h3></summary><div class="sub-body">
+<div class="prose"><p><em class="interpret">Richard Sennett, em A corrosão do caráter (1999, edição brasileira), analisa como as transformações do capitalismo contemporâneo afetam as experiências profissionais, os vínculos sociais e a possibilidade de construir narrativas relativamente estáveis sobre a própria trajetória.</em></p></div>
+<div class="prose"><p>As mudanças tecnológicas podem produzir novas oportunidades profissionais, mas também modificar as expectativas relacionadas à formação e à empregabilidade.</p></div>
+<div class="pair">
+<!-- Imagem vis-20 | endereço, legenda, autoria e licença -->
+<figure class="document" id="vis-20"><a class="image-link" href="https://upload.wikimedia.org/wikipedia/commons/f/f9/Participants_on_training.jpg" target="_blank" rel="noopener noreferrer" aria-label="Ampliar Formação em competências digitais em Gaborone, Botsuana."><img src="https://upload.wikimedia.org/wikipedia/commons/f/f9/Participants_on_training.jpg" data-local="imagens/vis-20.jpg" data-remote="https://upload.wikimedia.org/wikipedia/commons/f/f9/Participants_on_training.jpg" loading="lazy" decoding="async" alt="Formação em competências digitais em Gaborone, Botsuana."></a><div class="fallback">Imagem temporariamente indisponível. <a href="https://commons.wikimedia.org/wiki/File:Participants_on_training.jpg" target="_blank" rel="noopener noreferrer">Consultar documento no acervo</a>.</div><figcaption><strong>Formação em competências digitais em Gaborone, Botsuana.</strong>VNGao, 17 maio 2025. CC0. <a href="https://commons.wikimedia.org/wiki/File:Participants_on_training.jpg" target="_blank" rel="noopener noreferrer">Ficha do acervo e licença</a>.</figcaption></figure><div class="prose"><p>O trabalhador pode ser constantemente confrontado com a necessidade de aprender novas ferramentas, dominar linguagens computacionais, desenvolver competências e adaptar-se a mudanças organizacionais.</p></div></div>
+<div class="prose"><p>Entre os profissionais de informática, Lima e Oliveira (2017) identificaram a formação contínua como um componente importante da própria construção da identidade profissional.</p></div>
+<div class="prose"><p><span class="argument">Essa exigência apresenta uma contradição. A atualização dos conhecimentos pode ampliar a autonomia e as possibilidades de atuação profissional, mas sua transformação em obrigação permanente pode subordinar diferentes dimensões da vida às exigências do mercado.</span></p></div>
+<div class="prose"><p>A identidade profissional pode tornar-se cada vez mais associada à capacidade de demonstrar <strong class="concept">produtividade</strong>, flexibilidade e adaptação.</p></div>
+</div></details>
+
+<!-- Subtópico sub-8-5 | título, texto e recursos -->
+<details class="sub" id="sub-8-5" open><summary><h3>8.5. A avaliação permanente das relações sociais</h3></summary><div class="sub-body">
+<div class="prose"><p>Black Mirror: Nosedive (Queda Livre), terceira temporada, episódio 1, 2016. A narrativa apresenta uma sociedade ficcional na qual as pessoas avaliam permanentemente umas às outras por meio de dispositivos digitais.</p></div>
+<div class="prose"><p>O reconhecimento social é convertido em uma pontuação que interfere nas oportunidades, no acesso a determinados espaços e nas relações entre os indivíduos.</p></div>
+<div class="pair reverse"><div class="prose"><p>A personagem central procura organizar seu comportamento de maneira a obter avaliações positivas, incorporando os critérios de reconhecimento social à própria maneira de agir.</p></div>
+<!-- Imagem vis-22 | endereço, legenda, autoria e licença -->
+<figure class="document" id="vis-22"><a class="image-link" href="https://upload.wikimedia.org/wikipedia/commons/3/31/Work-1015501_1280.jpg" target="_blank" rel="noopener noreferrer" aria-label="Ampliar Representação do cansaço no trabalho (fotografia ilustrativa, sem diagnóstico)."><img src="https://upload.wikimedia.org/wikipedia/commons/3/31/Work-1015501_1280.jpg" data-local="imagens/vis-22.jpg" data-remote="https://upload.wikimedia.org/wikipedia/commons/3/31/Work-1015501_1280.jpg" loading="lazy" decoding="async" alt="Representação do cansaço no trabalho (fotografia ilustrativa, sem diagnóstico)."></a><div class="fallback">Imagem temporariamente indisponível. <a href="https://commons.wikimedia.org/wiki/File:Work-1015501_1280.jpg" target="_blank" rel="noopener noreferrer">Consultar documento no acervo</a>.</div><figcaption><strong>Representação do cansaço no trabalho (fotografia ilustrativa, sem diagnóstico).</strong>Peggy e Marco Lachmann-Anke, 2012. CC0. <a href="https://commons.wikimedia.org/wiki/File:Work-1015501_1280.jpg" target="_blank" rel="noopener noreferrer">Ficha do acervo e licença</a>.</figcaption></figure></div>
+<div class="prose"><p>Embora seja uma obra de ficção, o episódio permite problematizar fenômenos presentes na sociedade contemporânea, como a reputação digital, as avaliações profissionais, os indicadores de popularidade e a construção de imagens públicas de sucesso.</p></div>
+<aside class="note reflection"><p>Questão para reflexão: o que acontece quando o reconhecimento social e profissional passa a depender de indicadores numéricos e avaliações permanentes?</p></aside>
+</div></details>
+</div></details>
+<!-- Tópico 9 --><details class="chapter" id="topico-9" style="--tone:#394F69;--tint:#E6EBF1;--dtint:#2A394B;--lighttone:#C3D9EE" open><summary><h2>9. Síntese: tecnologia, trabalho e relações de poder</h2></summary><div class="chapter-body">
+<div class="prose"><p>As inovações tecnológicas contemporâneas não representam apenas uma transformação dos instrumentos utilizados na produção. Elas reorganizam atividades profissionais, formas de controle, relações sociais e experiências individuais.</p></div>
+<div class="prose"><p>A <strong class="concept">inteligência artificial</strong> pode ampliar as capacidades humanas, automatizar atividades repetitivas, facilitar a comunicação e contribuir para a produção de conhecimentos. Entretanto, suas possibilidades não estão desvinculadas das relações econômicas, das decisões institucionais e das estruturas sociais nas quais essas tecnologias são desenvolvidas.</p></div>
+<div class="prose"><p>A <strong class="concept">infoproletarização</strong> evidencia que a expansão do trabalho intelectual e informacional não elimina necessariamente a subordinação do trabalho ao capital.</p></div>
+<div class="prose"><p>A <strong class="concept">gestão algorítmica</strong> demonstra que o controle empresarial pode adquirir novas formas, tornando-se mediado por sistemas digitais, classificações e indicadores de desempenho.</p></div>
+<div class="prose"><p>As transformações das sociabilidades e das subjetividades revelam que essas mudanças ultrapassam os espaços produtivos e alcançam as maneiras pelas quais as pessoas se relacionam, constroem suas identidades e atribuem sentidos às próprias experiências.</p></div>
+<p class="caption">As dimensões sociológicas da transformação tecnológica</p>
+
+<!-- Tabela | cabeçalho e dados -->
+<div class="tablewrap"><table><thead><tr><th scope="col">Inovações tecnológicas e relações de poder</th><th scope="col">Desdobramentos</th></tr></thead><tbody><tr><td>Transformações do trabalho</td><td>Infoproletarização e gestão algorítmica.</td></tr><tr><td>Transformações da vida social</td><td>Sociabilidades e subjetividades.</td></tr><tr><td>Contradições contemporâneas</td><td>Produtividade × autonomia; inovação × reprodução das desigualdades.</td></tr></tbody></table></div>
+<p class="caption">Esquema preliminar de síntese conceitual da aula.</p>
+<div class="prose"><p><span class="argument">A questão fundamental não é simplesmente determinar se a tecnologia é benéfica ou prejudicial, mas investigar quem controla seu desenvolvimento, quem participa de sua produção, quais finalidades orientam sua utilização e como seus benefícios são distribuídos socialmente.</span></p></div>
+<div class="prose"><p>O desenvolvimento tecnológico pode contribuir para a ampliação da liberdade humana. Entretanto, essa possibilidade depende também das condições sociais e políticas em que as tecnologias são utilizadas.</p></div>
+<figure class="infographic" aria-label="Mapa conceitual: tecnologia, trabalho e relações de poder"><h4>Síntese visual: tecnologia, trabalho e relações de poder</h4><div class="map-root">Inovações tecnológicas · automação · inteligência artificial</div><div class="map-connector">são mediadas por ↓</div><div class="map-root">Relações sociais de produção e de poder</div><div class="map-connector">reorganizam ↓</div><div class="map-pair"><div class="map-node"><strong>Transformações do trabalho</strong>Infoproletarização · gestão algorítmica · dataficação · trabalho invisível</div><div class="map-node"><strong>Transformações da vida social</strong>Sociabilidades · subjetividades · empresa de si mesmo</div></div><div class="map-connector">suscitam contradições e disputas ↓</div><div class="map-bottom">Produtividade × autonomia<br>Inovação × reprodução das desigualdades</div><figcaption class="map-note">Elaboração didática a partir das referências da aula. As relações apresentadas não implicam uma sequência causal inevitável.</figcaption></figure>
+</div></details>
+<!-- Tópico 10 --><details class="chapter" id="topico-10" style="--tone:#263344;--tint:#E9EDF2;--dtint:#222E3D;--lighttone:#C9D8E9"><summary><h2>10. Revisão da aprendizagem</h2></summary><div class="chapter-body">
+<p>Leia cada questão e selecione a alternativa que melhor corresponde ao conteúdo estudado. Depois de responder às dez questões, confira as respostas e consulte o gabarito comentado.</p>
+<!-- Revisão formativa | editar enunciados, alternativas, data-correct e justificativas em conjunto -->
+<form id="review"><div class="result"><p id="answered" role="status">0 de 10 questões respondidas</p><div class="progress" role="progressbar" aria-label="Questões respondidas" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><span id="progressbar"></span></div></div><div class="controls"><button type="button" id="expand-q">Expandir questões</button><button type="button" id="collapse-q">Recolher questões</button></div>
+
+<!-- Questão | data-correct indica a alternativa correta (índice a partir de zero) -->
+<details class="q" style="--tone:#254E82;--tint:#E4EAF3;--dtint:#29394F;--lighttone:#A8C9F5" data-correct="1" open><summary><span>01.</span><span>O que aproxima a experiência histórica do Turco Mecânico dos sistemas contemporâneos de inteligência artificial? <small class="q-status" style="color:white;display:block"></small></span></summary><div class="q-body" role="group" aria-label="Questão 1">
+<label><input type="radio" name="q1" value="0"><span>A) A utilização de mecanismos idênticos de processamento de informações.<small class="option-status" style="display:block"></small></span></label>
+<label><input type="radio" name="q1" value="1"><span>B) A invisibilidade de atividades humanas que sustentam o funcionamento tecnológico.<small class="option-status" style="display:block"></small></span></label>
+<label><input type="radio" name="q1" value="2"><span>C) A substituição integral dos conhecimentos humanos por mecanismos autônomos.<small class="option-status" style="display:block"></small></span></label>
+<label><input type="radio" name="q1" value="3"><span>D) A independência das tecnologias em relação às condições sociais de produção.<small class="option-status" style="display:block"></small></span></label>
+<div class="feedback" hidden><strong>Justificativa</strong><p>A analogia evidencia como a aparente autonomia das tecnologias pode ocultar a participação humana em sua produção e funcionamento. Isso não implica equivalência técnica.</p><a href="#topico-2">Retomar tópico 2</a></div></div></details>
+
+<!-- Questão | data-correct indica a alternativa correta (índice a partir de zero) -->
+<details class="q" style="--tone:#456C9B;--tint:#E8EEF6;--dtint:#263A51;--lighttone:#B3CEEE" data-correct="3"><summary><span>02.</span><span>Uma empresa considera que seu sistema automatizado de recrutamento é necessariamente mais justo por utilizar cálculos matemáticos. Essa interpretação expressa: <small class="q-status" style="color:white;display:block"></small></span></summary><div class="q-body" role="group" aria-label="Questão 2">
+<label><input type="radio" name="q2" value="0"><span>A) A compreensão da tecnologia como construção histórica.<small class="option-status" style="display:block"></small></span></label>
+<label><input type="radio" name="q2" value="1"><span>B) O reconhecimento dos limites das decisões automatizadas.<small class="option-status" style="display:block"></small></span></label>
+<label><input type="radio" name="q2" value="2"><span>C) A análise das desigualdades presentes nas instituições.<small class="option-status" style="display:block"></small></span></label>
+<label><input type="radio" name="q2" value="3"><span>D) O tecnochauvinismo, ao pressupor a superioridade das decisões computacionais.<small class="option-status" style="display:block"></small></span></label>
+<div class="feedback" hidden><strong>Justificativa</strong><p>O tecnochauvinismo expressa a crença na superioridade intrínseca das soluções computacionais, desconsiderando seus limites e as escolhas sociais incorporadas aos sistemas.</p><a href="#sub-3-2">Retomar tópico 3.2</a></div></div></details>
+
+<!-- Questão | data-correct indica a alternativa correta (índice a partir de zero) -->
+<details class="q" style="--tone:#386B80;--tint:#E5EFF2;--dtint:#223E48;--lighttone:#A4D5E4" data-correct="0"><summary><span>03.</span><span>Segundo a OIT, em 2025, aproximadamente 25% do emprego mundial apresentava algum grau de exposição potencial à inteligência artificial generativa. Como interpretar esse indicador? <small class="q-status" style="color:white;display:block"></small></span></summary><div class="q-body" role="group" aria-label="Questão 3">
+<label><input type="radio" name="q3" value="0"><span>A) Parte das tarefas dessas ocupações poderá ser transformada pela inteligência artificial.<small class="option-status" style="display:block"></small></span></label>
+<label><input type="radio" name="q3" value="1"><span>B) Um quarto dos trabalhadores já havia sido substituído por sistemas automatizados.<small class="option-status" style="display:block"></small></span></label>
+<label><input type="radio" name="q3" value="2"><span>C) Todas as atividades das ocupações expostas poderiam ser integralmente automatizadas.<small class="option-status" style="display:block"></small></span></label>
+<label><input type="radio" name="q3" value="3"><span>D) A inteligência artificial produziria a mesma proporção de desemprego em todos os países.<small class="option-status" style="display:block"></small></span></label>
+<div class="feedback" hidden><strong>Justificativa</strong><p>A exposição ocupacional indica possibilidades de transformação das tarefas, não uma previsão direta de desemprego.</p><a href="#sub-4-3">Retomar tópico 4.3</a></div></div></details>
+
+<!-- Questão | data-correct indica a alternativa correta (índice a partir de zero) -->
+<details class="q" style="--tone:#495B91;--tint:#E9ECF7;--dtint:#303951;--lighttone:#BBC9F5" data-correct="2"><summary><span>04.</span><span>Um programador assalariado desenvolve sistemas sofisticados, mas permanece subordinado às metas e às decisões da empresa. Qual conceito ajuda a interpretar essa condição? <small class="q-status" style="color:white;display:block"></small></span></summary><div class="q-body" role="group" aria-label="Questão 4">
+<label><input type="radio" name="q4" value="0"><span>A) Determinismo tecnológico.<small class="option-status" style="display:block"></small></span></label>
+<label><input type="radio" name="q4" value="1"><span>B) Tecnochauvinismo.<small class="option-status" style="display:block"></small></span></label>
+<label><input type="radio" name="q4" value="2"><span>C) Infoproletariado.<small class="option-status" style="display:block"></small></span></label>
+<label><input type="radio" name="q4" value="3"><span>D) Dataficação.<small class="option-status" style="display:block"></small></span></label>
+<div class="feedback" hidden><strong>Justificativa</strong><p>O conceito de infoproletariado evidencia que o trabalho intelectual e informacional pode permanecer subordinado às relações capitalistas de produção.</p><a href="#sub-5-1">Retomar tópico 5.1</a></div></div></details>
+
+<!-- Questão | data-correct indica a alternativa correta (índice a partir de zero) -->
+<details class="q" style="--tone:#655582;--tint:#EEEAF4;--dtint:#373047;--lighttone:#D6C1F1" data-correct="1"><summary><span>05.</span><span>Uma empresa distribui milhares de imagens entre trabalhadores contratados para identificar individualmente os objetos presentes em cada uma delas. Essa organização caracteriza: <small class="q-status" style="color:white;display:block"></small></span></summary><div class="q-body" role="group" aria-label="Questão 5">
+<label><input type="radio" name="q5" value="0"><span>A) Automação integral das atividades cognitivas.<small class="option-status" style="display:block"></small></span></label>
+<label><input type="radio" name="q5" value="1"><span>B) Microtrabalho digital.<small class="option-status" style="display:block"></small></span></label>
+<label><input type="radio" name="q5" value="2"><span>C) Autonomia sobre a totalidade do processo produtivo.<small class="option-status" style="display:block"></small></span></label>
+<label><input type="radio" name="q5" value="3"><span>D) Cooperação profissional sem fragmentação das atividades.<small class="option-status" style="display:block"></small></span></label>
+<div class="feedback" hidden><strong>Justificativa</strong><p>O microtrabalho digital consiste na divisão de um processo produtivo em pequenas tarefas distribuídas por meios digitais.</p><a href="#sub-5-4">Retomar tópico 5.4</a></div></div></details>
+
+<!-- Questão | data-correct indica a alternativa correta (índice a partir de zero) -->
+<details class="q" style="--tone:#80536E;--tint:#F2E9EF;--dtint:#432D3C;--lighttone:#E9B9D6" data-correct="0"><summary><span>06.</span><span>Em um centro logístico, um programa distribui tarefas, acompanha os tempos de execução e classifica o desempenho dos funcionários. Qual fenômeno está presente nessa situação? <small class="q-status" style="color:white;display:block"></small></span></summary><div class="q-body" role="group" aria-label="Questão 6">
+<label><input type="radio" name="q6" value="0"><span>A) Gestão algorítmica do trabalho.<small class="option-status" style="display:block"></small></span></label>
+<label><input type="radio" name="q6" value="1"><span>B) Superação das hierarquias empresariais.<small class="option-status" style="display:block"></small></span></label>
+<label><input type="radio" name="q6" value="2"><span>C) Autonomia coletiva sobre os critérios de avaliação.<small class="option-status" style="display:block"></small></span></label>
+<label><input type="radio" name="q6" value="3"><span>D) Substituição integral da força de trabalho.<small class="option-status" style="display:block"></small></span></label>
+<div class="feedback" hidden><strong>Justificativa</strong><p>A gestão algorítmica ocorre quando sistemas computacionais operacionalizam funções de comando, organização, monitoramento e avaliação das atividades profissionais.</p><a href="#sub-6-1">Retomar tópico 6.1</a></div></div></details>
+
+<!-- Questão | data-correct indica a alternativa correta (índice a partir de zero) -->
+<details class="q" style="--tone:#98512F;--tint:#F5E9E1;--dtint:#482F26;--lighttone:#F0B38C" data-correct="3"><summary><span>07.</span><span>Uma empresa transforma horários de acesso, tempos de atendimento e avaliações profissionais em informações utilizadas para reorganizar a produção. Esse processo é denominado: <small class="q-status" style="color:white;display:block"></small></span></summary><div class="q-body" role="group" aria-label="Questão 7">
+<label><input type="radio" name="q7" value="0"><span>A) Infoproletarização.<small class="option-status" style="display:block"></small></span></label>
+<label><input type="radio" name="q7" value="1"><span>B) Automação cognitiva.<small class="option-status" style="display:block"></small></span></label>
+<label><input type="radio" name="q7" value="2"><span>C) Tecnochauvinismo.<small class="option-status" style="display:block"></small></span></label>
+<label><input type="radio" name="q7" value="3"><span>D) Dataficação.<small class="option-status" style="display:block"></small></span></label>
+<div class="feedback" hidden><strong>Justificativa</strong><p>A dataficação converte atividades e comportamentos em registros processáveis computacionalmente, utilizáveis no planejamento e na vigilância.</p><a href="#sub-6-3">Retomar tópico 6.3</a></div></div></details>
+
+<!-- Questão | data-correct indica a alternativa correta (índice a partir de zero) -->
+<details class="q" style="--tone:#8A633E;--tint:#F3EDE4;--dtint:#44392D;--lighttone:#E9C69B" data-correct="2"><summary><span>08.</span><span>Um sistema automatizado de recrutamento reproduz padrões de exclusão racial presentes no histórico de contratações de uma empresa. Esse caso evidencia que: <small class="q-status" style="color:white;display:block"></small></span></summary><div class="q-body" role="group" aria-label="Questão 8">
+<label><input type="radio" name="q8" value="0"><span>A) A discriminação automatizada decorre exclusivamente de intenções individuais dos programadores.<small class="option-status" style="display:block"></small></span></label>
+<label><input type="radio" name="q8" value="1"><span>B) A ausência de informações raciais explícitas impede decisões discriminatórias.<small class="option-status" style="display:block"></small></span></label>
+<label><input type="radio" name="q8" value="2"><span>C) Os sistemas tecnológicos podem reproduzir desigualdades historicamente constituídas.<small class="option-status" style="display:block"></small></span></label>
+<label><input type="radio" name="q8" value="3"><span>D) A utilização de critérios matemáticos torna as decisões independentes das relações sociais.<small class="option-status" style="display:block"></small></span></label>
+<div class="feedback" hidden><strong>Justificativa</strong><p>O racismo algorítmico pode decorrer de dados históricos, critérios de classificação e práticas institucionais que reproduzem relações raciais de dominação, sem intenção racista explícita.</p><a href="#sub-6-4">Retomar tópico 6.4</a></div></div></details>
+
+<!-- Questão | data-correct indica a alternativa correta (índice a partir de zero) -->
+<details class="q" style="--tone:#394F69;--tint:#E6EBF1;--dtint:#2A394B;--lighttone:#C3D9EE" data-correct="0"><summary><span>09.</span><span>Nas fazendas de cliques, trabalhadores recebem remuneração para produzir curtidas, comentários e outras interações nas redes sociais. Sociologicamente, esse fenômeno demonstra: <small class="q-status" style="color:white;display:block"></small></span></summary><div class="q-body" role="group" aria-label="Questão 9">
+<label><input type="radio" name="q9" value="0"><span>A) A transformação de determinadas interações sociais em atividades econômicas.<small class="option-status" style="display:block"></small></span></label>
+<label><input type="radio" name="q9" value="1"><span>B) O desaparecimento do trabalho humano nas plataformas digitais.<small class="option-status" style="display:block"></small></span></label>
+<label><input type="radio" name="q9" value="2"><span>C) A separação entre comunicação digital e relações de produção.<small class="option-status" style="display:block"></small></span></label>
+<label><input type="radio" name="q9" value="3"><span>D) A impossibilidade de estabelecer vínculos sociais por meios digitais.<small class="option-status" style="display:block"></small></span></label>
+<div class="feedback" hidden><strong>Justificativa</strong><p>Determinados sinais de reconhecimento e interação social podem ser produzidos como serviços comercializáveis, articulando trabalho, comunicação e sociabilidade.</p><a href="#sub-7-3">Retomar tópico 7.3</a></div></div></details>
+
+<!-- Questão | data-correct indica a alternativa correta (índice a partir de zero) -->
+<details class="q" style="--tone:#263344;--tint:#E9EDF2;--dtint:#222E3D;--lighttone:#C9D8E9" data-correct="1"><summary><span>10.</span><span>Um profissional passa a interpretar sua formação, seu tempo livre e suas relações pessoais exclusivamente como investimentos em competitividade. Segundo Dardot e Laval, essa conduta está relacionada: <small class="q-status" style="color:white;display:block"></small></span></summary><div class="q-body" role="group" aria-label="Questão 10">
+<label><input type="radio" name="q10" value="0"><span>A) À superação da concorrência como princípio de organização social.<small class="option-status" style="display:block"></small></span></label>
+<label><input type="radio" name="q10" value="1"><span>B) À constituição do indivíduo como empresa de si mesmo.<small class="option-status" style="display:block"></small></span></label>
+<label><input type="radio" name="q10" value="2"><span>C) À separação entre identidade pessoal e desempenho profissional.<small class="option-status" style="display:block"></small></span></label>
+<label><input type="radio" name="q10" value="3"><span>D) À ampliação da autonomia diante de todas as exigências empresariais.<small class="option-status" style="display:block"></small></span></label>
+<div class="feedback" hidden><strong>Justificativa</strong><p>A empresa de si mesmo expressa a incorporação de princípios empresariais à organização da própria existência, segundo critérios de concorrência e valorização pessoal.</p><a href="#sub-8-2">Retomar tópico 8.2</a></div></div></details>
+<div class="controls"><button class="primary" id="grade" type="submit">Corrigir respostas</button><button id="show-key" type="button" disabled>Mostrar gabarito</button><button id="reset-review" type="button">Refazer questões</button></div><div class="result" id="result" role="status" hidden></div>
+<!-- Gabarito comentado | manter sincronizado com as questões -->
+<div id="answer-key" hidden><h3>Gabarito comentado</h3>
+<div class="note"><strong>01. B) A invisibilidade de atividades humanas que sustentam o funcionamento tecnológico.</strong><p>A analogia evidencia como a aparente autonomia das tecnologias pode ocultar a participação humana em sua produção e funcionamento. Isso não implica equivalência técnica.</p></div>
+<div class="note"><strong>02. D) O tecnochauvinismo, ao pressupor a superioridade das decisões computacionais.</strong><p>O tecnochauvinismo expressa a crença na superioridade intrínseca das soluções computacionais, desconsiderando seus limites e as escolhas sociais incorporadas aos sistemas.</p></div>
+<div class="note"><strong>03. A) Parte das tarefas dessas ocupações poderá ser transformada pela inteligência artificial.</strong><p>A exposição ocupacional indica possibilidades de transformação das tarefas, não uma previsão direta de desemprego.</p></div>
+<div class="note"><strong>04. C) Infoproletariado.</strong><p>O conceito de infoproletariado evidencia que o trabalho intelectual e informacional pode permanecer subordinado às relações capitalistas de produção.</p></div>
+<div class="note"><strong>05. B) Microtrabalho digital.</strong><p>O microtrabalho digital consiste na divisão de um processo produtivo em pequenas tarefas distribuídas por meios digitais.</p></div>
+<div class="note"><strong>06. A) Gestão algorítmica do trabalho.</strong><p>A gestão algorítmica ocorre quando sistemas computacionais operacionalizam funções de comando, organização, monitoramento e avaliação das atividades profissionais.</p></div>
+<div class="note"><strong>07. D) Dataficação.</strong><p>A dataficação converte atividades e comportamentos em registros processáveis computacionalmente, utilizáveis no planejamento e na vigilância.</p></div>
+<div class="note"><strong>08. C) Os sistemas tecnológicos podem reproduzir desigualdades historicamente constituídas.</strong><p>O racismo algorítmico pode decorrer de dados históricos, critérios de classificação e práticas institucionais que reproduzem relações raciais de dominação, sem intenção racista explícita.</p></div>
+<div class="note"><strong>09. A) A transformação de determinadas interações sociais em atividades econômicas.</strong><p>Determinados sinais de reconhecimento e interação social podem ser produzidos como serviços comercializáveis, articulando trabalho, comunicação e sociabilidade.</p></div>
+<div class="note"><strong>10. B) À constituição do indivíduo como empresa de si mesmo.</strong><p>A empresa de si mesmo expressa a incorporação de princípios empresariais à organização da própria existência, segundo critérios de concorrência e valorização pessoal.</p></div>
+</div></form>
+</div></details>
+
+<!-- Acesso ao caderno de flashcards | caminho relativo -->
+<a class="access" id="acessar-flashcards" href="S-T-2-3-flashcards.html" target="_blank" rel="noopener">Acessar flashcards</a>
+<!-- Tópico 11 --><details class="chapter refs" id="topico-11" style="--tone:#254E82;--tint:#E4EAF3;--dtint:#29394F;--lighttone:#A8C9F5"><summary><h2>11. Referências bibliográficas e documentais</h2></summary><div class="chapter-body">
+
+<!-- Subtópico sub-11-1 | título, texto e recursos -->
+<details class="sub" id="sub-11-1" open><summary><h3>11.1. Bibliografia científica</h3></summary><div class="sub-body">
+<p>ANTUNES, Ricardo. O privilégio da servidão: o novo proletariado de serviços na era digital. São Paulo: Boitempo, 2018.</p>
+<p>ANTUNES, Ricardo; BRAGA, Ruy (org.). Infoproletários: degradação real do trabalho virtual. São Paulo: Boitempo, 2009.</p>
+<p>BROUSSARD, Meredith. More than a glitch: confronting race, gender, and ability bias in tech. Cambridge: MIT Press, 2023. <a href="https://mitpress.mit.edu/9780262047654/more-than-a-glitch/" target="_blank" rel="noopener noreferrer">Disponível na editora</a>.</p>
+<p>CASILLI, Antonio A. En attendant les robots: enquête sur le travail du clic. Paris: Seuil, 2019.</p>
+<p>CASTELLS, Manuel. The rise of the network society. Oxford: Blackwell, 1996.</p>
+<p>CRAWFORD, Kate. Atlas of AI: power, politics, and the planetary costs of artificial intelligence. New Haven: Yale University Press, 2021.</p>
+<p>DARDOT, Pierre; LAVAL, Christian. A nova razão do mundo: ensaio sobre a sociedade neoliberal. São Paulo: Boitempo, 2016.</p>
+<p>GRAY, Mary L.; SURI, Siddharth. Ghost work: how to stop Silicon Valley from building a new global underclass. Boston: Houghton Mifflin Harcourt, 2019.</p>
+<p>GROHMANN, Rafael. Plataformização do trabalho: entre dataficação, financeirização e racionalidade neoliberal. Revista Eptic, v. 22, n. 1, p. 106-122, 2020. <a href="https://periodicos.ufs.br/eptic/article/view/12188" target="_blank" rel="noopener noreferrer">Disponível em</a>.</p>
+<p>GROHMANN, Rafael et al. Plataformas de fazendas de cliques: condições de trabalho, materialidades e formas de organização. Galáxia, 2022. <a href="https://www.scielo.br/j/gal/a/kW4Xg4Y4jQBcfmYcQq34vmQ/?lang=pt" target="_blank" rel="noopener noreferrer">Disponível em</a>.</p>
+<p>KELLOGG, Katherine C.; VALENTINE, Melissa A.; CHRISTIN, Angèle. Algorithms at work: the new contested terrain of control. Academy of Management Annals, v. 14, n. 1, p. 366-410, 2020. <a href="https://doi.org/10.5465/annals.2018.0174" target="_blank" rel="noopener noreferrer">DOI</a>.</p>
+<p>LIMA, Jacob Carlos; OLIVEIRA, Daniela Ribeiro de. Trabalhadores digitais: as novas ocupações no trabalho informacional. Sociedade e Estado, v. 32, n. 1, 2017. <a href="https://doi.org/10.1590/s0102-69922017.3201006" target="_blank" rel="noopener noreferrer">DOI</a>.</p>
+<p>SENNETT, Richard. A corrosão do caráter: consequências pessoais do trabalho no novo capitalismo. Rio de Janeiro: Record, 1999.</p>
+<p>SILVA, Tarcízio. Racismo algorítmico: mídia, inteligência artificial e discriminação nas redes digitais. São Paulo: Edições Sesc São Paulo, 2022.</p>
+<p>SRNICEK, Nick. Platform capitalism. Cambridge: Polity, 2017.</p>
+<p>VIEIRA PINTO, Álvaro. O conceito de tecnologia. Rio de Janeiro: Contraponto, 2005. 2 v.</p>
+</div></details>
+
+<!-- Subtópico sub-11-2 | título, texto e recursos -->
+<details class="sub" id="sub-11-2" open><summary><h3>11.2. Pesquisas e documentos institucionais</h3></summary><div class="sub-body">
+<p>COMITÊ GESTOR DA INTERNET NO BRASIL (CGI.br). TIC Empresas 2025: pesquisa sobre o uso das tecnologias de informação e comunicação nas empresas brasileiras. <a href="https://cetic.br/pt/pesquisa/empresas/indicadores/" target="_blank" rel="noopener noreferrer">Indicadores</a>.</p>
+<p>COMITÊ GESTOR DA INTERNET NO BRASIL (CGI.br). TIC Domicílios 2025: pesquisa sobre o uso das tecnologias de informação e comunicação nos domicílios brasileiros. <a href="https://cetic.br/pt/pesquisa/domicilios/indicadores/" target="_blank" rel="noopener noreferrer">Indicadores</a>.</p>
+<p>FUNDAÇÃO OSWALDO CRUZ (FIOCRUZ). Tarcízio Silva: o racismo algorítmico é uma espécie de atualização do racismo estrutural. 30 mar. 2023. <a href="https://cee.fiocruz.br/tarcizio-silva-o-racismo-algoritmico-e-uma-especie-de-atualizacao-do-racismo-estrutural/" target="_blank" rel="noopener noreferrer">Entrevista</a>.</p>
+<p>INTERNATIONAL LABOUR ORGANIZATION (ILO); NASK. Generative AI and jobs: a refined global index of occupational exposure. Geneva: ILO, 2025. <a href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure" target="_blank" rel="noopener noreferrer">Publicação</a>.</p>
+<p>INTERNATIONAL LABOUR ORGANIZATION (ILO); WORLD BANK. Buffer or bottleneck? Employment exposure to generative AI and the digital divide in Latin America. 2024. <a href="https://www.ilo.org/publications/buffer-or-bottleneck-employment-exposure-generative-ai-and-digital-divide" target="_blank" rel="noopener noreferrer">Publicação</a>.</p>
+</div></details>
+
+<!-- Subtópico sub-11-3 | título, texto e recursos -->
+<details class="sub" id="sub-11-3" open><summary><h3>11.3. Legislação</h3></summary><div class="sub-body">
+<p>BRASIL. Constituição da República Federativa do Brasil de 1988. Art. 7º, inciso XXVII. <a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm" target="_blank" rel="noopener noreferrer">Texto oficial</a>.</p>
+<p>BRASIL. Lei nº 13.709, de 14 de agosto de 2018. Lei Geral de Proteção de Dados Pessoais (LGPD). <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm" target="_blank" rel="noopener noreferrer">Texto consolidado</a>.</p>
+<p>BRASIL. Projeto de Lei nº 2.338, de 2023. Dispõe sobre o desenvolvimento, o fomento e o uso ético e responsável da inteligência artificial. <a href="https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2487262" target="_blank" rel="noopener noreferrer">Tramitação legislativa</a>.</p>
+</div></details>
+
+<!-- Subtópico sub-11-4 | título, texto e recursos -->
+<details class="sub" id="sub-11-4" open><summary><h3>11.4. ENEM e vestibulares</h3></summary><div class="sub-body">
+<p>INEP. Exame Nacional do Ensino Médio. Provas de 2023 e 2025. <a href="https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos" target="_blank" rel="noopener noreferrer">Acervo de provas e gabaritos</a>.</p>
+<p>UNICAMP. Vestibular 2026. Segunda fase, primeiro dia, questão 7. <a href="https://www.comvest.unicamp.br/" target="_blank" rel="noopener noreferrer">COMVEST</a>.</p>
+<p>UNESP. Vestibular 2026. Primeira fase, questões 59 e 60. <a href="https://www.curso-objetivo.br/vestibular/resolucao-comentada/unesp/2026/1fase/UNESP2026_1fase_prova.pdf" target="_blank" rel="noopener noreferrer">Caderno de questões</a>.</p>
+</div></details>
+
+<!-- Subtópico sub-11-5 | título, texto e recursos -->
+<details class="sub" id="sub-11-5" open><summary><h3>11.5. Referência audiovisual</h3></summary><div class="sub-body">
+<p>BLACK MIRROR. Nosedive (Queda Livre). Direção: Joe Wright. Temporada 3, episódio 1. Reino Unido: Netflix, 2016.</p>
+<p class="av-reference">CHATGPT: O QUE VOCÊ NÃO VÊ. Reportagem: Luiz Fernando Toledo. [S. l.]: BBC News Brasil, 15 jul. 2025. 1 vídeo (aprox. 7 min). Publicado pelo canal BBC News Brasil. Disponível em: <a href="https://www.youtube.com/watch?v=HEwY0WKeKjc" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=HEwY0WKeKjc</a>. Consulta dos metadados: 5 dez. 2026.</p>
+<p class="av-reference">CÂMERAS REGISTRAM O TRABALHO DE OPERÁRIOS PARA TREINAR ROBÔS QUE PODEM SUBSTITUÍ-LOS. Reportagem (Shorts). [S. l.]: DW Brasil, 13 jul. 2026. 1 vídeo. Publicado pelo canal DW Brasil. Disponível em: <a href="https://www.youtube.com/watch?v=hcO8EWKG5Ew" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=hcO8EWKG5Ew</a>. Consulta dos metadados: 5 dez. 2026.</p>
+<p class="av-reference">O NOVO PROLETARIADO DA ERA DIGITAL. Ricardo Antunes; curso O privilégio da servidão, aula 2. [S. l.]: TV Boitempo, 2018–2019. 1 vídeo. Publicado pelo canal TV Boitempo. Disponível em: <a href="https://www.youtube.com/watch?v=aJMuvpqwuBc" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=aJMuvpqwuBc</a>. Consulta dos metadados: 5 dez. 2026.</p>
+<p class="av-reference">O TURCO MECÂNICO E O LADO OCULTO DA IA. Apresentação: Henrique Caldeira; edição: Dener Yukio. [S. l.]: Estranha História, 28 out. 2026. 1 vídeo (22min19s). Publicado pelo canal Estranha História. Disponível em: <a href="https://www.youtube.com/watch?v=4qvG8MKBBnw" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=4qvG8MKBBnw</a>. Consulta dos metadados: 5 dez. 2026.</p>
+<p class="av-reference">RACISMO ALGORÍTMICO: TUDO O QUE VOCÊ PRECISA SABER. Entrevista com Tarcízio Silva; programa 20 Minutos. [S. l.]: Opera Mundi, jun. 2024. 1 vídeo. Publicado pelo canal Opera Mundi. Disponível em: <a href="https://www.youtube.com/watch?v=GSXUIu3RMjY" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=GSXUIu3RMjY</a>. Consulta dos metadados: 5 dez. 2026.</p>
+<p class="av-reference">TRABALHO EM FAZENDAS DE CLIQUE: EPISÓDIO 1. Animação de divulgação de pesquisa sociológica. [S. l.]: DigiLabour, abr. 2022. 1 vídeo (2min32s). Publicado pelo canal DigiLabour. Disponível em: <a href="https://www.youtube.com/watch?v=y2sYvvSOo3A" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=y2sYvvSOo3A</a>. Consulta dos metadados: 5 dez. 2026.</p>
+<p class="av-reference">TRABALHO EM FAZENDAS DE CLIQUE: EPISÓDIO 2. Animação de divulgação de pesquisa sociológica. [S. l.]: DigiLabour, abr. 2022. 1 vídeo. Publicado pelo canal DigiLabour. Disponível em: <a href="https://www.youtube.com/watch?v=JhbPKLnKcgg" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=JhbPKLnKcgg</a>. Consulta dos metadados: 5 dez. 2026.</p>
+</div></details>
+</div></details></main>
+<!-- 03. Rodapé | créditos e navegação -->
+<footer class="footer">Sociologia do Trabalho · Unidade II · Aula 2.3 · Prof. Eliaquim Timóteo</footer>
+<!-- 04. Voltar ao topo -->
+<a class="top" href="#topo">Voltar ao topo ↑</a><!-- JAVASCRIPT | tema, navegação, revisão, cartões e impressão -->
+<script>
+/* 01. Tema compartilhado e navegação */
+const root = document.documentElement, theme = document.querySelector('#theme');
+function setTheme(t) {
+    root.dataset.theme = t;
+    theme.textContent = t === 'dark' ? 'Modo claro' : 'Modo escuro';
+    theme.setAttribute('aria-pressed', String(t === 'dark'));
+    try {
+        localStorage.setItem('st23-theme', t);
+    }
+    catch {
+    }
+}
+let stored;
+try {
+    stored = localStorage.getItem('st23-theme');
+}
+catch {
+}
+setTheme(stored === 'dark' ? 'dark' : 'light');
+theme.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+function reveal(id) {
+    let el = document.getElementById(id);
+    if (!el)
+        return;
+    for (let p = el; p; p = p.parentElement)
+        if (p.tagName === 'DETAILS')
+            p.open = true;
+    requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }));
+}
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', () => {
+    let id = a.getAttribute('href').slice(1);
+    if (id)
+        reveal(id);
+}));
+if (location.hash)
+    reveal(decodeURIComponent(location.hash.slice(1)));
+document.querySelector('#expand-all')?.addEventListener('click', () => document.querySelectorAll('main details.chapter,main details.sub').forEach(d => d.open = true));
+document.querySelector('#collapse-all')?.addEventListener('click', () => document.querySelectorAll('main details.chapter,main details.sub').forEach(d => d.open = false));
+/* 02. Documentos: priorizar arquivo local quando disponível; fallback ao acervo */
+document.querySelectorAll('.document img').forEach(img => {
+    let f = img.closest('figure');
+    img.addEventListener('error', () => {
+        if (img.dataset.remote && !img.dataset.tried) {
+            img.dataset.tried = '1';
+            img.src = img.dataset.remote;
+        }
+        else
+            f.classList.add('unavailable');
+    });
+    img.addEventListener('load', () => f.classList.remove('unavailable'));
+    if (img.complete && !img.naturalWidth)
+        img.dispatchEvent(new Event('error'));
+});
+/* 03. Avaliação formativa: correção coletiva, sem competição */
+const form = document.querySelector('#review');
+if (form) {
+    const qs = [...form.querySelectorAll('.q')], count = document.querySelector('#answered'), bar = document.querySelector('#progressbar'), result = document.querySelector('#result'), key = document.querySelector('#answer-key'), grade = document.querySelector('#grade'), showKey = document.querySelector('#show-key');
+    let graded = false;
+    function update() {
+        let n = qs.filter(q => q.querySelector('input:checked')).length;
+        count.textContent = `${n} de ${qs.length} questões respondidas`;
+        bar.style.width = `${n / qs.length * 100}%`;
+        bar.parentElement.setAttribute('aria-valuenow', n);
+        qs.forEach(q => {
+            if (!graded)
+                q.querySelector('.q-status').textContent = q.querySelector('input:checked') ? 'Respondida' : '';
+        });
+        return n;
+    }
+    form.addEventListener('change', update);
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        if (graded)
+            return;
+        let n = update();
+        if (n !== qs.length) {
+            result.hidden = false;
+            result.textContent = `Responda às ${qs.length - n} questões pendentes.`;
+            qs.filter(q => !q.querySelector('input:checked')).forEach(q => q.open = true);
+            return;
+        }
+        graded = true;
+        let score = 0;
+        qs.forEach(q => {
+            const chosen = q.querySelector('input:checked'), correct = Number(q.dataset.correct), ok = Number(chosen.value) === correct;
+            if (ok)
+                score++;
+            q.open = true;
+            q.querySelector('.q-status').textContent = ok ? 'Correta' : 'Incorreta';
+            q.querySelectorAll('input').forEach(i => {
+                i.disabled = true;
+                const label = i.closest('label');
+                if (Number(i.value) === correct) {
+                    label.classList.add('right');
+                    label.querySelector('.option-status').textContent = 'Alternativa correta';
+                }
+                else if (i.checked) {
+                    label.classList.add('wrong');
+                    label.querySelector('.option-status').textContent = 'Alternativa selecionada incorreta';
+                }
+            });
+            q.querySelector('.feedback').hidden = false;
+        });
+        result.hidden = false;
+        result.textContent = `Resultado: ${score}/${qs.length} acertos · ${score * 10}% de aproveitamento. Consulte as justificativas e retome os tópicos necessários.`;
+        grade.disabled = true;
+        showKey.disabled = false;
+    });
+    showKey.addEventListener('click', () => {
+        key.hidden = !key.hidden;
+        showKey.textContent = key.hidden ? 'Mostrar gabarito' : 'Ocultar gabarito';
+    });
+    document.querySelector('#reset-review').addEventListener('click', () => {
+        graded = false;
+        form.reset();
+        qs.forEach((q, i) => {
+            q.open = i === 0;
+            q.querySelectorAll('input').forEach(x => x.disabled = false);
+            q.querySelectorAll('label').forEach(l => {
+                l.classList.remove('right', 'wrong');
+                l.querySelector('.option-status').textContent = '';
+            });
+            q.querySelector('.feedback').hidden = true;
+        });
+        result.hidden = true;
+        key.hidden = true;
+        grade.disabled = false;
+        showKey.disabled = true;
+        showKey.textContent = 'Mostrar gabarito';
+        update();
+    });
+    document.querySelector('#expand-q').addEventListener('click', () => qs.forEach(q => q.open = true));
+    document.querySelector('#collapse-q').addEventListener('click', () => qs.forEach(q => q.open = false));
+    update();
+}
+/* 04. Caderno independente: pesquisa sem acentos, filtros e modal acessível */
+const search = document.querySelector('#search'), filter = document.querySelector('#section-filter');
+if (search && filter) {
+    const cards = [...document.querySelectorAll('.card-front')], groups = [...document.querySelectorAll('.card-group')], modal = document.querySelector('#card-dialog');
+    let last = null;
+    const norm = x => x.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+    document.querySelector('#total-cards').textContent = cards.length;
+    function apply() {
+        let n = 0;
+        cards.forEach(c => {
+            let content = document.getElementById(c.dataset.content);
+            c.hidden = !(norm(c.textContent + ' ' + content.content.textContent).includes(norm(search.value.trim())) && (filter.value === 'all' || c.dataset.group === filter.value));
+            if (!c.hidden)
+                n++;
+        });
+        groups.forEach(g => g.hidden = ![...g.querySelectorAll('.card-front')].some(c => !c.hidden));
+        document.querySelector('#found').textContent = `${n} de ${cards.length} conceitos encontrados`;
+        document.querySelector('#empty').hidden = n !== 0;
+    }
+    search.addEventListener('input', apply);
+    filter.addEventListener('change', apply);
+    cards.forEach(c => c.addEventListener('click', () => {
+        last = c;
+        modal.querySelector('h2').textContent = c.querySelector('.name').textContent;
+        modal.querySelector('.modal-content').replaceChildren(document.getElementById(c.dataset.content).content.cloneNode(true));
+        modal.showModal();
+        modal.querySelector('button').focus();
+    }));
+    modal.querySelector('button').addEventListener('click', () => modal.close());
+    modal.addEventListener('close', () => last?.focus());
+    modal.addEventListener('click', e => {
+        if (e.target === modal)
+            modal.close();
+    });
+    apply();
+}
+/* 05. Impressão com seções abertas, restauração posterior */
+let printState = [];
+window.addEventListener('beforeprint', () => {
+    printState = [...document.querySelectorAll('details')].map(d => [d, d.open]);
+    printState.forEach(([d]) => d.open = true);
+});
+window.addEventListener('afterprint', () => printState.forEach(([d, o]) => d.open = o));
+
+</script>
+</body>
+</html>

@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flashcards | Aula 2.3</title><!-- CSS | identidade visual, componentes e responsividade -->
+<style>
+/* 01. Identidade Cobalto e cobre, leitura e contraste */
+:root {
+  color-scheme: light;
+  --bg: #E9EEF4;
+  --paper: #F8FAFC;
+  --ink: #263344;
+  --muted: #4E5D70;
+  --primary: #254E82;
+  --copper: #98512F;
+  --line: #CAD5E2;
+  --soft: #E4EAF3;
+  --mark: #655582;
+  --serif: 'Source Serif 4',Georgia,'Times New Roman',serif;
+  --sans: 'Source Sans 3',system-ui,sans-serif;
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --bg: #151E2C;
+  --paper: #202D40;
+  --ink: #E6ECF5;
+  --muted: #B8C7D8;
+  --primary: #A8C9F5;
+  --copper: #F0B38C;
+  --line: #42556D;
+  --soft: #29394F;
+  --mark: #D6C1F1;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 18px;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 18px/1.78 var(--serif);
+}
+a {
+  color: var(--primary);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+button,input,select {
+  font: 600 15px/1.4 var(--sans);
+  color: var(--ink);
+}
+button,.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-height: 44px;
+  padding: .65rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--primary);
+  cursor: pointer;
+  text-decoration: none;
+  font: 600 15px/1.4 var(--sans);
+}
+button:hover,.button:hover {
+  border-color: var(--primary);
+}
+button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+button.primary,.button.primary {
+  background: #254E82;
+  color: white;
+  border-color: #254E82;
+}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible {
+  outline: 3px solid var(--copper);
+  outline-offset: 4px;
+}
+h1,h2,h3,h4 {
+  line-height: 1.25;
+  margin: 0;
+  color: var(--primary);
+}
+h1 {
+  font-size: clamp(2rem,4.1vw,3.4rem);
+  letter-spacing: -.035em;
+  max-width: 1080px;
+}
+h2 {
+  font-size: clamp(1.45rem,2.7vw,2.05rem);
+}
+h3 {
+  font-size: clamp(1.18rem,2vw,1.46rem);
+}
+h4 {
+  font-size: 1.05rem;
+}
+p {
+  margin: 0 0 .85em;
+}
+p:last-child {
+  margin-bottom: 0;
+}
+.caption,figcaption,small {
+  font: 14px/1.6 var(--sans);
+  color: var(--muted);
+}
+.eyebrow {
+  font: 700 12px/1.5 var(--sans);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--copper);
+}
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  background: var(--paper);
+  z-index: 20;
+  padding: 1rem;
+}
+
+/* 02. Marca, abertura e navegação */
+.brand {
+  background: #254E82;
+  color: #fff;
+  border-bottom: 4px solid #98512F;
+}
+.brand-inner {
+  max-width: 1200px;
+  margin: auto;
+  padding: .8rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font: 600 14px var(--sans);
+}
+.brand button,.brand a {
+  background: transparent;
+  color: #fff;
+  border-color: #9DB8DA;
+}
+.hero {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.hero-inner {
+  max-width: 1200px;
+  margin: auto;
+  padding: clamp(2rem,5vw,4rem) 1.5rem;
+}
+.hero h1 {
+  margin: .75rem 0 1rem;
+}
+.subtitle {
+  font-size: 1.25rem;
+  color: var(--muted);
+  margin-bottom: 1.3rem;
+}
+.question {
+  border-left: 5px solid var(--copper);
+  background: var(--soft);
+  padding: 1.1rem 1.4rem;
+  max-width: 1000px;
+}
+.question p {
+  font-size: 1.13rem;
+}
+.toolbar {
+  display: flex;
+  gap: .6rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 1rem auto;
+}
+.toc {
+  max-width: 1000px;
+  margin: 1.5rem auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  text-align: center;
+  padding: .9rem 1rem;
+}
+.toc summary {
+  font: 700 16px var(--sans);
+  color: var(--primary);
+  cursor: pointer;
+}
+.toc nav {
+  padding: 1rem 0;
+  display: grid;
+  gap: .45rem;
+}
+.toc a {
+  text-decoration: none;
+  font: 600 15px/1.55 var(--sans);
+}
+.toc .subnav {
+  font-size: 13px;
+  font-weight: 400;
+}
+.wrap {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 1.5rem 2rem;
+}
+.chapter {
+  background: var(--paper);
+  margin: 1.4rem 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  --tone: #254E82;
+  --tint: #E4EAF3;
+  --dtint: #29394F;
+  --lighttone: #A8C9F5;
+}
+.chapter>summary {
+  background: var(--tone);
+  color: white;
+  padding: 1.15rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+  list-style: none;
+}
+.chapter>summary h2 {
+  color: white;
+  flex: 1;
+}
+.chapter>summary:after,.sub>summary:after,.inline-card>summary:after,.q>summary:after {
+  content: '+';
+  font: 700 23px var(--sans);
+  margin-left: auto;
+}
+.chapter[open]>summary:after,.sub[open]>summary:after,.inline-card[open]>summary:after,.q[open]>summary:after {
+  content: '−';
+}
+.chapter-body {
+  padding: clamp(1rem,3vw,2rem);
+}
+.sub {
+  margin: 1rem 0 1.4rem;
+}
+.sub>summary {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  cursor: pointer;
+  list-style: none;
+  background: var(--tint);
+  border-left: 4px solid var(--tone);
+  padding: .8rem 1rem;
+  border-radius: 3px;
+}
+.sub>summary h3 {
+  color: var(--tone);
+  flex: 1;
+}
+.sub-body {
+  padding: 1rem 0 0;
+}
+.chapter summary::-webkit-details-marker,.sub summary::-webkit-details-marker,.inline-card summary::-webkit-details-marker,.q summary::-webkit-details-marker {
+  display: none;
+}
+
+/* 03. Texto justificado e revisão tipográfica seletiva */
+.prose {
+  background: var(--tint);
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 1rem 1.25rem;
+  margin: 0 0 .85rem;
+  min-width: 0;
+}
+.prose:nth-of-type(even) {
+  background: color-mix(in srgb,var(--tint) 58%,var(--paper));
+}
+.prose p,.note p,.analysis p {
+  text-align: justify;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+.concept {
+  color: var(--primary);
+  font-weight: 700;
+}
+.interpret {
+  color: var(--copper);
+  font-style: italic;
+}
+.argument {
+  color: var(--mark);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.note {
+  border-left: 4px solid var(--tone);
+  background: var(--tint);
+  padding: 1rem 1.2rem;
+  margin: 1rem 0;
+}
+.note.reflection {
+  border-color: var(--copper);
+}
+.caption {
+  margin: .4rem 0 1rem;
+}
+.tablewrap {
+  overflow: auto;
+  border: 1px solid var(--line);
+  margin: 1rem 0;
+  border-radius: 4px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font: 15px/1.6 var(--sans);
+}
+th,td {
+  padding: .75rem .9rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  color: #fff;
+  background: var(--tone);
+}
+tbody tr:nth-child(odd) {
+  background: var(--tint);
+}
+li {
+  margin: .35rem 0;
+}
+.objectives {
+  padding: 1rem 1.5rem 1rem 2.3rem;
+  background: var(--tint);
+}
+
+/* 04. Composições documentais e infografias */
+figure {
+  margin: 0;
+  min-width: 0;
+}
+.document {
+  margin: 1.2rem 0;
+}
+.document a.image-link {
+  display: block;
+  text-decoration: none;
+}
+.document img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  max-height: 660px;
+  background: var(--soft);
+  border-radius: 3px;
+}
+.document figcaption {
+  padding: .7rem 0 .15rem;
+}
+.document figcaption strong {
+  display: block;
+  color: var(--ink);
+}
+.document .fallback {
+  display: none;
+  padding: 1.1rem;
+  border: 1px dashed var(--line);
+  background: var(--soft);
+  font: 15px/1.5 var(--sans);
+}
+.document.unavailable .fallback {
+  display: block;
+}
+.document.unavailable img {
+  display: none;
+}
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);
+  gap: 1.4rem;
+  align-items: start;
+  margin: 1rem 0;
+}
+.pair.reverse {
+  grid-template-columns: minmax(0,1fr) minmax(0,1.05fr);
+}
+.pair .document {
+  margin: 0;
+}
+.duo {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 1.4rem;
+  margin: 1rem 0;
+}
+.duo .document {
+  margin: 0;
+}
+.wide {
+  max-width: 100%;
+  margin: 1.2rem auto;
+}
+.infographic {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  padding: 1.25rem;
+  margin: 1.2rem 0;
+  border-radius: 5px;
+}
+.infographic h4 {
+  margin: 0 0 .9rem;
+  color: var(--primary);
+}
+.barrow {
+  display: grid;
+  grid-template-columns: minmax(100px,180px) 1fr 55px;
+  gap: .65rem;
+  align-items: center;
+  font: 15px/1.4 var(--sans);
+  margin: .7rem 0;
+}
+.bartrack {
+  height: 20px;
+  background: var(--soft);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.bar {
+  height: 100%;
+  background: var(--tone);
+  border-radius: 3px;
+}
+.bar.copper {
+  background: #98512F;
+}
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: .6rem;
+  justify-content: center;
+}
+.flow span {
+  flex: 1 1 140px;
+  padding: .8rem;
+  background: var(--tint);
+  border: 1px solid var(--line);
+  text-align: center;
+  font: 600 15px/1.4 var(--sans);
+  border-top: 4px solid var(--tone);
+}
+.flow .arrow {
+  flex: 0 0 16px;
+  border: 0;
+  background: none;
+  padding: .5rem 0;
+  color: var(--primary);
+  align-self: center;
+}
+.map-root,.map-bottom {
+  background: var(--tone);
+  color: white;
+  padding: 1rem;
+  text-align: center;
+  font: 700 17px/1.4 var(--sans);
+  border-radius: 4px;
+}
+.map-connector {
+  text-align: center;
+  font: 600 14px/1.4 var(--sans);
+  color: var(--muted);
+  padding: .5rem;
+}
+.map-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.map-node {
+  background: var(--tint);
+  border: 1px solid var(--line);
+  padding: 1rem;
+  text-align: center;
+}
+.map-node strong {
+  display: block;
+  color: var(--primary);
+}
+.map-bottom {
+  background: #98512F;
+}
+.map-note {
+  margin-top: .75rem;
+}
+.stat {
+  font: 700 2.1rem/1.2 var(--sans);
+  color: var(--primary);
+}
+
+/* 05. Flashcards e caderno independente */
+.inline-card {
+  margin: .8rem 0 1.3rem;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.inline-card>summary {
+  background: var(--card-tone,#98512F);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  padding: .9rem 1.15rem;
+  cursor: pointer;
+  list-style: none;
+  font: 700 17px/1.4 var(--sans);
+  gap: .8rem;
+}
+.inline-card>summary small {
+  color: white;
+  opacity: .9;
+  font-size: 12px;
+}
+.card-body {
+  padding: 1.2rem;
+  background: var(--paper);
+}
+.card-body h4 {
+  color: var(--primary);
+  margin: .3rem 0 .5rem;
+}
+.examples {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .75rem;
+  margin: .6rem 0;
+}
+.examples p {
+  background: var(--soft);
+  padding: .9rem;
+  margin: 0;
+  border-radius: 4px;
+}
+.filterbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  background: var(--paper);
+  padding: 1rem;
+  border: 1px solid var(--line);
+  margin: 1rem 0;
+}
+.filterbar label {
+  flex: 1 1 250px;
+  font: 600 14px/1.4 var(--sans);
+}
+.filterbar input,.filterbar select {
+  display: block;
+  margin-top: .4rem;
+  padding: .7rem;
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 1rem;
+  margin: 1rem 0 2rem;
+}
+.card-front {
+  min-height: 150px;
+  background: var(--card-tone,#98512F);
+  color: white;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+  gap: .7rem;
+  box-shadow: 0 3px 8px #0001;
+  font-size: 20px;
+}
+.card-front small {
+  color: white;
+  font-size: 12px;
+}
+.card-front:hover {
+  filter: brightness(1.1);
+}
+dialog {
+  max-width: min(760px,calc(100vw - 32px));
+  max-height: 90vh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 16px 80px #0005;
+}
+dialog::backdrop {
+  background: #101827bb;
+}
+.dialog-head {
+  position: sticky;
+  top: 0;
+  background: #254E82;
+  color: white;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.dialog-head h2 {
+  font-size: 1.45rem;
+  color: white;
+}
+.dialog-head button {
+  background: transparent;
+  color: white;
+  border-color: #adc6e7;
+}
+.access {
+  display: block;
+  background: #98512F;
+  color: white;
+  padding: 1.25rem;
+  text-align: center;
+  border-radius: 5px;
+  text-decoration: none;
+  font: 700 20px var(--sans);
+  margin: 1.5rem 0;
+}
+.access:hover {
+  background: #814027;
+}
+
+/* 06. Revisão formativa */
+.q {
+  margin: .9rem 0;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.q>summary {
+  display: flex;
+  gap: .8rem;
+  background: var(--tone);
+  color: #fff;
+  cursor: pointer;
+  padding: 1rem;
+  list-style: none;
+  font: 600 16px/1.5 var(--sans);
+}
+.q-body {
+  padding: 1rem;
+  background: var(--tint);
+}
+.q label {
+  display: flex;
+  gap: .6rem;
+  align-items: start;
+  padding: .8rem;
+  background: var(--paper);
+  margin: .55rem 0;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.q input {
+  accent-color: #254E82;
+  width: 19px;
+  height: 19px;
+  flex: none;
+  margin-top: .25rem;
+}
+.q label.right {
+  border: 2px solid #398057;
+}
+.q label.wrong {
+  border: 2px solid #AE5358;
+}
+.feedback {
+  padding: .85rem;
+  background: var(--paper);
+  border-left: 4px solid var(--primary);
+  margin-top: 1rem;
+}
+.controls {
+  display: flex;
+  gap: .6rem;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+}
+.progress {
+  height: 10px;
+  background: var(--soft);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+  width: 0;
+}
+.result {
+  background: var(--soft);
+  padding: 1rem;
+  margin: 1rem 0;
+  border-radius: 5px;
+}
+.refs p {
+  text-align: left;
+  overflow-wrap: anywhere;
+  font-size: 16px;
+  padding: .65rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.footer {
+  padding: 1.2rem 1.5rem;
+  color: var(--muted);
+  font: 14px var(--sans);
+  max-width: 1200px;
+  margin: auto;
+  border-top: 1px solid var(--line);
+}
+.top {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: .55rem .9rem;
+  border-radius: 5px;
+  font: 600 13px var(--sans);
+  text-decoration: none;
+  box-shadow: 0 2px 8px #0002;
+  z-index: 3;
+}
+[hidden] {
+  display: none!important;
+}
+
+/* 07. Temas e telas menores */
+[data-theme=dark] .chapter,[data-theme=dark] .q {
+  --tint: var(--dtint);
+}
+[data-theme=dark] .sub>summary h3,[data-theme=dark] .sub>summary:after {
+  color: var(--lighttone);
+}
+[data-theme=dark] .sub>summary {
+  border-color: var(--lighttone);
+}
+[data-theme=dark] .bar {
+  background: var(--lighttone);
+}
+[data-theme=dark] .bar.copper {
+  background: #F0B38C;
+}
+[data-theme=dark] .note {
+  border-color: var(--lighttone);
+}
+@media(max-width:1000px) {
+  .card-grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+}
+@media(max-width:740px) {
+  body {
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  .wrap,.hero-inner {
+    padding-left: .8rem;
+    padding-right: .8rem;
+  }
+  .toc {
+    margin: 1rem .8rem;
+  }
+  .chapter>summary {
+    padding: 1rem;
+  }
+  .chapter-body {
+    padding: .9rem;
+  }
+  .prose {
+    padding: .9rem;
+  }
+  .pair,.pair.reverse,.duo,.examples,.map-pair {
+    grid-template-columns: 1fr;
+  }
+  .pair.reverse .analysis {
+    order: 2;
+  }
+  .card-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .document img {
+    max-height: none;
+  }
+  .barrow {
+    grid-template-columns: minmax(80px,110px) 1fr 44px;
+    font-size: 13px;
+  }
+  .tablewrap table {
+    min-width: 440px;
+  }
+  .top {
+    position: static;
+    display: inline-block;
+    margin: 0 1rem 1rem;
+  }
+}
+@media(max-width:460px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+  .flow .arrow {
+    display: none;
+  }
+  .card-front {
+    min-height: 110px;
+  }
+  .brand-inner {
+    padding: .7rem .8rem;
+  }
+  .controls button {
+    flex: 1;
+  }
+  .hero-inner h1 {
+    font-size: 1.9rem;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  * {
+    scroll-behavior: auto!important;
+    transition: none!important;
+  }
+}
+@media print {
+  body {
+    background: white;
+    color: #111;
+    font-size: 11pt;
+  }
+  .brand,.toc,.toolbar,.top,.controls,.access,.skip,dialog {
+    display: none!important;
+  }
+  .wrap,.hero-inner {
+    max-width: none;
+    padding: 0;
+  }
+  .chapter {
+    border: 0;
+    overflow: visible;
+  }
+  .chapter>summary,.sub>summary {
+    background: white!important;
+    color: #111!important;
+    border-bottom: 1px solid #aaa;
+    padding: .4rem 0;
+  }
+  .chapter>summary h2,.sub>summary h3 {
+    color: #111;
+  }
+  .chapter-body {
+    padding: .3rem;
+  }
+  .prose,.note {
+    background: white!important;
+    border: 0;
+    padding: 0;
+  }
+  .document img {
+    max-height: 330px;
+  }
+  figure,.infographic,.tablewrap {
+    break-inside: avoid;
+  }
+  .footer {
+    padding: 0;
+  }
+  a {
+    color: #111;
+  }
+}
+
+/* 08. Auditoria cromática dos cartões: cor própria, independente do capítulo. */
+.inline-card {
+  border-color: color-mix(in srgb,var(--card-tone,#98512F) 65%,var(--line));
+}
+[data-theme=dark] .inline-card,[data-theme=dark] .card-front {
+  outline: 1px solid color-mix(in srgb,var(--card-tone,#98512F) 60%,white);
+}
+.card-body .example-note {
+  margin: .2rem 0 .6rem;
+}
+
+/* 09. Curadoria audiovisual | Modelo C: notas compactas, sem reprodutor. */
+.av-note {
+  --av-bg: #F5E9E1;
+  --av-accent: #98512F;
+  --av-meta: #755B4C;
+  margin: 1.05rem 0;
+  padding: .85rem 1rem;
+  background: var(--av-bg);
+  border-radius: 5px;
+  font-family: var(--sans);
+  line-height: 1.45;
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb,var(--av-accent) 22%,transparent);
+  break-inside: avoid;
+}
+.av-note.av-blue {
+  --av-bg: #E4EAF3;
+  --av-accent: #254E82;
+  --av-meta: #4E5D70;
+}
+.av-label {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  color: var(--av-accent);
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: .35rem;
+}
+.av-icon {
+  flex: none;
+  display: block;
+}
+.av-title {
+  font-size: 17px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.av-meta {
+  font-size: 13px;
+  color: var(--av-meta);
+  margin: .16rem 0 .35rem;
+}
+.av-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem 1.2rem;
+  font-size: 14px;
+}
+.av-link {
+  color: var(--av-accent);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.av-link:focus-visible {
+  outline: 2px solid var(--av-accent);
+  outline-offset: 4px;
+}
+.av-episode small {
+  color: var(--av-meta);
+  font-size: 12px;
+}
+[data-theme=dark] .av-note {
+  --av-bg: #482F26;
+  --av-accent: #F0B38C;
+  --av-meta: #E4C9B9;
+}
+[data-theme=dark] .av-note.av-blue {
+  --av-bg: #29394F;
+  --av-accent: #A8C9F5;
+  --av-meta: #B8C7D8;
+}
+@media(max-width:460px) {
+  .av-note {
+    padding: .75rem .85rem;
+  }
+  .av-links {
+    gap: .3rem .75rem;
+  }
+}
+@media print {
+  .av-note {
+    background: white!important;
+    border: 1px solid #aaa;
+  }
+  .av-note * {
+    color: #111!important;
+  }
+}
+
+</style>
+</head>
+<body id="topo">
+<a class="skip" href="#main">Ir ao conteúdo</a>
+<!-- 00. Cabeçalho | marca e controle de tema -->
+<header class="brand"><div class="brand-inner"><span>Dicionário para não ser trouxa | prof. Eliaquim Timóteo</span><div class="controls" style="margin:0"><a class="button" href="S-T-2-3-aula.html">Voltar à aula</a><button id="theme" aria-pressed="false" type="button">Modo escuro</button></div></div></header>
+<!-- 01. Abertura | título e apresentação -->
+<div class="hero"><div class="hero-inner"><div class="eyebrow">Sociologia do Trabalho · Aula 2.3</div><h1>Flashcards | Trabalho e inteligência artificial</h1><p class="subtitle"><span id="total-cards">15</span> conceitos para aprofundar e revisar a aula.</p></div></div>
+<!-- 02. Conteúdo principal | edição de textos e recursos -->
+<main id="main" class="wrap">
+<!-- 02.01. Pesquisa e filtros -->
+<div class="filterbar"><label>Pesquisar conceitos, definições ou exemplos<input id="search" type="search" placeholder="Ex.: trabalho, automação, dados"></label><label>Filtrar por seção<select id="section-filter"><option value="all">Todas as seções</option><option value="2">Trabalho invisível</option><option value="3">Tecnologia e neutralidade</option><option value="4">Automação e inteligência artificial</option><option value="5">Infoproletarização</option><option value="6">Gestão, dados e desigualdades</option><option value="7">Sociabilidades</option><option value="8">Subjetividades</option></select></label></div><p id="found" role="status" class="caption"></p><p>Selecione um cartão para consultar a definição, o funcionamento e os exemplos. Os exemplos são situações hipotéticas.</p><p id="empty" hidden>Nenhum conceito corresponde à pesquisa.</p>
+<!-- 02.02. Grupo temático | título e cartões -->
+<section class="card-group"><h2>Trabalho invisível</h2><div class="card-grid">
+<!-- Capa do cartão card-6 | título, cor e grupo -->
+<button class="card-front" type="button" data-content="card-6" data-group="2" style="--card-tone:#98512F"><span class="name">Trabalho invisível</span><small>Consultar conceito +</small></button>
+<!-- Conteúdo do cartão card-6 | definição, mecanismo e exemplos; manter sincronizado com a aula -->
+<template id="card-6"><div class="card-body"><h4>O que é?</h4><p>Trabalho humano indispensável à produção ou manutenção de um serviço, mas pouco reconhecido ou ocultado na apresentação do resultado final.</p><h4>Como funciona?</h4><p>A aparência de funcionamento autônomo de uma tecnologia pode encobrir atividades de preparação, avaliação e manutenção. O trabalho pode ser remunerado e ainda permanecer invisível para quem utiliza o serviço.</p><h4>Exemplos</h4><p class="caption example-note">Situações hipotéticas para aplicar o conceito.</p><div class="examples"><p>Treinamento de IA: pessoas identificam objetos em fotografias usadas para desenvolver um sistema de classificação; o usuário vê apenas a resposta do sistema.</p><p>Moderação: profissionais examinam publicações denunciadas para manter uma plataforma funcionando; quem navega pela rede raramente conhece esse trabalho.</p></div></div></template></div></section>
+<!-- 02.03. Grupo temático | título e cartões -->
+<section class="card-group"><h2>Tecnologia e neutralidade</h2><div class="card-grid">
+<!-- Capa do cartão card-0 | título, cor e grupo -->
+<button class="card-front" type="button" data-content="card-0" data-group="3" style="--card-tone:#655582"><span class="name">Determinismo tecnológico</span><small>Consultar conceito +</small></button>
+<!-- Conteúdo do cartão card-0 | definição, mecanismo e exemplos; manter sincronizado com a aula -->
+<template id="card-0"><div class="card-body"><h4>O que é?</h4><p>Interpretação segundo a qual as inovações técnicas seriam a força principal das transformações sociais, produzindo efeitos independentemente das escolhas humanas.</p><h4>Como funciona?</h4><p>Na crítica de Vieira Pinto, a tecnologia é produzida em condições históricas e sociais. Uma mesma inovação pode ter consequências diferentes conforme quem controla seu uso e como seus benefícios são distribuídos.</p><h4>Exemplos</h4><p class="caption example-note">Situações hipotéticas para aplicar o conceito.</p><div class="examples"><p>Robôs na fábrica: supor que a instalação de um robô obrigatoriamente elimina empregos, sem considerar a possibilidade de reorganizar tarefas ou reduzir a jornada.</p><p>Internet na escola: atribuir automaticamente a melhoria da aprendizagem à chegada de computadores, sem considerar formação docente, acesso e condições de ensino.</p></div></div></template>
+<!-- Capa do cartão card-1 | título, cor e grupo -->
+<button class="card-front" type="button" data-content="card-1" data-group="3" style="--card-tone:#98512F"><span class="name">Tecnochauvinismo</span><small>Consultar conceito +</small></button>
+<!-- Conteúdo do cartão card-1 | definição, mecanismo e exemplos; manter sincronizado com a aula -->
+<template id="card-1"><div class="card-body"><h4>O que é?</h4><p>Crença, criticada por Meredith Broussard, de que soluções computacionais são superiores às decisões humanas simplesmente por utilizarem tecnologia.</p><h4>Como funciona?</h4><p>Confunde precisão do cálculo com justiça ou qualidade da decisão. Um programa pode aplicar corretamente suas regras e ainda produzir resultados inadequados se os dados, critérios ou objetivos forem problemáticos.</p><h4>Exemplos</h4><p class="caption example-note">Situações hipotéticas para aplicar o conceito.</p><div class="examples"><p>Seleção profissional: confiar em um programa de recrutamento apenas por ele calcular notas, sem investigar se seus critérios excluem injustamente candidatos.</p><p>Avaliação escolar: considerar uma nota automática mais confiável que a análise de um professor, sem verificar se o sistema consegue interpretar o contexto da resposta.</p></div></div></template></div></section>
+<!-- 02.04. Grupo temático | título e cartões -->
+<section class="card-group"><h2>Automação e inteligência artificial</h2><div class="card-grid">
+<!-- Capa do cartão card-2 | título, cor e grupo -->
+<button class="card-front" type="button" data-content="card-2" data-group="4" style="--card-tone:#80536E"><span class="name">Automação</span><small>Consultar conceito +</small></button>
+<!-- Conteúdo do cartão card-2 | definição, mecanismo e exemplos; manter sincronizado com a aula -->
+<template id="card-2"><div class="card-body"><h4>O que é?</h4><p>Transferência da execução de tarefas para máquinas ou programas capazes de realizá-las com menor intervenção humana direta.</p><h4>Como funciona?</h4><p>Um sistema executa etapas de uma atividade, enquanto pessoas podem continuar responsáveis por programar, supervisionar, corrigir ou realizar outras tarefas. Automatizar parte de uma ocupação não equivale a eliminar a profissão.</p><h4>Exemplos</h4><p class="caption example-note">Situações hipotéticas para aplicar o conceito.</p><div class="examples"><p>Produção de alimentos: uma máquina envasa produtos em sequência, enquanto trabalhadores supervisionam a operação e verificam a qualidade.</p><p>Rotina administrativa: um programa encaminha formulários conforme regras predefinidas, enquanto a equipe resolve solicitações que exigem análise individual.</p></div></div></template>
+<!-- Capa do cartão card-3 | título, cor e grupo -->
+<button class="card-front" type="button" data-content="card-3" data-group="4" style="--card-tone:#386B80"><span class="name">Inteligência artificial</span><small>Consultar conceito +</small></button>
+<!-- Conteúdo do cartão card-3 | definição, mecanismo e exemplos; manter sincronizado com a aula -->
+<template id="card-3"><div class="card-body"><h4>O que é?</h4><p>Conjunto de tecnologias computacionais que, a partir de informações recebidas, produzem resultados como previsões, classificações, recomendações ou conteúdos. A IA generativa é uma de suas modalidades.</p><h4>Como funciona?</h4><p>Modelos computacionais processam informações segundo métodos definidos ou aprendidos durante seu desenvolvimento. Seus resultados dependem dos dados, dos objetivos e da infraestrutura; podem exigir avaliação e correção humanas.</p><h4>Exemplos</h4><p class="caption example-note">Situações hipotéticas para aplicar o conceito.</p><div class="examples"><p>Controle de qualidade: um sistema analisa imagens de embalagens para sinalizar possíveis defeitos, que são conferidos pela equipe.</p><p>Produção textual: uma estudante utiliza IA generativa para obter sugestões de estrutura de um texto, depois verifica as informações e decide o que aproveitar.</p></div></div></template></div></section>
+<!-- 02.05. Grupo temático | título e cartões -->
+<section class="card-group"><h2>Infoproletarização</h2><div class="card-grid">
+<!-- Capa do cartão card-4 | título, cor e grupo -->
+<button class="card-front" type="button" data-content="card-4" data-group="5" style="--card-tone:#254E82"><span class="name">Infoproletariado</span><small>Consultar conceito +</small></button>
+<!-- Conteúdo do cartão card-4 | definição, mecanismo e exemplos; manter sincronizado com a aula -->
+<template id="card-4"><div class="card-body"><h4>O que é?</h4><p>Categoria da Sociologia crítica do Trabalho, mobilizada por Antunes e Braga, para analisar segmentos da classe trabalhadora que realizam atividades informacionais sob relações capitalistas de produção.</p><h4>Como funciona?</h4><p>O uso de conhecimentos especializados não elimina a dependência do trabalhador em relação a quem organiza e controla a produção. A categoria não se aplica automaticamente a qualquer pessoa que utilize um computador.</p><h4>Exemplos</h4><p class="caption example-note">Situações hipotéticas para aplicar o conceito.</p><div class="examples"><p>Teleatendimento: uma operadora utiliza sistemas de informação para atender clientes, seguindo metas e procedimentos definidos pela empresa.</p><p>Programação: um desenvolvedor assalariado cria soluções técnicas, mas a empresa determina os objetivos do projeto e se apropria dos resultados.</p></div></div></template>
+<!-- Capa do cartão card-5 | título, cor e grupo -->
+<button class="card-front" type="button" data-content="card-5" data-group="5" style="--card-tone:#98512F"><span class="name">Infoproletarização</span><small>Consultar conceito +</small></button>
+<!-- Conteúdo do cartão card-5 | definição, mecanismo e exemplos; manter sincronizado com a aula -->
+<template id="card-5"><div class="card-body"><h4>O que é?</h4><p>Processo de expansão ou aprofundamento das relações de subordinação do trabalho ao capital em atividades informacionais e intelectuais.</p><h4>Como funciona?</h4><p>Enquanto infoproletariado designa segmentos de trabalhadores, infoproletarização designa um processo. Atividades antes dotadas de maior autonomia podem passar a ser organizadas segundo metas, divisão de tarefas e controle empresarial.</p><h4>Exemplos</h4><p class="caption example-note">Situações hipotéticas para aplicar o conceito.</p><div class="examples"><p>Tradução: uma atividade antes organizada pelo próprio profissional passa a ser distribuída em pequenos trechos, com prazos e critérios definidos por uma empresa.</p><p>Design digital: uma equipe que decidia métodos e ritmos de criação passa a executar etapas padronizadas sob metas e avaliações definidas pela direção.</p></div></div></template>
+<!-- Capa do cartão card-7 | título, cor e grupo -->
+<button class="card-front" type="button" data-content="card-7" data-group="5" style="--card-tone:#386B80"><span class="name">Microtrabalho digital</span><small>Consultar conceito +</small></button>
+<!-- Conteúdo do cartão card-7 | definição, mecanismo e exemplos; manter sincronizado com a aula -->
+<template id="card-7"><div class="card-body"><h4>O que é?</h4><p>Forma de organização do trabalho em que uma atividade ampla é dividida em pequenas tarefas executadas por diferentes pessoas por meio de sistemas digitais.</p><h4>Como funciona?</h4><p>Cada trabalhador recebe uma parte delimitada do processo, normalmente segundo instruções da organização contratante. A fragmentação pode reduzir sua visão sobre o produto final; não significa que as tarefas sejam executadas sem esforço ou conhecimento.</p><h4>Exemplos</h4><p class="caption example-note">Situações hipotéticas para aplicar o conceito.</p><div class="examples"><p>Transcrição: diferentes pessoas recebem trechos curtos de um áudio extenso e entregam suas transcrições separadamente, que serão reunidas depois.</p><p>Fazenda de cliques: trabalhadores recebem pequenas tarefas remuneradas, como seguir perfis ou curtir publicações, que compõem um serviço vendido a clientes.</p></div></div></template></div></section>
+<!-- 02.06. Grupo temático | título e cartões -->
+<section class="card-group"><h2>Gestão, dados e desigualdades</h2><div class="card-grid">
+<!-- Capa do cartão card-8 | título, cor e grupo -->
+<button class="card-front" type="button" data-content="card-8" data-group="6" style="--card-tone:#254E82"><span class="name">Gestão algorítmica</span><small>Consultar conceito +</small></button>
+<!-- Conteúdo do cartão card-8 | definição, mecanismo e exemplos; manter sincronizado com a aula -->
+<template id="card-8"><div class="card-body"><h4>O que é?</h4><p>Utilização de algoritmos para organizar, distribuir, acompanhar e avaliar atividades profissionais, auxiliando ou executando funções de gestão.</p><h4>Como funciona?</h4><p>A organização estabelece critérios que o sistema aplica a registros de trabalho, como prazos, produtividade e avaliações. A autoridade empresarial permanece, mesmo quando decisões são executadas por programas; nem todo algoritmo utiliza IA.</p><h4>Exemplos</h4><p class="caption example-note">Situações hipotéticas para aplicar o conceito.</p><div class="examples"><p>Logística: um programa distribui pedidos e ordena as tarefas dos funcionários conforme prioridades estabelecidas pela empresa.</p><p>Teleatendimento: um sistema calcula indicadores de desempenho que podem influenciar a avaliação profissional e o pagamento de bonificações.</p></div></div></template>
+<!-- Capa do cartão card-9 | título, cor e grupo -->
+<button class="card-front" type="button" data-content="card-9" data-group="6" style="--card-tone:#98512F"><span class="name">Dataficação</span><small>Consultar conceito +</small></button>
+<!-- Conteúdo do cartão card-9 | definição, mecanismo e exemplos; manter sincronizado com a aula -->
+<template id="card-9"><div class="card-body"><h4>O que é?</h4><p>Processo pelo qual atividades, comportamentos e relações sociais são convertidos em dados que podem ser armazenados, comparados e processados computacionalmente.</p><h4>Como funciona?</h4><p>A organização seleciona aspectos da realidade que serão registrados e transforma essas informações em indicadores. Esses registros podem orientar planejamento ou controle, mas não representam toda a experiência humana nem implicam necessariamente venda de dados.</p><h4>Exemplos</h4><p class="caption example-note">Situações hipotéticas para aplicar o conceito.</p><div class="examples"><p>Atendimento: horários e duração das chamadas são registrados e convertidos em indicadores de produtividade.</p><p>Ensino: uma plataforma registra acessos e entregas de tarefas; esses dados ajudam a acompanhar participação, mas não medem sozinhos a aprendizagem.</p></div></div></template>
+<!-- Capa do cartão card-10 | título, cor e grupo -->
+<button class="card-front" type="button" data-content="card-10" data-group="6" style="--card-tone:#386B80"><span class="name">Vigilância digital</span><small>Consultar conceito +</small></button>
+<!-- Conteúdo do cartão card-10 | definição, mecanismo e exemplos; manter sincronizado com a aula -->
+<template id="card-10"><div class="card-body"><h4>O que é?</h4><p>Monitoramento de atividades e comportamentos de pessoas ou grupos mediante tecnologias digitais.</p><h4>Como funciona?</h4><p>Registros de localização, acesso ou uso de sistemas permitem que uma instituição acompanhe determinadas ações. A vigilância envolve a utilização dessas informações para observar pessoas, e não apenas a existência de dados.</p><h4>Exemplos</h4><p class="caption example-note">Situações hipotéticas para aplicar o conceito.</p><div class="examples"><p>Computador corporativo: a empresa acompanha horários de acesso e utilização de programas durante o expediente.</p><p>Centro de distribuição: a organização utiliza dispositivos de localização para acompanhar deslocamentos dos funcionários durante as tarefas.</p></div></div></template>
+<!-- Capa do cartão card-11 | título, cor e grupo -->
+<button class="card-front" type="button" data-content="card-11" data-group="6" style="--card-tone:#495B91"><span class="name">Racismo algorítmico</span><small>Consultar conceito +</small></button>
+<!-- Conteúdo do cartão card-11 | definição, mecanismo e exemplos; manter sincronizado com a aula -->
+<template id="card-11"><div class="card-body"><h4>O que é?</h4><p>Reprodução ou ampliação de desigualdades e relações históricas de dominação racial por meio de sistemas e infraestruturas tecnológicas, conforme a análise de Tarcízio Silva.</p><h4>Como funciona?</h4><p>Dados, regras de classificação e decisões institucionais podem incorporar padrões de exclusão racial. A discriminação pode ocorrer mesmo sem intenção racista explícita ou informação racial diretamente utilizada pelo sistema.</p><h4>Exemplos</h4><p class="caption example-note">Situações hipotéticas para aplicar o conceito.</p><div class="examples"><p>Recrutamento: um programa desenvolvido com dados de contratações marcadas por exclusão racial passa a reproduzir desvantagens para candidatos negros.</p><p>Reconhecimento facial: uma ferramenta apresenta erros mais frequentes na identificação de pessoas negras e é empregada em decisões institucionais sem verificação adequada, ampliando riscos de tratamento discriminatório.</p></div></div></template></div></section>
+<!-- 02.07. Grupo temático | título e cartões -->
+<section class="card-group"><h2>Sociabilidades</h2><div class="card-grid">
+<!-- Capa do cartão card-12 | título, cor e grupo -->
+<button class="card-front" type="button" data-content="card-12" data-group="7" style="--card-tone:#254E82"><span class="name">Sociabilidade</span><small>Consultar conceito +</small></button>
+<!-- Conteúdo do cartão card-12 | definição, mecanismo e exemplos; manter sincronizado com a aula -->
+<template id="card-12"><div class="card-body"><h4>O que é?</h4><p>Formas pelas quais as pessoas interagem, constroem vínculos e participam da vida coletiva, em relações de cooperação, convivência ou conflito.</p><h4>Como funciona?</h4><p>As sociabilidades se constituem em espaços como escola, família e trabalho. Os meios digitais podem reorganizar a comunicação e a cooperação, sem necessariamente destruir os vínculos existentes.</p><h4>Exemplos</h4><p class="caption example-note">Situações hipotéticas para aplicar o conceito.</p><div class="examples"><p>Projeto escolar: estudantes de diferentes bairros colaboram em um trabalho por mensagens e reuniões virtuais, construindo relações de cooperação.</p><p>Solidariedade profissional: trabalhadores usam um grupo de mensagens para compartilhar conhecimentos e discutir dificuldades comuns do trabalho.</p></div></div></template></div></section>
+<!-- 02.08. Grupo temático | título e cartões -->
+<section class="card-group"><h2>Subjetividades</h2><div class="card-grid">
+<!-- Capa do cartão card-13 | título, cor e grupo -->
+<button class="card-front" type="button" data-content="card-13" data-group="8" style="--card-tone:#655582"><span class="name">Subjetividade</span><small>Consultar conceito +</small></button>
+<!-- Conteúdo do cartão card-13 | definição, mecanismo e exemplos; manter sincronizado com a aula -->
+<template id="card-13"><div class="card-body"><h4>O que é?</h4><p>Conjunto de maneiras pelas quais uma pessoa percebe a si mesma, interpreta suas experiências, atribui sentidos às ações e constrói expectativas sobre a própria vida.</p><h4>Como funciona?</h4><p>A subjetividade é constituída nas relações sociais e nas experiências individuais. No trabalho, avaliações, vínculos e expectativas podem influenciar identidades e percepções de valor pessoal, sem determinar de modo uniforme as reações dos indivíduos.</p><h4>Exemplos</h4><p class="caption example-note">Situações hipotéticas para aplicar o conceito.</p><div class="examples"><p>Metas profissionais: uma pessoa passa a considerar seu valor pessoal dependente dos indicadores de desempenho divulgados pela empresa.</p><p>Experiência coletiva: uma trabalhadora reconhece suas capacidades a partir da cooperação com colegas, mesmo quando indicadores individuais não expressam essa contribuição.</p></div></div></template>
+<!-- Capa do cartão card-14 | título, cor e grupo -->
+<button class="card-front" type="button" data-content="card-14" data-group="8" style="--card-tone:#254E82"><span class="name">Empresa de si mesmo</span><small>Consultar conceito +</small></button>
+<!-- Conteúdo do cartão card-14 | definição, mecanismo e exemplos; manter sincronizado com a aula -->
+<template id="card-14"><div class="card-body"><h4>O que é?</h4><p>Categoria da análise de Dardot e Laval sobre a racionalidade neoliberal, segundo a qual o indivíduo é incentivado a administrar a própria existência como uma empresa.</p><h4>Como funciona?</h4><p>A concorrência passa a orientar escolhas de formação, tempo e relações pessoais, tratadas como investimentos na valorização individual. O sucesso ou fracasso tende a ser atribuído ao esforço pessoal, deixando em segundo plano condições sociais e oportunidades desiguais.</p><h4>Exemplos</h4><p class="caption example-note">Situações hipotéticas para aplicar o conceito.</p><div class="examples"><p>Formação: um profissional passa a escolher cursos exclusivamente pelo retorno esperado no mercado, desconsiderando outros interesses e finalidades do conhecimento.</p><p>Tempo livre: uma pessoa sente que todo período de descanso deveria ser convertido em atividade produtiva para não perder competitividade profissional.</p></div></div></template></div></section>
+<!-- 02.09. Janela de consulta | conteúdo carregado dos templates -->
+<dialog id="card-dialog" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title">Conceito</h2><button type="button">Fechar</button></div><div class="modal-content"></div></dialog></main>
+<!-- 03. Rodapé | créditos e navegação -->
+<footer class="footer">Sociologia do Trabalho · Caderno conceitual · <a href="S-T-2-3-aula.html">Voltar à aula</a></footer>
+<!-- 04. Voltar ao topo -->
+<a class="top" href="#topo">Voltar ao topo ↑</a><!-- JAVASCRIPT | tema, navegação, revisão, cartões e impressão -->
+<script>
+/* 01. Tema compartilhado e navegação */
+const root = document.documentElement, theme = document.querySelector('#theme');
+function setTheme(t) {
+    root.dataset.theme = t;
+    theme.textContent = t === 'dark' ? 'Modo claro' : 'Modo escuro';
+    theme.setAttribute('aria-pressed', String(t === 'dark'));
+    try {
+        localStorage.setItem('st23-theme', t);
+    }
+    catch {
+    }
+}
+let stored;
+try {
+    stored = localStorage.getItem('st23-theme');
+}
+catch {
+}
+setTheme(stored === 'dark' ? 'dark' : 'light');
+theme.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+function reveal(id) {
+    let el = document.getElementById(id);
+    if (!el)
+        return;
+    for (let p = el; p; p = p.parentElement)
+        if (p.tagName === 'DETAILS')
+            p.open = true;
+    requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }));
+}
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', () => {
+    let id = a.getAttribute('href').slice(1);
+    if (id)
+        reveal(id);
+}));
+if (location.hash)
+    reveal(decodeURIComponent(location.hash.slice(1)));
+document.querySelector('#expand-all')?.addEventListener('click', () => document.querySelectorAll('main details.chapter,main details.sub').forEach(d => d.open = true));
+document.querySelector('#collapse-all')?.addEventListener('click', () => document.querySelectorAll('main details.chapter,main details.sub').forEach(d => d.open = false));
+/* 02. Documentos: priorizar arquivo local quando disponível; fallback ao acervo */
+document.querySelectorAll('.document img').forEach(img => {
+    let f = img.closest('figure');
+    img.addEventListener('error', () => {
+        if (img.dataset.remote && !img.dataset.tried) {
+            img.dataset.tried = '1';
+            img.src = img.dataset.remote;
+        }
+        else
+            f.classList.add('unavailable');
+    });
+    img.addEventListener('load', () => f.classList.remove('unavailable'));
+    if (img.complete && !img.naturalWidth)
+        img.dispatchEvent(new Event('error'));
+});
+/* 03. Avaliação formativa: correção coletiva, sem competição */
+const form = document.querySelector('#review');
+if (form) {
+    const qs = [...form.querySelectorAll('.q')], count = document.querySelector('#answered'), bar = document.querySelector('#progressbar'), result = document.querySelector('#result'), key = document.querySelector('#answer-key'), grade = document.querySelector('#grade'), showKey = document.querySelector('#show-key');
+    let graded = false;
+    function update() {
+        let n = qs.filter(q => q.querySelector('input:checked')).length;
+        count.textContent = `${n} de ${qs.length} questões respondidas`;
+        bar.style.width = `${n / qs.length * 100}%`;
+        bar.parentElement.setAttribute('aria-valuenow', n);
+        qs.forEach(q => {
+            if (!graded)
+                q.querySelector('.q-status').textContent = q.querySelector('input:checked') ? 'Respondida' : '';
+        });
+        return n;
+    }
+    form.addEventListener('change', update);
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        if (graded)
+            return;
+        let n = update();
+        if (n !== qs.length) {
+            result.hidden = false;
+            result.textContent = `Responda às ${qs.length - n} questões pendentes.`;
+            qs.filter(q => !q.querySelector('input:checked')).forEach(q => q.open = true);
+            return;
+        }
+        graded = true;
+        let score = 0;
+        qs.forEach(q => {
+            const chosen = q.querySelector('input:checked'), correct = Number(q.dataset.correct), ok = Number(chosen.value) === correct;
+            if (ok)
+                score++;
+            q.open = true;
+            q.querySelector('.q-status').textContent = ok ? 'Correta' : 'Incorreta';
+            q.querySelectorAll('input').forEach(i => {
+                i.disabled = true;
+                const label = i.closest('label');
+                if (Number(i.value) === correct) {
+                    label.classList.add('right');
+                    label.querySelector('.option-status').textContent = 'Alternativa correta';
+                }
+                else if (i.checked) {
+                    label.classList.add('wrong');
+                    label.querySelector('.option-status').textContent = 'Alternativa selecionada incorreta';
+                }
+            });
+            q.querySelector('.feedback').hidden = false;
+        });
+        result.hidden = false;
+        result.textContent = `Resultado: ${score}/${qs.length} acertos · ${score * 10}% de aproveitamento. Consulte as justificativas e retome os tópicos necessários.`;
+        grade.disabled = true;
+        showKey.disabled = false;
+    });
+    showKey.addEventListener('click', () => {
+        key.hidden = !key.hidden;
+        showKey.textContent = key.hidden ? 'Mostrar gabarito' : 'Ocultar gabarito';
+    });
+    document.querySelector('#reset-review').addEventListener('click', () => {
+        graded = false;
+        form.reset();
+        qs.forEach((q, i) => {
+            q.open = i === 0;
+            q.querySelectorAll('input').forEach(x => x.disabled = false);
+            q.querySelectorAll('label').forEach(l => {
+                l.classList.remove('right', 'wrong');
+                l.querySelector('.option-status').textContent = '';
+            });
+            q.querySelector('.feedback').hidden = true;
+        });
+        result.hidden = true;
+        key.hidden = true;
+        grade.disabled = false;
+        showKey.disabled = true;
+        showKey.textContent = 'Mostrar gabarito';
+        update();
+    });
+    document.querySelector('#expand-q').addEventListener('click', () => qs.forEach(q => q.open = true));
+    document.querySelector('#collapse-q').addEventListener('click', () => qs.forEach(q => q.open = false));
+    update();
+}
+/* 04. Caderno independente: pesquisa sem acentos, filtros e modal acessível */
+const search = document.querySelector('#search'), filter = document.querySelector('#section-filter');
+if (search && filter) {
+    const cards = [...document.querySelectorAll('.card-front')], groups = [...document.querySelectorAll('.card-group')], modal = document.querySelector('#card-dialog');
+    let last = null;
+    const norm = x => x.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+    document.querySelector('#total-cards').textContent = cards.length;
+    function apply() {
+        let n = 0;
+        cards.forEach(c => {
+            let content = document.getElementById(c.dataset.content);
+            c.hidden = !(norm(c.textContent + ' ' + content.content.textContent).includes(norm(search.value.trim())) && (filter.value === 'all' || c.dataset.group === filter.value));
+            if (!c.hidden)
+                n++;
+        });
+        groups.forEach(g => g.hidden = ![...g.querySelectorAll('.card-front')].some(c => !c.hidden));
+        document.querySelector('#found').textContent = `${n} de ${cards.length} conceitos encontrados`;
+        document.querySelector('#empty').hidden = n !== 0;
+    }
+    search.addEventListener('input', apply);
+    filter.addEventListener('change', apply);
+    cards.forEach(c => c.addEventListener('click', () => {
+        last = c;
+        modal.querySelector('h2').textContent = c.querySelector('.name').textContent;
+        modal.querySelector('.modal-content').replaceChildren(document.getElementById(c.dataset.content).content.cloneNode(true));
+        modal.showModal();
+        modal.querySelector('button').focus();
+    }));
+    modal.querySelector('button').addEventListener('click', () => modal.close());
+    modal.addEventListener('close', () => last?.focus());
+    modal.addEventListener('click', e => {
+        if (e.target === modal)
+            modal.close();
+    });
+    apply();
+}
+/* 05. Impressão com seções abertas, restauração posterior */
+let printState = [];
+window.addEventListener('beforeprint', () => {
+    printState = [...document.querySelectorAll('details')].map(d => [d, d.open]);
+    printState.forEach(([d]) => d.open = true);
+});
+window.addEventListener('afterprint', () => printState.forEach(([d, o]) => d.open = o));
+
+</script>
+</body>
+</html>
