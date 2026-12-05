@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<!-- GUIA DE EDIÇÃO | FLASHCARDS 2.2
+  CSS: identidade visual e componentes, blocos existentes numerados.
+  HTML: conteúdo principal em seções identificadas; links rápidos em NAVEGAÇÃO.
+  JS: interações nos scripts comentados ao final da página.
+  Mantenha os caminhos relativos e os nomes dos arquivos ao publicar.
+-->
+<html data-theme="light" lang="pt-BR">
+  <head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1" name="viewport"/>
+    <title>Flashcards da aula 2.2</title>
+    <style>
+/* 01. Identidade e tipografia */
+:root {
+  color-scheme: light;
+  --bg: #EEEAE9;
+  --paper: #FAF8F7;
+  --ink: #343139;
+  --head: #41434B;
+  --accent: #785C70;
+  --muted: #6B6267;
+  --line: #D3C6CC;
+  --soft: #F0EBEE;
+  --rose: #ECE2E7;
+  --deep: #63515F;
+  --white: #fff;
+  --sans: system-ui,-apple-system,Segoe UI,sans-serif;
+  --serif: Georgia,Times New Roman,serif;
+}
+html[data-theme=dark] {
+  color-scheme: dark;
+  --bg: #232126;
+  --paper: #302C33;
+  --ink: #EEE7EB;
+  --head: #E2D4DE;
+  --accent: #D6ABC7;
+  --muted: #C4B8C1;
+  --line: #625460;
+  --soft: #38333C;
+  --rose: #423640;
+  --deep: #D7BFCF;
+  --white: #343039;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 18px;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 18px/1.75 var(--serif);
+}
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+h1,h2,h3 {
+  font-family: var(--serif);
+  color: var(--head);
+  line-height: 1.25;
+  margin: 0;
+}
+h1 {
+  font-size: clamp(2rem,4.7vw,3.25rem);
+  max-width: 980px;
+  letter-spacing: -.025em;
+}
+h2 {
+  font-size: clamp(1.45rem,3vw,2rem);
+}
+h3 {
+  font-size: 1.25rem;
+}
+p {
+  margin: .6rem 0;
+}
+strong {
+  color: var(--head);
+}
+em {
+  color: var(--accent);
+}
+u {
+  text-decoration-color: var(--accent);
+  text-underline-offset: .2em;
+}
+small,figcaption,.source,.caption {
+  font: .82rem/1.55 var(--sans);
+  color: var(--muted);
+}
+button,.button {
+  background: #41434B;
+  color: #fff;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: .6rem 1rem;
+  font: 600 .86rem/1.5 var(--sans);
+  min-height: 44px;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-block;
+}
+button.secondary {
+  background: var(--paper);
+  color: var(--head);
+  border-color: var(--line);
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+input,select {
+  font: inherit;
+  max-width: 100%;
+}
+/* 02. Estrutura e fluxo editorial */
+.brand {
+  background: #41434B;
+  color: #fff;
+  text-align: center;
+  padding: .85rem 1rem;
+  font: 600 .88rem var(--sans);
+}
+.hero {
+  background: var(--paper);
+  border-bottom: 3px solid #785C70;
+}
+.wrap {
+  max-width: 1160px;
+  margin: auto;
+  padding: 1.5rem clamp(.8rem,3vw,2.3rem);
+}
+.hero .wrap {
+  text-align: center;
+}
+.hero h1 {
+  margin: .6rem auto;
+}
+.eyebrow {
+  font: 700 .76rem var(--sans);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.subtitle {
+  font-size: 1.2rem;
+  color: var(--muted);
+}
+.toolbar {
+  display: flex;
+  gap: .6rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: .8rem 0;
+}
+.toc {
+  width: min(780px,100%);
+  margin: 1rem auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.toc>summary {
+  justify-content: center;
+  font: 700 1rem var(--sans);
+  padding: 1rem;
+}
+.toc>summary:after {
+  margin-left: .5rem;
+}
+.toc ol {
+  list-style: none;
+  columns: 2;
+  padding: .25rem 1.2rem 1rem;
+  margin: 0;
+  font: .9rem/1.55 var(--sans);
+}
+.toc li {
+  break-inside: avoid;
+  margin: .45rem 0;
+}
+.chapter {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 4px solid #41434B;
+  margin: 1.25rem 0;
+}
+.chapter:nth-of-type(2n) {
+  border-top-color: #785C70;
+}
+.chapter>summary {
+  padding: 1.05rem 1.3rem;
+}
+.chapter-content {
+  padding: .2rem clamp(.8rem,3vw,2rem) 1.6rem;
+}
+.sub {
+  margin: 1rem 0;
+}
+.sub>summary {
+  border-bottom: 1px solid var(--line);
+  padding: .65rem .2rem;
+}
+.sub-content {
+  padding-top: .5rem;
+}
+summary {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary:after {
+  content: "+";
+  font: 700 1.1rem var(--sans);
+  margin-left: auto;
+  color: var(--accent);
+}
+details[open]>summary:after {
+  content: "−";
+}
+.prose {
+  padding: .9rem 1.2rem;
+  background: var(--soft);
+  margin: .7rem 0;
+  text-align: justify;
+  hyphens: auto;
+  border-radius: 3px;
+}
+.prose:nth-of-type(even) {
+  background: var(--rose);
+}
+.question {
+  background: var(--rose);
+  border-left: 4px solid #785C70;
+  padding: .85rem 1rem;
+  margin: 1rem 0;
+}
+.source,.caption {
+  margin: .5rem 0;
+}
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.15fr);
+  gap: 1rem;
+  align-items: center;
+  margin: 1rem 0;
+}
+.pair.reverse {
+  grid-template-columns: minmax(0,1.15fr) minmax(0,1fr);
+}
+.pair.reverse figure {
+  order: 2;
+}
+.pair .prose {
+  margin: .4rem 0;
+}
+figure {
+  margin: 0;
+  min-width: 0;
+}
+figure img {
+  display: block;
+  width: 100%;
+  max-height: 350px;
+  object-fit: contain;
+  background: var(--soft);
+}
+figcaption {
+  padding: .45rem 0;
+}
+.fallback {
+  background: var(--soft);
+  border: 1px dashed var(--line);
+  padding: 1rem;
+  font: .86rem var(--sans);
+}
+[hidden] {
+  display: none !important;
+}
+.table-wrap {
+  overflow: auto;
+  border: 1px solid var(--line);
+  margin: 1rem 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font: .9rem/1.55 var(--sans);
+}
+th,td {
+  padding: .65rem .75rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+th {
+  background: #41434B;
+  color: white;
+}
+tbody tr:nth-child(odd) {
+  background: var(--soft);
+}
+.graph,.diagram {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 1rem;
+  margin: 1rem 0;
+}
+.barrow {
+  display: grid;
+  grid-template-columns: minmax(80px,1.2fr) minmax(75px,2fr) 3.6rem;
+  gap: .5rem;
+  align-items: center;
+  font: .84rem var(--sans);
+  margin: .6rem 0;
+}
+.track {
+  background: var(--soft);
+  height: 1rem;
+}
+.fill {
+  height: 100%;
+  background: #785C70;
+}
+.axis {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: .6rem;
+}
+.axis div {
+  padding: 1rem;
+  background: var(--rose);
+  border-top: 3px solid #785C70;
+  text-align: center;
+}
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  background: var(--paper);
+  z-index: 10;
+  padding: .7rem;
+}
+.top {
+  display: block;
+  text-align: center;
+  margin: 1rem auto;
+}
+.footer {
+  text-align: center;
+  border-top: 1px solid var(--line);
+  padding: 1rem;
+  color: var(--muted);
+  font: .82rem var(--sans);
+}
+.sim input[type=range] {
+  width: 100%;
+  accent-color: #785C70;
+}
+.sim input[type=number] {
+  width: 8rem;
+}
+.sim output {
+  font: 700 1.5rem var(--sans);
+  color: var(--head);
+}
+/* 03. Flashcards */
+.flash {
+  margin: .7rem 0;
+  min-width: 0;
+}
+.flash>summary {
+  background: #41434B;
+  color: white;
+  border-radius: 4px;
+  padding: .9rem 1.1rem;
+  min-height: 80px;
+}
+.flash.tone-1>summary {
+  background: #785C70;
+}
+.flash.tone-2>summary {
+  background: #63515F;
+}
+.flash.tone-3>summary {
+  background: #514650;
+}
+.flash>summary:after {
+  color: white;
+}
+.flash small {
+  display: block;
+  color: #f6edf3;
+  font: .74rem/1.5 var(--sans);
+}
+.flash-title {
+  display: block;
+  font: 700 1.24rem/1.3 var(--serif);
+  margin: .2rem 0;
+}
+.flash-body {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 1rem;
+}
+.flash-body h3 {
+  font-size: 1.06rem;
+  margin: .6rem 0;
+}
+.examples {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .7rem;
+}
+.examples p {
+  background: var(--soft);
+  padding: .7rem;
+  font-size: .95rem;
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(220px,100%),1fr));
+  gap: .7rem;
+}
+.card-grid .flash {
+  margin: 0;
+}
+.deck-section h2 {
+  margin: .7rem 0 1rem;
+}
+.deck-section .chapter-content {
+  padding-top: 1rem;
+}
+.filter {
+  display: flex;
+  gap: .6rem;
+  flex-wrap: wrap;
+}
+.filter input,.filter select {
+  background: var(--paper);
+  color: var(--ink);
+  padding: .6rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.filter input {
+  flex: 1;
+  min-width: 180px;
+}
+dialog {
+  width: min(780px,94vw);
+  max-height: 85vh;
+  overflow: auto;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 1rem;
+  border-radius: 6px;
+}
+dialog::backdrop {
+  background: #232126bb;
+}
+.dialog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .7rem;
+}
+/* 04. Revisão formativa */
+.quiz-item {
+  border: 1px solid var(--line);
+  margin: .6rem 0;
+  background: var(--paper);
+}
+.quiz-item>summary {
+  padding: .8rem;
+  font-weight: 700;
+  color: var(--head);
+}
+.qstatus {
+  font: .75rem var(--sans);
+  margin-left: auto;
+  color: var(--muted);
+}
+fieldset {
+  border: 0;
+  padding: .6rem;
+  margin: 0;
+}
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .5rem;
+}
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: .6rem;
+  padding: .65rem;
+  background: var(--soft);
+  border: 1px solid transparent;
+  cursor: pointer;
+  font: .92rem/1.5 var(--sans);
+}
+.choice:has(input:checked) {
+  border-color: var(--accent);
+}
+.choice input {
+  margin-top: .3rem;
+  accent-color: #785C70;
+}
+.choice.correct {
+  background: #e2eee5;
+  color: #193f2b;
+  border-color: #426a4d;
+}
+.choice.wrong {
+  background: #f4e0e4;
+  color: #6f2332;
+  border-color: #985667;
+}
+.feedback {
+  padding: .6rem;
+  font: .88rem var(--sans);
+}
+progress {
+  width: 100%;
+  accent-color: #785C70;
+}
+.quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: .7rem 0;
+}
+.result {
+  padding: 1rem;
+  background: var(--rose);
+  border: 1px solid var(--line);
+}
+.reference {
+  font-size: .94rem;
+  margin: .7rem 0;
+  overflow-wrap: anywhere;
+}
+/* 05. Responsividade e impressão */
+@media(max-width:700px) {
+  body {
+    font-size: 17px;
+  }
+  .pair,.pair.reverse,.examples,.choices,.axis {
+    grid-template-columns: 1fr;
+  }
+  .pair.reverse figure {
+    order: 0;
+  }
+  .prose {
+    text-align: left;
+    hyphens: none;
+    padding: .9rem;
+  }
+  .toc ol {
+    columns: 1;
+  }
+  .chapter>summary {
+    padding: .8rem;
+  }
+  .chapter-content {
+    padding: .25rem .8rem 1rem;
+  }
+  .table-wrap table {
+    min-width: 430px;
+  }
+  .wrap {
+    padding: .85rem;
+  }
+  .barrow {
+    grid-template-columns: 1fr 1.3fr 3rem;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+@media print {
+  body {
+    font-size: 11pt;
+    background: white;
+    color: black;
+  }
+  .toolbar,.toc,.top,.brand,.quiz-actions,.filter {
+    display: none;
+  }
+  .chapter {
+    border: 0;
+  }
+  .wrap {
+    max-width: none;
+    padding: 0;
+  }
+  .prose {
+    background: white !important;
+    padding: 0;
+  }
+  figure,.graph,.flash,.table-wrap {
+    break-inside: avoid;
+  }
+  a {
+    color: black;
+  }
+}
+    </style>
+    <!-- INTERAÇÕES | código JavaScript compartilhado -->
+  
+<style>
+/* NAVEGAÇÃO INTEGRADA | links rápidos, com as cores da página */
+.st-integracao-nav { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin:.8rem 0 1.2rem; font:600 .86rem/1.5 system-ui,sans-serif; }
+.st-integracao-nav a { display:inline-block; padding:.55rem .85rem; border:1px solid currentColor; border-radius:4px; text-decoration:none; }
+.st-integracao-nav a:hover { text-decoration:underline; }
+@media print { .st-integracao-nav { display:none; } }
+</style>
+</head>
+  <!-- CABEÇALHO E CORPO | marca, título, navegação e conteúdo -->
+  <body id="topo">
+    <a class="skip" href="#main">Ir ao conteúdo</a>
+    
+<!-- HTML | Cabeçalho e navegação -->
+<header class="brand">Dicionário para não ser trouxa | prof. Eliaquim Timóteo</header>
+    <div class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Sociologia do Trabalho · Unidade II · Aula 2.2</div>
+        <h1>Flashcards da aula 2.2</h1>
+        <p class="subtitle">Entre a promessa de autonomia e a insegurança econômica</p>
+      </div>
+    </div>
+    
+<!-- HTML 03 | Conteúdo principal: textos, imagens, conceitos, revisão e referências -->
+<main class="wrap" id="main">
+<!-- NAVEGAÇÃO | Edite os dois destinos abaixo se os arquivos forem renomeados. -->
+<nav class="st-integracao-nav" aria-label="Navegação da disciplina">
+  <a href="sociologia-do-trabalho.html#plano-unidade-ii">Voltar ao sumário da disciplina</a>
+  <a href="S-T-2-2-precarizacao-aula.html">Voltar à aula</a>
+</nav>
+
+      <!-- 01 | Controles de navegação -->
+      
+<!-- HTML 03.01 | toolbar -->
+<div class="toolbar"><button aria-pressed="false" id="theme">Modo escuro</button><a class="button" href="S-T-2-2-precarizacao-aula.html">Voltar à aula</a></div>
+      <p class="prose">Consulte os 11 conceitos da aula. Selecione um cartão para ler a definição, o funcionamento e os exemplos.</p>
+      <!-- 02 | Controles de navegação -->
+      
+<!-- HTML 03.02 | filter -->
+<div class="filter"><label class="skip" for="search">Pesquisar conceitos</label><input id="search" placeholder="Pesquisar conceitos, definições ou exemplos" type="search"/><label class="skip" for="filter">Filtrar seção</label><select id="filter"><option value="all">Todas as seções</option><option value="1">Trabalho, emprego e precarização</option><option value="2">Informalidade</option><option value="3">Indicadores do mercado de trabalho</option><option value="4">Vínculos contratuais</option><option value="5">Trabalho sob demanda</option><option value="6">Autonomia e riscos</option><option value="7">Trabalho decente</option></select></div>
+      <p aria-live="polite" id="count">11 conceitos</p>
+      <p hidden="" id="empty">Nenhum conceito encontrado.</p>
+      <!-- 03 | Trabalho, emprego e precarização -->
+      
+<!-- HTML 03.03 | chapter deck-section -->
+<section class="chapter deck-section">
+        <div class="chapter-content">
+          <h2>Trabalho, emprego e precarização</h2>
+          <div class="card-grid">
+            <!-- FLASHCARD | Emprego | editar o conceito e os dois exemplos abaixo -->
+            <details class="flash tone-0" data-card="fc-1" data-section="1">
+              <summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Emprego</span><small>Consultar conceito e exemplos</small></span></summary>
+              <div class="flash-body">
+                <h3>O que é?</h3>
+                <p>Relação de trabalho na qual uma pessoa física presta serviços de maneira pessoal, remunerada, não eventual e subordinada a um empregador, conforme os requisitos da legislação trabalhista.</p>
+                <h3>Como funciona?</h3>
+                <p>O empregador organiza a atividade econômica, estabelece as condições de execução do trabalho e assume os riscos do empreendimento. Em contrapartida, o empregado disponibiliza sua força de trabalho mediante remuneração e possui direitos decorrentes da relação empregatícia. Nem toda atividade remunerada constitui emprego.</p>
+                <h3>Exemplos</h3>
+                <div class="examples">
+                  <p>Uma operadora de caixa trabalha regularmente em um supermercado, cumpre horários estabelecidos pela empresa e recebe salário mensal.</p>
+                  <p>Um técnico em informática é contratado por uma indústria para realizar a manutenção dos computadores, cumprindo uma jornada e seguindo as determinações da empresa.</p>
+                </div>
+              </div>
+            </details>
+            <!-- FLASHCARD | Ocupação | editar o conceito e os dois exemplos abaixo -->
+            <details class="flash tone-1" data-card="fc-2" data-section="1">
+              <summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Ocupação</span><small>Consultar conceito e exemplos</small></span></summary>
+              <div class="flash-body">
+                <h3>O que é?</h3>
+                <p>Categoria utilizada pelas pesquisas sobre o mercado de trabalho para identificar pessoas que exercem atividades econômicas, independentemente da existência de um contrato formal de emprego.</p>
+                <h3>Como funciona?</h3>
+                <p>O IBGE utiliza a categoria de população ocupada para reunir diferentes formas de inserção no mercado de trabalho, como empregados, empregadores, trabalhadores por conta própria e trabalhadores familiares auxiliares. Assim, o crescimento da população ocupada não corresponde necessariamente ao crescimento do emprego formal.</p>
+                <h3>Exemplos</h3>
+                <div class="examples">
+                  <p>Uma mulher que comercializa alimentos produzidos em casa por conta própria integra a população ocupada, mesmo sem possuir carteira assinada.</p>
+                  <p>Uma pessoa que trabalha regularmente no estabelecimento comercial da família, sem remuneração direta, pode ser classificada como trabalhadora familiar auxiliar, conforme os critérios do IBGE.</p>
+                </div>
+              </div>
+            </details>
+            <!-- FLASHCARD | Precarização | editar o conceito e os dois exemplos abaixo -->
+            <details class="flash tone-2" data-card="fc-3" data-section="1">
+              <summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Precarização</span><small>Consultar conceito e exemplos</small></span></summary>
+              <div class="flash-body">
+                <h3>O que é?</h3>
+                <p>Processo de produção ou agravamento das condições de insegurança, instabilidade e desproteção dos trabalhadores. Na abordagem de Druck (2011), compreende diferentes dimensões da vida profissional e social.</p>
+                <h3>Como funciona?</h3>
+                <p>A precarização pode ocorrer mediante a redução da estabilidade contratual, a intensificação do trabalho, a irregularidade da renda ou a fragilização dos direitos. Pode atingir tanto trabalhadores informais quanto empregados formalizados. Distingue-se da precariedade, que designa uma condição de vulnerabilidade já existente.</p>
+                <h3>Exemplos</h3>
+                <div class="examples">
+                  <p>Uma indústria substitui contratos por prazo indeterminado por sucessivas contratações de curta duração. Os trabalhadores passam a enfrentar períodos sem remuneração e dificuldades para planejar suas despesas.</p>
+                  <p>Uma empresa reduz o número de funcionários sem diminuir a quantidade de tarefas. Os empregados restantes acumulam responsabilidades, trabalham sob maior pressão e ficam mais expostos ao esgotamento físico e mental.</p>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+      <!-- 04 | Informalidade -->
+      
+<!-- HTML 03.04 | chapter deck-section -->
+<section class="chapter deck-section">
+        <div class="chapter-content">
+          <h2>Informalidade</h2>
+          <div class="card-grid">
+            <!-- FLASHCARD | Informalidade | editar o conceito e os dois exemplos abaixo -->
+            <details class="flash tone-3" data-card="fc-4" data-section="2">
+              <summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Informalidade</span><small>Consultar conceito e exemplos</small></span></summary>
+              <div class="flash-body">
+                <h3>O que é?</h3>
+                <p>Forma de inserção no mercado de trabalho caracterizada pela ausência de determinados registros ou mecanismos de formalização econômica e trabalhista.</p>
+                <h3>Como funciona?</h3>
+                <p>A informalidade reúne situações ocupacionais distintas. Pode envolver empregados sem carteira assinada, trabalhadores por conta própria sem CNPJ, empregadores sem CNPJ e trabalhadores familiares auxiliares. Segundo Costa (2010), sua persistência no Brasil está relacionada à formação desigual do mercado de trabalho. Noronha (2003) demonstra que informalidade, ilegalidade e injustiça não são categorias equivalentes.</p>
+                <h3>Exemplos</h3>
+                <div class="examples">
+                  <p>Uma costureira trabalha em casa, negocia diretamente com seus clientes e exerce sua atividade sem possuir CNPJ. Ela pode ter autonomia profissional, embora esteja classificada como trabalhadora informal pelo IBGE.</p>
+                  <p>Um trabalhador exerce regularmente suas funções em uma loja, recebe ordens do proprietário e possui horário definido, mas não tem o vínculo empregatício registrado. Nesse caso, a informalidade envolve o possível descumprimento de obrigações trabalhistas.</p>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+      <!-- 05 | Indicadores do mercado de trabalho -->
+      
+<!-- HTML 03.05 | chapter deck-section -->
+<section class="chapter deck-section">
+        <div class="chapter-content">
+          <h2>Indicadores do mercado de trabalho</h2>
+          <div class="card-grid">
+            <!-- FLASHCARD | Subutilização da força de trabalho | editar o conceito e os dois exemplos abaixo -->
+            <details class="flash tone-0" data-card="fc-5" data-section="3">
+              <summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Subutilização da força de trabalho</span><small>Consultar conceito e exemplos</small></span></summary>
+              <div class="flash-body">
+                <h3>O que é?</h3>
+                <p>Categoria estatística que identifica situações nas quais a força de trabalho disponível não é plenamente utilizada pela economia.</p>
+                <h3>Como funciona?</h3>
+                <p>A medida composta de subutilização do IBGE abrange as pessoas desocupadas, os trabalhadores subocupados por insuficiência de horas e a força de trabalho potencial. Seu objetivo é identificar dificuldades de inserção ocupacional que não aparecem integralmente na taxa de desocupação.</p>
+                <h3>Exemplos</h3>
+                <div class="examples">
+                  <p>Uma trabalhadora consegue trabalhar apenas 20 horas semanais, embora deseje e esteja disponível para trabalhar mais horas. Sua inserção pode ser classificada como subocupação por insuficiência de horas.</p>
+                  <p>Uma pessoa desiste de procurar emprego depois de sucessivas tentativas frustradas, embora deseje trabalhar e esteja disponível. Conforme os critérios do IBGE, pode integrar a força de trabalho potencial na condição de desalentada.</p>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+      <!-- 06 | Vínculos contratuais -->
+      
+<!-- HTML 03.06 | chapter deck-section -->
+<section class="chapter deck-section">
+        <div class="chapter-content">
+          <h2>Vínculos contratuais</h2>
+          <div class="card-grid">
+            <!-- FLASHCARD | Terceirização | editar o conceito e os dois exemplos abaixo -->
+            <details class="flash tone-1" data-card="fc-6" data-section="4">
+              <summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Terceirização</span><small>Consultar conceito e exemplos</small></span></summary>
+              <div class="flash-body">
+                <h3>O que é?</h3>
+                <p>Forma de organização do trabalho na qual uma empresa ou instituição transfere a execução de determinadas atividades a outra empresa, responsável pela prestação dos serviços contratados.</p>
+                <h3>Como funciona?</h3>
+                <p>Estabelece-se uma relação triangular entre a empresa contratante, a empresa prestadora e os trabalhadores empregados pela prestadora. Segundo Antunes (2015), a expansão da terceirização pode fragmentar a classe trabalhadora, produzindo diferenças contratuais, salariais e de representação coletiva entre pessoas que compartilham o mesmo espaço produtivo.</p>
+                <h3>Exemplos</h3>
+                <div class="examples">
+                  <p>Um instituto federal contrata uma empresa para executar os serviços de limpeza. Os trabalhadores realizam suas atividades nas instalações do instituto, mas possuem vínculo empregatício com a empresa prestadora.</p>
+                  <p>Uma indústria de alimentos mantém trabalhadores diretamente contratados na produção e contrata outra empresa para realizar a manutenção das máquinas. Embora compartilhem o ambiente industrial, os trabalhadores podem estar submetidos a diferentes salários, benefícios e condições contratuais.</p>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+      <!-- 07 | Trabalho sob demanda -->
+      
+<!-- HTML 03.07 | chapter deck-section -->
+<section class="chapter deck-section">
+        <div class="chapter-content">
+          <h2>Trabalho sob demanda</h2>
+          <div class="card-grid">
+            <!-- FLASHCARD | Trabalho intermitente | editar o conceito e os dois exemplos abaixo -->
+            <details class="flash tone-2" data-card="fc-7" data-section="5">
+              <summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Trabalho intermitente</span><small>Consultar conceito e exemplos</small></span></summary>
+              <div class="flash-body">
+                <h3>O que é?</h3>
+                <p>Modalidade de contrato de emprego prevista na CLT, caracterizada pela alternância entre períodos de prestação subordinada de serviços e períodos de inatividade.</p>
+                <h3>Como funciona?</h3>
+                <p>O empregador convoca o trabalhador conforme suas necessidades, observando as condições estabelecidas pela legislação. A remuneração está vinculada aos períodos de trabalho realizados, acrescida das parcelas legais correspondentes. Como não existe garantia de uma quantidade mínima mensal de horas contratadas, a continuidade da renda pode tornar-se imprevisível.</p>
+                <h3>Exemplos</h3>
+                <div class="examples">
+                  <p>Uma empresa de eventos contrata garçons em regime intermitente e realiza convocações conforme a quantidade de festas e cerimônias programadas. Em meses com poucos eventos, a remuneração proveniente desse vínculo diminui.</p>
+                  <p>Uma loja convoca trabalhadores intermitentes durante períodos de maior movimento comercial, como festas de fim de ano. Nos meses seguintes, eles podem permanecer sem convocações e sem receber remuneração por aquele vínculo.</p>
+                </div>
+              </div>
+            </details>
+            <!-- FLASHCARD | Trabalho sob demanda | editar o conceito e os dois exemplos abaixo -->
+            <details class="flash tone-3" data-card="fc-8" data-section="5">
+              <summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Trabalho sob demanda</span><small>Consultar conceito e exemplos</small></span></summary>
+              <div class="flash-body">
+                <h3>O que é?</h3>
+                <p>Forma de organização na qual a força de trabalho é mobilizada conforme as necessidades imediatas da atividade econômica. Abílio, Amorim e Grohmann (2021) relacionam esse processo à categoria de trabalhador just-in-time.</p>
+                <h3>Como funciona?</h3>
+                <p>O contratante ajusta a utilização da força de trabalho às oscilações da demanda. O trabalhador pode precisar manter-se disponível para realizar serviços sem possuir garantia de remuneração durante os períodos de espera. Esse mecanismo pode estar presente em diferentes relações contratuais, não sendo exclusivo do contrato intermitente ou das plataformas digitais.</p>
+                <h3>Exemplos</h3>
+                <div class="examples">
+                  <p>Uma rede de estabelecimentos comerciais contrata profissionais de manutenção por chamado. Os profissionais precisam organizar sua disponibilidade, mas recebem somente pelos serviços solicitados e executados.</p>
+                  <p>Uma empresa de distribuição amplia temporariamente sua equipe de trabalhadores intermitentes quando aumenta o volume de mercadorias. Com a redução dos pedidos, diminui também a quantidade de trabalho remunerado oferecida a esses empregados.</p>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+      <!-- 08 | Autonomia e riscos -->
+      
+<!-- HTML 03.08 | chapter deck-section -->
+<section class="chapter deck-section">
+        <div class="chapter-content">
+          <h2>Autonomia e riscos</h2>
+          <div class="card-grid">
+            <!-- FLASHCARD | Pejotização | editar o conceito e os dois exemplos abaixo -->
+            <details class="flash tone-0" data-card="fc-9" data-section="6">
+              <summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Pejotização</span><small>Consultar conceito e exemplos</small></span></summary>
+              <div class="flash-body">
+                <h3>O que é?</h3>
+                <p>Expressão utilizada para designar a contratação de serviços de trabalhadores por meio de pessoas jurídicas, especialmente quando essa modalidade substitui ou pode dissimular uma relação de emprego.</p>
+                <h3>Como funciona?</h3>
+                <p>O trabalhador presta serviços mediante uma pessoa jurídica e pode assumir diretamente despesas, tributos e contribuições. A análise da pejotização exige distinguir a atividade empresarial efetivamente autônoma das situações em que permanecem características de uma relação empregatícia. A existência de um CNPJ não comprova, isoladamente, autonomia profissional ou fraude trabalhista.</p>
+                <h3>Exemplos</h3>
+                <div class="examples">
+                  <p>Um programador é contratado como pessoa jurídica, mas trabalha diariamente sob ordens da empresa, cumpre horários obrigatórios e não possui liberdade para organizar suas atividades. Essas condições podem indicar uma relação de emprego dissimulada, cuja caracterização exige análise jurídica.</p>
+                  <p>Uma profissional de desenvolvimento de sistemas possui empresa própria, atende diferentes clientes, negocia os preços dos projetos e determina seus procedimentos de trabalho. A comparação com o primeiro caso evidencia que a contratação por pessoa jurídica também pode corresponder a uma atividade empresarial autônoma.</p>
+                </div>
+              </div>
+            </details>
+            <!-- FLASHCARD | Transferência dos riscos econômicos | editar o conceito e os dois exemplos abaixo -->
+            <details class="flash tone-1" data-card="fc-10" data-section="6">
+              <summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Transferência dos riscos econômicos</span><small>Consultar conceito e exemplos</small></span></summary>
+              <div class="flash-body">
+                <h3>O que é?</h3>
+                <p>Processo pelo qual custos, responsabilidades e incertezas de uma atividade econômica são deslocados de um agente econômico para outro, especialmente das empresas para os trabalhadores.</p>
+                <h3>Como funciona?</h3>
+                <p>Determinadas formas de contratação permitem que empresas ajustem suas despesas às oscilações do mercado, enquanto trabalhadores assumem custos de equipamentos, manutenção e períodos sem remuneração. A análise sociológica investiga como esses riscos são distribuídos e se o aumento das responsabilidades é acompanhado de maior autonomia e remuneração.</p>
+                <h3>Exemplos</h3>
+                <div class="examples">
+                  <p>Uma empresa substitui parte dos serviços de manutenção anteriormente executados por empregados por contratos com prestadores autônomos. Estes passam a financiar seus próprios equipamentos, deslocamentos e despesas de manutenção.</p>
+                  <p>Uma empresa reorganiza suas contratações mediante remuneração exclusiva pelos serviços realizados. Quando a procura diminui, parte do impacto econômico da queda das vendas recai sobre os trabalhadores, que passam a receber menos.</p>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+      <!-- 09 | Trabalho decente -->
+      
+<!-- HTML 03.09 | chapter deck-section -->
+<section class="chapter deck-section">
+        <div class="chapter-content">
+          <h2>Trabalho decente</h2>
+          <div class="card-grid">
+            <!-- FLASHCARD | Trabalho decente | editar o conceito e os dois exemplos abaixo -->
+            <details class="flash tone-2" data-card="fc-11" data-section="7">
+              <summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Trabalho decente</span><small>Consultar conceito e exemplos</small></span></summary>
+              <div class="flash-body">
+                <h3>O que é?</h3>
+                <p>Concepção desenvolvida pela Organização Internacional do Trabalho (OIT) que relaciona as oportunidades de trabalho produtivo à remuneração adequada, à liberdade, à equidade, à segurança e à dignidade humana.</p>
+                <h3>Como funciona?</h3>
+                <p>A concepção de trabalho decente fundamenta-se em quatro pilares: promoção do emprego, direitos no trabalho, proteção social e diálogo social. Sua finalidade é avaliar a qualidade das ocupações, considerando que o crescimento econômico e a criação de empregos não garantem automaticamente condições dignas de vida.</p>
+                <h3>Exemplos</h3>
+                <div class="examples">
+                  <p>Uma indústria proporciona remuneração adequada, equipamentos de proteção, condições seguras de trabalho e respeito à organização coletiva de seus empregados. Essas medidas concretizam diferentes dimensões do trabalho decente.</p>
+                  <p>Uma política pública facilita a formalização de pequenos empreendedores, amplia o acesso à proteção previdenciária e oferece formação profissional. Essas iniciativas podem contribuir para melhorar a segurança econômica e social dos trabalhadores por conta própria.</p>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+      <!-- 10 | Referências -->
+      
+<!-- HTML 03.10 | chapter -->
+<section class="chapter">
+        <div class="chapter-content">
+          <h2>Referências</h2>
+          <p class="reference">ABÍLIO, Ludmila Costhek; AMORIM, Henrique; GROHMANN, Rafael. Uberização e plataformização do trabalho no Brasil: conceitos, processos e formas. Sociologias, Porto Alegre, v. 23, n. 57, 2021. <a href="https://www.scielo.br/j/soc/a/XDh9FZw9Bcy5GkYGzngPxwB/?lang=pt">Disponível em: fonte original.</a></p>
+          <p class="reference">ANTUNES, Ricardo. A sociedade da terceirização total. Revista da ABET, v. 14, n. 1, p. 6-14, 2015. <a href="https://periodicos.ufpb.br/index.php/abet/article/view/25698">Disponível em: fonte original.</a></p>
+          <p class="reference">COSTA, Márcia da Silva. Trabalho informal: um problema estrutural básico no entendimento das desigualdades na sociedade brasileira. Caderno CRH, Salvador, v. 23, n. 58, 2010. <a href="https://doi.org/10.1590/S0103-49792010000100011">Disponível em: fonte original.</a></p>
+          <p class="reference">DRUCK, Graça. Trabalho, precarização e resistências: novos e velhos desafios? Caderno CRH, Salvador, v. 24, n. esp. 1, 2011. <a href="https://doi.org/10.1590/S0103-49792011000400004">Disponível em: fonte original.</a></p>
+          <p class="reference">NORONHA, Eduardo Garuti. “Informal”, ilegal, injusto: percepções do mercado de trabalho no Brasil. Revista Brasileira de Ciências Sociais, v. 18, n. 53, 2003. <a href="https://www.scielo.br/j/rbcsoc/a/WqC7d74FgfmJN9hhKPXhxpt/">Disponível em: fonte original.</a></p>
+          <p class="reference">BRASIL. Decreto-Lei nº 5.452, de 1º de maio de 1943. Consolidação das Leis do Trabalho. Texto compilado. <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm">Disponível em: fonte original.</a></p>
+          <p class="reference">BRASIL. Lei nº 6.019, de 3 de janeiro de 1974. Trabalho temporário e prestação de serviços a terceiros. Texto compilado. <a href="https://www.planalto.gov.br/ccivil_03/leis/l6019compilado.htm">Disponível em: fonte original.</a></p>
+          <p class="reference">IBGE. Pesquisa Nacional por Amostra de Domicílios Contínua. Rio de Janeiro: IBGE, 2026. <a href="https://www.ibge.gov.br/estatisticas/sociais/trabalho/9171-pesquisa-nacional-por-amostra-de-domicilios-continua.html">Disponível em: fonte original.</a></p>
+          <p class="reference">INTERNATIONAL LABOUR ORGANIZATION. Non-standard employment around the world: understanding challenges, shaping prospects. Geneva: ILO, 2016. <a href="https://www.ilo.org/publications/major-publications/non-standard-employment-around-world-understanding-challenges-shaping">Disponível em: fonte original.</a></p>
+          <p class="reference">INTERNATIONAL LABOUR ORGANIZATION. Recommendation concerning the transition from the informal to the formal economy. Recommendation No. 204. Geneva: ILO, 2015. <a href="https://www.ilo.org/resource/other/ilc/104/recommendation-no-204-concerning-transition-informal-formal-economy">Disponível em: fonte original.</a></p>
+        </div>
+      </section>
+      
+<!-- HTML 03.11 | modal -->
+<dialog aria-labelledby="modal-title" id="modal">
+        <div class="dialog-head"><h2 id="modal-title">Conceito</h2><button id="close">Fechar</button></div>
+        <div id="modal-body">
+
+        </div>
+      </dialog>
+      
+<!-- HTML 03.12 | top -->
+<a class="top" href="#topo">Voltar ao topo</a>
+    </main>
+    
+<!-- HTML | Rodapé -->
+<footer class="footer">Sociologia do Trabalho · Aula 2.2</footer>
+    <script>
+/* 01. Tema, navegação e imagens */
+const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
+const root = document.documentElement;
+function setTheme(t) {
+    root.dataset.theme = t;
+    $('#theme').textContent = t === 'dark' ? 'Modo claro' : 'Modo escuro';
+    $('#theme').setAttribute('aria-pressed', String(t === 'dark'));
+    try {
+        localStorage.setItem('st22-theme', t);
+    }
+    catch {
+    }
+}
+let saved = 'light';
+try {
+    saved = localStorage.getItem('st22-theme') || 'light';
+}
+catch {
+}
+setTheme(saved === 'dark' ? 'dark' : 'light');
+$('#theme').addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+$('#expand')?.addEventListener('click', () => $$('.chapter,.sub').forEach(x => {
+    if (x.tagName === 'DETAILS')
+        x.open = true;
+}));
+$('#collapse')?.addEventListener('click', () => $$('.chapter,.sub').forEach(x => {
+    if (x.tagName === 'DETAILS')
+        x.open = false;
+}));
+$$('.toc a').forEach(a => a.addEventListener('click', () => {
+    let target = document.getElementById(a.hash.slice(1));
+    if (target) {
+        if (target.tagName === 'DETAILS')
+            target.open = true;
+        for (let p = target.parentElement; p; p = p.parentElement)
+            if (p.tagName === 'DETAILS')
+                p.open = true;
+    }
+}));
+$$('img[data-vis]').forEach(im => {
+    function fail() {
+        im.parentElement.hidden = true;
+        im.closest('figure').querySelector('.fallback').hidden = false;
+    }
+    im.addEventListener('error', fail);
+    if (im.complete && !im.naturalWidth)
+        fail();
+});
+/* 02. Simulador */
+if ($('#hours')) {
+    function calc() {
+        let h = Number($('#hours').value), r = Math.max(0, Number($('#hourrate').value) || 0);
+        $('#hval').textContent = h;
+        $('#salary').textContent = (h * r).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+    $('#hours').addEventListener('input', calc);
+    $('#hourrate').addEventListener('input', calc);
+    calc();
+}
+/* 03. Revisão de aprendizagem: seleção, progresso, correção, gabarito e reinício */
+const qitems = $$('.quiz-item');
+if (qitems.length) {
+    let graded = false;
+    const selected = q => q.querySelector('input:checked');
+    function progress() {
+        let n = qitems.filter(selected).length;
+        $('#prog').value = n;
+        $('#progressText').textContent = `${n} de 10 questões respondidas | ${n * 10}% concluído`;
+        if (!graded)
+            qitems.forEach(q => q.querySelector('.qstatus').textContent = selected(q) ? 'Respondida' : '');
+        return n;
+    }
+    qitems.forEach(q => q.addEventListener('change', progress));
+    $('#qexpand').onclick = () => qitems.forEach(q => q.open = true);
+    $('#qcollapse').onclick = () => qitems.forEach(q => q.open = false);
+    $('#correct').onclick = () => {
+        if (graded)
+            return;
+        if (progress() < 10) {
+            let pend = qitems.filter(q => !selected(q));
+            $('#msg').textContent = 'Questões pendentes: ' + pend.map(q => qitems.indexOf(q) + 1).join(', ');
+            pend[0].open = true;
+            pend[0].querySelector('input').focus();
+            return;
+        }
+        graded = true;
+        let hits = 0;
+        qitems.forEach(q => {
+            let a = Number(q.dataset.answer), s = Number(selected(q).value), ok = s === a;
+            hits += Number(ok);
+            q.open = true;
+            q.querySelector('.qstatus').textContent = ok ? 'Resposta correta' : 'Resposta incorreta';
+            q.querySelectorAll('.choice').forEach((el, i) => {
+                if (i === a)
+                    el.classList.add('correct');
+                if (i === s && !ok)
+                    el.classList.add('wrong');
+            });
+            q.querySelectorAll('input').forEach(x => x.disabled = true);
+            q.querySelector('.feedback').hidden = false;
+        });
+        let orient = hits <= 3 ? 'Retome os conceitos fundamentais e refaça a atividade.' : hits <= 6 ? 'Revise os tópicos relacionados às questões incorretas.' : hits <= 8 ? 'Boa compreensão geral. Retome os conteúdos que ainda apresentam dificuldades.' : 'Excelente compreensão do conteúdo. Utilize o gabarito para consolidar a aprendizagem.';
+        $('#result').hidden = false;
+        $('#result').innerHTML = `<h3>Resultado geral</h3><p>${hits} acertos · ${10 - hits} erros · ${hits * 10}% de aproveitamento</p><progress max="10" value="${hits}"></progress><p>${orient}</p>`;
+        $('#key').disabled = false;
+        $('#correct').disabled = true;
+        $('#msg').textContent = '';
+    };
+    $('#key').onclick = () => {
+        let div = $('#keybody');
+        div.replaceChildren();
+        qitems.forEach((q, i) => {
+            let p = document.createElement('p');
+            p.textContent = `${i + 1}. ${q.querySelectorAll('.choice span')[Number(q.dataset.answer)].textContent} ${q.querySelector('.feedback').textContent}`;
+            div.append(p);
+        });
+        $('#keypanel').hidden = false;
+    };
+    $('#hidekey').onclick = () => $('#keypanel').hidden = true;
+    $('#copykey').onclick = async () => {
+        const t = $('#keybody').innerText;
+        try {
+            await navigator.clipboard.writeText(t);
+            $('#msg').textContent = 'Gabarito copiado.';
+        }
+        catch {
+            let a = document.createElement('textarea');
+            a.value = t;
+            document.body.append(a);
+            a.select();
+            let ok = document.execCommand('copy');
+            a.remove();
+            $('#msg').textContent = ok ? 'Gabarito copiado.' : 'Não foi possível copiar automaticamente.';
+        }
+    };
+    $('#reset').onclick = () => {
+        graded = false;
+        qitems.forEach((q, i) => {
+            q.open = i === 0;
+            q.querySelectorAll('input').forEach(x => {
+                x.checked = false;
+                x.disabled = false;
+            });
+            q.querySelectorAll('.choice').forEach(x => x.classList.remove('correct', 'wrong'));
+            q.querySelector('.feedback').hidden = true;
+        });
+        $('#result').hidden = true;
+        $('#keypanel').hidden = true;
+        $('#key').disabled = true;
+        $('#correct').disabled = false;
+        $('#msg').textContent = '';
+        progress();
+    };
+    progress();
+}
+/* 04. Busca, filtro e janela de leitura dos flashcards */
+if ($('#search')) {
+    const cards = $$('.flash');
+    const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    function filter() {
+        let n = 0;
+        cards.forEach(c => {
+            let ok = norm(c.textContent).includes(norm($('#search').value)) && ($('#filter').value === 'all' || c.dataset.section === $('#filter').value);
+            c.hidden = !ok;
+            n += Number(ok);
+        });
+        $$('.deck-section').forEach(s => s.hidden = !Array.from(s.querySelectorAll('.flash')).some(c => !c.hidden));
+        $('#count').textContent = `${n} de ${cards.length} conceitos`;
+        $('#empty').hidden = n !== 0;
+    }
+    $('#search').addEventListener('input', filter);
+    $('#filter').addEventListener('change', filter);
+    let modal = $('#modal'), origin = null;
+    if (typeof modal.showModal === 'function') {
+        cards.forEach(c => c.querySelector('summary').addEventListener('click', e => {
+            e.preventDefault();
+            origin = c.querySelector('summary');
+            $('#modal-title').textContent = c.querySelector('.flash-title').textContent;
+            $('#modal-body').replaceChildren(c.querySelector('.flash-body').cloneNode(true));
+            modal.showModal();
+            $('#close').focus();
+        }));
+        $('#close').onclick = () => modal.close();
+        modal.addEventListener('click', e => {
+            if (e.target === modal)
+                modal.close();
+        });
+        modal.addEventListener('close', () => origin?.focus());
+    }
+    filter();
+}
+    </script>
+  </body>
+</html>

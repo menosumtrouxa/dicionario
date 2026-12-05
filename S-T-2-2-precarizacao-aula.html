@@ -1,0 +1,2085 @@
+<!DOCTYPE html>
+<!-- GUIA DE EDIÇÃO | AULA 2.2
+  CSS: identidade visual e componentes, blocos existentes numerados.
+  HTML: conteúdo principal em seções identificadas; links rápidos em NAVEGAÇÃO.
+  JS: interações nos scripts comentados ao final da página.
+  Mantenha os caminhos relativos e os nomes dos arquivos ao publicar.
+-->
+<html data-theme="light" lang="pt-BR">
+  <head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1" name="viewport"/>
+    <title>Precarização do trabalho, informalidade e novas formas de contratação trabalhistas</title>
+    <style>
+/* 01. Identidade e tipografia */
+:root {
+  color-scheme: light;
+  --bg: #EEEAE9;
+  --paper: #FAF8F7;
+  --ink: #343139;
+  --head: #41434B;
+  --accent: #785C70;
+  --muted: #6B6267;
+  --line: #D3C6CC;
+  --soft: #F0EBEE;
+  --rose: #ECE2E7;
+  --deep: #63515F;
+  --white: #fff;
+  --sans: system-ui,-apple-system,Segoe UI,sans-serif;
+  --serif: Georgia,Times New Roman,serif;
+}
+html[data-theme=dark] {
+  color-scheme: dark;
+  --bg: #232126;
+  --paper: #302C33;
+  --ink: #EEE7EB;
+  --head: #E2D4DE;
+  --accent: #D6ABC7;
+  --muted: #C4B8C1;
+  --line: #625460;
+  --soft: #38333C;
+  --rose: #423640;
+  --deep: #D7BFCF;
+  --white: #343039;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 18px;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 18px/1.75 var(--serif);
+}
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+h1,h2,h3 {
+  font-family: var(--serif);
+  color: var(--head);
+  line-height: 1.25;
+  margin: 0;
+}
+h1 {
+  font-size: clamp(2rem,4.7vw,3.25rem);
+  max-width: 980px;
+  letter-spacing: -.025em;
+}
+h2 {
+  font-size: clamp(1.45rem,3vw,2rem);
+}
+h3 {
+  font-size: 1.25rem;
+}
+p {
+  margin: .6rem 0;
+}
+strong {
+  color: var(--head);
+}
+em {
+  color: var(--accent);
+}
+u {
+  text-decoration-color: var(--accent);
+  text-underline-offset: .2em;
+}
+small,figcaption,.source,.caption {
+  font: .82rem/1.55 var(--sans);
+  color: var(--muted);
+}
+button,.button {
+  background: #41434B;
+  color: #fff;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: .6rem 1rem;
+  font: 600 .86rem/1.5 var(--sans);
+  min-height: 44px;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-block;
+}
+button.secondary {
+  background: var(--paper);
+  color: var(--head);
+  border-color: var(--line);
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+input,select {
+  font: inherit;
+  max-width: 100%;
+}
+/* 02. Estrutura e fluxo editorial */
+.brand {
+  background: #41434B;
+  color: #fff;
+  text-align: center;
+  padding: .85rem 1rem;
+  font: 600 .88rem var(--sans);
+}
+.hero {
+  background: var(--paper);
+  border-bottom: 3px solid #785C70;
+}
+.wrap {
+  max-width: 1160px;
+  margin: auto;
+  padding: 1.5rem clamp(.8rem,3vw,2.3rem);
+}
+.hero .wrap {
+  text-align: center;
+}
+.hero h1 {
+  margin: .6rem auto;
+}
+.eyebrow {
+  font: 700 .76rem var(--sans);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.subtitle {
+  font-size: 1.2rem;
+  color: var(--muted);
+}
+.toolbar {
+  display: flex;
+  gap: .6rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: .8rem 0;
+}
+.toc {
+  width: min(780px,100%);
+  margin: 1rem auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.toc>summary {
+  justify-content: center;
+  font: 700 1rem var(--sans);
+  padding: 1rem;
+}
+.toc>summary:after {
+  margin-left: .5rem;
+}
+.toc ol {
+  list-style: none;
+  columns: 2;
+  padding: .25rem 1.2rem 1rem;
+  margin: 0;
+  font: .9rem/1.55 var(--sans);
+}
+.toc li {
+  break-inside: avoid;
+  margin: .45rem 0;
+}
+.chapter {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 4px solid #41434B;
+  margin: 1.25rem 0;
+}
+.chapter:nth-of-type(2n) {
+  border-top-color: #785C70;
+}
+.chapter>summary {
+  padding: 1.05rem 1.3rem;
+}
+.chapter-content {
+  padding: .2rem clamp(.8rem,3vw,2rem) 1.6rem;
+}
+.sub {
+  margin: 1rem 0;
+}
+.sub>summary {
+  border-bottom: 1px solid var(--line);
+  padding: .65rem .2rem;
+}
+.sub-content {
+  padding-top: .5rem;
+}
+summary {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary:after {
+  content: "+";
+  font: 700 1.1rem var(--sans);
+  margin-left: auto;
+  color: var(--accent);
+}
+details[open]>summary:after {
+  content: "−";
+}
+.prose {
+  padding: .9rem 1.2rem;
+  background: var(--soft);
+  margin: .7rem 0;
+  text-align: justify;
+  hyphens: auto;
+  border-radius: 3px;
+}
+.prose:nth-of-type(even) {
+  background: var(--rose);
+}
+.question {
+  background: var(--rose);
+  border-left: 4px solid #785C70;
+  padding: .85rem 1rem;
+  margin: 1rem 0;
+}
+.source,.caption {
+  margin: .5rem 0;
+}
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.15fr);
+  gap: 1rem;
+  align-items: center;
+  margin: 1rem 0;
+}
+.pair.reverse {
+  grid-template-columns: minmax(0,1.15fr) minmax(0,1fr);
+}
+.pair.reverse figure {
+  order: 2;
+}
+.pair .prose {
+  margin: .4rem 0;
+}
+figure {
+  margin: 0;
+  min-width: 0;
+}
+figure img {
+  display: block;
+  width: 100%;
+  max-height: 350px;
+  object-fit: contain;
+  background: var(--soft);
+}
+figcaption {
+  padding: .45rem 0;
+}
+.fallback {
+  background: var(--soft);
+  border: 1px dashed var(--line);
+  padding: 1rem;
+  font: .86rem var(--sans);
+}
+[hidden] {
+  display: none !important;
+}
+.table-wrap {
+  overflow: auto;
+  border: 1px solid var(--line);
+  margin: 1rem 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font: .9rem/1.55 var(--sans);
+}
+th,td {
+  padding: .65rem .75rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+th {
+  background: #41434B;
+  color: white;
+}
+tbody tr:nth-child(odd) {
+  background: var(--soft);
+}
+.graph,.diagram {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 1rem;
+  margin: 1rem 0;
+}
+.barrow {
+  display: grid;
+  grid-template-columns: minmax(80px,1.2fr) minmax(75px,2fr) 3.6rem;
+  gap: .5rem;
+  align-items: center;
+  font: .84rem var(--sans);
+  margin: .6rem 0;
+}
+.track {
+  background: var(--soft);
+  height: 1rem;
+}
+.fill {
+  height: 100%;
+  background: #785C70;
+}
+.axis {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: .6rem;
+}
+.axis div {
+  padding: 1rem;
+  background: var(--rose);
+  border-top: 3px solid #785C70;
+  text-align: center;
+}
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  background: var(--paper);
+  z-index: 10;
+  padding: .7rem;
+}
+.top {
+  display: block;
+  text-align: center;
+  margin: 1rem auto;
+}
+.footer {
+  text-align: center;
+  border-top: 1px solid var(--line);
+  padding: 1rem;
+  color: var(--muted);
+  font: .82rem var(--sans);
+}
+.sim input[type=range] {
+  width: 100%;
+  accent-color: #785C70;
+}
+.sim input[type=number] {
+  width: 8rem;
+}
+.sim output {
+  font: 700 1.5rem var(--sans);
+  color: var(--head);
+}
+/* 03. Flashcards */
+.flash {
+  margin: .7rem 0;
+  min-width: 0;
+}
+.flash>summary {
+  background: #41434B;
+  color: white;
+  border-radius: 4px;
+  padding: .9rem 1.1rem;
+  min-height: 80px;
+}
+.flash.tone-1>summary {
+  background: #785C70;
+}
+.flash.tone-2>summary {
+  background: #63515F;
+}
+.flash.tone-3>summary {
+  background: #514650;
+}
+.flash>summary:after {
+  color: white;
+}
+.flash small {
+  display: block;
+  color: #f6edf3;
+  font: .74rem/1.5 var(--sans);
+}
+.flash-title {
+  display: block;
+  font: 700 1.24rem/1.3 var(--serif);
+  margin: .2rem 0;
+}
+.flash-body {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 1rem;
+}
+.flash-body h3 {
+  font-size: 1.06rem;
+  margin: .6rem 0;
+}
+.examples {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .7rem;
+}
+.examples p {
+  background: var(--soft);
+  padding: .7rem;
+  font-size: .95rem;
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(220px,100%),1fr));
+  gap: .7rem;
+}
+.card-grid .flash {
+  margin: 0;
+}
+.deck-section h2 {
+  margin: .7rem 0 1rem;
+}
+.deck-section .chapter-content {
+  padding-top: 1rem;
+}
+.filter {
+  display: flex;
+  gap: .6rem;
+  flex-wrap: wrap;
+}
+.filter input,.filter select {
+  background: var(--paper);
+  color: var(--ink);
+  padding: .6rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.filter input {
+  flex: 1;
+  min-width: 180px;
+}
+dialog {
+  width: min(780px,94vw);
+  max-height: 85vh;
+  overflow: auto;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 1rem;
+  border-radius: 6px;
+}
+dialog::backdrop {
+  background: #232126bb;
+}
+.dialog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .7rem;
+}
+/* 04. Revisão formativa */
+.quiz-item {
+  border: 1px solid var(--line);
+  margin: .6rem 0;
+  background: var(--paper);
+}
+.quiz-item>summary {
+  padding: .8rem;
+  font-weight: 700;
+  color: var(--head);
+}
+.qstatus {
+  font: .75rem var(--sans);
+  margin-left: auto;
+  color: var(--muted);
+}
+fieldset {
+  border: 0;
+  padding: .6rem;
+  margin: 0;
+}
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .5rem;
+}
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: .6rem;
+  padding: .65rem;
+  background: var(--soft);
+  border: 1px solid transparent;
+  cursor: pointer;
+  font: .92rem/1.5 var(--sans);
+}
+.choice:has(input:checked) {
+  border-color: var(--accent);
+}
+.choice input {
+  margin-top: .3rem;
+  accent-color: #785C70;
+}
+.choice.correct {
+  background: #e2eee5;
+  color: #193f2b;
+  border-color: #426a4d;
+}
+.choice.wrong {
+  background: #f4e0e4;
+  color: #6f2332;
+  border-color: #985667;
+}
+.feedback {
+  padding: .6rem;
+  font: .88rem var(--sans);
+}
+progress {
+  width: 100%;
+  accent-color: #785C70;
+}
+.quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: .7rem 0;
+}
+.result {
+  padding: 1rem;
+  background: var(--rose);
+  border: 1px solid var(--line);
+}
+.reference {
+  font-size: .94rem;
+  margin: .7rem 0;
+  overflow-wrap: anywhere;
+}
+/* 05. Responsividade e impressão */
+@media(max-width:700px) {
+  body {
+    font-size: 17px;
+  }
+  .pair,.pair.reverse,.examples,.choices,.axis {
+    grid-template-columns: 1fr;
+  }
+  .pair.reverse figure {
+    order: 0;
+  }
+  .prose {
+    text-align: left;
+    hyphens: none;
+    padding: .9rem;
+  }
+  .toc ol {
+    columns: 1;
+  }
+  .chapter>summary {
+    padding: .8rem;
+  }
+  .chapter-content {
+    padding: .25rem .8rem 1rem;
+  }
+  .table-wrap table {
+    min-width: 430px;
+  }
+  .wrap {
+    padding: .85rem;
+  }
+  .barrow {
+    grid-template-columns: 1fr 1.3fr 3rem;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+@media print {
+  body {
+    font-size: 11pt;
+    background: white;
+    color: black;
+  }
+  .toolbar,.toc,.top,.brand,.quiz-actions,.filter {
+    display: none;
+  }
+  .chapter {
+    border: 0;
+  }
+  .wrap {
+    max-width: none;
+    padding: 0;
+  }
+  .prose {
+    background: white !important;
+    padding: 0;
+  }
+  figure,.graph,.flash,.table-wrap {
+    break-inside: avoid;
+  }
+  a {
+    color: black;
+  }
+}
+
+/* 09. Curadoria audiovisual | Modelo C: notas compactas, sem reprodutor. */
+.av-note {
+  --av-bg: #ECE2E7;
+  --av-accent: #785C70;
+  --av-meta: #6B6267;
+  margin: 1.05rem 0;
+  padding: .85rem 1rem;
+  background: var(--av-bg);
+  border-radius: 5px;
+  font-family: var(--sans);
+  line-height: 1.45;
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb,var(--av-accent) 22%,transparent);
+  break-inside: avoid;
+}
+.av-note.av-graphite {
+  --av-bg: #F0EBEE;
+  --av-accent: #41434B;
+  --av-meta: #6B6267;
+}
+.av-label {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  color: var(--av-accent);
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: .35rem;
+}
+.av-icon {
+  flex: none;
+  display: block;
+}
+.av-title {
+  font-size: 17px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.av-meta {
+  font-size: 13px;
+  color: var(--av-meta);
+  margin: .16rem 0 .35rem;
+}
+.av-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem 1.2rem;
+  font-size: 14px;
+}
+.av-link {
+  color: var(--av-accent);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.av-link:focus-visible {
+  outline: 2px solid var(--av-accent);
+  outline-offset: 4px;
+}
+.av-episode small {
+  color: var(--av-meta);
+  font-size: 12px;
+}
+[data-theme=dark] .av-note {
+  --av-bg: #423640;
+  --av-accent: #E7BCD6;
+  --av-meta: #D9C4D2;
+}
+[data-theme=dark] .av-note.av-graphite {
+  --av-bg: #38333C;
+  --av-accent: #E2D4DE;
+  --av-meta: #C4B8C1;
+}
+@media(max-width:460px) {
+  .av-note {
+    padding: .75rem .85rem;
+  }
+  .av-links {
+    gap: .3rem .75rem;
+  }
+}
+@media print {
+  .av-note {
+    background: white!important;
+    border: 1px solid #aaa;
+  }
+  .av-note * {
+    color: #111!important;
+  }
+}
+    </style>
+    <!-- INTERAÇÕES | código JavaScript compartilhado -->
+  
+<style>
+/* NAVEGAÇÃO INTEGRADA | links rápidos, com as cores da página */
+.st-integracao-nav { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin:.8rem 0 1.2rem; font:600 .86rem/1.5 system-ui,sans-serif; }
+.st-integracao-nav a { display:inline-block; padding:.55rem .85rem; border:1px solid currentColor; border-radius:4px; text-decoration:none; }
+.st-integracao-nav a:hover { text-decoration:underline; }
+@media print { .st-integracao-nav { display:none; } }
+</style>
+</head>
+  <!-- CABEÇALHO E CORPO | marca, título, navegação e conteúdo -->
+  <body id="topo">
+    <a class="skip" href="#main">Ir ao conteúdo</a>
+    
+<!-- HTML | Cabeçalho e navegação -->
+<header class="brand">Dicionário para não ser trouxa | prof. Eliaquim Timóteo</header>
+    <div class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Sociologia do Trabalho · Unidade II · Aula 2.2</div>
+        <h1>Precarização do trabalho, informalidade e novas formas de contratação trabalhistas</h1>
+        <p class="subtitle">Entre a promessa de autonomia e a insegurança econômica</p>
+      </div>
+    </div>
+    
+<!-- HTML 03 | Conteúdo principal: textos, imagens, conceitos, revisão e referências -->
+<main class="wrap" id="main">
+<!-- NAVEGAÇÃO | Edite os dois destinos abaixo se os arquivos forem renomeados. -->
+<nav class="st-integracao-nav" aria-label="Navegação da disciplina">
+  <a href="sociologia-do-trabalho.html#plano-unidade-ii">Voltar ao sumário da disciplina</a>
+  <a href="S-T-2-2-precarizacao-flashcards.html">Acessar flashcards</a>
+</nav>
+
+      <!-- 01 | Controles de navegação -->
+      
+<!-- HTML 03.01 | toolbar -->
+<div class="toolbar"><button aria-pressed="false" id="theme">Modo escuro</button><button class="secondary" id="expand">Expandir tópicos</button><button class="secondary" id="collapse">Recolher tópicos</button></div>
+      <!-- 02 | Sumário -->
+      
+<!-- HTML 03.02 | toc -->
+<details class="toc">
+        <summary>Sumário</summary>
+        <ol>
+          <li><a href="#orientacao">Questão orientadora e objetivos</a></li>
+          <li><a href="#abertura">Abertura | O que torna um trabalho melhor?</a></li>
+          <li><a href="#t1">1. Trabalho, emprego e precarização</a></li>
+          <li><a href="#t2">2. A informalidade como problema estrutural</a></li>
+          <li><a href="#t3">3. O retrato do mercado de trabalho brasileiro</a></li>
+          <li><a href="#t4">4. Contratos de trabalho e fragmentação dos vínculos</a></li>
+          <li><a href="#t5">5. Trabalhar somente quando houver demanda</a></li>
+          <li><a href="#t6">6. Empreendedor ou trabalhador subordinado?</a></li>
+          <li><a href="#t7">7. Trabalho decente, direitos e proteção social</a></li>
+          <li><a href="#mapa">Mapa conceitual</a></li>
+          <li><a href="#revisao">Revisão da aprendizagem</a></li>
+          <li><a href="#flashcards">Acessar flashcards</a></li>
+          <li><a href="#refs">Referências bibliográficas e documentais</a></li>
+        </ol>
+      </details>
+      <!-- 01. Conteúdo derivado do plano aprovado; 02. recursos documentais e conceituais; 03. revisão; 04. referências -->
+      <!-- 03 | Questão orientadora e objetivos -->
+      
+<!-- HTML 03.03 | orientacao -->
+<details class="chapter" id="orientacao" open="">
+        <summary><h2>Questão orientadora e objetivos</h2></summary>
+        <div class="chapter-content">
+          <h3>Questão orientadora</h3>
+          <p class="question"><u>Ter trabalho significa necessariamente possuir segurança econômica, autonomia profissional, direitos trabalhistas e proteção social?</u></p>
+          <h3>Objetivos de aprendizagem</h3>
+          <p class="prose">• Distinguir trabalho, emprego, ocupação, informalidade e precarização.</p>
+          <p class="prose">• Compreender a informalidade como componente histórico do mercado de trabalho brasileiro.</p>
+          <p class="prose">• Interpretar indicadores de desocupação, informalidade e subutilização, considerando seus universos e limites.</p>
+          <p class="prose">• Comparar modalidades contratuais e identificar como distribuem os riscos, a autonomia e os direitos.</p>
+          <p class="prose">• Analisar a tensão entre liberdade contratual, dependência econômica e trabalho decente.</p>
+        </div>
+      </details>
+      <!-- 04 | Abertura | O que torna um trabalho melhor? -->
+      
+<!-- HTML 03.04 | abertura -->
+<details class="chapter" id="abertura" open="">
+        <summary><h2>Abertura | O que torna um trabalho melhor?</h2></summary>
+        <div class="chapter-content">
+          <p class="prose">Imagine dois profissionais formados no mesmo curso técnico. Uma pessoa recebe salário mensal em um <strong>emprego</strong> com carteira assinada. A outra presta serviços como pessoa jurídica, recebe mais em alguns meses, mas precisa pagar equipamentos, contribuições e despesas da atividade. Em outros meses, não recebe pedidos. Qual das duas possui melhores condições de trabalho?</p>
+          <div class="pair">
+            <!-- FOTOGRAFIA | editar URL, texto alternativo, legenda e crédito neste bloco -->
+            <figure class="document" id="vis-01">
+              <a href="https://commons.wikimedia.org/wiki/File:Technician_with_laptop_working_on_server_rack_at_NERSC.jpg" rel="noopener" target="_blank"><img alt="Técnico trabalhando em servidor no NERSC" data-vis="01" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Technician_with_laptop_working_on_server_rack_at_NERSC.jpg?width=960"/></a>
+              <div class="fallback" hidden="">Fotografia indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:Technician_with_laptop_working_on_server_rack_at_NERSC.jpg">Consultar ficha do acervo</a>.</div>
+              <figcaption>Técnico trabalhando em servidor no NERSC. Ficha Wikimedia Commons; CC0. <a href="https://commons.wikimedia.org/wiki/File:Technician_with_laptop_working_on_server_rack_at_NERSC.jpg">Ficha e licença</a>.</figcaption>
+            </figure>
+            <p class="prose analysis">O trabalho técnico pode assumir diferentes vínculos; a fotografia não informa o contrato.</p>
+          </div>
+          <div class="pair">
+            <!-- FOTOGRAFIA | editar URL, texto alternativo, legenda e crédito neste bloco -->
+            <figure class="document" id="vis-02">
+              <a href="https://commons.wikimedia.org/wiki/File:Market_stall_in_Rio_de_Janeiro%2C_Brazil.jpg" rel="noopener" target="_blank"><img alt="Barraca em mercado, Rio de Janeiro, 2023" data-vis="02" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Market_stall_in_Rio_de_Janeiro%2C_Brazil.jpg?width=960"/></a>
+              <div class="fallback" hidden="">Fotografia indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:Market_stall_in_Rio_de_Janeiro%2C_Brazil.jpg">Consultar ficha do acervo</a>.</div>
+              <figcaption>Barraca em mercado, Rio de Janeiro, 2023. Wilfredor; CC0. <a href="https://commons.wikimedia.org/wiki/File:Market_stall_in_Rio_de_Janeiro%2C_Brazil.jpg">Ficha e licença</a>.</figcaption>
+            </figure>
+            <div>
+              <p class="prose">A resposta depende de informações que não aparecem apenas no valor da remuneração: regularidade da renda, despesas, possibilidade de recusar serviços, acesso a direitos e capacidade de planejar o futuro. O problema não é escolher antecipadamente uma forma de trabalho superior às demais, mas compreender em quais condições cada uma permite viver com segurança.</p>
+              <p class="prose analysis">O trabalho comercial também envolve instrumentos, custos e organização da renda.</p>
+            </div>
+          </div>
+          <div class="pair reverse">
+            <!-- FOTOGRAFIA | editar URL, texto alternativo, legenda e crédito neste bloco -->
+            <figure class="document" id="vis-03">
+              <a href="https://commons.wikimedia.org/wiki/File:Employed_men_working_in_the_workshop.jpg" rel="noopener" target="_blank"><img alt="Trabalhadores em oficina" data-vis="03" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Employed_men_working_in_the_workshop.jpg?width=960"/></a>
+              <div class="fallback" hidden="">Fotografia indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:Employed_men_working_in_the_workshop.jpg">Consultar ficha do acervo</a>.</div>
+              <figcaption>Trabalhadores em oficina. Acervo indicado na ficha Wikimedia Commons; domínio público indicado. <a href="https://commons.wikimedia.org/wiki/File:Employed_men_working_in_the_workshop.jpg">Ficha e licença</a>.</figcaption>
+            </figure>
+            <p class="prose analysis">Observe a atividade coletiva sem deduzir salários ou autonomia pelo enquadramento.</p>
+          </div>
+          <!-- Curadoria audiovisual AV-01 | Modelo C | editar título, autoria e links -->
+          <aside class="av-note" id="av-01" aria-labelledby="av-01-title">
+            <div class="av-label"><svg class="av-icon" viewBox="0 0 48 36" width="26" height="20" aria-hidden="true" focusable="false"><rect width="48" height="36" rx="9" fill="#C4302B"/><path d="M19 10 L33 18 L19 26 Z" fill="white"/></svg><span>Para aprofundar</span></div>
+            <div class="av-title" id="av-01-title">CLT: o movimento de aversão à carteira assinada</div>
+            <div class="av-meta">g1 · O Assunto · 2 jun. 2025</div>
+            <div class="av-links">
+              <a class="av-link" href="https://www.youtube.com/watch?v=1ndsgnJcibU" target="_blank" rel="noopener noreferrer" aria-label="Acessar vídeo: CLT: o movimento de aversão à carteira assinada (abre em nova aba)">Acessar vídeo <span aria-hidden="true">↗</span></a>
+            </div>
+          </aside>
+          <p class="question"><u>Para discutir: receber mais em um determinado mês significa necessariamente possuir melhores condições de trabalho?</u></p>
+          <p class="source">Fonte: <a href="https://www.fuvest.br/acervo-vestibular-2026/">Acervo FUVEST 2026, questão 84 (caderno V2), referência para a problematização sobre renda e emprego formal.</a></p>
+        </div>
+      </details>
+      <!-- 05 | 1. Trabalho, emprego e precarização -->
+      
+<!-- HTML 03.05 | t1 -->
+<details class="chapter" id="t1">
+        <summary><h2>1. Trabalho, emprego e precarização</h2></summary>
+        <div class="chapter-content">
+          <p class="prose">O trabalho é uma atividade social por meio da qual se produzem bens, serviços e condições de reprodução da vida. O <strong>emprego</strong> é uma forma particular de relação de trabalho, que envolve prestação pessoal, remunerada, não eventual e subordinada, segundo os requisitos jurídicos. <strong>Ocupação</strong>, por sua vez, é uma categoria estatística: identifica pessoas que trabalham de acordo com os critérios de uma pesquisa, incluindo empregados, empregadores e trabalhadores por conta própria. Assim, nem todo trabalho é emprego, e nem toda pessoa ocupada possui um vínculo empregatício.</p>
+          <!-- FLASHCARD | Emprego | editar o conceito e os dois exemplos abaixo -->
+          <details class="flash tone-0" data-card="fc-1" data-section="1">
+            <summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Emprego</span><small>Consultar conceito e exemplos</small></span></summary>
+            <div class="flash-body">
+              <h3>O que é?</h3>
+              <p>Relação de trabalho na qual uma pessoa física presta serviços de maneira pessoal, remunerada, não eventual e subordinada a um empregador, conforme os requisitos da legislação trabalhista.</p>
+              <h3>Como funciona?</h3>
+              <p>O empregador organiza a atividade econômica, estabelece as condições de execução do trabalho e assume os riscos do empreendimento. Em contrapartida, o empregado disponibiliza sua força de trabalho mediante remuneração e possui direitos decorrentes da relação empregatícia. Nem toda atividade remunerada constitui emprego.</p>
+              <h3>Exemplos</h3>
+              <div class="examples">
+                <p>Uma operadora de caixa trabalha regularmente em um supermercado, cumpre horários estabelecidos pela empresa e recebe salário mensal.</p>
+                <p>Um técnico em informática é contratado por uma indústria para realizar a manutenção dos computadores, cumprindo uma jornada e seguindo as determinações da empresa.</p>
+              </div>
+            </div>
+          </details>
+          <!-- FLASHCARD | Ocupação | editar o conceito e os dois exemplos abaixo -->
+          <details class="flash tone-1" data-card="fc-2" data-section="1">
+            <summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Ocupação</span><small>Consultar conceito e exemplos</small></span></summary>
+            <div class="flash-body">
+              <h3>O que é?</h3>
+              <p>Categoria utilizada pelas pesquisas sobre o mercado de trabalho para identificar pessoas que exercem atividades econômicas, independentemente da existência de um contrato formal de emprego.</p>
+              <h3>Como funciona?</h3>
+              <p>O IBGE utiliza a categoria de população ocupada para reunir diferentes formas de inserção no mercado de trabalho, como empregados, empregadores, trabalhadores por conta própria e trabalhadores familiares auxiliares. Assim, o crescimento da população ocupada não corresponde necessariamente ao crescimento do emprego formal.</p>
+              <h3>Exemplos</h3>
+              <div class="examples">
+                <p>Uma mulher que comercializa alimentos produzidos em casa por conta própria integra a população ocupada, mesmo sem possuir carteira assinada.</p>
+                <p>Uma pessoa que trabalha regularmente no estabelecimento comercial da família, sem remuneração direta, pode ser classificada como trabalhadora familiar auxiliar, conforme os critérios do IBGE.</p>
+              </div>
+            </div>
+          </details>
+          <div class="pair">
+            <!-- FOTOGRAFIA | editar URL, texto alternativo, legenda e crédito neste bloco -->
+            <figure class="document" id="vis-04">
+              <a href="https://commons.wikimedia.org/wiki/File:People_working_on_costruction_job.jpg" rel="noopener" target="_blank"><img alt="Pessoas trabalhando na construção" data-vis="04" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/People_working_on_costruction_job.jpg?width=960"/></a>
+              <div class="fallback" hidden="">Fotografia indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:People_working_on_costruction_job.jpg">Consultar ficha do acervo</a>.</div>
+              <figcaption>Pessoas trabalhando na construção. Governo federal dos EUA, conforme ficha; domínio público nos EUA. <a href="https://commons.wikimedia.org/wiki/File:People_working_on_costruction_job.jpg">Ficha e licença</a>.</figcaption>
+            </figure>
+            <p class="prose analysis">A atividade produtiva é visível, mas a condição contratual requer documentação adicional.</p>
+          </div>
+          <div class="pair">
+            <!-- FOTOGRAFIA | editar URL, texto alternativo, legenda e crédito neste bloco -->
+            <figure class="document" id="vis-05">
+              <a href="https://commons.wikimedia.org/wiki/File:Tailor_seated_at_sewing_machine_beside_a_window.jpg" rel="noopener" target="_blank"><img alt="Alfaiate trabalhando junto à janela" data-vis="05" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Tailor_seated_at_sewing_machine_beside_a_window.jpg?width=960"/></a>
+              <div class="fallback" hidden="">Fotografia indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:Tailor_seated_at_sewing_machine_beside_a_window.jpg">Consultar ficha do acervo</a>.</div>
+              <figcaption>Alfaiate trabalhando junto à janela. Ficha Wikimedia Commons; domínio público nos EUA. <a href="https://commons.wikimedia.org/wiki/File:Tailor_seated_at_sewing_machine_beside_a_window.jpg">Ficha e licença</a>.</figcaption>
+            </figure>
+            <div>
+              <p class="prose">A <strong>precarização</strong> não designa simplesmente a ausência de registro em carteira. Druck (2011) a compreende como processo de produção ou aprofundamento da vulnerabilidade no trabalho. Em sua análise, transformações nas formas de contratação e gestão atualizam desigualdades historicamente constituídas. A autora identifica dimensões relacionadas à inserção ocupacional, intensificação e <strong>terceirização</strong>, saúde, identidades, organização coletiva e direitos. Nesta aula, o foco recai sobre renda, continuidade dos vínculos e <strong>proteção social</strong>.</p>
+              <!-- FLASHCARD | Precarização | editar o conceito e os dois exemplos abaixo -->
+              <details class="flash tone-2" data-card="fc-3" data-section="1">
+                <summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Precarização</span><small>Consultar conceito e exemplos</small></span></summary>
+                <div class="flash-body">
+                  <h3>O que é?</h3>
+                  <p>Processo de produção ou agravamento das condições de insegurança, instabilidade e desproteção dos trabalhadores. Na abordagem de Druck (2011), compreende diferentes dimensões da vida profissional e social.</p>
+                  <h3>Como funciona?</h3>
+                  <p>A precarização pode ocorrer mediante a redução da estabilidade contratual, a intensificação do trabalho, a irregularidade da renda ou a fragilização dos direitos. Pode atingir tanto trabalhadores informais quanto empregados formalizados. Distingue-se da precariedade, que designa uma condição de vulnerabilidade já existente.</p>
+                  <h3>Exemplos</h3>
+                  <div class="examples">
+                    <p>Uma indústria substitui contratos por prazo indeterminado por sucessivas contratações de curta duração. Os trabalhadores passam a enfrentar períodos sem remuneração e dificuldades para planejar suas despesas.</p>
+                    <p>Uma empresa reduz o número de funcionários sem diminuir a quantidade de tarefas. Os empregados restantes acumulam responsabilidades, trabalham sob maior pressão e ficam mais expostos ao esgotamento físico e mental.</p>
+                  </div>
+                </div>
+              </details>
+              <p class="prose analysis">A atividade de costura permite formular perguntas sobre renda, instrumentos e vínculo.</p>
+            </div>
+          </div>
+          <!-- RECURSO VISUAL | dados, rótulos e fonte -->
+          <div class="diagram">
+            <h3>Precariedade e precarização</h3>
+            <div class="axis">
+              <div>Precariedade: condição de insegurança</div>
+              <div>Precarização: processo de fragilização</div>
+              <div>Informalidade: forma de inserção ocupacional</div>
+            </div>
+            <p class="caption">Categorias relacionadas, mas não equivalentes.</p>
+          </div>
+          <div class="pair">
+            <!-- FOTOGRAFIA | editar URL, texto alternativo, legenda e crédito neste bloco -->
+            <figure class="document" id="vis-06">
+              <a href="https://commons.wikimedia.org/wiki/File:Street_vendors_beside_a_bus_stop_in_Rio_de_Janeiro%2C_Brazil.jpg" rel="noopener" target="_blank"><img alt="Comércio de rua junto a ponto de ônibus, Rio de Janeiro" data-vis="06" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Street_vendors_beside_a_bus_stop_in_Rio_de_Janeiro%2C_Brazil.jpg?width=960"/></a>
+              <div class="fallback" hidden="">Fotografia indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:Street_vendors_beside_a_bus_stop_in_Rio_de_Janeiro%2C_Brazil.jpg">Consultar ficha do acervo</a>.</div>
+              <figcaption>Comércio de rua junto a ponto de ônibus, Rio de Janeiro. Wilfredor; CC0. <a href="https://commons.wikimedia.org/wiki/File:Street_vendors_beside_a_bus_stop_in_Rio_de_Janeiro%2C_Brazil.jpg">Ficha e licença</a>.</figcaption>
+            </figure>
+            <div>
+              <p class="prose">É útil distinguir <strong>precariedade</strong>, condição de insegurança, de <strong>precarização</strong>, processo que produz ou amplia essa condição. Uma família pode enfrentar precariedade quando o rendimento não é suficiente para despesas básicas; há precarização quando mudanças na relação de trabalho tornam essa renda mais instável ou reduzem a proteção anteriormente existente. Antunes (2015) relaciona a fragmentação contratual às estratégias de redução de custos e à possibilidade de fragilização dos direitos.</p>
+              <p class="prose analysis">O local de trabalho não permite inferir se existe registro ou proteção social.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Situação</th>
+                  <th scope="col">O que a situação permite analisar</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Uma costureira autônoma sem CNPJ possui clientela estável, define preços e mantém renda satisfatória.</td>
+                  <td>Informalidade estatística com autonomia relativa; é preciso investigar a proteção social.</td>
+                </tr>
+                <tr>
+                  <td>Um empregado formal passa a ter convocações descontínuas e renda imprevisível.</td>
+                  <td>Precarização possível no interior do emprego formal.</td>
+                </tr>
+                <tr>
+                  <td>Um trabalhador sem carteira recebe por dia e não sabe quando voltará a ser chamado.</td>
+                  <td>Informalidade e insegurança econômica podem coexistir.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="question"><u>Por que a carteira assinada, isoladamente, não é suficiente para medir a qualidade do trabalho?</u></p>
+          <p class="source">Fonte: <a href="https://doi.org/10.1590/S0103-49792011000400004">Druck (2011), artigo de referência.</a></p>
+        </div>
+      </details>
+      <!-- 06 | 2. A informalidade como problema estrutural -->
+      
+<!-- HTML 03.06 | t2 -->
+<details class="chapter" id="t2">
+        <summary><h2>2. A informalidade como problema estrutural</h2></summary>
+        <div class="chapter-content">
+          <p class="prose">A <strong>informalidade</strong> não constitui um fenômeno homogêneo. Reúne ocupações muito diferentes, desde pequenos negócios sem registro até empregados que trabalham sem a formalização exigida. Costa (2010), ao examinar a formação do mercado de trabalho brasileiro e dados da PNAD de 2006, demonstra a importância de compreendê-la em relação à desigualdade estrutural. <em>A modernização econômica não elimina necessariamente formas desprotegidas de trabalho</em>: empresas modernas podem conviver com serviços informais ou incorporar atividades subcontratadas à sua organização.</p>
+          <!-- FLASHCARD | Informalidade | editar o conceito e os dois exemplos abaixo -->
+          <details class="flash tone-3" data-card="fc-4" data-section="2">
+            <summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Informalidade</span><small>Consultar conceito e exemplos</small></span></summary>
+            <div class="flash-body">
+              <h3>O que é?</h3>
+              <p>Forma de inserção no mercado de trabalho caracterizada pela ausência de determinados registros ou mecanismos de formalização econômica e trabalhista.</p>
+              <h3>Como funciona?</h3>
+              <p>A informalidade reúne situações ocupacionais distintas. Pode envolver empregados sem carteira assinada, trabalhadores por conta própria sem CNPJ, empregadores sem CNPJ e trabalhadores familiares auxiliares. Segundo Costa (2010), sua persistência no Brasil está relacionada à formação desigual do mercado de trabalho. Noronha (2003) demonstra que informalidade, ilegalidade e injustiça não são categorias equivalentes.</p>
+              <h3>Exemplos</h3>
+              <div class="examples">
+                <p>Uma costureira trabalha em casa, negocia diretamente com seus clientes e exerce sua atividade sem possuir CNPJ. Ela pode ter autonomia profissional, embora esteja classificada como trabalhadora informal pelo IBGE.</p>
+                <p>Um trabalhador exerce regularmente suas funções em uma loja, recebe ordens do proprietário e possui horário definido, mas não tem o vínculo empregatício registrado. Nesse caso, a informalidade envolve o possível descumprimento de obrigações trabalhistas.</p>
+              </div>
+            </div>
+          </details>
+          <div class="pair">
+            <!-- FOTOGRAFIA | editar URL, texto alternativo, legenda e crédito neste bloco -->
+            <figure class="document" id="vis-07">
+              <a href="https://commons.wikimedia.org/wiki/File:Marc_Ferrez_-_Vendedora_de_miudezas.jpg" rel="noopener" target="_blank"><img alt="Vendedora de miudezas, c. 1899" data-vis="07" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Marc_Ferrez_-_Vendedora_de_miudezas.jpg?width=960"/></a>
+              <div class="fallback" hidden="">Fotografia indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:Marc_Ferrez_-_Vendedora_de_miudezas.jpg">Consultar ficha do acervo</a>.</div>
+              <figcaption>Vendedora de miudezas, c. 1899. Marc Ferrez; domínio público indicado. <a href="https://commons.wikimedia.org/wiki/File:Marc_Ferrez_-_Vendedora_de_miudezas.jpg">Ficha e licença</a>.</figcaption>
+            </figure>
+            <p class="prose analysis">Registro histórico de trabalho urbano; não identifica, isoladamente, a situação jurídica da pessoa retratada.</p>
+          </div>
+          <div class="pair">
+            <!-- FOTOGRAFIA | editar URL, texto alternativo, legenda e crédito neste bloco -->
+            <figure class="document" id="vis-08">
+              <a href="https://commons.wikimedia.org/wiki/File:Afot3602.jpg" rel="noopener" target="_blank"><img alt="Vendedor de tecidos no Rio de Janeiro, 1895" data-vis="08" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Afot3602.jpg?width=960"/></a>
+              <div class="fallback" hidden="">Fotografia indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:Afot3602.jpg">Consultar ficha do acervo</a>.</div>
+              <figcaption>Vendedor de tecidos no Rio de Janeiro, 1895. Marc Ferrez; domínio público indicado. <a href="https://commons.wikimedia.org/wiki/File:Afot3602.jpg">Ficha e licença</a>.</figcaption>
+            </figure>
+            <div>
+              <p class="prose">Essa perspectiva é especialmente importante no Brasil. A formação do mercado de trabalho ocorreu em uma sociedade marcada pela escravização indígena e africana, pela exclusão de parcelas da população dos sistemas de proteção e pela distribuição desigual de oportunidades. As formas contemporâneas de <strong>informalidade</strong> não podem ser explicadas somente por escolhas individuais, falta de iniciativa ou baixa qualificação. É necessário investigar a oferta de empregos protegidos, as estruturas produtivas e as desigualdades de acesso a renda, educação e direitos.</p>
+              <p class="prose analysis">A fotografia situa a presença histórica do comércio ambulante na cidade.</p>
+            </div>
+          </div>
+          <div class="pair">
+            <!-- FOTOGRAFIA | editar URL, texto alternativo, legenda e crédito neste bloco -->
+            <figure class="document" id="vis-09">
+              <a href="https://commons.wikimedia.org/wiki/File:Feira_livre_stalls_along_a_street_closed_to_traffic%2C_S%C3%A3o_Paulo.jpg" rel="noopener" target="_blank"><img alt="Feira livre em São Paulo, 2016" data-vis="09" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Feira_livre_stalls_along_a_street_closed_to_traffic%2C_S%C3%A3o_Paulo.jpg?width=960"/></a>
+              <div class="fallback" hidden="">Fotografia indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:Feira_livre_stalls_along_a_street_closed_to_traffic%2C_S%C3%A3o_Paulo.jpg">Consultar ficha do acervo</a>.</div>
+              <figcaption>Feira livre em São Paulo, 2016. Wilfredor; CC0. <a href="https://commons.wikimedia.org/wiki/File:Feira_livre_stalls_along_a_street_closed_to_traffic%2C_S%C3%A3o_Paulo.jpg">Ficha e licença</a>.</figcaption>
+            </figure>
+            <div>
+              <p class="prose">Noronha (2003) distingue três dimensões da classificação social dos contratos: a econômica e institucional (formal ou informal), a jurídica (legal ou ilegal) e a normativa (justo ou injusto). A distinção evita tratar automaticamente atividades informais como criminosas ou assumir que todo contrato permitido por lei produz condições justas. Um empregado sem registro obrigatório e uma pessoa que vende produtos por conta própria sem CNPJ podem ser classificados como informais, mas suas situações jurídicas não são idênticas.</p>
+              <p class="prose analysis">Comércio em espaço público pode coexistir com diferentes formas de formalização.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Dimensão</th>
+                  <th scope="col">Pergunta para interpretar a relação</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Formalidade</td>
+                  <td>Há registro do emprego ou formalização da atividade, segundo o critério adotado?</td>
+                </tr>
+                <tr>
+                  <td>Legalidade</td>
+                  <td>As obrigações e direitos previstos em lei estão sendo respeitados?</td>
+                </tr>
+                <tr>
+                  <td>Justiça social</td>
+                  <td>As condições de trabalho, remuneração e proteção são consideradas adequadas?</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <!-- Curadoria audiovisual AV-02 | Modelo C | editar título, autoria e links -->
+          <aside class="av-note av-graphite" id="av-02" aria-labelledby="av-02-title">
+            <div class="av-label"><svg class="av-icon" viewBox="0 0 48 36" width="26" height="20" aria-hidden="true" focusable="false"><rect width="48" height="36" rx="9" fill="#C4302B"/><path d="M19 10 L33 18 L19 26 Z" fill="white"/></svg><span>Para aprofundar</span></div>
+            <div class="av-title" id="av-02-title">Caminhos da Reportagem: Trabalhadores informais</div>
+            <div class="av-meta">TV Brasil · Reportagem documental · 26 jul. 2020 · 26min39s</div>
+            <div class="av-links">
+              <a class="av-link" href="https://www.youtube.com/watch?v=Ri5iKFzVW_E" target="_blank" rel="noopener noreferrer" aria-label="Acessar vídeo: Caminhos da Reportagem: Trabalhadores informais (abre em nova aba)">Acessar vídeo <span aria-hidden="true">↗</span></a>
+            </div>
+          </aside>
+          <p class="question"><u>Se uma atividade gera renda e está integrada à economia moderna, por que ainda pode ser informal?</u></p>
+          <p class="source">Fonte: <a href="https://doi.org/10.1590/S0103-49792010000100011">Costa (2010), Caderno CRH.</a></p>
+          <p class="source">Fonte: <a href="https://www.scielo.br/j/rbcsoc/a/WqC7d74FgfmJN9hhKPXhxpt/">Noronha (2003), Revista Brasileira de Ciências Sociais.</a></p>
+        </div>
+      </details>
+      <!-- 07 | 3. O retrato do mercado de trabalho brasileiro -->
+      
+<!-- HTML 03.07 | t3 -->
+<details class="chapter" id="t3">
+        <summary><h2>3. O retrato do mercado de trabalho brasileiro</h2></summary>
+        <div class="chapter-content">
+          <p class="prose">O IBGE investiga o mercado de trabalho por meio da Pesquisa Nacional por Amostra de Domicílios Contínua (PNAD Contínua). A <strong>taxa de desocupação</strong> relaciona as pessoas desocupadas à força de trabalho. Já a <strong>taxa de informalidade</strong> relaciona os trabalhadores informais ao conjunto de ocupados. Essas medidas possuem denominadores distintos e respondem a perguntas diferentes. A redução do desemprego, por exemplo, não permite concluir automaticamente que houve expansão de empregos com direitos ou aumento da qualidade das ocupações.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Indicador</th>
+                  <th scope="col">Valor</th>
+                  <th scope="col">Período</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>População ocupada</td>
+                  <td>103,7 milhões</td>
+                  <td>Ago.–out. 2026</td>
+                </tr>
+                <tr>
+                  <td>Taxa de desocupação</td>
+                  <td>5,1%</td>
+                  <td>Ago.–out. 2026</td>
+                </tr>
+                <tr>
+                  <td>Taxa de subutilização</td>
+                  <td>12,7%</td>
+                  <td>Ago.–out. 2026</td>
+                </tr>
+                <tr>
+                  <td>Taxa de informalidade</td>
+                  <td>37,5%</td>
+                  <td>Jul.–set. 2026</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="caption">Quadro 1. IBGE/PNAD Contínua, Ministério da Fazenda e ETENE/BNB, conforme dossiê científico 02.2. Os períodos de referência não são idênticos.</p>
+          <p class="prose">A desocupação não é equivalente à <strong>subutilização</strong> da força de trabalho. Esta última é uma medida mais ampla, que contempla desocupados, subocupados por insuficiência de horas e a força de trabalho potencial, segundo a metodologia do IBGE. A subocupação por insuficiência de horas caracteriza ocupados que trabalham menos de 40 horas semanais, desejam e estão disponíveis para trabalhar mais, de acordo com os critérios da pesquisa.</p>
+          <!-- FLASHCARD | Subutilização da força de trabalho | editar o conceito e os dois exemplos abaixo -->
+          <details class="flash tone-0" data-card="fc-5" data-section="3">
+            <summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Subutilização da força de trabalho</span><small>Consultar conceito e exemplos</small></span></summary>
+            <div class="flash-body">
+              <h3>O que é?</h3>
+              <p>Categoria estatística que identifica situações nas quais a força de trabalho disponível não é plenamente utilizada pela economia.</p>
+              <h3>Como funciona?</h3>
+              <p>A medida composta de subutilização do IBGE abrange as pessoas desocupadas, os trabalhadores subocupados por insuficiência de horas e a força de trabalho potencial. Seu objetivo é identificar dificuldades de inserção ocupacional que não aparecem integralmente na taxa de desocupação.</p>
+              <h3>Exemplos</h3>
+              <div class="examples">
+                <p>Uma trabalhadora consegue trabalhar apenas 20 horas semanais, embora deseje e esteja disponível para trabalhar mais horas. Sua inserção pode ser classificada como subocupação por insuficiência de horas.</p>
+                <p>Uma pessoa desiste de procurar emprego depois de sucessivas tentativas frustradas, embora deseje trabalhar e esteja disponível. Conforme os critérios do IBGE, pode integrar a força de trabalho potencial na condição de desalentada.</p>
+              </div>
+            </div>
+          </details>
+          <!-- SUBTÓPICO | 3.1. Como o IBGE mede a informalidade? -->
+          <details class="sub" id="p47" open="">
+            <summary><h3>3.1. Como o IBGE mede a informalidade?</h3></summary>
+            <div class="sub-content">
+              <div class="pair">
+                <!-- FOTOGRAFIA | editar URL, texto alternativo, legenda e crédito neste bloco -->
+                <figure class="document" id="vis-10">
+                  <a href="https://commons.wikimedia.org/wiki/File:Market_vendors_in_Rio_de_Janeiro%2C_Brazil.jpg" rel="noopener" target="_blank"><img alt="Comerciantes em mercado, Rio de Janeiro" data-vis="10" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Market_vendors_in_Rio_de_Janeiro%2C_Brazil.jpg?width=960"/></a>
+                  <div class="fallback" hidden="">Fotografia indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:Market_vendors_in_Rio_de_Janeiro%2C_Brazil.jpg">Consultar ficha do acervo</a>.</div>
+                  <figcaption>Comerciantes em mercado, Rio de Janeiro. Wilfredor; CC0. <a href="https://commons.wikimedia.org/wiki/File:Market_vendors_in_Rio_de_Janeiro%2C_Brazil.jpg">Ficha e licença</a>.</figcaption>
+                </figure>
+                <div>
+                  <p class="prose">A medida inclui empregados privados e trabalhadores domésticos sem carteira assinada, trabalhadores por conta própria e empregadores sem CNPJ, e trabalhadores familiares auxiliares. Divide-se o número de ocupados informais pelo total de ocupados e multiplica-se por 100. Essa aproximação estatística não mede diretamente todas as formas de <strong>precarização</strong> nem identifica, por si só, fraudes contratuais.</p>
+                  <p class="prose analysis">A classificação estatística exige informação sobre registro, não apenas a observação da ocupação.</p>
+                </div>
+              </div>
+              <!-- RECURSO VISUAL | dados, rótulos e fonte -->
+              <div class="diagram">
+                <h3>Taxa de informalidade</h3>
+                <p>Ocupados informais ÷ total de ocupados × 100</p>
+              </div>
+              <!-- Curadoria audiovisual AV-03 | Modelo C | editar título, autoria e links -->
+              <aside class="av-note" id="av-03" aria-labelledby="av-03-title">
+                <div class="av-label"><svg class="av-icon" viewBox="0 0 48 36" width="26" height="20" aria-hidden="true" focusable="false"><rect width="48" height="36" rx="9" fill="#C4302B"/><path d="M19 10 L33 18 L19 26 Z" fill="white"/></svg><span>Para aprofundar</span></div>
+                <div class="av-title" id="av-03-title">Coordenadora da PNAD Contínua explica taxa de desocupação do IBGE</div>
+                <div class="av-meta">IBGE · Entrevista com Adriana Beringuy · 26 fev. 2026</div>
+                <div class="av-links">
+                  <a class="av-link" href="https://www.youtube.com/watch?v=MNFCg8BAj_E" target="_blank" rel="noopener noreferrer" aria-label="Acessar vídeo: Coordenadora da PNAD Contínua explica taxa de desocupação do IBGE (abre em nova aba)">Acessar vídeo <span aria-hidden="true">↗</span></a>
+                </div>
+              </aside>
+              <p class="question"><u>Como pode haver uma taxa de desocupação de 5,1% e uma taxa de informalidade próxima de 38%?</u></p>
+              <p class="source">Fonte: <a href="https://www.ibge.gov.br/estatisticas/sociais/trabalho/9171-pesquisa-nacional-por-amostra-de-domicilios-continua.html">IBGE, PNAD Contínua.</a></p>
+              <p class="source">Fonte: <a href="https://www.gov.br/fazenda/pt-br/central-de-conteudo/publicacoes/conjuntura-economica/emprego-e-renda/2026/informativo-pnad-out2026.html">Ministério da Fazenda, informativo PNAD, outubro de 2026.</a></p>
+            </div>
+          </details>
+          <!-- SUBTÓPICO | 3.2. Desigualdades regionais: Brasil, Nordeste e Rio Grande do Norte -->
+          <details class="sub" id="p53" open="">
+            <summary><h3>3.2. Desigualdades regionais: Brasil, Nordeste e Rio Grande do Norte</h3></summary>
+            <div class="sub-content">
+              <div class="pair">
+                <!-- FOTOGRAFIA | editar URL, texto alternativo, legenda e crédito neste bloco -->
+                <figure class="document" id="vis-11">
+                  <a href="https://commons.wikimedia.org/wiki/File:Produce_shop_selling_coconuts%2C_cassava_and_sweet_potatoes_in_Recife.jpg" rel="noopener" target="_blank"><img alt="Comércio de alimentos, Recife" data-vis="11" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Produce_shop_selling_coconuts%2C_cassava_and_sweet_potatoes_in_Recife.jpg?width=960"/></a>
+                  <div class="fallback" hidden="">Fotografia indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:Produce_shop_selling_coconuts%2C_cassava_and_sweet_potatoes_in_Recife.jpg">Consultar ficha do acervo</a>.</div>
+                  <figcaption>Comércio de alimentos, Recife. Wilfredor; CC0. <a href="https://commons.wikimedia.org/wiki/File:Produce_shop_selling_coconuts%2C_cassava_and_sweet_potatoes_in_Recife.jpg">Ficha e licença</a>.</figcaption>
+                </figure>
+                <div>
+                  <p class="prose">A <strong>informalidade</strong> assume proporções distintas no território nacional. A comparação entre Brasil, Nordeste e Rio Grande do Norte permite relacionar o tema às estruturas econômicas regionais. A diferença entre os indicadores não demonstra inferioridade cultural, falta de esforço ou incapacidade das populações. Ela orienta a investigação das oportunidades de <strong>emprego</strong> protegido, da composição setorial e das desigualdades historicamente constituídas.</p>
+                  <p class="prose analysis">Registro de atividade comercial nordestina; não representa a região inteira nem mede sua informalidade.</p>
+                </div>
+              </div>
+              <div class="pair reverse">
+                <!-- FOTOGRAFIA | editar URL, texto alternativo, legenda e crédito neste bloco -->
+                <figure class="document" id="vis-12">
+                  <a href="https://commons.wikimedia.org/wiki/File:Mercado_Artesanal_en_S%C3%A3o_Paulo_2.jpg" rel="noopener" target="_blank"><img alt="Mercado de artesanato, São Paulo" data-vis="12" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Mercado_Artesanal_en_S%C3%A3o_Paulo_2.jpg?width=960"/></a>
+                  <div class="fallback" hidden="">Fotografia indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:Mercado_Artesanal_en_S%C3%A3o_Paulo_2.jpg">Consultar ficha do acervo</a>.</div>
+                  <figcaption>Mercado de artesanato, São Paulo. Wilfredor; CC0. <a href="https://commons.wikimedia.org/wiki/File:Mercado_Artesanal_en_S%C3%A3o_Paulo_2.jpg">Ficha e licença</a>.</figcaption>
+                </figure>
+                <p class="prose analysis">Comparação de atividades econômicas em contextos urbanos distintos, sem inferência direta sobre taxas.</p>
+              </div>
+              <!-- RECURSO VISUAL | dados, rótulos e fonte -->
+              <figure class="graph">
+                <h3>Taxa de informalidade (%)</h3>
+                <p class="caption">Terceiro trimestre de 2026</p>
+                <div class="barrow"><span>Norte</span><div class="track"><div class="fill" style="width:51.5%"></div></div><b>51,5%</b></div>
+                <div class="barrow"><span>Nordeste</span><div class="track"><div class="fill" style="width:49.2%"></div></div><b>49,2%</b></div>
+                <div class="barrow"><span>Rio Grande do Norte</span><div class="track"><div class="fill" style="width:40.5%"></div></div><b>40,5%</b></div>
+                <div class="barrow"><span>Brasil</span><div class="track"><div class="fill" style="width:37.5%"></div></div><b>37,5%</b></div>
+                <div class="barrow"><span>Centro-Oeste</span><div class="track"><div class="fill" style="width:33.2%"></div></div><b>33,2%</b></div>
+                <div class="barrow"><span>Sudeste</span><div class="track"><div class="fill" style="width:32.9%"></div></div><b>32,9%</b></div>
+                <div class="barrow"><span>Sul</span><div class="track"><div class="fill" style="width:28.8%"></div></div><b>28,8%</b></div>
+                <figcaption>Escala de 0 a 100%. Fonte: PNAD Contínua; ETENE/BNB, novembro de 2026, conforme plano.</figcaption>
+              </figure>
+              <p class="caption">Gráfico 1. Taxa de informalidade no terceiro trimestre de 2026. Elaboração a partir do dossiê 02.2, com base na PNAD Contínua e na sistematização ETENE/BNB, nov. 2026.</p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Período</th>
+                      <th scope="col">Brasil</th>
+                      <th scope="col">Nordeste</th>
+                      <th scope="col">RN</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>3º tri. 2025</td>
+                      <td>37,8%</td>
+                      <td>50,3%</td>
+                      <td>42,0%</td>
+                    </tr>
+                    <tr>
+                      <td>2º tri. 2026</td>
+                      <td>37,4%</td>
+                      <td>48,7%</td>
+                      <td>41,3%</td>
+                    </tr>
+                    <tr>
+                      <td>3º tri. 2026</td>
+                      <td>37,5%</td>
+                      <td>49,2%</td>
+                      <td>40,5%</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="caption">Quadro 2. Três períodos selecionados, não consecutivos. Fonte: PNAD Contínua; ETENE/BNB, conforme dossiê 02.2.</p>
+              <p class="prose">Entre o terceiro trimestre de 2025 e o terceiro trimestre de 2026, o Rio Grande do Norte passou de 42,0% para 40,5%, diferença de 1,5 ponto percentual. No último período, o indicador estadual permaneceu acima do nacional. A queda observada não demonstra, isoladamente, que a <strong>informalidade</strong> deixou de ser estrutural, nem identifica suas causas.</p>
+              <p class="question"><u>Que informações adicionais seriam necessárias para explicar as diferenças entre os indicadores do Nordeste e do Brasil?</u></p>
+              <p class="source">Fonte: <a href="https://www.bnb.gov.br/s482-dspace/handle/123456789/2565">ETENE/BNB, Mercado de trabalho, n. 138, nov. 2026 (registro institucional).</a></p>
+            </div>
+          </details>
+        </div>
+      </details>
+      <!-- 08 | 4. Contratos de trabalho e fragmentação dos vínculos -->
+      
+<!-- HTML 03.08 | t4 -->
+<details class="chapter" id="t4">
+        <summary><h2>4. Contratos de trabalho e fragmentação dos vínculos</h2></summary>
+        <div class="chapter-content">
+          <p class="prose">A OIT (2016) identifica modalidades não convencionais de <strong>emprego</strong>, entre elas contratos temporários, jornadas parciais, trabalho sob convocação e relações contratuais entre múltiplas empresas. A diversidade contratual, por si só, não determina a <strong>precarização</strong>. Sua análise exige investigar a duração do vínculo, as garantias, a continuidade da renda e a possibilidade de exercer autonomia. Algumas modalidades não são recentes em sua origem, mas assumem novas configurações e relevância na organização contemporânea do trabalho.</p>
+          <div class="pair">
+            <!-- FOTOGRAFIA | editar URL, texto alternativo, legenda e crédito neste bloco -->
+            <figure class="document" id="vis-13">
+              <a href="https://commons.wikimedia.org/wiki/File:Workers_on_dam_construction_project_-_NARA_-_285805.jpg" rel="noopener" target="_blank"><img alt="Trabalhadores em obra de barragem" data-vis="13" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Workers_on_dam_construction_project_-_NARA_-_285805.jpg?width=960"/></a>
+              <div class="fallback" hidden="">Fotografia indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:Workers_on_dam_construction_project_-_NARA_-_285805.jpg">Consultar ficha do acervo</a>.</div>
+              <figcaption>Trabalhadores em obra de barragem. NARA; governo federal dos EUA; domínio público nos EUA. <a href="https://commons.wikimedia.org/wiki/File:Workers_on_dam_construction_project_-_NARA_-_285805.jpg">Ficha e licença</a>.</figcaption>
+            </figure>
+            <p class="prose analysis">A organização de uma obra envolve diversas funções; a imagem não identifica a modalidade de contratação.</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Modalidade</th>
+                  <th scope="col">Característica e questão central</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Prazo indeterminado</td>
+                  <td>Contrato sem data previamente fixada para término; estabilidade relativa, não garantia de emprego permanente.</td>
+                </tr>
+                <tr>
+                  <td>Prazo determinado</td>
+                  <td>Relação de emprego com duração delimitada; continuidade após o término.</td>
+                </tr>
+                <tr>
+                  <td>Trabalho temporário</td>
+                  <td>Empresa de trabalho temporário disponibiliza trabalhadores para necessidade transitória de outra empresa; descontinuidade e rotatividade.</td>
+                </tr>
+                <tr>
+                  <td>Terceirização</td>
+                  <td>Empresa prestadora executa serviços para contratante; divisão de vínculos e responsabilidades.</td>
+                </tr>
+                <tr>
+                  <td>Trabalho intermitente</td>
+                  <td>Emprego subordinado descontínuo, mediante convocações; previsibilidade de renda.</td>
+                </tr>
+                <tr>
+                  <td>Trabalho autônomo / PJ</td>
+                  <td>Prestação por conta própria ou por pessoa jurídica; autonomia efetiva, despesas e proteção.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <!-- SUBTÓPICO | 4.1. Terceirização: o mesmo espaço, diferentes vínculos -->
+          <details class="sub" id="p68" open="">
+            <summary><h3>4.1. Terceirização: o mesmo espaço, diferentes vínculos</h3></summary>
+            <div class="sub-content">
+              <div class="pair">
+                <!-- FOTOGRAFIA | editar URL, texto alternativo, legenda e crédito neste bloco -->
+                <figure class="document" id="vis-14">
+                  <a href="https://commons.wikimedia.org/wiki/File:File-22.-Crews_have_removed_the_remaining_standing_components_of_the_addition_and_are_cleaning_up_any_remaining_rubble._%289dda68a6-2612-4a08-8b85-09d2ce029d89%29.jpg" rel="noopener" target="_blank"><img alt="Limpeza de resíduos em obra" data-vis="14" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/File-22.-Crews_have_removed_the_remaining_standing_components_of_the_addition_and_are_cleaning_up_any_remaining_rubble._%289dda68a6-2612-4a08-8b85-09d2ce029d89%29.jpg?width=960"/></a>
+                  <div class="fallback" hidden="">Fotografia indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:File-22.-Crews_have_removed_the_remaining_standing_components_of_the_addition_and_are_cleaning_up_any_remaining_rubble._%289dda68a6-2612-4a08-8b85-09d2ce029d89%29.jpg">Consultar ficha do acervo</a>.</div>
+                  <figcaption>Limpeza de resíduos em obra. National Park Service; domínio público nos EUA. <a href="https://commons.wikimedia.org/wiki/File:File-22.-Crews_have_removed_the_remaining_standing_components_of_the_addition_and_are_cleaning_up_any_remaining_rubble._%289dda68a6-2612-4a08-8b85-09d2ce029d89%29.jpg">Ficha e licença</a>.</figcaption>
+                </figure>
+                <div>
+                  <p class="prose">Antunes (2015) associa a expansão da <strong>terceirização</strong> à fragmentação da classe trabalhadora e à possibilidade de redução da proteção. Em uma instituição, empregados da prestadora podem atuar ao lado de empregados diretos, mas estar submetidos a diferentes condições de remuneração e benefícios. A contratante celebra um contrato com a prestadora, que contrata, remunera e dirige seus empregados. Essa estrutura triangular não elimina automaticamente as responsabilidades legais da contratante. A Lei nº 6.019/1974, com alterações de 2017, regula o <strong>trabalho temporário</strong> e a prestação de serviços a terceiros.</p>
+                  <!-- FLASHCARD | Terceirização | editar o conceito e os dois exemplos abaixo -->
+                  <details class="flash tone-1" data-card="fc-6" data-section="4">
+                    <summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Terceirização</span><small>Consultar conceito e exemplos</small></span></summary>
+                    <div class="flash-body">
+                      <h3>O que é?</h3>
+                      <p>Forma de organização do trabalho na qual uma empresa ou instituição transfere a execução de determinadas atividades a outra empresa, responsável pela prestação dos serviços contratados.</p>
+                      <h3>Como funciona?</h3>
+                      <p>Estabelece-se uma relação triangular entre a empresa contratante, a empresa prestadora e os trabalhadores empregados pela prestadora. Segundo Antunes (2015), a expansão da terceirização pode fragmentar a classe trabalhadora, produzindo diferenças contratuais, salariais e de representação coletiva entre pessoas que compartilham o mesmo espaço produtivo.</p>
+                      <h3>Exemplos</h3>
+                      <div class="examples">
+                        <p>Um instituto federal contrata uma empresa para executar os serviços de limpeza. Os trabalhadores realizam suas atividades nas instalações do instituto, mas possuem vínculo empregatício com a empresa prestadora.</p>
+                        <p>Uma indústria de alimentos mantém trabalhadores diretamente contratados na produção e contrata outra empresa para realizar a manutenção das máquinas. Embora compartilhem o ambiente industrial, os trabalhadores podem estar submetidos a diferentes salários, benefícios e condições contratuais.</p>
+                      </div>
+                    </div>
+                  </details>
+                  <p class="prose analysis">Atividades de limpeza e construção podem ser executadas sob vínculos distintos.</p>
+                </div>
+              </div>
+              <div class="pair reverse">
+                <!-- FOTOGRAFIA | editar URL, texto alternativo, legenda e crédito neste bloco -->
+                <figure class="document" id="vis-15">
+                  <a href="https://commons.wikimedia.org/wiki/File:Kitchen_staff_preparing_to_cook_%288d889e77-ce49-e1bb-28f6-2562a02fddb5%29.JPG" rel="noopener" target="_blank"><img alt="Equipe preparando alimentos" data-vis="15" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Kitchen_staff_preparing_to_cook_%288d889e77-ce49-e1bb-28f6-2562a02fddb5%29.JPG?width=960"/></a>
+                  <div class="fallback" hidden="">Fotografia indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:Kitchen_staff_preparing_to_cook_%288d889e77-ce49-e1bb-28f6-2562a02fddb5%29.JPG">Consultar ficha do acervo</a>.</div>
+                  <figcaption>Equipe preparando alimentos. National Park Service; domínio público nos EUA. <a href="https://commons.wikimedia.org/wiki/File:Kitchen_staff_preparing_to_cook_%288d889e77-ce49-e1bb-28f6-2562a02fddb5%29.JPG">Ficha e licença</a>.</figcaption>
+                </figure>
+                <p class="prose analysis">O trabalho coletivo na cozinha não demonstra se há terceirização; investigue quem contrata e remunera.</p>
+              </div>
+              <!-- RECURSO VISUAL | dados, rótulos e fonte -->
+              <figure class="diagram">
+                <svg aria-label="Contratante celebra contrato comercial com prestadora; prestadora mantém vínculo de emprego com trabalhador; trabalhador presta serviço à contratante" role="img" style="width:100%;max-height:280px" viewbox="0 0 620 260"><g font-family="system-ui" text-anchor="middle"><rect fill="#41434B" height="52" rx="5" width="240" x="190" y="5"></rect><text fill="white" font-size="17" x="310" y="36">Empresa contratante</text><path d="M310 57V102 M304 94L310 102 316 94" fill="none" stroke="#785C70" stroke-width="2"></path><text fill="currentColor" font-size="13" x="408" y="82">Contrato comercial</text><rect fill="#785C70" height="52" rx="5" width="240" x="190" y="102"></rect><text fill="white" font-size="17" x="310" y="133">Empresa prestadora</text><path d="M310 154V200 M304 192L310 200 316 192" fill="none" stroke="#785C70" stroke-width="2"></path><text fill="currentColor" font-size="13" x="420" y="181">Vínculo de emprego</text><rect fill="#63515F" height="52" rx="5" width="240" x="190" y="200"></rect><text fill="white" font-size="17" x="310" y="231">Trabalhador</text><path d="M190 226H75V31H190 M181 25L190 31 181 37" fill="none" stroke="#785C70" stroke-dasharray="5 4" stroke-width="2"></path><text fill="currentColor" font-size="13" transform="rotate(-90 59 128)" x="59" y="128">Prestação do serviço</text></g></svg>
+                <figcaption>Relação triangular de terceirização. Fonte: Lei nº 6.019/1974.</figcaption>
+              </figure>
+              <!-- Curadoria audiovisual AV-04 | Modelo C | editar título, autoria e links -->
+              <aside class="av-note av-graphite" id="av-04" aria-labelledby="av-04-title">
+                <div class="av-label"><svg class="av-icon" viewBox="0 0 48 36" width="26" height="20" aria-hidden="true" focusable="false"><rect width="48" height="36" rx="9" fill="#C4302B"/><path d="M19 10 L33 18 L19 26 Z" fill="white"/></svg><span>Para aprofundar</span></div>
+                <div class="av-title" id="av-04-title">Vozes da CLT: terceirização e pejotização</div>
+                <div class="av-meta">Tribunal Superior do Trabalho · Episódio 9, com Alexandre Ramos · 26 ago. 2024</div>
+                <div class="av-links">
+                  <a class="av-link" href="https://www.youtube.com/watch?v=de6-yIQMP2s" target="_blank" rel="noopener noreferrer" aria-label="Acessar vídeo: Vozes da CLT: terceirização e pejotização (abre em nova aba)">Acessar vídeo <span aria-hidden="true">↗</span></a>
+                </div>
+              </aside>
+              <p class="question"><u>Trabalhar no mesmo estabelecimento significa possuir o mesmo empregador, salário e direitos?</u></p>
+              <p class="source">Fonte: <a href="https://periodicos.ufpb.br/index.php/abet/article/view/25698">Antunes (2015), A sociedade da terceirização total.</a></p>
+              <p class="source">Fonte: <a href="https://www.planalto.gov.br/ccivil_03/leis/l6019compilado.htm">Lei nº 6.019/1974, texto compilado.</a></p>
+            </div>
+          </details>
+        </div>
+      </details>
+      <!-- 09 | 5. Trabalhar somente quando houver demanda -->
+      
+<!-- HTML 03.09 | t5 -->
+<details class="chapter" id="t5">
+        <summary><h2>5. Trabalhar somente quando houver demanda</h2></summary>
+        <div class="chapter-content">
+          <p class="prose">O <strong>trabalho intermitente</strong> constitui um caso em que <strong>emprego</strong> formal e renda instável podem coexistir. A CLT, nos arts. 443 e 452-A, prevê a prestação subordinada descontínua, alternada com períodos de inatividade, mediante convocação. A modalidade não estabelece uma quantidade mínima mensal de horas remuneradas. O valor-hora deve respeitar os parâmetros legais e, ao final do período de prestação, incidem as parcelas previstas no art. 452-A. A existência do contrato, portanto, não equivale a um salário mensal fixo.</p>
+          <!-- FLASHCARD | Trabalho intermitente | editar o conceito e os dois exemplos abaixo -->
+          <details class="flash tone-2" data-card="fc-7" data-section="5">
+            <summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Trabalho intermitente</span><small>Consultar conceito e exemplos</small></span></summary>
+            <div class="flash-body">
+              <h3>O que é?</h3>
+              <p>Modalidade de contrato de emprego prevista na CLT, caracterizada pela alternância entre períodos de prestação subordinada de serviços e períodos de inatividade.</p>
+              <h3>Como funciona?</h3>
+              <p>O empregador convoca o trabalhador conforme suas necessidades, observando as condições estabelecidas pela legislação. A remuneração está vinculada aos períodos de trabalho realizados, acrescida das parcelas legais correspondentes. Como não existe garantia de uma quantidade mínima mensal de horas contratadas, a continuidade da renda pode tornar-se imprevisível.</p>
+              <h3>Exemplos</h3>
+              <div class="examples">
+                <p>Uma empresa de eventos contrata garçons em regime intermitente e realiza convocações conforme a quantidade de festas e cerimônias programadas. Em meses com poucos eventos, a remuneração proveniente desse vínculo diminui.</p>
+                <p>Uma loja convoca trabalhadores intermitentes durante períodos de maior movimento comercial, como festas de fim de ano. Nos meses seguintes, eles podem permanecer sem convocações e sem receber remuneração por aquele vínculo.</p>
+              </div>
+            </div>
+          </details>
+          <div class="pair">
+            <!-- FOTOGRAFIA | editar URL, texto alternativo, legenda e crédito neste bloco -->
+            <figure class="document" id="vis-16">
+              <a href="https://commons.wikimedia.org/wiki/File:Photograph_of_Workmen_Building_Props_and_a_Stage_in_the_East_Room_in_Preparation_for_a_State_Dinner_Honoring_the_Prime_Minister_of_Singapore_-_NARA_-_7518575.jpg" rel="noopener" target="_blank"><img alt="Preparação de estrutura para evento" data-vis="16" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Photograph_of_Workmen_Building_Props_and_a_Stage_in_the_East_Room_in_Preparation_for_a_State_Dinner_Honoring_the_Prime_Minister_of_Singapore_-_NARA_-_7518575.jpg?width=960"/></a>
+              <div class="fallback" hidden="">Fotografia indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:Photograph_of_Workmen_Building_Props_and_a_Stage_in_the_East_Room_in_Preparation_for_a_State_Dinner_Honoring_the_Prime_Minister_of_Singapore_-_NARA_-_7518575.jpg">Consultar ficha do acervo</a>.</div>
+              <figcaption>Preparação de estrutura para evento. NARA; domínio público indicado. <a href="https://commons.wikimedia.org/wiki/File:Photograph_of_Workmen_Building_Props_and_a_Stage_in_the_East_Room_in_Preparation_for_a_State_Dinner_Honoring_the_Prime_Minister_of_Singapore_-_NARA_-_7518575.jpg">Ficha e licença</a>.</figcaption>
+            </figure>
+            <p class="prose analysis">Eventos ilustram a variação de demanda por serviços, sem comprovar vínculo intermitente dos retratados.</p>
+          </div>
+          <div class="pair">
+            <!-- FOTOGRAFIA | editar URL, texto alternativo, legenda e crédito neste bloco -->
+            <figure class="document" id="vis-17">
+              <a href="https://commons.wikimedia.org/wiki/File:THE_YOUNG_WAITRESS_AT_THE_LOCAL_A%26W_SNACK_BAR_IS_SAVING_HER_EARNINGS_FOR_OUT-OF-TOWN_SCHOOLING_-_NARA_-_552614.jpg" rel="noopener" target="_blank"><img alt="Trabalhadora de lanchonete nos EUA" data-vis="17" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/THE_YOUNG_WAITRESS_AT_THE_LOCAL_A%26W_SNACK_BAR_IS_SAVING_HER_EARNINGS_FOR_OUT-OF-TOWN_SCHOOLING_-_NARA_-_552614.jpg?width=960"/></a>
+              <div class="fallback" hidden="">Fotografia indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:THE_YOUNG_WAITRESS_AT_THE_LOCAL_A%26W_SNACK_BAR_IS_SAVING_HER_EARNINGS_FOR_OUT-OF-TOWN_SCHOOLING_-_NARA_-_552614.jpg">Consultar ficha do acervo</a>.</div>
+              <figcaption>Trabalhadora de lanchonete nos EUA. NARA/EPA; domínio público nos EUA. <a href="https://commons.wikimedia.org/wiki/File:THE_YOUNG_WAITRESS_AT_THE_LOCAL_A%26W_SNACK_BAR_IS_SAVING_HER_EARNINGS_FOR_OUT-OF-TOWN_SCHOOLING_-_NARA_-_552614.jpg">Ficha e licença</a>.</figcaption>
+            </figure>
+            <div>
+              <p class="prose">Abílio, Amorim e Grohmann (2021) discutem o trabalhador mobilizado conforme a demanda, denominado trabalhador just-in-time. Embora o contrato intermitente e o <strong>trabalho sob demanda</strong> não sejam equivalentes, a categoria ajuda a compreender o mecanismo econômico pelo qual a força de trabalho é utilizada de modo descontínuo. A análise das plataformas digitais será aprofundada na aula seguinte.</p>
+              <!-- FLASHCARD | Trabalho sob demanda | editar o conceito e os dois exemplos abaixo -->
+              <details class="flash tone-3" data-card="fc-8" data-section="5">
+                <summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Trabalho sob demanda</span><small>Consultar conceito e exemplos</small></span></summary>
+                <div class="flash-body">
+                  <h3>O que é?</h3>
+                  <p>Forma de organização na qual a força de trabalho é mobilizada conforme as necessidades imediatas da atividade econômica. Abílio, Amorim e Grohmann (2021) relacionam esse processo à categoria de trabalhador just-in-time.</p>
+                  <h3>Como funciona?</h3>
+                  <p>O contratante ajusta a utilização da força de trabalho às oscilações da demanda. O trabalhador pode precisar manter-se disponível para realizar serviços sem possuir garantia de remuneração durante os períodos de espera. Esse mecanismo pode estar presente em diferentes relações contratuais, não sendo exclusivo do contrato intermitente ou das plataformas digitais.</p>
+                  <h3>Exemplos</h3>
+                  <div class="examples">
+                    <p>Uma rede de estabelecimentos comerciais contrata profissionais de manutenção por chamado. Os profissionais precisam organizar sua disponibilidade, mas recebem somente pelos serviços solicitados e executados.</p>
+                    <p>Uma empresa de distribuição amplia temporariamente sua equipe de trabalhadores intermitentes quando aumenta o volume de mercadorias. Com a redução dos pedidos, diminui também a quantidade de trabalho remunerado oferecida a esses empregados.</p>
+                  </div>
+                </div>
+              </details>
+              <p class="prose analysis">O registro permite discutir a relação entre rendimento e projetos de vida, não a modalidade de contrato.</p>
+            </div>
+          </div>
+          <!-- RECURSO VISUAL | dados, rótulos e fonte -->
+          <div class="graph sim"><h3>Simulação de remuneração intermitente</h3><label>Valor por hora (R$) <input id="hourrate" min="0" step="0.5" type="number" value="15"/></label><p><label for="hours">Horas remuneradas no mês: <span id="hval">40</span></label></p><input id="hours" max="200" min="0" step="5" type="range" value="40"/><p>Remuneração-base: <output id="salary">R$ 600,00</output></p><p class="caption">Simulação ilustrativa. Não inclui parcelas proporcionais, adicionais ou descontos; observe os limites legais do valor-hora.</p></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Horas no mês</th>
+                  <th scope="col">Valor-hora de referência</th>
+                  <th scope="col">Remuneração-base</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>0</td>
+                  <td>R$ 15,00</td>
+                  <td>R$ 0,00</td>
+                </tr>
+                <tr>
+                  <td>40</td>
+                  <td>R$ 15,00</td>
+                  <td>R$ 600,00</td>
+                </tr>
+                <tr>
+                  <td>100</td>
+                  <td>R$ 15,00</td>
+                  <td>R$ 1.500,00</td>
+                </tr>
+                <tr>
+                  <td>200</td>
+                  <td>R$ 15,00</td>
+                  <td>R$ 3.000,00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="caption">Quadro 3. Simulação de remuneração. Não inclui férias proporcionais e adicional de férias, 13º, repouso semanal remunerado, adicionais ou descontos. Valor-hora meramente ilustrativo, sujeito aos limites legais.</p>
+          <!-- SUBTÓPICO | 5.1. O que os registros de emprego revelam? -->
+          <details class="sub" id="p80" open="">
+            <summary><h3>5.1. O que os registros de emprego revelam?</h3></summary>
+            <div class="sub-content">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Indicador de vínculos intermitentes</th>
+                      <th scope="col">RAIS 2025</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Vínculos ativos ao final do ano</td>
+                      <td>Aprox. 540 mil</td>
+                    </tr>
+                    <tr>
+                      <td>Vínculos sem trabalho ou renda no ano</td>
+                      <td>49,5%</td>
+                    </tr>
+                    <tr>
+                      <td>Remuneração mensal média durante a vigência, entre os que trabalharam</td>
+                      <td>R$ 703</td>
+                    </tr>
+                    <tr>
+                      <td>Meses com atividade e remuneração abaixo de um salário mínimo</td>
+                      <td>68%</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="caption">Quadro 4. DIEESE, Emprego em Pauta, n. 33, set. 2026. Dados da RAIS 2025, conforme dossiê 02.2.</p>
+              <div class="pair">
+                <!-- FOTOGRAFIA | editar URL, texto alternativo, legenda e crédito neste bloco -->
+                <figure class="document" id="vis-18">
+                  <a href="https://commons.wikimedia.org/wiki/File:Street_food_vendor_in_Rio_de_Janeiro_at_night%2C_Brazil.jpg" rel="noopener" target="_blank"><img alt="Comércio de alimentos à noite, Rio de Janeiro, 2024" data-vis="18" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Street_food_vendor_in_Rio_de_Janeiro_at_night%2C_Brazil.jpg?width=960"/></a>
+                  <div class="fallback" hidden="">Fotografia indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:Street_food_vendor_in_Rio_de_Janeiro_at_night%2C_Brazil.jpg">Consultar ficha do acervo</a>.</div>
+                  <figcaption>Comércio de alimentos à noite, Rio de Janeiro, 2024. Wilfredor; CC0. <a href="https://commons.wikimedia.org/wiki/File:Street_food_vendor_in_Rio_de_Janeiro_at_night%2C_Brazil.jpg">Ficha e licença</a>.</figcaption>
+                </figure>
+                <div>
+                  <p class="prose">Esses dados dizem respeito a vínculos e meses de atividade, não necessariamente a pessoas distintas. Um trabalhador pode ter outros contratos e rendimentos. Receber menos de um salário mínimo no mês não prova automaticamente violação do piso por hora. Os dados permitem, porém, analisar a insegurança da renda proveniente desse tipo de vínculo.</p>
+                  <p class="prose analysis">A demanda e os períodos de atividade podem variar; a fotografia não comprova a natureza da remuneração.</p>
+                </div>
+              </div>
+              <!-- Curadoria audiovisual AV-05 | Modelo C | editar título, autoria e links -->
+              <aside class="av-note" id="av-05" aria-labelledby="av-05-title">
+                <div class="av-label"><svg class="av-icon" viewBox="0 0 48 36" width="26" height="20" aria-hidden="true" focusable="false"><rect width="48" height="36" rx="9" fill="#C4302B"/><path d="M19 10 L33 18 L19 26 Z" fill="white"/></svg><span>Para aprofundar</span></div>
+                <div class="av-title" id="av-05-title">Ricardo Antunes: trabalho intermitente e o trabalhador hoje no Brasil</div>
+                <div class="av-meta">Brasil de Fato · Entrevista com Ricardo Antunes · 30 abr. 2019 · 57min08s</div>
+                <div class="av-links">
+                  <a class="av-link" href="https://www.youtube.com/watch?v=UMYovnOhk_A" target="_blank" rel="noopener noreferrer" aria-label="Acessar vídeo: Ricardo Antunes: trabalho intermitente e o trabalhador hoje no Brasil (abre em nova aba)">Acessar vídeo <span aria-hidden="true">↗</span></a>
+                </div>
+              </aside>
+              <p class="question"><u>Quem suporta o custo dos períodos em que não existe demanda pelo trabalho?</u></p>
+              <p class="source">Fonte: <a href="https://www.dieese.org.br/boletimempregoempauta/2026/boletimEmpregoPauta33/index.html">DIEESE, Emprego em Pauta n. 33, setembro de 2026.</a></p>
+            </div>
+          </details>
+        </div>
+      </details>
+      <!-- 10 | 6. Empreendedor ou trabalhador subordinado? -->
+      
+<!-- HTML 03.10 | t6 -->
+<details class="chapter" id="t6">
+        <summary><h2>6. Empreendedor ou trabalhador subordinado?</h2></summary>
+        <div class="chapter-content">
+          <p class="prose">Trabalhar por conta própria pode representar autonomia profissional, ampliação de rendimentos e possibilidade de organizar o próprio tempo. Contudo, também pode constituir uma estratégia de sobrevivência diante da ausência de oportunidades de <strong>emprego</strong> protegido. O empreendedorismo reúne experiências heterogêneas e não pode ser avaliado exclusivamente por discursos de mérito individual ou pela existência de um CNPJ.</p>
+          <div class="pair">
+            <!-- FOTOGRAFIA | editar URL, texto alternativo, legenda e crédito neste bloco -->
+            <figure class="document" id="vis-19">
+              <a href="https://commons.wikimedia.org/wiki/File:Computer_service_center.jpg" rel="noopener" target="_blank"><img alt="Centro de serviços de informática" data-vis="19" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Computer_service_center.jpg?width=960"/></a>
+              <div class="fallback" hidden="">Fotografia indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:Computer_service_center.jpg">Consultar ficha do acervo</a>.</div>
+              <figcaption>Centro de serviços de informática. Sir Ibee; CC0. <a href="https://commons.wikimedia.org/wiki/File:Computer_service_center.jpg">Ficha e licença</a>.</figcaption>
+            </figure>
+            <p class="prose analysis">O ambiente de trabalho técnico não distingue por si só emprego e atividade empresarial.</p>
+          </div>
+          <div class="pair">
+            <!-- FOTOGRAFIA | editar URL, texto alternativo, legenda e crédito neste bloco -->
+            <figure class="document" id="vis-20">
+              <a href="https://commons.wikimedia.org/wiki/File:Technicians_%28_phones%2C_radio_and_electrical_devices_repair%29.jpg" rel="noopener" target="_blank"><img alt="Técnicos em reparo de aparelhos" data-vis="20" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Technicians_%28_phones%2C_radio_and_electrical_devices_repair%29.jpg?width=960"/></a>
+              <div class="fallback" hidden="">Fotografia indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:Technicians_%28_phones%2C_radio_and_electrical_devices_repair%29.jpg">Consultar ficha do acervo</a>.</div>
+              <figcaption>Técnicos em reparo de aparelhos. MBERABAHIZI; CC0. <a href="https://commons.wikimedia.org/wiki/File:Technicians_%28_phones%2C_radio_and_electrical_devices_repair%29.jpg">Ficha e licença</a>.</figcaption>
+            </figure>
+            <div>
+              <p class="prose">A <strong>pejotização</strong> designa a contratação de serviços por meio de pessoa jurídica, sobretudo quando substitui ou pode dissimular uma relação de <strong>emprego</strong>. Não é sinônimo de fraude em toda contratação. A <strong>autonomia efetiva</strong> depende das relações concretas: quem determina preços, horários e procedimentos, quem dispõe dos instrumentos e quem suporta as perdas quando a demanda diminui. O MEI é uma forma simplificada de formalização empresarial, não uma modalidade de contrato de emprego.</p>
+              <!-- FLASHCARD | Pejotização | editar o conceito e os dois exemplos abaixo -->
+              <details class="flash tone-0" data-card="fc-9" data-section="6">
+                <summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Pejotização</span><small>Consultar conceito e exemplos</small></span></summary>
+                <div class="flash-body">
+                  <h3>O que é?</h3>
+                  <p>Expressão utilizada para designar a contratação de serviços de trabalhadores por meio de pessoas jurídicas, especialmente quando essa modalidade substitui ou pode dissimular uma relação de emprego.</p>
+                  <h3>Como funciona?</h3>
+                  <p>O trabalhador presta serviços mediante uma pessoa jurídica e pode assumir diretamente despesas, tributos e contribuições. A análise da pejotização exige distinguir a atividade empresarial efetivamente autônoma das situações em que permanecem características de uma relação empregatícia. A existência de um CNPJ não comprova, isoladamente, autonomia profissional ou fraude trabalhista.</p>
+                  <h3>Exemplos</h3>
+                  <div class="examples">
+                    <p>Um programador é contratado como pessoa jurídica, mas trabalha diariamente sob ordens da empresa, cumpre horários obrigatórios e não possui liberdade para organizar suas atividades. Essas condições podem indicar uma relação de emprego dissimulada, cuja caracterização exige análise jurídica.</p>
+                    <p>Uma profissional de desenvolvimento de sistemas possui empresa própria, atende diferentes clientes, negocia os preços dos projetos e determina seus procedimentos de trabalho. A comparação com o primeiro caso evidencia que a contratação por pessoa jurídica também pode corresponder a uma atividade empresarial autônoma.</p>
+                  </div>
+                </div>
+              </details>
+              <!-- FLASHCARD | Transferência dos riscos econômicos | editar o conceito e os dois exemplos abaixo -->
+              <details class="flash tone-1" data-card="fc-10" data-section="6">
+                <summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Transferência dos riscos econômicos</span><small>Consultar conceito e exemplos</small></span></summary>
+                <div class="flash-body">
+                  <h3>O que é?</h3>
+                  <p>Processo pelo qual custos, responsabilidades e incertezas de uma atividade econômica são deslocados de um agente econômico para outro, especialmente das empresas para os trabalhadores.</p>
+                  <h3>Como funciona?</h3>
+                  <p>Determinadas formas de contratação permitem que empresas ajustem suas despesas às oscilações do mercado, enquanto trabalhadores assumem custos de equipamentos, manutenção e períodos sem remuneração. A análise sociológica investiga como esses riscos são distribuídos e se o aumento das responsabilidades é acompanhado de maior autonomia e remuneração.</p>
+                  <h3>Exemplos</h3>
+                  <div class="examples">
+                    <p>Uma empresa substitui parte dos serviços de manutenção anteriormente executados por empregados por contratos com prestadores autônomos. Estes passam a financiar seus próprios equipamentos, deslocamentos e despesas de manutenção.</p>
+                    <p>Uma empresa reorganiza suas contratações mediante remuneração exclusiva pelos serviços realizados. Quando a procura diminui, parte do impacto econômico da queda das vendas recai sobre os trabalhadores, que passam a receber menos.</p>
+                  </div>
+                </div>
+              </details>
+              <p class="prose analysis">A análise da autonomia exige conhecer a organização e os custos da atividade.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Situação A</th>
+                  <th scope="col">Situação B</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Uma técnica de informática possui empresa, atende diferentes clientes, define preços e organiza o serviço.</td>
+                  <td>Um técnico contratado como PJ cumpre horários impostos, recebe ordens diretas e executa pessoalmente tarefas habituais sob direção empresarial.</td>
+                </tr>
+                <tr>
+                  <td>Há indícios de autonomia efetiva, embora a atividade tenha custos e riscos.</td>
+                  <td>Há indícios que justificam investigar possível relação de emprego; o caso exige análise jurídica.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pair">
+            <!-- FOTOGRAFIA | editar URL, texto alternativo, legenda e crédito neste bloco -->
+            <figure class="document" id="vis-21">
+              <a href="https://commons.wikimedia.org/wiki/File:Man_at_work_fixing_and_repairing.jpg" rel="noopener" target="_blank"><img alt="Pessoa realizando trabalho de reparo" data-vis="21" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Man_at_work_fixing_and_repairing.jpg?width=960"/></a>
+              <div class="fallback" hidden="">Fotografia indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:Man_at_work_fixing_and_repairing.jpg">Consultar ficha do acervo</a>.</div>
+              <figcaption>Pessoa realizando trabalho de reparo. Gwasheya; CC0. <a href="https://commons.wikimedia.org/wiki/File:Man_at_work_fixing_and_repairing.jpg">Ficha e licença</a>.</figcaption>
+            </figure>
+            <div>
+              <p class="prose">Os arts. 2º e 3º da CLT são relevantes para caracterizar empregador e empregado. O art. 9º trata da nulidade dos atos destinados a fraudar a legislação trabalhista; o art. 442-B disciplina a contratação autônoma. A análise jurídica não pode ser substituída por uma classificação automática baseada no nome do contrato. O tema da licitude da contratação de autônomos ou pessoas jurídicas e das alegações de fraude integra a discussão do Tema 1389 no STF. Consulte o acompanhamento oficial do tema para verificar seu estado atual.</p>
+              <p class="prose analysis">A propriedade dos instrumentos e a definição do preço são questões que precisam de informações adicionais.</p>
+            </div>
+          </div>
+          <p class="source"><a href="https://portal.stf.jus.br/jurisprudenciarepercussao/tema.asp?num=1389">STF: Tema 1389</a></p>
+          <!-- Curadoria audiovisual AV-06 | Modelo C | editar título, autoria e links -->
+          <aside class="av-note av-graphite" id="av-06" aria-labelledby="av-06-title">
+            <div class="av-label"><svg class="av-icon" viewBox="0 0 48 36" width="26" height="20" aria-hidden="true" focusable="false"><rect width="48" height="36" rx="9" fill="#C4302B"/><path d="M19 10 L33 18 L19 26 Z" fill="white"/></svg><span>Para aprofundar</span></div>
+            <div class="av-title" id="av-06-title">Pejotização: direitos trabalhistas em debate no STF</div>
+            <div class="av-meta">TV Senado · Reportagem · 30 abr. 2025 · Registro do debate naquele período</div>
+            <div class="av-links">
+              <a class="av-link" href="https://www.youtube.com/watch?v=7FQ-vURGfcY" target="_blank" rel="noopener noreferrer" aria-label="Acessar vídeo: Pejotização: direitos trabalhistas em debate no STF (abre em nova aba)">Acessar vídeo <span aria-hidden="true">↗</span></a>
+            </div>
+          </aside>
+          <p class="question"><u>Em que condições ser responsável pelo próprio trabalho significa liberdade, e em que condições significa assumir riscos que antes cabiam ao empregador?</u></p>
+          <p class="source">Fonte: <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm">CLT, texto compilado, arts. 2º, 3º, 9º, 442-B, 443 e 452-A.</a></p>
+        </div>
+      </details>
+      <!-- 11 | 7. Trabalho decente, direitos e proteção social -->
+      
+<!-- HTML 03.11 | t7 -->
+<details class="chapter" id="t7">
+        <summary><h2>7. Trabalho decente, direitos e proteção social</h2></summary>
+        <div class="chapter-content">
+          <p class="prose">As controvérsias sobre as novas relações contratuais envolvem concepções distintas de liberdade, eficiência e justiça social. Em uma perspectiva liberal, a diversidade de contratos pode ampliar oportunidades de contratação e favorecer a autonomia. Na perspectiva marxista, importa investigar como a reorganização dos vínculos permite reduzir custos e deslocar riscos para quem depende da venda de sua força de trabalho. A perspectiva institucionalista considera que os efeitos das modalidades contratuais dependem das instituições, da fiscalização, das garantias e do poder de negociação. <em>Nenhuma dessas interpretações dispensa a confrontação com evidências</em>.</p>
+          <div class="pair">
+            <!-- FOTOGRAFIA | editar URL, texto alternativo, legenda e crédito neste bloco -->
+            <figure class="document" id="vis-22">
+              <a href="https://commons.wikimedia.org/wiki/File:WPA_worker_with_paycheck.gif" rel="noopener" target="_blank"><img alt="Trabalhador com pagamento, programa WPA, EUA" data-vis="22" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/WPA_worker_with_paycheck.gif?width=960"/></a>
+              <div class="fallback" hidden="">Fotografia indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:WPA_worker_with_paycheck.gif">Consultar ficha do acervo</a>.</div>
+              <figcaption>Trabalhador com pagamento, programa WPA, EUA. Governo federal dos EUA; domínio público nos EUA. <a href="https://commons.wikimedia.org/wiki/File:WPA_worker_with_paycheck.gif">Ficha e licença</a>.</figcaption>
+            </figure>
+            <p class="prose analysis">Documento histórico para discutir renda do trabalho e ação pública, sem equivalência automática com o Brasil.</p>
+          </div>
+          <div class="pair">
+            <!-- FOTOGRAFIA | editar URL, texto alternativo, legenda e crédito neste bloco -->
+            <figure class="document" id="vis-23">
+              <a href="https://commons.wikimedia.org/wiki/File:SNAP_Employment_and_Training_at_Cafe_Reconcile_in_New_Orleans%2C_16_February_2023_-_17.jpg" rel="noopener" target="_blank"><img alt="Atividade de formação e emprego, Nova Orleans, 2023" data-vis="23" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/SNAP_Employment_and_Training_at_Cafe_Reconcile_in_New_Orleans%2C_16_February_2023_-_17.jpg?width=960"/></a>
+              <div class="fallback" hidden="">Fotografia indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:SNAP_Employment_and_Training_at_Cafe_Reconcile_in_New_Orleans%2C_16_February_2023_-_17.jpg">Consultar ficha do acervo</a>.</div>
+              <figcaption>Atividade de formação e emprego, Nova Orleans, 2023. Governo federal dos EUA; domínio público nos EUA. <a href="https://commons.wikimedia.org/wiki/File:SNAP_Employment_and_Training_at_Cafe_Reconcile_in_New_Orleans%2C_16_February_2023_-_17.jpg">Ficha e licença</a>.</figcaption>
+            </figure>
+            <div>
+              <p class="prose">A Organização Internacional do Trabalho propõe o <strong>trabalho decente</strong> como referência para avaliar a expansão do <strong>emprego</strong> em conjunto com direitos, <strong>proteção social</strong> e diálogo social. Sua Recomendação nº 204 (2015) orienta a transição da economia informal para a formal. A formalização é relevante, mas a análise sociológica deve também considerar a qualidade da inserção, a autonomia e a possibilidade de manter condições dignas de vida.</p>
+              <!-- FLASHCARD | Trabalho decente | editar o conceito e os dois exemplos abaixo -->
+              <details class="flash tone-2" data-card="fc-11" data-section="7">
+                <summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Trabalho decente</span><small>Consultar conceito e exemplos</small></span></summary>
+                <div class="flash-body">
+                  <h3>O que é?</h3>
+                  <p>Concepção desenvolvida pela Organização Internacional do Trabalho (OIT) que relaciona as oportunidades de trabalho produtivo à remuneração adequada, à liberdade, à equidade, à segurança e à dignidade humana.</p>
+                  <h3>Como funciona?</h3>
+                  <p>A concepção de trabalho decente fundamenta-se em quatro pilares: promoção do emprego, direitos no trabalho, proteção social e diálogo social. Sua finalidade é avaliar a qualidade das ocupações, considerando que o crescimento econômico e a criação de empregos não garantem automaticamente condições dignas de vida.</p>
+                  <h3>Exemplos</h3>
+                  <div class="examples">
+                    <p>Uma indústria proporciona remuneração adequada, equipamentos de proteção, condições seguras de trabalho e respeito à organização coletiva de seus empregados. Essas medidas concretizam diferentes dimensões do trabalho decente.</p>
+                    <p>Uma política pública facilita a formalização de pequenos empreendedores, amplia o acesso à proteção previdenciária e oferece formação profissional. Essas iniciativas podem contribuir para melhorar a segurança econômica e social dos trabalhadores por conta própria.</p>
+                  </div>
+                </div>
+              </details>
+              <p class="prose analysis">Exemplo internacional de iniciativa de formação e inserção ocupacional, não indicador brasileiro.</p>
+            </div>
+          </div>
+          <!-- SUBTÓPICO | 7.1. Síntese: avaliar a qualidade do trabalho -->
+          <details class="sub" id="p102" open="">
+            <summary><h3>7.1. Síntese: avaliar a qualidade do trabalho</h3></summary>
+            <div class="sub-content">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Dimensão</th>
+                      <th scope="col">Pergunta orientadora</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Renda e previsibilidade</td>
+                      <td>O rendimento é suficiente e regular?</td>
+                    </tr>
+                    <tr>
+                      <td>Autonomia e subordinação</td>
+                      <td>Quem decide o preço, o horário e o modo de execução?</td>
+                    </tr>
+                    <tr>
+                      <td>Direitos e proteção</td>
+                      <td>Quais garantias existem e como são acessadas?</td>
+                    </tr>
+                    <tr>
+                      <td>Riscos e custos</td>
+                      <td>Quem paga os instrumentos e suporta os períodos sem atividade?</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="pair">
+                <!-- FOTOGRAFIA | editar URL, texto alternativo, legenda e crédito neste bloco -->
+                <figure class="document" id="vis-24">
+                  <a href="https://commons.wikimedia.org/wiki/File:20170104-RD-LSC-1261_%2852476026790%29.jpg" rel="noopener" target="_blank"><img alt="Cooperativa de limpeza Yolo Eco-Clean, Califórnia, 2017" data-vis="24" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/20170104-RD-LSC-1261_%2852476026790%29.jpg?width=960"/></a>
+                  <div class="fallback" hidden="">Fotografia indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:20170104-RD-LSC-1261_%2852476026790%29.jpg">Consultar ficha do acervo</a>.</div>
+                  <figcaption>Cooperativa de limpeza Yolo Eco-Clean, Califórnia, 2017. USDA; domínio público nos EUA. <a href="https://commons.wikimedia.org/wiki/File:20170104-RD-LSC-1261_%2852476026790%29.jpg">Ficha e licença</a>.</figcaption>
+                </figure>
+                <div>
+                  <p class="prose">A <strong>informalidade</strong> não é necessariamente <strong>precarização</strong>, assim como a formalidade não é sinônimo de segurança econômica. Para compreender as mudanças no mundo do trabalho, é necessário observar o vínculo contratual, a distribuição de riscos e as relações de poder. A redução da desocupação é importante, mas não basta como medida da qualidade das ocupações. Os problemas examinados permitem reconhecer que a possibilidade de trabalhar e a possibilidade de viver dignamente do trabalho não são automaticamente equivalentes.</p>
+                  <p class="prose analysis">Registro de empreendimento cooperativo, que permite discutir formas de organização e participação no trabalho.</p>
+                </div>
+              </div>
+              <!-- Curadoria audiovisual AV-07 | Modelo C | editar título, autoria e links -->
+              <aside class="av-note" id="av-07" aria-labelledby="av-07-title">
+                <div class="av-label"><svg class="av-icon" viewBox="0 0 48 36" width="26" height="20" aria-hidden="true" focusable="false"><rect width="48" height="36" rx="9" fill="#C4302B"/><path d="M19 10 L33 18 L19 26 Z" fill="white"/></svg><span>Para aprofundar</span></div>
+                <div class="av-title" id="av-07-title">Trabalho Decente no Brasil</div>
+                <div class="av-meta">Organização Internacional do Trabalho (OIT) · Documentário institucional · 2012</div>
+                <div class="av-links">
+                  <a class="av-link" href="https://www.youtube.com/watch?v=JWCizoVLiTQ" target="_blank" rel="noopener noreferrer" aria-label="Parte 1: Trabalho Decente no Brasil (abre em nova aba)">Parte 1 <span aria-hidden="true">↗</span></a>
+                  <a class="av-link" href="https://www.youtube.com/watch?v=BMJLcjjIvqg" target="_blank" rel="noopener noreferrer" aria-label="Parte 2: Trabalho Decente no Brasil (abre em nova aba)">Parte 2 <span aria-hidden="true">↗</span></a>
+                  <a class="av-link" href="https://www.youtube.com/watch?v=GCRgNUB8uG8" target="_blank" rel="noopener noreferrer" aria-label="Fala Povo: Trabalho Decente no Brasil (abre em nova aba)">Fala Povo <span aria-hidden="true">↗</span></a>
+                </div>
+              </aside>
+            </div>
+          </details>
+          <!-- SUBTÓPICO | Diálogo com o cinema -->
+          <details class="sub" id="p106" open="">
+            <summary><h3>Diálogo com o cinema</h3></summary>
+            <div class="sub-content">
+              <p class="prose">Em Eu, Daniel Blake (Ken Loach, 2016), a experiência de vulnerabilidade e as dificuldades de acesso à <strong>proteção social</strong> permitem discutir o que ocorre quando a renda do trabalho é interrompida. A obra é uma representação ficcional, não uma pesquisa empírica sobre o mercado de trabalho brasileiro.</p>
+              <p class="question"><u>Retomando a abertura: quais critérios você utilizaria agora para comparar as condições dos dois profissionais?</u></p>
+              <p class="source">Fonte: <a href="https://www.ilo.org/resource/other/ilc/104/recommendation-no-204-concerning-transition-informal-formal-economy">OIT, Recomendação nº 204, 2015.</a></p>
+            </div>
+          </details>
+        </div>
+      </details>
+      <!-- 12 | Mapa conceitual -->
+      
+<!-- HTML 03.12 | mapa -->
+<details class="chapter" id="mapa">
+        <summary><h2>Mapa conceitual</h2></summary>
+        <div class="chapter-content">
+          <!-- RECURSO VISUAL | dados, rótulos e fonte -->
+          <div class="diagram">
+            <h3>Qualidade da inserção ocupacional</h3>
+            <p class="prose"><u>O vínculo contratual e as relações efetivas de poder condicionam a distribuição de riscos e responsabilidades.</u></p>
+            <div class="axis">
+              <div>Renda e previsibilidade</div>
+              <div>Autonomia e subordinação</div>
+              <div>Direitos e proteção social</div>
+            </div>
+            <p class="caption">Dimensões analíticas relacionadas, não sequência causal.</p>
+          </div>
+        </div>
+      </details>
+      <!-- 13 | Revisão da aprendizagem -->
+      
+<!-- HTML 03.13 | revisao -->
+<details class="chapter" id="revisao">
+        <summary><h2>Revisão da aprendizagem</h2></summary>
+        <div class="chapter-content">
+          <p>Leia as questões, selecione uma alternativa e confira suas respostas ao final.</p>
+          <div aria-live="polite" id="progressText">0 de 10 questões respondidas | 0% concluído</div>
+          <progress id="prog" max="10" value="0"></progress>
+          <div class="quiz-actions"><button class="secondary" id="qexpand">Expandir todas</button><button class="secondary" id="qcollapse">Recolher todas</button></div>
+          <div id="questions">
+            <!-- QUESTÃO | q0 | enunciado, alternativas, data-answer e justificativa -->
+            <details class="quiz-item" data-answer="1" data-topic="1" id="q0" open="">
+              <summary><span>01. Qual distinção entre trabalho e emprego é adequada?</span><span aria-live="polite" class="qstatus"></span></summary>
+              <fieldset>
+                <legend class="skip">Questão 1</legend>
+                <div class="choices"><label class="choice"><input name="q0" type="radio" value="0"/><span>A. Todo trabalho remunerado é emprego.</span></label><label class="choice"><input name="q0" type="radio" value="1"/><span>B. Emprego é uma forma de trabalho que envolve requisitos de vínculo subordinado.</span></label><label class="choice"><input name="q0" type="radio" value="2"/><span>C. Ocupação designa apenas empregados com carteira.</span></label><label class="choice"><input name="q0" type="radio" value="3"/><span>D. Trabalho e emprego são categorias idênticas.</span></label></div>
+                <p class="feedback" hidden="">Emprego possui requisitos jurídicos específicos; trabalho e ocupação são categorias mais abrangentes. (Tópico 1.)</p>
+              </fieldset>
+            </details>
+            <!-- QUESTÃO | q1 | enunciado, alternativas, data-answer e justificativa -->
+            <details class="quiz-item" data-answer="3" data-topic="1" id="q1">
+              <summary><span>02. Um trabalhador formal tem renda que se torna imprevisível após mudança contratual. O caso pode expressar:</span><span aria-live="polite" class="qstatus"></span></summary>
+              <fieldset>
+                <legend class="skip">Questão 2</legend>
+                <div class="choices"><label class="choice"><input name="q1" type="radio" value="0"/><span>A. desocupação obrigatoriamente.</span></label><label class="choice"><input name="q1" type="radio" value="1"/><span>B. formalização de um negócio.</span></label><label class="choice"><input name="q1" type="radio" value="2"/><span>C. ilegalidade de toda contratação.</span></label><label class="choice"><input name="q1" type="radio" value="3"/><span>D. precarização dentro do emprego formal.</span></label></div>
+                <p class="feedback" hidden="">A deterioração das condições pode ocorrer mesmo quando o vínculo é formal. (Tópico 1.)</p>
+              </fieldset>
+            </details>
+            <!-- QUESTÃO | q2 | enunciado, alternativas, data-answer e justificativa -->
+            <details class="quiz-item" data-answer="0" data-topic="2" id="q2">
+              <summary><span>03. Segundo Noronha, informalidade, ilegalidade e injustiça:</span><span aria-live="polite" class="qstatus"></span></summary>
+              <fieldset>
+                <legend class="skip">Questão 3</legend>
+                <div class="choices"><label class="choice"><input name="q2" type="radio" value="0"/><span>A. são dimensões distintas, que podem se sobrepor.</span></label><label class="choice"><input name="q2" type="radio" value="1"/><span>B. são sempre equivalentes.</span></label><label class="choice"><input name="q2" type="radio" value="2"/><span>C. dependem exclusivamente da renda mensal.</span></label><label class="choice"><input name="q2" type="radio" value="3"/><span>D. designam apenas atividades criminosas.</span></label></div>
+                <p class="feedback" hidden="">A condição de registro, a situação jurídica e a avaliação de justiça não são a mesma coisa. (Tópico 2.)</p>
+              </fieldset>
+            </details>
+            <!-- QUESTÃO | q3 | enunciado, alternativas, data-answer e justificativa -->
+            <details class="quiz-item" data-answer="2" data-topic="3" id="q3">
+              <summary><span>04. Qual interpretação das taxas de informalidade e desocupação está correta?</span><span aria-live="polite" class="qstatus"></span></summary>
+              <fieldset>
+                <legend class="skip">Questão 4</legend>
+                <div class="choices"><label class="choice"><input name="q3" type="radio" value="0"/><span>A. As duas taxas usam a população ocupada como denominador.</span></label><label class="choice"><input name="q3" type="radio" value="1"/><span>B. A redução do desemprego prova que todos os empregos melhoraram.</span></label><label class="choice"><input name="q3" type="radio" value="2"/><span>C. Informalidade é medida entre ocupados; desocupação, na força de trabalho.</span></label><label class="choice"><input name="q3" type="radio" value="3"/><span>D. Toda pessoa informal é desocupada.</span></label></div>
+                <p class="feedback" hidden="">As taxas têm universos diferentes e não medem diretamente a qualidade das ocupações. (Tópico 3.)</p>
+              </fieldset>
+            </details>
+            <!-- QUESTÃO | q4 | enunciado, alternativas, data-answer e justificativa -->
+            <details class="quiz-item" data-answer="0" data-topic="3" id="q4">
+              <summary><span>05. A comparação de 42,0% e 40,5% no RN indica:</span><span aria-live="polite" class="qstatus"></span></summary>
+              <fieldset>
+                <legend class="skip">Questão 5</legend>
+                <div class="choices"><label class="choice"><input name="q4" type="radio" value="0"/><span>A. uma queda de 1,5 ponto percentual.</span></label><label class="choice"><input name="q4" type="radio" value="1"/><span>B. a extinção da informalidade.</span></label><label class="choice"><input name="q4" type="radio" value="2"/><span>C. uma queda de 1,5 milhão de ocupados.</span></label><label class="choice"><input name="q4" type="radio" value="3"/><span>D. uma causa comprovada para a mudança.</span></label></div>
+                <p class="feedback" hidden="">A diferença é expressa em pontos percentuais; os valores isolados não identificam causas. (Tópico 3.)</p>
+              </fieldset>
+            </details>
+            <!-- QUESTÃO | q5 | enunciado, alternativas, data-answer e justificativa -->
+            <details class="quiz-item" data-answer="1" data-topic="4" id="q5">
+              <summary><span>06. Na terceirização, quem normalmente contrata e dirige os empregados da prestadora?</span><span aria-live="polite" class="qstatus"></span></summary>
+              <fieldset>
+                <legend class="skip">Questão 6</legend>
+                <div class="choices"><label class="choice"><input name="q5" type="radio" value="0"/><span>A. A instituição de pesquisa.</span></label><label class="choice"><input name="q5" type="radio" value="1"/><span>B. A empresa prestadora de serviços.</span></label><label class="choice"><input name="q5" type="radio" value="2"/><span>C. Todo cliente da contratante.</span></label><label class="choice"><input name="q5" type="radio" value="3"/><span>D. O sindicato da contratante.</span></label></div>
+                <p class="feedback" hidden="">A estrutura triangular distingue o vínculo empregatício do contrato de serviços. (Tópico 4.)</p>
+              </fieldset>
+            </details>
+            <!-- QUESTÃO | q6 | enunciado, alternativas, data-answer e justificativa -->
+            <details class="quiz-item" data-answer="3" data-topic="5" id="q6">
+              <summary><span>07. Qual característica define o contrato de trabalho intermitente?</span><span aria-live="polite" class="qstatus"></span></summary>
+              <fieldset>
+                <legend class="skip">Questão 7</legend>
+                <div class="choices"><label class="choice"><input name="q6" type="radio" value="0"/><span>A. Ausência obrigatória de vínculo de emprego.</span></label><label class="choice"><input name="q6" type="radio" value="1"/><span>B. Pagamento mensal fixo independentemente da atividade.</span></label><label class="choice"><input name="q6" type="radio" value="2"/><span>C. Formalização empresarial como MEI.</span></label><label class="choice"><input name="q6" type="radio" value="3"/><span>D. Prestação subordinada descontínua, mediante convocação.</span></label></div>
+                <p class="feedback" hidden="">O contrato é formal, mas a prestação alterna atividade e inatividade, observadas as regras legais. (Tópico 5.)</p>
+              </fieldset>
+            </details>
+            <!-- QUESTÃO | q7 | enunciado, alternativas, data-answer e justificativa -->
+            <details class="quiz-item" data-answer="2" data-topic="5" id="q7">
+              <summary><span>08. Dados da RAIS sobre vínculos intermitentes devem ser interpretados considerando que:</span><span aria-live="polite" class="qstatus"></span></summary>
+              <fieldset>
+                <legend class="skip">Questão 8</legend>
+                <div class="choices"><label class="choice"><input name="q7" type="radio" value="0"/><span>A. cada vínculo sempre corresponde a uma única pessoa.</span></label><label class="choice"><input name="q7" type="radio" value="1"/><span>B. renda mensal baixa prova automaticamente ilegalidade do valor-hora.</span></label><label class="choice"><input name="q7" type="radio" value="2"/><span>C. uma pessoa pode ter mais de um vínculo ou outras fontes de renda.</span></label><label class="choice"><input name="q7" type="radio" value="3"/><span>D. todos os vínculos têm remuneração idêntica.</span></label></div>
+                <p class="feedback" hidden="">A unidade do registro é o vínculo, e o valor mensal não prova isoladamente violação do piso por hora. (Tópico 5.)</p>
+              </fieldset>
+            </details>
+            <!-- QUESTÃO | q8 | enunciado, alternativas, data-answer e justificativa -->
+            <details class="quiz-item" data-answer="0" data-topic="6" id="q8">
+              <summary><span>09. Uma técnica presta serviços como PJ. Para analisar sua autonomia, deve-se investigar:</span><span aria-live="polite" class="qstatus"></span></summary>
+              <fieldset>
+                <legend class="skip">Questão 9</legend>
+                <div class="choices"><label class="choice"><input name="q8" type="radio" value="0"/><span>A. quem define preços, horários, procedimentos e assume os riscos.</span></label><label class="choice"><input name="q8" type="radio" value="1"/><span>B. apenas se possui CNPJ.</span></label><label class="choice"><input name="q8" type="radio" value="2"/><span>C. somente o nome da profissão.</span></label><label class="choice"><input name="q8" type="radio" value="3"/><span>D. a existência de um computador próprio como prova definitiva.</span></label></div>
+                <p class="feedback" hidden="">Autonomia exige examinar as relações concretas de direção, dependência e negociação. (Tópico 6.)</p>
+              </fieldset>
+            </details>
+            <!-- QUESTÃO | q9 | enunciado, alternativas, data-answer e justificativa -->
+            <details class="quiz-item" data-answer="1" data-topic="7" id="q9">
+              <summary><span>10. O conceito de trabalho decente da OIT relaciona oportunidades de trabalho a:</span><span aria-live="polite" class="qstatus"></span></summary>
+              <fieldset>
+                <legend class="skip">Questão 10</legend>
+                <div class="choices"><label class="choice"><input name="q9" type="radio" value="0"/><span>A. crescimento da ocupação sem considerar as condições.</span></label><label class="choice"><input name="q9" type="radio" value="1"/><span>B. direitos, proteção social e diálogo social.</span></label><label class="choice"><input name="q9" type="radio" value="2"/><span>C. eliminação de todo trabalho autônomo.</span></label><label class="choice"><input name="q9" type="radio" value="3"/><span>D. renda como único critério de avaliação.</span></label></div>
+                <p class="feedback" hidden="">A qualidade da inserção envolve emprego produtivo, direitos, proteção e diálogo social. (Tópico 7.)</p>
+              </fieldset>
+            </details>
+          </div>
+          <div class="quiz-actions"><button id="correct">Conferir respostas</button><button disabled="" id="key">Gerar gabarito</button><button class="secondary" id="reset">Refazer questões</button></div>
+          <p id="msg" role="status"></p>
+          <div aria-live="polite" class="result" hidden="" id="result">
+
+          </div>
+          <div class="result" hidden="" id="keypanel">
+            <h3>Gabarito comentado</h3>
+            <div id="keybody">
+
+            </div>
+            <div class="quiz-actions"><button id="copykey">Copiar gabarito</button><button class="secondary" id="hidekey">Ocultar gabarito</button></div>
+          </div>
+        </div>
+      </details>
+      <!-- 14 | Caderno de conceitos -->
+      
+<!-- HTML 03.14 | flashcards -->
+<section class="chapter" id="flashcards">
+        <div class="chapter-content"><h2>Caderno de conceitos</h2><p>Revise as definições, explicações e exemplos.</p><a aria-label="Acessar flashcards, abre em nova aba" class="button" href="S-T-2-2-precarizacao-flashcards.html" rel="noopener" target="_blank">Acessar flashcards</a></div>
+      </section>
+      <!-- 15 | Referências bibliográficas e documentais -->
+      
+<!-- HTML 03.15 | refs -->
+<details class="chapter" id="refs">
+        <summary><h2>Referências bibliográficas e documentais</h2></summary>
+        <div class="chapter-content">
+          <p class="reference">ABÍLIO, Ludmila Costhek; AMORIM, Henrique; GROHMANN, Rafael. Uberização e plataformização do trabalho no Brasil: conceitos, processos e formas. Sociologias, Porto Alegre, v. 23, n. 57, 2021. <a href="https://www.scielo.br/j/soc/a/XDh9FZw9Bcy5GkYGzngPxwB/?lang=pt">Disponível em: fonte original.</a></p>
+          <p class="reference">ANTUNES, Ricardo. A sociedade da terceirização total. Revista da ABET, v. 14, n. 1, p. 6-14, 2015. <a href="https://periodicos.ufpb.br/index.php/abet/article/view/25698">Disponível em: fonte original.</a></p>
+          <p class="reference">COSTA, Márcia da Silva. Trabalho informal: um problema estrutural básico no entendimento das desigualdades na sociedade brasileira. Caderno CRH, Salvador, v. 23, n. 58, 2010. <a href="https://doi.org/10.1590/S0103-49792010000100011">Disponível em: fonte original.</a></p>
+          <p class="reference">DRUCK, Graça. Trabalho, precarização e resistências: novos e velhos desafios? Caderno CRH, Salvador, v. 24, n. esp. 1, 2011. <a href="https://doi.org/10.1590/S0103-49792011000400004">Disponível em: fonte original.</a></p>
+          <p class="reference">NORONHA, Eduardo Garuti. “Informal”, ilegal, injusto: percepções do mercado de trabalho no Brasil. Revista Brasileira de Ciências Sociais, v. 18, n. 53, 2003. <a href="https://www.scielo.br/j/rbcsoc/a/WqC7d74FgfmJN9hhKPXhxpt/">Disponível em: fonte original.</a></p>
+          <p class="reference">BANCO DO NORDESTE. ETENE Macro: mercado de trabalho. Ano 2, n. 138, nov. 2026. <a href="https://www.bnb.gov.br/s482-dspace/handle/123456789/2565">Disponível em: fonte original.</a></p>
+          <p class="reference">BRASIL. Decreto-Lei nº 5.452, de 1º de maio de 1943. Consolidação das Leis do Trabalho. Texto compilado. <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm">Disponível em: fonte original.</a></p>
+          <p class="reference">BRASIL. Lei nº 6.019, de 3 de janeiro de 1974. Trabalho temporário e prestação de serviços a terceiros. Texto compilado. <a href="https://www.planalto.gov.br/ccivil_03/leis/l6019compilado.htm">Disponível em: fonte original.</a></p>
+          <p class="reference">BRASIL. Ministério da Fazenda. Informativo: PNAD, outubro de 2026. Brasília, DF, 2026. <a href="https://www.gov.br/fazenda/pt-br/central-de-conteudo/publicacoes/conjuntura-economica/emprego-e-renda/2026/informativo-pnad-out2026.html">Disponível em: fonte original.</a></p>
+          <p class="reference">DIEESE. Emprego em Pauta. São Paulo, n. 33, set. 2026. <a href="https://www.dieese.org.br/boletimempregoempauta/2026/boletimEmpregoPauta33/index.html">Disponível em: fonte original.</a></p>
+          <p class="reference">FUVEST. Vestibular 2026: acervo de provas e gabaritos. São Paulo: FUVEST. <a href="https://www.fuvest.br/acervo-vestibular-2026/">Disponível em: fonte original.</a></p>
+          <p class="reference">IBGE. Pesquisa Nacional por Amostra de Domicílios Contínua. Rio de Janeiro: IBGE, 2026. <a href="https://www.ibge.gov.br/estatisticas/sociais/trabalho/9171-pesquisa-nacional-por-amostra-de-domicilios-continua.html">Disponível em: fonte original.</a></p>
+          <p class="reference">INTERNATIONAL LABOUR ORGANIZATION. Non-standard employment around the world: understanding challenges, shaping prospects. Geneva: ILO, 2016. <a href="https://www.ilo.org/publications/major-publications/non-standard-employment-around-world-understanding-challenges-shaping">Disponível em: fonte original.</a></p>
+          <p class="reference">INTERNATIONAL LABOUR ORGANIZATION. Recommendation concerning the transition from the informal to the formal economy. Recommendation No. 204. Geneva: ILO, 2015. <a href="https://www.ilo.org/resource/other/ilc/104/recommendation-no-204-concerning-transition-informal-formal-economy">Disponível em: fonte original.</a></p>
+          <p class="reference">EU, DANIEL BLAKE. Direção: Ken Loach. Reino Unido, 2016. Filme.</p>
+          <!-- Curadoria audiovisual | referências das produções incorporadas -->
+          <h3>Referências audiovisuais</h3>
+          <p class="reference av-reference">G1. CLT: o movimento de aversão à carteira assinada. O Assunto, 2 jun. 2025. Podcast em vídeo. Disponível em: <a href="https://www.youtube.com/watch?v=1ndsgnJcibU" target="_blank" rel="noopener noreferrer">YouTube</a>.</p>
+          <p class="reference av-reference">TV BRASIL. Trabalhadores informais. Caminhos da Reportagem, 26 jul. 2020. 1 vídeo (26min39s). Disponível em: <a href="https://www.youtube.com/watch?v=Ri5iKFzVW_E" target="_blank" rel="noopener noreferrer">YouTube</a>.</p>
+          <p class="reference av-reference">IBGE. Coordenadora da PNAD Contínua explica taxa de desocupação do IBGE. Entrevista com Adriana Beringuy, 26 fev. 2026. Disponível em: <a href="https://www.youtube.com/watch?v=MNFCg8BAj_E" target="_blank" rel="noopener noreferrer">YouTube</a>.</p>
+          <p class="reference av-reference">TRIBUNAL SUPERIOR DO TRABALHO. Terceirização e pejotização. Vozes da CLT: 80 anos de história, episódio 9, 26 ago. 2024. Disponível em: <a href="https://www.youtube.com/watch?v=de6-yIQMP2s" target="_blank" rel="noopener noreferrer">YouTube</a>.</p>
+          <p class="reference av-reference">ANTUNES, Ricardo. Trabalho intermitente e o trabalhador hoje no Brasil. Brasil de Fato, 30 abr. 2019. 1 vídeo (57min08s). Disponível em: <a href="https://www.youtube.com/watch?v=UMYovnOhk_A" target="_blank" rel="noopener noreferrer">YouTube</a>.</p>
+          <p class="reference av-reference">TV SENADO. Pejotização: direitos trabalhistas em debate no STF. 30 abr. 2025. Reportagem. Disponível em: <a href="https://www.youtube.com/watch?v=7FQ-vURGfcY" target="_blank" rel="noopener noreferrer">YouTube</a>.</p>
+          <p class="reference av-reference">ORGANIZAÇÃO INTERNACIONAL DO TRABALHO. Trabalho Decente no Brasil (partes 1 e 2); Fala Povo. 2012. Produções audiovisuais. Disponível em: <a href="https://www.youtube.com/watch?v=JWCizoVLiTQ" target="_blank" rel="noopener noreferrer">Parte 1</a>; <a href="https://www.youtube.com/watch?v=BMJLcjjIvqg" target="_blank" rel="noopener noreferrer">Parte 2</a>; <a href="https://www.youtube.com/watch?v=GCRgNUB8uG8" target="_blank" rel="noopener noreferrer">Fala Povo</a>.</p>
+        </div>
+      </details>
+      
+<!-- HTML 03.16 | top -->
+<a class="top" href="#topo">Voltar ao topo</a>
+    </main>
+    
+<!-- HTML | Rodapé -->
+<footer class="footer">Sociologia do Trabalho · Aula 2.2</footer>
+    <script>
+/* 01. Tema, navegação e imagens */
+const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
+const root = document.documentElement;
+function setTheme(t) {
+    root.dataset.theme = t;
+    $('#theme').textContent = t === 'dark' ? 'Modo claro' : 'Modo escuro';
+    $('#theme').setAttribute('aria-pressed', String(t === 'dark'));
+    try {
+        localStorage.setItem('st22-theme', t);
+    }
+    catch {
+    }
+}
+let saved = 'light';
+try {
+    saved = localStorage.getItem('st22-theme') || 'light';
+}
+catch {
+}
+setTheme(saved === 'dark' ? 'dark' : 'light');
+$('#theme').addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+$('#expand')?.addEventListener('click', () => $$('.chapter,.sub').forEach(x => {
+    if (x.tagName === 'DETAILS')
+        x.open = true;
+}));
+$('#collapse')?.addEventListener('click', () => $$('.chapter,.sub').forEach(x => {
+    if (x.tagName === 'DETAILS')
+        x.open = false;
+}));
+$$('.toc a').forEach(a => a.addEventListener('click', () => {
+    let target = document.getElementById(a.hash.slice(1));
+    if (target) {
+        if (target.tagName === 'DETAILS')
+            target.open = true;
+        for (let p = target.parentElement; p; p = p.parentElement)
+            if (p.tagName === 'DETAILS')
+                p.open = true;
+    }
+}));
+$$('img[data-vis]').forEach(im => {
+    function fail() {
+        im.parentElement.hidden = true;
+        im.closest('figure').querySelector('.fallback').hidden = false;
+    }
+    im.addEventListener('error', fail);
+    if (im.complete && !im.naturalWidth)
+        fail();
+});
+/* 02. Simulador */
+if ($('#hours')) {
+    function calc() {
+        let h = Number($('#hours').value), r = Math.max(0, Number($('#hourrate').value) || 0);
+        $('#hval').textContent = h;
+        $('#salary').textContent = (h * r).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+    $('#hours').addEventListener('input', calc);
+    $('#hourrate').addEventListener('input', calc);
+    calc();
+}
+/* 03. Revisão de aprendizagem: seleção, progresso, correção, gabarito e reinício */
+const qitems = $$('.quiz-item');
+if (qitems.length) {
+    let graded = false;
+    const selected = q => q.querySelector('input:checked');
+    function progress() {
+        let n = qitems.filter(selected).length;
+        $('#prog').value = n;
+        $('#progressText').textContent = `${n} de 10 questões respondidas | ${n * 10}% concluído`;
+        if (!graded)
+            qitems.forEach(q => q.querySelector('.qstatus').textContent = selected(q) ? 'Respondida' : '');
+        return n;
+    }
+    qitems.forEach(q => q.addEventListener('change', progress));
+    $('#qexpand').onclick = () => qitems.forEach(q => q.open = true);
+    $('#qcollapse').onclick = () => qitems.forEach(q => q.open = false);
+    $('#correct').onclick = () => {
+        if (graded)
+            return;
+        if (progress() < 10) {
+            let pend = qitems.filter(q => !selected(q));
+            $('#msg').textContent = 'Questões pendentes: ' + pend.map(q => qitems.indexOf(q) + 1).join(', ');
+            pend[0].open = true;
+            pend[0].querySelector('input').focus();
+            return;
+        }
+        graded = true;
+        let hits = 0;
+        qitems.forEach(q => {
+            let a = Number(q.dataset.answer), s = Number(selected(q).value), ok = s === a;
+            hits += Number(ok);
+            q.open = true;
+            q.querySelector('.qstatus').textContent = ok ? 'Resposta correta' : 'Resposta incorreta';
+            q.querySelectorAll('.choice').forEach((el, i) => {
+                if (i === a)
+                    el.classList.add('correct');
+                if (i === s && !ok)
+                    el.classList.add('wrong');
+            });
+            q.querySelectorAll('input').forEach(x => x.disabled = true);
+            q.querySelector('.feedback').hidden = false;
+        });
+        let orient = hits <= 3 ? 'Retome os conceitos fundamentais e refaça a atividade.' : hits <= 6 ? 'Revise os tópicos relacionados às questões incorretas.' : hits <= 8 ? 'Boa compreensão geral. Retome os conteúdos que ainda apresentam dificuldades.' : 'Excelente compreensão do conteúdo. Utilize o gabarito para consolidar a aprendizagem.';
+        $('#result').hidden = false;
+        $('#result').innerHTML = `<h3>Resultado geral</h3><p>${hits} acertos · ${10 - hits} erros · ${hits * 10}% de aproveitamento</p><progress max="10" value="${hits}"></progress><p>${orient}</p>`;
+        $('#key').disabled = false;
+        $('#correct').disabled = true;
+        $('#msg').textContent = '';
+    };
+    $('#key').onclick = () => {
+        let div = $('#keybody');
+        div.replaceChildren();
+        qitems.forEach((q, i) => {
+            let p = document.createElement('p');
+            p.textContent = `${i + 1}. ${q.querySelectorAll('.choice span')[Number(q.dataset.answer)].textContent} ${q.querySelector('.feedback').textContent}`;
+            div.append(p);
+        });
+        $('#keypanel').hidden = false;
+    };
+    $('#hidekey').onclick = () => $('#keypanel').hidden = true;
+    $('#copykey').onclick = async () => {
+        const t = $('#keybody').innerText;
+        try {
+            await navigator.clipboard.writeText(t);
+            $('#msg').textContent = 'Gabarito copiado.';
+        }
+        catch {
+            let a = document.createElement('textarea');
+            a.value = t;
+            document.body.append(a);
+            a.select();
+            let ok = document.execCommand('copy');
+            a.remove();
+            $('#msg').textContent = ok ? 'Gabarito copiado.' : 'Não foi possível copiar automaticamente.';
+        }
+    };
+    $('#reset').onclick = () => {
+        graded = false;
+        qitems.forEach((q, i) => {
+            q.open = i === 0;
+            q.querySelectorAll('input').forEach(x => {
+                x.checked = false;
+                x.disabled = false;
+            });
+            q.querySelectorAll('.choice').forEach(x => x.classList.remove('correct', 'wrong'));
+            q.querySelector('.feedback').hidden = true;
+        });
+        $('#result').hidden = true;
+        $('#keypanel').hidden = true;
+        $('#key').disabled = true;
+        $('#correct').disabled = false;
+        $('#msg').textContent = '';
+        progress();
+    };
+    progress();
+}
+/* 04. Busca, filtro e janela de leitura dos flashcards */
+if ($('#search')) {
+    const cards = $$('.flash');
+    const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    function filter() {
+        let n = 0;
+        cards.forEach(c => {
+            let ok = norm(c.textContent).includes(norm($('#search').value)) && ($('#filter').value === 'all' || c.dataset.section === $('#filter').value);
+            c.hidden = !ok;
+            n += Number(ok);
+        });
+        $$('.deck-section').forEach(s => s.hidden = !Array.from(s.querySelectorAll('.flash')).some(c => !c.hidden));
+        $('#count').textContent = `${n} de ${cards.length} conceitos`;
+        $('#empty').hidden = n !== 0;
+    }
+    $('#search').addEventListener('input', filter);
+    $('#filter').addEventListener('change', filter);
+    let modal = $('#modal'), origin = null;
+    if (typeof modal.showModal === 'function') {
+        cards.forEach(c => c.querySelector('summary').addEventListener('click', e => {
+            e.preventDefault();
+            origin = c.querySelector('summary');
+            $('#modal-title').textContent = c.querySelector('.flash-title').textContent;
+            $('#modal-body').replaceChildren(c.querySelector('.flash-body').cloneNode(true));
+            modal.showModal();
+            $('#close').focus();
+        }));
+        $('#close').onclick = () => modal.close();
+        modal.addEventListener('click', e => {
+            if (e.target === modal)
+                modal.close();
+        });
+        modal.addEventListener('close', () => origin?.focus());
+    }
+    filter();
+}
+    </script>
+  </body>
+</html>

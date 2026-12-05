@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+
+<!-- GUIA DE EDIÇÃO | AULA 2.1
+  CSS: identidade visual e componentes, blocos existentes numerados.
+  HTML: conteúdo principal em seções identificadas; links rápidos em NAVEGAÇÃO.
+  JS: interações nos scripts comentados ao final da página.
+  Mantenha os caminhos relativos e os nomes dos arquivos ao publicar.
+-->
+<html data-theme="light" lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Aula 2.1 | Sociologia do Trabalho</title><style>
+/* 01. Identidade cromática e tipografia */
+:root{
+  color-scheme:light;
+  --bg:#f0efec;
+  --paper:#f6f5f2;
+  --ink:#29333b;
+  --primary:#263847;
+  --accent:#8c5945;
+  --muted:#576674;
+  --blue:#e6ecf0;
+  --sand:#eee5df;
+  --line:#bac5cc;
+  --white:#fff;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+html[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#192129;
+  --paper:#222c35;
+  --ink:#edf0f2;
+  --primary:#c4d8e9;
+  --accent:#e0b7a0;
+  --muted:#c0ccd5;
+  --blue:#2b3a47;
+  --sand:#3b302f;
+  --line:#536473;
+  --white:#26323c}
+*{
+  box-sizing:border-box}
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:20px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:18px/1.7 var(--serif)}
+a{
+  color:var(--primary);
+  text-underline-offset:3px}
+button,input,select{
+  font:inherit}
+button,.button{
+  background:#263847;
+  color:#fff;
+  border:1px solid transparent;
+  padding:.6rem 1rem;
+  border-radius:4px;
+  cursor:pointer;
+  font:600 .88rem/1.5 var(--sans);
+  text-decoration:none;
+  display:inline-block;
+  min-height:44px}
+button.secondary{
+  background:var(--paper);
+  color:var(--primary);
+  border-color:var(--line)}
+:focus-visible{
+  outline:3px solid var(--accent);
+  outline-offset:4px}
+h1,h2,h3{
+  color:var(--primary);
+  line-height:1.25;
+  margin:0}
+h1{
+  font-size:clamp(2.1rem,5vw,3.5rem);
+  max-width:1000px;
+  letter-spacing:-.035em}
+h2{
+  font-size:clamp(1.45rem,3vw,2rem)}
+h3{
+  font-size:1.26rem}
+p{
+  margin:0}
+small,figcaption,.note,.eyebrow{
+  font: .83rem/1.55 var(--sans);
+  color:var(--muted)}
+.eyebrow{
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  color:var(--accent)}
+/* 02. Estrutura, sumário e seções */
+.brand{
+  background:#263847;
+  color:#fff;
+  text-align:center;
+  padding:.9rem 1rem;
+  font:600 .9rem var(--sans)}
+.hero{
+  background:var(--paper);
+  border-bottom:4px solid var(--accent)}
+.wrap{
+  width:min(1120px,100%);
+  margin:auto;
+  padding:1.5rem clamp(.9rem,3vw,2.4rem)}
+.hero h1{
+  margin:.7rem 0}
+.subtitle{
+  font-size:1.2rem;
+  color:var(--muted)}
+.toolbar{
+  display:flex;
+  gap:.6rem;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin:1rem 0}
+.toc{
+  width:min(780px,100%);
+  margin:1rem auto 1.6rem;
+  border:1px solid var(--line);
+  background:var(--paper)}
+summary{
+  cursor:pointer;
+  list-style:none}
+summary::-webkit-details-marker{
+  display:none}
+summary:after{
+  content:'+';
+  font:700 1.1rem var(--sans);
+  color:var(--accent);
+  margin-left:auto}
+details[open]>summary:after{
+  content:'−'}
+.toc>summary{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:.6rem;
+  padding:.8rem 1rem;
+  font:700 1rem var(--sans)}
+.toc>summary:after{
+  margin-left:0}
+.toc ol{
+  columns:2;
+  padding:0 1.9rem 1rem 2.6rem;
+  margin:0;
+  font: .88rem/1.6 var(--sans)}
+.toc li{
+  break-inside:avoid;
+  margin:.35rem 0}
+.chapter{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-top:4px solid var(--primary);
+  margin:1.2rem 0;
+  min-width:0}
+.chapter>summary{
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  padding:1.1rem 1.3rem}
+.chapter-content{
+  padding:0 clamp(.85rem,3vw,2rem) 1.6rem}
+.sub{
+  margin:1.1rem 0}
+.sub>summary{
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  border-bottom:1px solid var(--line);
+  padding:.8rem .25rem}
+.sub-content{
+  padding-top:.6rem}
+.prose{
+  padding:1rem 1.25rem;
+  background:var(--blue);
+  margin:.65rem 0;
+  text-align:justify;
+  hyphens:auto;
+  border-radius:3px;
+  max-width:85ch}
+.prose:nth-of-type(even){
+  background:var(--sand)}
+.prose strong{
+  color:var(--primary)}
+.prose em{
+  color:var(--accent)}
+.prose u{
+  text-decoration-color:var(--accent);
+  text-underline-offset:.2em}
+.note{
+  margin:.7rem 0}
+.objectives{
+  margin:.6rem 0;
+  padding-left:1.5rem}
+.objectives li{
+  padding:.35rem 0}
+.pair{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:1.15rem;
+  align-items:center;
+  margin:.8rem 0}
+.pair .prose{
+  margin:0}
+.pair.reverse .prose{
+  order:-1}
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));
+  gap:1rem;
+  margin:1rem 0}
+.gallery figure{
+  align-self:start}
+figure{
+  margin:0;
+  min-width:0}
+figure img{
+  width:100%;
+  height:auto;
+  max-height:470px;
+  object-fit:contain;
+  background:var(--blue);
+  display:block}
+figure.portrait img{
+  max-height:300px}
+figcaption{
+  padding:.5rem 0}
+.image-fallback{
+  padding:1.3rem;
+  background:var(--blue);
+  border:1px dashed var(--line);
+  font: .88rem/1.5 var(--sans);
+  text-align:center}
+.image-fallback[hidden],img[hidden]{
+  display:none}
+.table-scroll{
+  overflow:auto;
+  margin:1rem 0;
+  border:1px solid var(--line)}
+table{
+  width:100%;
+  border-collapse:collapse;
+  font:.9rem/1.55 var(--sans)}
+th,td{
+  padding:.7rem .8rem;
+  text-align:left;
+  border-bottom:1px solid var(--line);
+  vertical-align:top}
+th{
+  background:#263847;
+  color:white}
+tbody tr:nth-child(odd){
+  background:var(--blue)}
+.graph{
+  background:var(--white);
+  padding:1rem;
+  border:1px solid var(--line);
+  margin:1rem 0}
+.barline{
+  display:grid;
+  grid-template-columns:minmax(85px,1.5fr) minmax(90px,2fr) 3.6rem;
+  gap:.5rem;
+  align-items:center;
+  font:.84rem/1.4 var(--sans);
+  margin:.65rem 0}
+.track{
+  background:var(--blue);
+  height:1.25rem}
+.bar{
+  height:100%;
+  background:#526d80}
+.bar.last{
+  background:#8c5945}
+.concept-map{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:.7rem;
+  margin:1rem 0}
+.concept-map div{
+  padding:1rem;
+  background:var(--blue);
+  border-top:3px solid var(--accent);
+  text-align:center}
+.concept-map b{
+  display:block;
+  color:var(--primary)}
+.reference{
+  font-size:.94rem;
+  overflow-wrap:anywhere;
+  margin:.7rem 0}
+.footer{
+  text-align:center;
+  padding:1.4rem;
+  border-top:1px solid var(--line);
+  font:.83rem var(--sans);
+  color:var(--muted)}
+/* 03. Flashcards e avaliação */
+.card-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));
+  gap:.8rem;
+  margin:1rem 0}
+.flash{
+  margin:.7rem 0;
+  min-width:0}
+.flash>summary{
+  background:#263847;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  gap:.8rem;
+  padding:.9rem 1.1rem;
+  border-radius:4px;
+  font-family:var(--sans)}
+.flash:nth-child(even)>summary,.flash.copper>summary{
+  background:#8c5945}
+.flash>summary:after{
+  color:#fff}
+.flash-title{
+  font:700 1.2rem var(--serif);
+  display:block}
+.flash small{
+  color:#f0f3f5}
+.flash-body{
+  background:var(--white);
+  padding:1rem;
+  border:1px solid var(--line)}
+.flash-body h3{
+  font-size:1.04rem;
+  margin:.6rem 0}
+.examples{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:.6rem}
+.examples p{
+  background:var(--blue);
+  padding:.7rem;
+  font-size:.95rem}
+.quiz-item{
+  border-bottom:1px solid var(--line);
+  margin:.5rem 0}
+.quiz-item>summary{
+  display:flex;
+  padding:.8rem 0;
+  font-weight:700;
+  color:var(--primary);
+  gap:1rem}
+.quiz-item fieldset{
+  border:0;
+  padding:.5rem;
+  margin:0}
+.quiz-item label{
+  display:flex;
+  gap:.6rem;
+  align-items:flex-start;
+  background:var(--blue);
+  padding:.55rem .8rem;
+  margin:.4rem 0;
+  cursor:pointer;
+  font:.94rem/1.5 var(--sans)}
+.quiz-item input{
+  margin-top:.3rem;
+  accent-color:#526d80}
+.quiz-item .feedback{
+  font:.88rem var(--sans);
+  padding:.5rem}
+.feedback.ok{
+  color:#126537}
+.feedback.bad{
+  color:#a12f27}
+html[data-theme=dark] .feedback.ok{
+  color:#b4e6bb}
+html[data-theme=dark] .feedback.bad{
+  color:#ffb5a8}
+progress{
+  width:100%;
+  accent-color:#526d80}
+.filter{
+  width:100%;
+  padding:.7rem;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink);
+  border-radius:3px}
+.skip{
+  position:absolute;
+  left:-9999px}
+.skip:focus{
+  left:1rem;
+  top:1rem;
+  z-index:3;
+  background:var(--paper);
+  padding:.7rem}
+.top{
+  display:block;
+  text-align:center;
+  margin:1rem auto}
+ .quiz-toolbar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.5rem;
+  margin:.8rem 0}
+/* 04. Responsividade e impressão */
+@media(max-width:700px){
+  body{
+    font-size:17px}
+  .pair,.examples,.concept-map{
+    grid-template-columns:1fr}
+  .pair.reverse .prose{
+    order:0}
+  .prose{
+    text-align:left;
+    padding:.9rem;
+    hyphens:none}
+  .toc ol{
+    columns:1}
+  .chapter>summary{
+    padding:.8rem}
+  .chapter-content{
+    padding:.25rem .8rem 1rem}
+  .barline{
+    grid-template-columns:minmax(85px,1.3fr) minmax(55px,1fr) 3rem}
+  .table-scroll table{
+    min-width:480px}
+  .flash>summary{
+    padding:.75rem}
+  .wrap{
+    padding:.9rem}
+  }
+@media(prefers-reduced-motion:reduce){
+  *{
+    scroll-behavior:auto!important}
+  }
+@media print{
+  body{
+    font-size:11pt;
+    background:white;
+    color:black}
+  .toolbar,.toc,.top,.brand,.quiz-toolbar{
+    display:none}
+  .chapter{
+    border:0;
+    margin:1rem 0}
+  .prose{
+    background:white!important;
+    padding:0}
+  .wrap{
+    max-width:none;
+    padding:0}
+  .chapter>summary:after,.sub>summary:after{
+    display:none}
+  figure,.graph,.flash,.table-scroll{
+    break-inside:avoid}
+  a{
+    color:black}
+  }
+
+/* 05. Ajustes finos de leitura e janela de conceitos */
+.toc ol{
+  list-style:none;
+  padding-left:1.2rem}
+.prose{
+  max-width:none}
+.pair .prose{
+  max-width:none}
+dialog{
+  width:min(780px,94vw);
+  max-height:85vh;
+  overflow:auto;
+  background:var(--paper);
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:1.2rem;
+  box-shadow:0 12px 50px #0005}
+dialog::backdrop{
+  background:#101a25b0}
+.dialog-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:1rem;
+  margin-bottom:.7rem}
+.dialog-head h2{
+  font-size:1.4rem}
+
+/* 06. Capas de conceitos: variação da paleta industrial, consistente entre as duas páginas */
+.flash.tone-0>summary{
+  background:#263847;
+  color:#fff}
+.flash.tone-1>summary{
+  background:#8C5945;
+  color:#fff}
+.flash.tone-2>summary{
+  background:#405565;
+  color:#fff}
+.flash.tone-3>summary{
+  background:#41484F;
+  color:#fff}
+.flash.tone-4>summary{
+  background:#654337;
+  color:#fff}
+.flash.tone-5>summary{
+  background:#384F60;
+  color:#fff}
+ .journey-graph .track{
+  position:relative}
+.range-extension{
+  position:absolute;
+  top:0;
+  height:100%;
+  background:repeating-linear-gradient(135deg,#8c5945 0 4px,#c8ab9e 4px 8px)}
+.journey-line{
+  grid-template-columns:minmax(90px,1.3fr) minmax(65px,2fr) 4.6rem}
+.journey-line b{
+  font-size:.83rem}
+table caption{
+  font-weight:600;
+  text-align:left;
+  padding:.8rem;
+  color:var(--primary)}
+ .sub-content h4{
+  color:var(--primary);
+  font-size:1.08rem;
+  margin:1rem 0 .4rem}
+</style>
+<style>
+/* NAVEGAÇÃO INTEGRADA | links rápidos, com as cores da página */
+.st-integracao-nav { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin:.8rem 0 1.2rem; font:600 .86rem/1.5 system-ui,sans-serif; }
+.st-integracao-nav a { display:inline-block; padding:.55rem .85rem; border:1px solid currentColor; border-radius:4px; text-decoration:none; }
+.st-integracao-nav a:hover { text-decoration:underline; }
+@media print { .st-integracao-nav { display:none; } }
+</style>
+</head><body id="topo"><a class="skip" href="#main">Ir ao conteúdo</a>
+<!-- HTML | Cabeçalho e navegação -->
+<header class="brand">Dicionário para não ser trouxa | prof. Eliaquim Timóteo</header><div class="hero"><div class="wrap"><div class="eyebrow">Sociologia do Trabalho · Unidade II · Aula 2.1</div><h1>Modelos organizacionais e reestruturação produtiva</h1><p class="subtitle">Flexibilização e nova legislação das relações trabalhistas</p></div></div>
+<!-- HTML 03 | Conteúdo principal: textos, imagens, conceitos, revisão e referências -->
+<main class="wrap" id="main">
+<!-- NAVEGAÇÃO | Edite os dois destinos abaixo se os arquivos forem renomeados. -->
+<nav class="st-integracao-nav" aria-label="Navegação da disciplina">
+  <a href="sociologia-do-trabalho.html#plano-unidade-ii">Voltar ao sumário da disciplina</a>
+  <a href="S-T-2-1-modelos-organizacionais-flashcards.html">Acessar flashcards</a>
+</nav>
+
+<!-- HTML 03.01 | toolbar -->
+<div class="toolbar"><button aria-pressed="false" id="theme">Modo escuro</button><button class="secondary" id="expand">Expandir tópicos</button><button class="secondary" id="collapse">Recolher tópicos</button></div>
+<!-- HTML 03.02 | toc -->
+<details class="toc"><summary>Sumário</summary><ol><li><a href="#orientacao">Questão orientadora e objetivos</a></li><li><a href="#abertura">Abertura: o trabalho ficou mais livre?</a></li><li><a href="#topico-1">1. A organização industrial do trabalho</a></li><li><a href="#topico-2">2. Reestruturação produtiva e acumulação flexível</a></li><li><a href="#topico-3">3. Trabalho, emprego e construção dos direitos no Brasil</a></li><li><a href="#topico-4">4. A CLT e a dupla face da intervenção estatal</a></li><li><a href="#topico-5">5. Cidadania regulada, exclusões e efetivação dos direitos</a></li><li><a href="#topico-6">6. Sindicatos, ditadura e Constituição de 1988</a></li><li><a href="#topico-7">7. Flexibilização e reformas trabalhistas de 2017</a></li><li><a href="#topico-8">8. Precarização, desigualdades e plataformas digitais</a></li><li><a href="#topico-9">9. Sindicalização e capacidade de organização coletiva</a></li><li><a href="#topico-10">10. O trabalho nas produções culturais</a></li><li><a href="#topico-11">11. Leitura visual e síntese da aprendizagem</a></li><li><a href="#mapa">Mapa conceitual</a></li><li><a href="#revisao">Revisão da aprendizagem</a></li><li><a href="#flashcards">Acessar flashcards</a></li><li><a href="#referencias">Referências bibliográficas e documentais</a></li></ol></details>
+<!-- HTML 03.03 | orientacao -->
+<details class="chapter" id="orientacao" open=""><summary><h2>Questão orientadora e objetivos</h2></summary><div class="chapter-content"><h3>Questão orientadora</h3><p class="prose" data-source="p5">Como as mudanças nas formas de produzir, gerir e contratar trabalhadores alteram a distribuição do poder, dos riscos e dos direitos entre empresas, trabalhadores e Estado?</p><h3>Objetivos de aprendizagem</h3><p class="prose" data-source="p7">• Comparar taylorismo, fordismo e toyotismo, relacionando-os à crise do modelo fordista e à acumulação flexível.</p><p class="prose" data-source="p8">• Explicar a separação entre concepção e execução, a intensificação e as formas contemporâneas de controle do trabalho.</p><p class="prose" data-source="p9">• Reconstruir a formação histórica da legislação trabalhista brasileira, reconhecendo lutas coletivas, intervenção estatal, exclusões e a constitucionalização dos direitos.</p><p class="prose" data-source="p10">• Interpretar as mudanças de 2017 e os indicadores de sindicalização, distinguindo direitos legais, aplicação efetiva e capacidade de negociação.</p><p class="prose" data-source="p11">• Relacionar as transformações produtivas às desigualdades de classe, raça, gênero e território, por meio de dados e produções culturais.</p></div></details>
+<!-- HTML 03.04 | abertura -->
+<details class="chapter" id="abertura" open=""><summary><h2>Abertura: o trabalho ficou mais livre?</h2></summary><div class="chapter-content"><p class="prose" data-source="p13">Observe duas situações: uma linha de montagem industrial, na qual a esteira determina a cadência dos movimentos, e um entregador que recebe solicitações e avaliações pelo celular. Na primeira, os trabalhadores compartilham o espaço da fábrica; na segunda, a atividade é distribuída pela cidade. A diferença de ambiente não basta para saber quanto controle cada trabalhador possui sobre sua jornada.</p><p class="note"><a href="#topico-1">Consultar os registros da fábrica</a> e <a href="#topico-8">o registro do trabalho de entrega</a>.</p><p class="prose" data-source="p14">Compare quem determina o ritmo, como o desempenho é medido e quem suporta os custos de uma interrupção. O contraste permite examinar a flexibilidade como relação social, e não como sinônimo de progresso tecnológico ou liberdade individual.</p></div></details>
+<!-- HTML 03.05 | topico-1 -->
+<details class="chapter" id="topico-1" open=""><summary><h2>1. A organização industrial do trabalho</h2></summary><div class="chapter-content">
+<details class="sub" id="p18" open=""><summary><h3>1.1 Taylorismo: a administração do saber operário</h3></summary><div class="sub-content"><div class="pair reverse"><figure class="document portrait" data-vis="VIS-001"><img alt="Frederick Winslow Taylor, 1911." data-remote="https://upload.wikimedia.org/wikipedia/commons/e/ee/Frederick_Taylor_1911.jpg" loading="lazy" src="assets/imagens/VIS-001.jpg"/><div class="image-fallback" hidden="">Documento indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:Frederick_Taylor_1911.jpg">Consultar a fotografia no acervo</a>.</div><figcaption>Frederick Winslow Taylor, 1911.<br/>Rumely Company; The World’s Work. Domínio público indicado (EUA). <a href="https://commons.wikimedia.org/wiki/File:Frederick_Taylor_1911.jpg">Ficha do acervo</a>.</figcaption></figure><p class="prose" data-source="p19">No início do século XX, Frederick Winslow Taylor (1856–1915) sistematizou métodos de administração científica do trabalho. Em The Principles of Scientific Management (1911), propôs decompor tarefas, medir os tempos de execução e selecionar procedimentos considerados mais eficientes. O planejamento deveria ficar sob responsabilidade da gerência; ao operário caberia executar o método estabelecido. A organização do conhecimento tornou-se, assim, parte da organização do poder empresarial.</p></div>
+<details class="flash tone-0"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Taylorismo</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Método de administração científica desenvolvido por Frederick W. Taylor para racionalizar as tarefas e controlar sua execução.</p><h3>Como funciona?</h3><p>A gerência estuda movimentos e tempos, estabelece procedimentos e treina os operários para executá-los. A separação entre concepção e execução desloca o controle do saber produtivo para a direção.</p><h3>Exemplos</h3><div class="examples"><p>Suponha que uma indústria de alimentos cronometre a pesagem, o envase e a selagem. A gerência fixa o método de cada operação e determina o tempo esperado, retirando dos operários parte da decisão sobre como realizar o serviço.</p><p>Em um depósito, a direção pode estudar os trajetos de coleta e prescrever a ordem dos movimentos de cada separador. O procedimento passa a ser definido pela gerência, e não pela experiência de quem realiza a tarefa.</p></div></div></details><p class="prose" data-source="p20"><em>Braverman (1974) examina esse processo pela crítica marxista.</em> A separação entre concepção e execução permite à administração apropriar-se de saberes desenvolvidos pelos trabalhadores e transformá-los em procedimentos de controle. A degradação do trabalho, nessa perspectiva, não significa que toda ocupação se torne desqualificada, mas que a autonomia sobre o processo produtivo pode ser reduzida, mesmo quando máquinas e técnicas se tornam mais complexas.</p></div></details>
+<details class="sub" id="p21" open=""><summary><h3>1.2 Fordismo: produção em massa e disciplina fabril</h3></summary><div class="sub-content"><div class="pair"><figure class="document portrait" data-vis="VIS-002"><img alt="Henry Ford, 1919." data-remote="https://upload.wikimedia.org/wikipedia/commons/8/84/Henry_Ford%2C_head-and-shoulders_portrait%2C_facing_slightly_left%29_-_Hartsook_photo_LCCN94506959.jpg" loading="lazy" src="assets/imagens/VIS-002.jpg"/><div class="image-fallback" hidden="">Documento indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:Henry_Ford%2C_head-and-shoulders_portrait%2C_facing_slightly_left%29_-_Hartsook_photo_LCCN94506959.jpg">Consultar a fotografia no acervo</a>.</div><figcaption>Henry Ford, 1919.<br/>Hartsook / Library of Congress. Domínio público indicado; retrato. <a href="https://commons.wikimedia.org/wiki/File:Henry_Ford%2C_head-and-shoulders_portrait%2C_facing_slightly_left%29_-_Hartsook_photo_LCCN94506959.jpg">Ficha do acervo</a>.</figcaption></figure><p class="prose" data-source="p22">Henry Ford (1863–1947) é associado à difusão da linha de montagem móvel na indústria automobilística. A padronização dos produtos e a fabricação em grande escala permitiram reduzir o tempo de produção por unidade. O ritmo da esteira condicionava os movimentos do corpo e fragmentava as tarefas. Em determinados países e períodos, a expansão da produção em massa esteve associada a empregos industriais relativamente estáveis, negociação sindical e consumo de massa. Essa experiência não representou uma condição universal de proteção.</p></div><div class="gallery"><figure class="document" data-vis="VIS-003"><img alt="Montagem de magnetos e volantes, Highland Park, 1913." data-remote="https://upload.wikimedia.org/wikipedia/commons/2/29/Ford_assembly_line_-_1913.jpg" loading="lazy" src="assets/imagens/VIS-003.jpg"/><div class="image-fallback" hidden="">Documento indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:Ford_assembly_line_-_1913.jpg">Consultar a fotografia no acervo</a>.</div><figcaption>Montagem de magnetos e volantes, Highland Park, 1913.<br/>Autor desconhecido; National Archives, 1633486. Domínio público nos EUA. <a href="https://commons.wikimedia.org/wiki/File:Ford_assembly_line_-_1913.jpg">Ficha do acervo</a>.</figcaption></figure><figure class="document" data-vis="VIS-004"><img alt="Linha de montagem de automóveis, Highland Park, 1913." data-remote="https://upload.wikimedia.org/wikipedia/commons/5/59/Assembly_line_at_the_Ford_Motor_Company%27s_Highland_Park_plant_LCCN2011661021.jpg" loading="lazy" src="assets/imagens/VIS-004.jpg"/><div class="image-fallback" hidden="">Documento indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:Assembly_line_at_the_Ford_Motor_Company%27s_Highland_Park_plant_LCCN2011661021.jpg">Consultar a fotografia no acervo</a>.</div><figcaption>Linha de montagem de automóveis, Highland Park, 1913.<br/>Library of Congress, cph.3a20510; sem restrições conhecidas, marca de domínio público. <a href="https://commons.wikimedia.org/wiki/File:Assembly_line_at_the_Ford_Motor_Company%27s_Highland_Park_plant_LCCN2011661021.jpg">Ficha do acervo</a>.</figcaption></figure></div>
+<details class="flash tone-1"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Fordismo</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Modelo de organização industrial associado a Henry Ford, que combina produção em grande escala, padronização dos produtos e linha de montagem móvel.</p><h3>Como funciona?</h3><p>O produto percorre postos sucessivos, nos quais cada operário realiza operações específicas. A cadência da linha integra as tarefas, aumenta a produção e condiciona o ritmo individual.</p><h3>Exemplos</h3><div class="examples"><p>Na fábrica de Highland Park, a Ford introduziu a linha de montagem móvel do Modelo T em 1913. Em vez de os operários se deslocarem continuamente em torno do automóvel, partes do veículo avançavam entre postos de trabalho especializados.</p><p>Imagine uma fábrica de ventiladores que produz milhares de unidades de um mesmo modelo. Um trabalhador instala o motor, outro fixa a hélice e outro testa o aparelho: a velocidade da esteira determina o ritmo de cada posto.</p></div></div></details></div></details>
+<details class="sub" id="p23" open=""><summary><h3>1.3 Toyotismo: produção enxuta e demanda</h3></summary><div class="sub-content"><div class="pair"><figure class="document" data-vis="VIS-005"><img alt="Fábrica Toyota, c. 1954. A imagem situa a industrialização japonesa, não comprova a aplicação do just-in-time." data-remote="https://upload.wikimedia.org/wikipedia/commons/9/90/Toyota_Motor_Plant_in_1950s.JPG" loading="lazy" src="assets/imagens/VIS-005.jpg"/><div class="image-fallback" hidden="">Documento indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:Toyota_Motor_Plant_in_1950s.JPG">Consultar a fotografia no acervo</a>.</div><figcaption>Fábrica Toyota, c. 1954. A imagem situa a industrialização japonesa, não comprova a aplicação do just-in-time.<br/>Autor desconhecido; Japan Graphic Review, vol. 9. Domínio público no Japão e EUA segundo ficha. <a href="https://commons.wikimedia.org/wiki/File:Toyota_Motor_Plant_in_1950s.JPG">Ficha do acervo</a>.</figcaption></figure><p class="prose" data-source="p24">O <strong>toyotismo</strong>, associado à indústria japonesa, combina estoques reduzidos, produção ajustada à demanda (just-in-time), equipes, metas e trabalhadores capazes de desempenhar diferentes funções. A participação na solução de problemas produtivos pode ampliar conhecimentos, mas também incorporar a iniciativa do trabalhador aos objetivos de produtividade. Uma falha em determinado setor pode afetar toda a cadeia, intensificando as exigências de coordenação.</p></div>
+<details class="flash tone-2"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Toyotismo</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Sistema de organização produtiva desenvolvido na Toyota, caracterizado pela produção orientada pela demanda, redução de estoques e coordenação entre etapas.</p><h3>Como funciona?</h3><p>O just-in-time procura disponibilizar os componentes quando são necessários; sinais de reposição vinculam as etapas. Equipes polivalentes e procedimentos de qualidade permitem ajustes sem eliminar necessariamente a pressão por resultados.</p><h3>Exemplos</h3><div class="examples"><p>Em uma montadora organizada segundo esse sistema, a retirada de uma caixa de componentes pode acionar sua reposição. Isso reduz o estoque acumulado e exige coordenação entre montagem e abastecimento.</p><p>Imagine uma fábrica de aparelhos que precisa alternar modelos conforme os pedidos. Uma equipe treinada em diferentes operações reorganiza os postos e identifica defeitos durante a produção, sem esperar apenas pela inspeção final.</p></div></div></details><div class="table-scroll"><table data-source="table0"><thead><tr><th scope="col">Modelo</th><th scope="col">Princípio organizacional</th><th scope="col">Exemplo de aplicação</th></tr></thead><tbody><tr><td>Taylorismo</td><td>Medição e padronização de operações</td><td>Cronometragem de uma tarefa individual.</td></tr><tr><td>Fordismo</td><td>Fluxo contínuo e produção seriada</td><td>Montagem de um automóvel em etapas fixas.</td></tr><tr><td>Toyotismo</td><td>Produção enxuta e sincronizada</td><td>Reposição de componentes conforme pedidos.</td></tr></tbody></table></div><p class="note">Quadro analítico: modelos podem coexistir em uma mesma empresa; não constituem etapas universais ou mutuamente excludentes. Referências: Taylor (1911), Braverman (1974), Pinto (2010, indicado na ementa).</p></div></details></div></details>
+<!-- HTML 03.06 | topico-2 -->
+<details class="chapter" id="topico-2"><summary><h2>2. Reestruturação produtiva e acumulação flexível</h2></summary><div class="chapter-content"><div class="pair"><figure class="document" data-vis="VIS-006"><img alt="Linha de montagem da Olivetti, Ivrea, 1970." data-remote="https://upload.wikimedia.org/wikipedia/commons/2/2b/Ivrea_nuova_ICO_1970%2C_linea_di_montaggio_MC_24-CR_%28equalized%29.jpg" loading="lazy" src="assets/imagens/VIS-006.jpg"/><div class="image-fallback" hidden="">Documento indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:Ivrea_nuova_ICO_1970%2C_linea_di_montaggio_MC_24-CR_%28equalized%29.jpg">Consultar a fotografia no acervo</a>.</div><figcaption>Linha de montagem da Olivetti, Ivrea, 1970.<br/>Hnjmk; ajuste tonal de Joe Mabel, CC0. <a href="https://commons.wikimedia.org/wiki/File:Ivrea_nuova_ICO_1970%2C_linea_di_montaggio_MC_24-CR_%28equalized%29.jpg">Ficha do acervo</a>.</figcaption></figure><p class="prose" data-source="p28">A crise do fordismo ganhou força na década de 1970, em meio à crise energética, à concorrência internacional, às disputas sindicais, às mudanças tecnológicas e às dificuldades de manutenção das taxas de lucro. Harvey (1989) denomina <strong>acumulação flexível</strong> o regime caracterizado pela mobilidade do capital, pela aceleração da circulação, pela redução dos estoques e por formas variáveis de produção e contratação. As empresas passaram a reorganizar suas atividades em redes, distribuindo etapas da fabricação entre diferentes fornecedores e regiões.</p></div>
+<details class="flash tone-3"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Acumulação flexível</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Categoria de David Harvey que descreve um regime de acumulação baseado na flexibilidade dos processos de trabalho, dos mercados, dos produtos e do consumo.</p><h3>Como funciona?</h3><p>As empresas procuram responder rapidamente à concorrência, diversificar produtos e reorganizar investimentos e fornecedores. Trata-se de uma transformação mais ampla do capitalismo, não de uma técnica fabril isolada.</p><h3>Exemplos</h3><div class="examples"><p>Uma rede de vestuário pode contratar fornecedores distintos para fabricar pequenas coleções, ampliar os pedidos dos modelos mais vendidos e suspender os demais. As decisões comerciais passam a determinar rapidamente o volume de trabalho nas fábricas contratadas.</p><p>Imagine um fabricante que mantém o desenvolvimento dos produtos em uma cidade, contrata a produção em outra região e distribui mercadorias por centros logísticos. A coordenação da rede permite deslocar pedidos e investimentos conforme custos e demanda.</p></div></div></details><div class="pair reverse"><figure class="document" data-vis="VIS-007"><img alt="Interior de oficina industrial, 2015." data-remote="https://upload.wikimedia.org/wikipedia/commons/3/38/Assembly_Line_%28Unsplash%29.jpg" loading="lazy" src="assets/imagens/VIS-007.jpg"/><div class="image-fallback" hidden="">Documento indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:Assembly_Line_%28Unsplash%29.jpg">Consultar a fotografia no acervo</a>.</div><figcaption>Interior de oficina industrial, 2015.<br/>Samuel Zeller, Unsplash, CC0. <a href="https://commons.wikimedia.org/wiki/File:Assembly_Line_%28Unsplash%29.jpg">Ficha do acervo</a>.</figcaption></figure><p class="prose" data-source="p29">Essa transformação, denominada <strong>reestruturação produtiva</strong>, não se reduz à introdução de máquinas. Abrange a reorganização de empresas, processos de gestão, vínculos contratuais e cadeias de fornecimento. Um fabricante pode concentrar-se no projeto e na comercialização de mercadorias, contratando outras empresas para produzir componentes, operar depósitos ou distribuir produtos. Os prazos de entrega articulam unidades que já não precisam compartilhar o mesmo espaço físico.</p></div>
+<details class="flash tone-4"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Reestruturação produtiva</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Processo de transformação da organização da produção, envolvendo tecnologia, gestão, divisão do trabalho e relações entre empresas.</p><h3>Como funciona?</h3><p>A reestruturação modifica a maneira de combinar trabalhadores, máquinas e fornecedores. Pode ocorrer por reorganização interna ou por redistribuição das etapas entre empresas, sem depender exclusivamente da automação.</p><h3>Exemplos</h3><div class="examples"><p>Uma indústria de laticínios pode substituir departamentos que executavam etapas isoladas por células responsáveis por grupos de produtos. A alteração exige reorganizar funções, fluxos e decisões de qualidade.</p><p>Uma fabricante pode manter a montagem e o projeto sob sua direção, mas contratar empresas para produzir componentes e transportar mercadorias. A cadeia produtiva é reorganizada mesmo que parte das máquinas permaneça a mesma.</p></div></div></details>
+<details class="sub" id="p30" open=""><summary><h3>2.1 Flexibilidade para quem?</h3></summary><div class="sub-content"><p class="prose" data-source="p31">A <strong>flexibilização</strong> envolve mudanças nas funções, nas jornadas, nos contratos e nas normas de contratação. Para uma empresa, ajustar pessoal e estoques às oscilações da demanda pode reduzir custos. Para quem depende da renda do trabalho, a variação das horas contratadas pode dificultar o planejamento de despesas e compromissos familiares. A distribuição desses efeitos depende do contrato, da legislação e da capacidade de negociação de cada parte.</p>
+<details class="flash tone-5"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Flexibilização</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Alteração de regras ou práticas que tornam ajustáveis aspectos da produção ou das relações de trabalho, como horários, funções e contratos.</p><h3>Como funciona?</h3><p>A flexibilidade pode atender à demanda das empresas ou a necessidades dos trabalhadores. Sua distribuição de benefícios e riscos depende das regras, das garantias e do poder de negociação das partes.</p><h3>Exemplos</h3><div class="examples"><p>Uma indústria pode negociar um banco de horas para compensar períodos de maior produção com períodos de menor atividade. O efeito para os empregados depende de limites, prazos e controle das compensações.</p><p>Em uma fábrica de alimentos, trabalhadores podem negociar mudanças nos horários de entrada para compatibilizar o trabalho com o transporte público. A flexibilidade, nesse caso, atende a uma necessidade dos empregados, e não apenas à produção.</p></div></div></details><div class="pair"><figure class="document" data-vis="VIS-008"><img alt="Galpão de logística com esteira transportadora." data-remote="https://upload.wikimedia.org/wikipedia/commons/d/d6/Ryder_managed_warehouse.jpg" loading="lazy" src="assets/imagens/VIS-008.jpg"/><div class="image-fallback" hidden="">Documento indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:Ryder_managed_warehouse.jpg">Consultar a fotografia no acervo</a>.</div><figcaption>Galpão de logística com esteira transportadora.<br/>Wikimedia Commons; autoria na ficha. CC0. <a href="https://commons.wikimedia.org/wiki/File:Ryder_managed_warehouse.jpg">Ficha do acervo</a>.</figcaption></figure><p class="prose" data-source="p32"><em>A compressão do tempo e do espaço discutida por Harvey ajuda a compreender por que a velocidade de circulação das mercadorias se converte em exigência dirigida a trabalhadores de setores distintos, da fábrica ao galpão logístico.</em> A <strong>intensificação</strong> consiste no aumento do esforço ou do ritmo de trabalho em determinado intervalo, mesmo sem ampliação da jornada. Metas por hora e programas de monitoramento são instrumentos pelos quais o desempenho passa a ser medido.</p></div>
+<details class="flash tone-0"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Intensificação</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Aumento da quantidade de trabalho ou do esforço exigido em um mesmo intervalo de tempo.</p><h3>Como funciona?</h3><p>A intensificação pode ocorrer quando se elevam metas, se acumulam funções ou se diminuem pausas. Difere da extensão da jornada: o trabalhador pode permanecer o mesmo número de horas e realizar mais atividades.</p><h3>Exemplos</h3><div class="examples"><p>Imagine que uma linha de embalagem passe a exigir 120 caixas por hora em vez de 80, sem aumentar a equipe nem alterar a jornada. Cada trabalhador precisa realizar mais operações no mesmo tempo.</p><p>Em um supermercado, a redução da equipe pode fazer com que um empregado opere o caixa e organize mercadorias nos intervalos entre clientes. A jornada permanece igual, mas a densidade de tarefas aumenta.</p></div></div></details></div></details>
+<details class="sub" id="p33" open=""><summary><h3>2.2 Autonomia, subjetividade e insegurança</h3></summary><div class="sub-content"><p class="prose" data-source="p34">A gestão flexível valoriza iniciativa, criatividade, adaptação e desempenho. Boltanski e Chiapello (1999) investigam como o capitalismo incorpora críticas à hierarquia burocrática e as converte em princípios de organização por projetos e redes. Sennett (1998) examina as consequências da instabilidade para a formação de vínculos duradouros, a identidade e os projetos de vida. Castel (1995) relaciona a vulnerabilidade ocupacional à fragilização das redes de proteção e integração social.</p><p class="prose" data-source="p35">A exigência de qualificação contínua e a responsabilização individual pelo fracasso podem ocultar condições que não dependem apenas do esforço pessoal, como desemprego, desigualdade de oportunidades e oscilações econômicas. A ideia de precariado, difundida por Standing (2011), introduz o debate sobre insegurança e instabilidade, sem substituir automaticamente outras categorias de classe. Antunes (1999) mantém a centralidade do trabalho como referência para interpretar as mudanças do capitalismo.</p></div></details></div></details>
+<!-- HTML 03.07 | topico-3 -->
+<details class="chapter" id="topico-3"><summary><h2>3. Trabalho, emprego e construção dos direitos no Brasil</h2></summary><div class="chapter-content"><div class="pair"><figure class="document" data-vis="VIS-009"><img alt="Operários da fábrica de Abramo Eberle, 1907." data-remote="https://upload.wikimedia.org/wikipedia/commons/9/9a/Os_oper%C3%A1rios_da_f%C3%A1brica_de_Abramo_Eberle_em_1907.jpg" loading="lazy" src="assets/imagens/VIS-009.jpg"/><div class="image-fallback" hidden="">Documento indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:Os_oper%C3%A1rios_da_f%C3%A1brica_de_Abramo_Eberle_em_1907.jpg">Consultar a fotografia no acervo</a>.</div><figcaption>Operários da fábrica de Abramo Eberle, 1907.<br/>Autor desconhecido; Arquivo Histórico Municipal João Spadari Adami. Domínio público indicado. <a href="https://commons.wikimedia.org/wiki/File:Os_oper%C3%A1rios_da_f%C3%A1brica_de_Abramo_Eberle_em_1907.jpg">Ficha do acervo</a>.</figcaption></figure><p class="prose" data-source="p38">A história brasileira do trabalho assalariado deve ser situada na longa duração da escravização indígena e africana. A abolição jurídica da escravidão, em 1888, não foi acompanhada por políticas abrangentes de reparação e inclusão social. O acesso à terra, à escolarização, à renda e às ocupações protegidas permaneceu desigual. A expansão do trabalho livre ocorreu, portanto, sobre hierarquias de classe, raça e território produzidas historicamente.</p></div><div class="pair reverse"><figure class="document" data-vis="VIS-010"><img alt="Manifestação operária na ladeira do Carmo, São Paulo, 1917." data-remote="https://upload.wikimedia.org/wikipedia/commons/5/5c/S%C3%A3o_Paulo_%28Greve_de_1917%29.jpg" loading="lazy" src="assets/imagens/VIS-010.jpg"/><div class="image-fallback" hidden="">Documento indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:S%C3%A3o_Paulo_%28Greve_de_1917%29.jpg">Consultar a fotografia no acervo</a>.</div><figcaption>Manifestação operária na ladeira do Carmo, São Paulo, 1917.<br/>Autor desconhecido; A Cigarra, 26/07/1917, p. 12. Domínio público no Brasil. <a href="https://commons.wikimedia.org/wiki/File:S%C3%A3o_Paulo_%28Greve_de_1917%29.jpg">Ficha do acervo</a>.</figcaption></figure><p class="prose" data-source="p39">Com a industrialização e a urbanização do início do século XX, jornadas extensas, baixos salários, acidentes, trabalho infantil e moradias precárias deram maior visibilidade à <strong>questão social</strong>, isto é, aos conflitos decorrentes das desigualdades produzidas pelas relações de trabalho e pela organização da sociedade. Associações operárias, sindicatos e correntes anarquistas e socialistas organizaram reivindicações. A Greve Geral de 1917, em São Paulo, foi um marco de mobilização, não o ponto de origem de todas as organizações trabalhistas.</p></div><div class="gallery"><figure class="document" data-vis="VIS-011"><img alt="Funeral de José Martinez no cemitério do Araçá, 1917." data-remote="https://upload.wikimedia.org/wikipedia/commons/4/4b/Funeral_Jose_Martinez.jpg" loading="lazy" src="assets/imagens/VIS-011.jpg"/><div class="image-fallback" hidden="">Documento indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:Funeral_Jose_Martinez.jpg">Consultar a fotografia no acervo</a>.</div><figcaption>Funeral de José Martinez no cemitério do Araçá, 1917.<br/>Autoria não identificada; ficha Wikimedia Commons. Domínio público indicado; conferir original. <a href="https://commons.wikimedia.org/wiki/File:Funeral_Jose_Martinez.jpg">Ficha do acervo</a>.</figcaption></figure></div>
+<details class="flash tone-1"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Questão social</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Conjunto de desigualdades e conflitos sociais associados à organização da produção, à distribuição da riqueza e às condições de vida.</p><h3>Como funciona?</h3><p>Problemas que parecem individuais podem decorrer de relações sociais compartilhadas. Quando grupos se organizam para reivindicar direitos, tornam públicas essas contradições e pressionam instituições a responder.</p><h3>Exemplos</h3><div class="examples"><p>Em um bairro de trabalhadores, os salários podem ser insuficientes para pagar aluguel próximo aos empregos. A mobilização por transporte e moradia revela que o problema não se restringe às escolhas de uma família.</p><p>Se acidentes se repetem em diversas fábricas de um setor, a reivindicação por inspeções e normas de segurança transforma ocorrências individuais em uma questão coletiva ligada à organização do trabalho.</p></div></div></details>
+<details class="sub" id="p40" open=""><summary><h3>3.1 Por que existem leis trabalhistas?</h3></summary><div class="sub-content"><div class="pair reverse"><figure class="document" data-vis="VIS-012"><img alt="Encerramento do III Congresso Operário Brasileiro, presidido por Elvira Boni, 30/04/1920." data-remote="https://upload.wikimedia.org/wikipedia/commons/7/73/Terceiro_Congresso_Oper%C3%A1rio_Brasileiro.jpg" loading="lazy" src="assets/imagens/VIS-012.jpg"/><div class="image-fallback" hidden="">Documento indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:Terceiro_Congresso_Oper%C3%A1rio_Brasileiro.jpg">Consultar a fotografia no acervo</a>.</div><figcaption>Encerramento do III Congresso Operário Brasileiro, presidido por Elvira Boni, 30/04/1920.<br/>Autor desconhecido; acervo digital de anarquismo, UERJ. Domínio público indicado. <a href="https://commons.wikimedia.org/wiki/File:Terceiro_Congresso_Oper%C3%A1rio_Brasileiro.jpg">Ficha do acervo</a>.</figcaption></figure><p class="prose" data-source="p41">O <strong>Direito do Trabalho</strong> regula relações entre trabalhadores e empregadores por meio de normas e instituições. Sua justificativa parte do reconhecimento de que as partes de um contrato não possuem necessariamente o mesmo poder econômico. A <strong>relação de emprego</strong> é uma modalidade específica de trabalho: nos termos gerais da CLT, envolve prestação por pessoa física, pessoalidade, não eventualidade, remuneração e subordinação. Atividades autônomas ou familiares, por exemplo, não são automaticamente relações de emprego.</p></div>
+<details class="flash tone-2"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Direito do Trabalho</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Ramo do Direito que disciplina as relações de trabalho, especialmente o emprego, estabelecendo direitos, deveres e formas de solução de conflitos.</p><h3>Como funciona?</h3><p>A desigualdade de poder entre empregado e empregador justifica limites à liberdade de contratação. Normas e instituições permitem reivindicar direitos que não dependem exclusivamente da vontade de cada empresa.</p><h3>Exemplos</h3><div class="examples"><p>Se uma empresa deixa de pagar o décimo terceiro devido a um empregado, a obrigação decorre da legislação e não da generosidade patronal. O trabalhador pode buscar orientação sindical e, quando necessário, a Justiça do Trabalho.</p><p>Uma empresa não pode afastar uma norma obrigatória de segurança apenas porque um empregado concordou em trabalhar sem proteção. O contrato individual encontra limites nas garantias legais.</p></div></div></details>
+<details class="flash tone-3"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Relação de emprego</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Relação jurídica de emprego caracterizada pela prestação de trabalho por pessoa física, com pessoalidade, não eventualidade, remuneração e subordinação.</p><h3>Como funciona?</h3><p>A análise considera como o serviço é efetivamente realizado: quem dirige a atividade, se há obrigação pessoal e inserção não eventual, e como se dá a remuneração. O nome atribuído ao contrato não basta para definir o vínculo.</p><h3>Exemplos</h3><div class="examples"><p>Imagine uma auxiliar de padaria que trabalha regularmente, recebe salário, deve comparecer pessoalmente e segue as ordens da gerência. Esses elementos exemplificam os requisitos da relação de emprego.</p><p>Um eletricista contratado para um reparo isolado, que organiza o próprio método e horário e presta serviços por conta própria, pode atuar de forma autônoma. O contraste ajuda a identificar o papel da subordinação, sem decidir vínculos apenas por uma característica.</p></div></div></details></div></details>
+<details class="sub" id="p42" open=""><summary><h3>3.2 A legislação anterior à CLT</h3></summary><div class="sub-content"><div class="table-scroll"><table data-source="table1"><thead><tr><th scope="col">Ano</th><th scope="col">Marco</th><th scope="col">O que representa</th></tr></thead><tbody><tr><td>1919</td><td>Legislação de acidentes de trabalho</td><td>Reconhecimento de indenizações nas situações previstas pela norma.</td></tr><tr><td>1923</td><td>Lei Eloy Chaves</td><td>Criação de Caixas de Aposentadoria e Pensões para ferroviários.</td></tr><tr><td>1925</td><td>Decreto nº 4.982</td><td>Férias anuais para categorias abrangidas. Outras normas dos anos 1920 trataram de jornadas, trabalho feminino e de menores.</td></tr><tr><td>1930</td><td>Ministério do Trabalho, Indústria e Comércio</td><td>Centralização institucional e expansão da mediação estatal.</td></tr><tr><td>1931</td><td>Decreto nº 19.770</td><td>Reconhecimento e regulamentação estatal dos sindicatos.</td></tr></tbody></table></div><p class="note">Fontes: Decreto nº 4.982/1925 e legislação histórica selecionada. A proteção legal anterior a 1943 não era universal.</p></div></details></div></details>
+<!-- HTML 03.08 | topico-4 -->
+<details class="chapter" id="topico-4"><summary><h2>4. A CLT e a dupla face da intervenção estatal</h2></summary><div class="chapter-content"><div class="pair"><figure class="document" data-vis="VIS-013"><img alt="Posse de Lindolfo Collor no Ministério do Trabalho, novembro de 1930." data-remote="https://upload.wikimedia.org/wikipedia/commons/1/10/Lindolfo_Collor_no_Minist%C3%A9rio_do_Trabalho.jpg" loading="lazy" src="assets/imagens/VIS-013.jpg"/><div class="image-fallback" hidden="">Documento indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:Lindolfo_Collor_no_Minist%C3%A9rio_do_Trabalho.jpg">Consultar a fotografia no acervo</a>.</div><figcaption>Posse de Lindolfo Collor no Ministério do Trabalho, novembro de 1930.<br/>Autor desconhecido; Careta, 13/12/1930, Hemeroteca Digital. Domínio público indicado. <a href="https://commons.wikimedia.org/wiki/File:Lindolfo_Collor_no_Minist%C3%A9rio_do_Trabalho.jpg">Ficha do acervo</a>.</figcaption></figure><p class="prose" data-source="p46">A partir de 1930, o governo Vargas ampliou a intervenção nas relações entre capital e trabalho. Novas normas trataram de sindicatos, jornada, salários e trabalho feminino. A institucionalização ofereceu canais para reivindicar direitos e, ao mesmo tempo, colocou a representação coletiva sob controle estatal. O <strong>corporativismo</strong> organizava categorias profissionais e econômicas por meio de entidades reconhecidas e reguladas pelo Estado. O Decreto-Lei nº 1.402, de 5 de julho de 1939, reforçou o enquadramento sindical oficial, com reconhecimento estatal, unicidade na base prevista e restrições à autonomia.</p></div><div class="gallery"><figure class="document" data-vis="VIS-014"><img alt="Primeiro ministério de Getúlio Vargas, Palácio do Catete, 1930." data-remote="https://upload.wikimedia.org/wikipedia/commons/9/9f/Primeiro_minist%C3%A9rio_de_Get%C3%BAlio_Vargas.jpg" loading="lazy" src="assets/imagens/VIS-014.jpg"/><div class="image-fallback" hidden="">Documento indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:Primeiro_minist%C3%A9rio_de_Get%C3%BAlio_Vargas.jpg">Consultar a fotografia no acervo</a>.</div><figcaption>Primeiro ministério de Getúlio Vargas, Palácio do Catete, 1930.<br/>Autoria na ficha; reprodução histórica, domínio público indicado. <a href="https://commons.wikimedia.org/wiki/File:Primeiro_minist%C3%A9rio_de_Get%C3%BAlio_Vargas.jpg">Ficha do acervo</a>.</figcaption></figure></div>
+<details class="flash tone-4"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Corporativismo</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Forma de organização política e institucional que enquadra interesses profissionais em categorias e entidades reconhecidas pelo Estado.</p><h3>Como funciona?</h3><p>No corporativismo brasileiro do período Vargas, o reconhecimento estatal dos sindicatos estabeleceu canais de representação e negociação, ao mesmo tempo que submeteu a organização coletiva a mecanismos de controle.</p><h3>Exemplos</h3><div class="examples"><p>O Decreto nº 19.770, de 1931, regulamentou a sindicalização sob reconhecimento do Ministério do Trabalho. A entidade passava a atuar em uma estrutura definida pelo Estado, o que limitava sua autonomia.</p><p>Durante o Estado Novo, a legislação sindical de 1939 disciplinou o funcionamento e o reconhecimento das entidades. O caso mostra como a institucionalização da representação podia coexistir com restrições à organização independente.</p></div></div></details><p class="prose" data-source="p47">Em 1937, Vargas instaurou o Estado Novo, regime ditatorial marcado pela concentração de poder no Executivo, pelo fechamento do Congresso e por restrições às liberdades políticas. A Justiça do Trabalho foi organizada juridicamente em 1939 e instalada em 1941. Nesse contexto, em 1º de maio de 1943, foi assinado o Decreto-Lei nº 5.452, que aprovou a Consolidação das Leis do Trabalho (<strong>CLT</strong>). Como o Congresso estava fechado, a norma não resultou de votação parlamentar. Reuniu disposições anteriores, reorganizou a legislação e introduziu novas regras.</p>
+<details class="flash tone-5"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">CLT</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Consolidação das Leis do Trabalho, aprovada em 1943 pelo Decreto-Lei nº 5.452, que sistematizou normas sobre as relações trabalhistas brasileiras.</p><h3>Como funciona?</h3><p>A CLT reúne regras de emprego, jornada e relações coletivas, entre outras matérias. Foi alterada em diferentes períodos, de modo que sua redação atual não deve ser confundida com o texto original de 1943.</p><h3>Exemplos</h3><div class="examples"><p>Uma empregada que completa o período aquisitivo de férias encontra na CLT regras para a concessão e a duração do descanso. A Constituição também garante o adicional de férias, ilustrando a articulação entre diferentes normas.</p><p>A Lei nº 13.467/2017 modificou dispositivos da CLT e disciplinou hipóteses em que acordos e convenções coletivas podem prevalecer sobre a lei. O exemplo mostra que a consolidação é objeto de reformas e disputas.</p></div></div></details>
+<details class="sub" id="p48" open=""><summary><h3>4.1 O que a Consolidação reuniu?</h3></summary><div class="sub-content"><div class="table-scroll"><table data-source="table2"><thead><tr><th scope="col">Dimensão</th><th scope="col">Matérias abrangidas</th></tr></thead><tbody><tr><td>Tempo e remuneração</td><td>Duração do trabalho, remuneração e férias.</td></tr><tr><td>Proteção no local de trabalho</td><td>Higiene e segurança, trabalho de mulheres e menores, fiscalização.</td></tr><tr><td>Relações contratuais</td><td>Contratos de trabalho e formas de regulação do vínculo.</td></tr><tr><td>Relações coletivas e conflitos</td><td>Sindicatos, convenções coletivas e organização da Justiça do Trabalho.</td></tr></tbody></table></div><p class="prose" data-source="p49">Ao impor deveres e limites ao empregador, a legislação afastou a ideia de que todas as condições do emprego poderiam depender exclusivamente da vontade privada. O conflito entre capital e trabalho passou a contar com procedimentos institucionais para sua resolução, inclusive a negociação coletiva e a Justiça do Trabalho. A proteção jurídica coexistiu, no entanto, com o cerceamento das organizações independentes durante o Estado Novo.</p></div></details>
+<details class="sub" id="p50" open=""><summary><h3>4.2 Dádiva, conquista ou relação política?</h3></summary><div class="sub-content"><p class="prose" data-source="p51">Gomes interpreta o <strong>trabalhismo</strong> como relação política historicamente construída entre Estado, lideranças e trabalhadores, atravessada por apropriações, conflitos e negociações. Essa tradição valorizou o trabalhador assalariado, a legislação social e a intervenção pública. A leitura da CLT como generosidade pessoal de Vargas reduz a história das reivindicações operárias; a interpretação que atribui a legislação exclusivamente à pressão popular também desconsidera os projetos estatais e empresariais. As demandas, negociações e sua institucionalização devem ser examinadas conjuntamente.</p>
+<details class="flash tone-0"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Trabalhismo</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Tradição política brasileira associada à questão social, à legislação trabalhista e à incorporação política dos trabalhadores, especialmente a partir da Era Vargas.</p><h3>Como funciona?</h3><p>Na interpretação de Ângela de Castro Gomes, o trabalhismo foi construído por relações entre Estado, lideranças e trabalhadores. A linguagem dos direitos ofereceu recursos de reivindicação, sem reduzir os trabalhadores a receptores passivos.</p><h3>Exemplos</h3><div class="examples"><p>A divulgação da legislação social durante o Estado Novo associava a proteção ao trabalhador à imagem do governo. Essa comunicação integrava um projeto político de aproximação e legitimação junto às classes trabalhadoras.</p><p>Depois de 1945, o Partido Trabalhista Brasileiro disputou representação política mobilizando a linguagem dos direitos sociais. Trabalhadores e lideranças também utilizaram essa tradição para defender a ampliação das garantias existentes.</p></div></div></details><p class="note">Referência: Gomes, A invenção do trabalhismo (1988).</p></div></details></div></details>
+<!-- HTML 03.09 | topico-5 -->
+<details class="chapter" id="topico-5"><summary><h2>5. Cidadania regulada, exclusões e efetivação dos direitos</h2></summary><div class="chapter-content"><p class="prose" data-source="p55">Santos denomina <strong>cidadania regulada</strong> a forma de acesso a direitos sociais condicionada ao pertencimento a ocupações reconhecidas juridicamente. Na experiência varguista, a posição profissional e o vínculo formal definiram possibilidades desiguais de proteção. A legislação privilegiou categorias urbanas da indústria, do comércio e dos serviços, deixando trabalhadores rurais e domésticos fora da cobertura geral original, além de não abranger da mesma maneira ocupações informais, autônomas e marginalizadas.</p>
+<details class="flash tone-1"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Cidadania regulada</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Conceito de Wanderley Guilherme dos Santos que caracteriza uma forma de cidadania social vinculada às ocupações reconhecidas e regulamentadas pelo Estado.</p><h3>Como funciona?</h3><p>Na experiência brasileira, a inserção em uma ocupação regulamentada condicionava o acesso a determinadas garantias. Assim, trabalhar não significava necessariamente possuir a mesma proteção social que outros trabalhadores.</p><h3>Exemplos</h3><div class="examples"><p>Em 1943, um empregado industrial abrangido pela CLT tinha acesso a garantias que, como regra, não se estendiam aos trabalhadores rurais. A diferença decorria do enquadramento jurídico das ocupações.</p><p>O trabalho doméstico remunerado também ficou inicialmente fora da proteção geral da CLT. A ampliação posterior de direitos evidencia que a cidadania social não foi distribuída de maneira uniforme.</p></div></div></details><div class="pair"><figure class="document" data-vis="VIS-017"><img alt="Famílias operárias fugindo da violência durante a revolta de 1924, São Paulo." data-remote="https://upload.wikimedia.org/wikipedia/commons/3/3a/Fam%C3%ADlias_de_oper%C3%A1rios_deixam_suas_casas_em_S%C3%A3o_Paulo.jpg" loading="lazy" src="assets/imagens/VIS-017.jpg"/><div class="image-fallback" hidden="">Documento indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:Fam%C3%ADlias_de_oper%C3%A1rios_deixam_suas_casas_em_S%C3%A3o_Paulo.jpg">Consultar a fotografia no acervo</a>.</div><figcaption>Famílias operárias fugindo da violência durante a revolta de 1924, São Paulo.<br/>O Malho, 30/08/1924; Hemeroteca Digital. Domínio público indicado. <a href="https://commons.wikimedia.org/wiki/File:Fam%C3%ADlias_de_oper%C3%A1rios_deixam_suas_casas_em_S%C3%A3o_Paulo.jpg">Ficha do acervo</a>.</figcaption></figure><p class="prose" data-source="p56">No campo, a desigualdade entre trabalhadores rurais e urbanos manifestou-se na demora do reconhecimento legal de garantias. Já o trabalho doméstico remunerado, historicamente atribuído às mulheres e desvalorizado pela associação com o cuidado e as tarefas do lar, foi marcado pela continuidade de hierarquias raciais e sociais da escravidão. Essa exclusão revela a relação entre gênero, raça e classe na definição de quem era reconhecido como trabalhador protegido.</p></div>
+<details class="sub" id="p57" open=""><summary><h3>5.1 A CLT continuou mudando</h3></summary><div class="sub-content"><div class="table-scroll"><table data-source="table3"><thead><tr><th scope="col">Ano e norma</th><th scope="col">Ampliação ou mudança</th></tr></thead><tbody><tr><td>1949 | Lei nº 605</td><td>Repouso semanal remunerado e pagamento de feriados previstos. O descanso reconhece que o tempo da vida não se esgota na produção.</td></tr><tr><td>1962 | Lei nº 4.090</td><td>Instituição do 13º salário, no governo João Goulart, proporcional aos meses de serviço, com impacto na proteção da renda.</td></tr><tr><td>1963 | Lei nº 4.214</td><td>Estatuto do Trabalhador Rural: marco de ampliação da legislação social no campo.</td></tr><tr><td>1966 | Lei nº 5.107</td><td>FGTS: depósitos vinculados ao emprego, inicialmente alternativa ao regime anterior de estabilidade e indenização por tempo de serviço. Reorganizado pela Lei nº 8.036/1990.</td></tr></tbody></table></div></div></details>
+<details class="sub" id="p58" open=""><summary><h3>5.2 Da lei escrita à vida cotidiana</h3></summary><div class="sub-content"><p class="prose" data-source="p59">French distingue o reconhecimento formal de direitos de sua aplicação concreta. Uma norma pode estabelecer uma jornada máxima e, ainda assim, ser descumprida. Trabalhadores recorrem a sindicatos, negociações, mobilizações e à Justiça para reivindicar sua aplicação; empresas e Estado também interpretam e utilizam a lei em suas estratégias. A eficácia depende da fiscalização, do acesso às instituições e das relações de poder. A existência de uma lei não pode ser usada, por si só, como evidência de que todos os destinatários usufruem dela.</p><p class="note">Marcos selecionados da legislação trabalhista. O trabalho doméstico recebeu ampliação posterior, particularmente com a EC nº 72/2013 e a LC nº 150/2015.</p></div></details></div></details>
+<!-- HTML 03.10 | topico-6 -->
+<details class="chapter" id="topico-6"><summary><h2>6. Sindicatos, ditadura e Constituição de 1988</h2></summary><div class="chapter-content"><p class="prose" data-source="p63">Os <strong>sindicatos</strong> profissionais representam interesses coletivos dos trabalhadores. Ao reunir demandas que seriam apresentadas isoladamente, essas entidades podem ampliar o <strong>poder de negociação</strong> diante dos empregadores. Sua atuação inclui reivindicações salariais, defesa das condições de trabalho, acompanhamento do cumprimento de direitos e participação em debates legislativos. Existem também sindicatos patronais, que representam interesses de empregadores.</p>
+<details class="flash tone-2"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Sindicato</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Entidade de representação coletiva de uma categoria profissional ou econômica, voltada à defesa de interesses comuns.</p><h3>Como funciona?</h3><p>Sindicatos profissionais organizam reivindicações, negociam condições de trabalho, orientam empregados e fiscalizam a efetivação de direitos. Sindicatos patronais representam empregadores, cujos interesses podem divergir dos interesses dos trabalhadores.</p><h3>Exemplos</h3><div class="examples"><p>Durante as mobilizações dos metalúrgicos do ABC a partir de 1978, sindicatos e trabalhadores reivindicaram recomposição salarial. A organização coletiva articulou demandas econômicas e disputas por autonomia sindical.</p><p>Em uma categoria do comércio, o sindicato profissional pode reunir relatos sobre atrasos salariais, orientar os empregados e negociar soluções com representantes patronais. A demanda deixa de depender apenas da iniciativa de cada trabalhador.</p></div></div></details>
+<details class="flash tone-3"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Poder de negociação</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Capacidade de influenciar os termos e os resultados de uma negociação, diante dos recursos e das alternativas de cada parte.</p><h3>Como funciona?</h3><p>A adesão dos trabalhadores, a organização sindical, as possibilidades de substituição da mão de obra e a dependência da empresa em relação à atividade afetam essa capacidade. A representação coletiva pode reduzir a desigualdade entre um empregado isolado e a direção.</p><h3>Exemplos</h3><div class="examples"><p>Um empregado sozinho pode ter dificuldade para negociar um reajuste. Se a categoria aprova uma pauta comum e mantém a adesão durante as negociações, a direção precisa considerar uma reivindicação que envolve diversos postos de trabalho.</p><p>Em uma indústria com prazo de entrega próximo, uma equipe especializada e organizada pode ter maior capacidade de negociar condições de trabalho, pois a interrupção de suas atividades comprometeria a produção. Isso não garante que todas as exigências sejam aceitas.</p></div></div></details>
+<details class="sub" id="greve-negociacao" open=""><summary><h3>6.1 Greve e negociação coletiva</h3></summary><div class="sub-content"><p class="prose">A <strong>greve</strong> é uma suspensão organizada da prestação de trabalho. A Lei nº 7.783/1989 caracteriza seu exercício legítimo pela interrupção coletiva, temporária e pacífica dos serviços, parcial ou total. A Constituição de 1988 reconheceu esse direito em seu artigo 9º.</p>
+<details class="flash tone-4"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Greve</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Suspensão coletiva, temporária e pacífica da prestação de trabalho, total ou parcial, para reivindicar interesses dos trabalhadores.</p><h3>Como funciona?</h3><p>A paralisação transforma a dependência da produção ou dos serviços em pressão coletiva por negociação. Seu exercício é disciplinado pela Lei nº 7.783/1989, inclusive quanto às necessidades inadiáveis nos serviços essenciais.</p><h3>Exemplos</h3><div class="examples"><p>Na campanha pelo décimo terceiro salário, antes de sua instituição em 1962, sindicatos recorreram a mobilizações e greves. A paralisação foi um dos instrumentos de pressão pela transformação da reivindicação em direito.</p><p>Imagine que empregados de uma indústria deliberem em assembleia interromper temporariamente a produção após negociações frustradas sobre segurança. A decisão coletiva cria pressão para que a direção retome as tratativas.</p></div></div></details><div class="pair"><figure class="document" data-vis="VIS-033"><img alt="Greve ferroviária, Jundiaí, 14 de abril de 1959." data-remote="https://upload.wikimedia.org/wikipedia/commons/3/37/Greve_na_Cia._Paulista_de_Estradas_de_Ferro_%281959%29.jpg" loading="lazy" src="assets/imagens/VIS-033.jpg"/><div class="image-fallback" hidden="">Documento indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:Greve_na_Cia._Paulista_de_Estradas_de_Ferro_(1959).jpg">Consultar a fotografia no acervo</a>.</div><figcaption>Greve ferroviária, Jundiaí, 14 de abril de 1959.<br/>Autor desconhecido; Fundo Correio da Manhã, BR RJANRIO PH.0.FOT.6388. Domínio público / Acervo Arquivo Nacional. <a href="https://commons.wikimedia.org/wiki/File:Greve_na_Cia._Paulista_de_Estradas_de_Ferro_(1959).jpg">Ficha do acervo</a>.</figcaption></figure><p class="prose">A greve dos ferroviários de 1959 documenta a dimensão coletiva da paralisação em uma atividade de circulação de pessoas e mercadorias. O registro também situa a mobilização diante da presença das forças públicas.</p></div><p class="prose">A estratégia da greve consiste em transformar a dependência da produção em relação ao trabalho em capacidade de pressão coletiva. Quando a atividade é interrompida, a direção da empresa pode enfrentar atrasos, perda de receita ou dificuldade de cumprir compromissos. Os trabalhadores também assumem custos e incertezas. O resultado depende da adesão, da organização, do contexto econômico e das possibilidades de negociação. Nos serviços essenciais, a lei prevê a manutenção das necessidades inadiáveis da comunidade.</p><p class="prose">Na <strong>negociação coletiva</strong>, representantes dos trabalhadores e empregadores discutem pautas comuns, como reajustes, pisos salariais, jornadas e segurança. Assembleias podem deliberar sobre propostas e autorizar os representantes a negociar. A greve é um recurso possível nesse processo, não uma etapa obrigatória nem uma garantia de êxito.</p>
+<details class="flash tone-5"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Negociação coletiva</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Processo de discussão entre representantes dos trabalhadores e dos empregadores para definir condições de trabalho de alcance coletivo.</p><h3>Como funciona?</h3><p>As partes apresentam pautas, avaliam propostas e podem formalizar compromissos em acordos ou convenções, respeitando os limites legais. O processo pode ocorrer sem greve e nem sempre termina em consenso.</p><h3>Exemplos</h3><div class="examples"><p>Um sindicato de trabalhadores da alimentação pode reunir reivindicações por reajuste e medidas contra acidentes. Na negociação com os empregadores, discute índices, prazos e condições de implementação antes de levar a proposta à assembleia.</p><p>Uma categoria pode negociar regras sobre alterações de turnos, buscando conciliar a demanda produtiva com a previsibilidade dos horários. A negociação estabelece critérios comuns em vez de deixar cada empregado discutir isoladamente sua escala.</p></div></div></details><p class="prose">O <strong>acordo coletivo</strong> é firmado entre sindicato profissional e uma ou mais empresas. Sua abrangência está associada às empresas que o celebram.</p>
+<details class="flash tone-0"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Acordo coletivo</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Instrumento normativo celebrado entre sindicato profissional e uma ou mais empresas, conforme a CLT, art. 611, § 1º.</p><h3>Como funciona?</h3><p>Estabelece condições de trabalho aplicáveis aos empregados abrangidos no âmbito das empresas signatárias, observados os limites legais e a vigência do instrumento.</p><h3>Exemplos</h3><div class="examples"><p>Imagine que o sindicato dos metalúrgicos firme com uma fábrica um acordo sobre distribuição dos turnos e antecedência para comunicar mudanças. As regras alcançam os empregados abrangidos daquela empresa, não automaticamente todo o setor.</p><p>O sindicato de uma categoria pode celebrar com duas empresas um acordo sobre critérios de compensação de horas. O instrumento vincula as empresas signatárias, sem exigir que o sindicato patronal seja a outra parte.</p></div></div></details><p class="prose">A <strong>convenção coletiva</strong>, por sua vez, é celebrada entre sindicatos profissionais e patronais. Suas regras abrangem as categorias representadas, nos limites da base, da vigência e da legislação. Os dois instrumentos podem estabelecer condições de trabalho sem depender de uma nova lei nacional.</p>
+<details class="flash tone-1"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Convenção coletiva</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Instrumento normativo firmado entre sindicatos de categorias profissionais e econômicas, conforme a CLT, art. 611.</p><h3>Como funciona?</h3><p>Estabelece condições aplicáveis às relações de trabalho abrangidas pelas categorias, base territorial e vigência pactuadas. Diferencia-se do acordo coletivo por envolver representação sindical também do lado patronal.</p><h3>Exemplos</h3><div class="examples"><p>Em um município, os sindicatos profissional e patronal do comércio podem estabelecer um piso salarial para a categoria abrangida. A regra não fica restrita à empresa em que começou a reivindicação.</p><p>Sindicatos de empregados e empregadores do setor de alimentação podem pactuar condições para fornecimento de refeições e trabalho em feriados. O alcance depende da categoria, da base territorial e das regras do instrumento.</p></div></div></details><div class="table-scroll"><table><thead><tr><th scope="col">Instrumento</th><th scope="col">Quem participa</th><th scope="col">Abrangência</th></tr></thead><tbody><tr><td>Acordo coletivo</td><td>Sindicato profissional e empresa(s)</td><td>Empresas acordantes</td></tr><tr><td>Convenção coletiva</td><td>Sindicatos profissionais e patronais</td><td>Categorias representadas</td></tr></tbody></table></div><p class="note">Fontes: <a href="https://www.planalto.gov.br/ccivil_03/leis/l7783.htm">Lei nº 7.783/1989</a>; <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm">CLT, art. 611</a>; Constituição Federal, arts. 7º, 8º e 9º.</p><div class="pair"><figure class="document" data-vis="VIS-032"><img alt="Ato unificado do Dia do Trabalhador, Vale do Anhangabaú, São Paulo, 1º de maio de 2019." data-remote="https://upload.wikimedia.org/wikipedia/commons/1/16/1_de_Maio_em_SP_%2832809128607%29.jpg" loading="lazy" src="assets/imagens/VIS-032.jpg"/><div class="image-fallback" hidden="">Documento indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:1_de_Maio_em_SP_(32809128607).jpg">Consultar a fotografia no acervo</a>.</div><figcaption>Ato unificado do Dia do Trabalhador, Vale do Anhangabaú, São Paulo, 1º de maio de 2019.<br/>CSP-Conlutas. CC0 1.0, confirmada na ficha do Wikimedia Commons. Manifestação relacionada à reforma da Previdência; não é registro de uma negociação coletiva. <a href="https://commons.wikimedia.org/wiki/File:1_de_Maio_em_SP_(32809128607).jpg">Ficha do acervo</a>.</figcaption></figure><p class="prose">As mobilizações sindicais também se realizam fora dos locais de trabalho. O ato de 2019 no Anhangabaú exemplifica a articulação pública de reivindicações de diferentes categorias diante de mudanças nas políticas sociais. Uma manifestação pública não é necessariamente uma greve: esta pressupõe interrupção coletiva do trabalho.</p></div></div></details><div class="pair"><figure class="document" data-vis="VIS-019"><img alt="Greve da Cidade Livre, Núcleo Bandeirante, Brasília, 1960." data-remote="https://upload.wikimedia.org/wikipedia/commons/3/38/Greve_da_Cidade_Livre_%28N%C3%BAcleo_Bandeirante%29_-_BR_RJANRIO_PH_0_FOT_00744_0004%2C_Acervo_do_Arquivo_Nacional.jpg" loading="lazy" src="assets/imagens/VIS-019.jpg"/><div class="image-fallback" hidden="">Documento indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:Greve_da_Cidade_Livre_%28N%C3%BAcleo_Bandeirante%29_-_BR_RJANRIO_PH_0_FOT_00744_0004%2C_Acervo_do_Arquivo_Nacional.jpg">Consultar a fotografia no acervo</a>.</div><figcaption>Greve da Cidade Livre, Núcleo Bandeirante, Brasília, 1960.<br/>Autor desconhecido; Fundo Correio da Manhã / Arquivo Nacional. Domínio público indicado. <a href="https://commons.wikimedia.org/wiki/File:Greve_da_Cidade_Livre_%28N%C3%BAcleo_Bandeirante%29_-_BR_RJANRIO_PH_0_FOT_00744_0004%2C_Acervo_do_Arquivo_Nacional.jpg">Ficha do acervo</a>.</figcaption></figure><p class="prose" data-source="p64">O golpe de 1964 inaugurou outra etapa de autoritarismo. A estrutura sindical anterior permaneceu, mas organizações sofreram intervenções, destituição de dirigentes, prisões, cassações, vigilância e censura. A repressão restringiu a ação coletiva e a liberdade de reivindicação. A partir de 1978, as greves dos metalúrgicos do ABC paulista colocaram reajustes salariais e recuperação do poder de compra no centro da mobilização, associando progressivamente essas demandas à autonomia sindical e à democratização.</p></div>
+<details class="sub" id="cronologia-direitos" open=""><summary><h3>6.2 Sindicatos e a construção histórica dos direitos trabalhistas no Brasil</h3></summary><div class="sub-content"><p class="prose">Os <strong>direitos trabalhistas</strong> foram constituídos em processos históricos que envolveram reivindicações operárias, negociações, disputas legislativas e decisões do Estado. O quadro distingue mobilizações de marcos jurídicos e não atribui cada mudança exclusivamente aos sindicatos. As normas tiveram alcances distintos e seu reconhecimento não assegurou aplicação imediata ou universal.</p>
+<details class="flash tone-2"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Direitos trabalhistas</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Garantias jurídicas reconhecidas nas relações de trabalho, resultantes de legislação, Constituição e instrumentos coletivos, dentro de seus respectivos âmbitos.</p><h3>Como funciona?</h3><p>A construção histórica dos direitos envolve mobilizações, negociações e decisões institucionais. Sua existência formal não assegura cumprimento automático, que depende também de fiscalização, organização coletiva e acesso a mecanismos de defesa.</p><h3>Exemplos</h3><div class="examples"><p>A Lei nº 4.090/1962 instituiu a gratificação natalina, conhecida como décimo terceiro salário. Uma reivindicação sustentada por campanhas sindicais passou a integrar as obrigações legais dos empregadores abrangidos.</p><p>A EC nº 141/2026 estabeleceu a redução progressiva da jornada semanal geral para 40 horas e dois dias de repouso remunerado, preservando salários. As etapas previstas evidenciam a distinção entre aprovação de um direito e sua implementação.</p></div></div></details><div class="table-scroll"><table id="cronologia-trabalhista"><caption>Cronologia das conquistas trabalhistas brasileiras: marcos selecionados</caption><thead><tr><th scope="col">Ano</th><th scope="col">Direito ou marco</th><th scope="col">Importância histórica</th><th scope="col">Fonte</th></tr></thead><tbody><tr><td>1917</td><td>Greve Geral de São Paulo</td><td>Mobilização por salários, jornada e condições de trabalho. Marco de ação coletiva, não uma lei.</td><td><a href="https://www12.senado.leg.br/noticias/especiais/arquivo-s/de-volta-a-pauta-legislativa-jornada-de-trabalho-causou-embates-na-constituinte">História da jornada</a></td></tr><tr><td>1925</td><td>Férias remuneradas</td><td>Quinze dias de férias anuais para categorias abrangidas; reivindicação operária, com dificuldades de efetivação.</td><td><a href="https://www2.camara.leg.br/legin/fed/decret/1920-1929/decreto-4982-24-dezembro-1925-776548-publicacaooriginal-140498-pl.html">Decreto nº 4.982</a></td></tr><tr><td>1932</td><td>Jornada de oito horas</td><td>Regulamentação setorial inicial no comércio e na indústria, após longa disputa pela redução da jornada.</td><td><a href="https://www12.senado.leg.br/noticias/especiais/arquivo-s/de-volta-a-pauta-legislativa-jornada-de-trabalho-causou-embates-na-constituinte">Arquivo do Senado</a></td></tr><tr><td>1940</td><td>Salário mínimo</td><td>Fixação de valores mínimos regionais de remuneração, em contexto de intervenção estatal e reivindicações salariais.</td><td><a href="https://legis.senado.leg.br/norma/526936/publicacao/15709263">Decreto-Lei nº 2.162</a></td></tr><tr><td>1943</td><td>CLT</td><td>Consolidação da legislação, incluindo direitos reivindicados e mecanismos de controle da organização sindical.</td><td><a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm">Decreto-Lei nº 5.452</a></td></tr><tr><td>1949</td><td>Repouso semanal remunerado</td><td>Regulamentação do descanso remunerado semanal e dos feriados.</td><td><a href="https://www.planalto.gov.br/ccivil_03/leis/l0605.htm">Lei nº 605</a></td></tr><tr><td>1962</td><td>Décimo terceiro salário</td><td>Campanhas sindicais, manifestações e greves pressionaram pela gratificação natalina obrigatória.</td><td><a href="https://www.planalto.gov.br/ccivil_03/leis/l4090.htm">Lei nº 4.090</a></td></tr><tr><td>1963</td><td>Estatuto do Trabalhador Rural</td><td>Marco de extensão da proteção ao campo em contexto de mobilizações rurais; substituído em 1973.</td><td><a href="https://www.planalto.gov.br/ccivil_03/leis/1950-1969/l4214impressao.htm">Lei nº 4.214</a></td></tr><tr><td>1977</td><td>Férias de até 30 dias</td><td>Alteração da CLT, com duração condicionada às faltas computáveis.</td><td><a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del1535.htm">Decreto-Lei nº 1.535</a></td></tr><tr><td>1986</td><td>Seguro-desemprego</td><td>Instituição do programa de proteção ao desempregado, conforme requisitos legais.</td><td><a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/Del2284.htm">Decreto-Lei nº 2.284</a></td></tr><tr><td>1988</td><td>Jornada de 44 horas e direitos constitucionais</td><td>Redução do limite semanal, um terço adicional de férias, liberdade sindical, greve e reconhecimento de acordos e convenções. Participação sindical na Constituinte.</td><td><a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm">Constituição Federal</a></td></tr><tr><td>1989</td><td>Regulamentação da greve</td><td>Disciplina do exercício do direito de greve e das atividades essenciais.</td><td><a href="https://www.planalto.gov.br/ccivil_03/leis/l7783.htm">Lei nº 7.783</a></td></tr><tr><td>2013</td><td>Ampliação dos direitos do trabalho doméstico</td><td>Marco constitucional após décadas de organização de trabalhadoras domésticas.</td><td><a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc72.htm">EC nº 72</a></td></tr><tr><td>2015</td><td>Regulamentação do trabalho doméstico</td><td>Regulamentação de garantias, incluindo FGTS obrigatório, adicional noturno e seguro-desemprego, conforme requisitos.</td><td><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp150.htm">LC nº 150</a></td></tr><tr><td>2026</td><td>Fim da escala 6×1 como regra geral e redução da jornada</td><td>Promulgação em 16 de outubro. Redução progressiva para 42 e 40 horas semanais e dois dias de repouso remunerado, sem redução salarial, observados os regimes diferenciados. Marco de mobilização social e disputa legislativa.</td><td><a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm">EC nº 141</a></td></tr></tbody></table></div><figure class="graph journey-graph"><h3>O tempo de trabalho em disputa</h3><p class="note">Horas semanais: comparação histórica e transição prevista pela EC nº 141/2026</p><div class="barline journey-line"><span>Início do século XX</span><div class="track"><div class="bar" style="width:75%"></div><div class="range-extension" style="left:75%;width:25%"></div></div><b>72–96 h</b></div><p class="note">Estimativa ilustrativa de seis dias com jornadas diárias de 12 a 16 horas; não representa uma média semanal medida nem um limite legal.</p><div class="barline journey-line"><span>1932</span><div class="track"><div class="bar" style="width:50%"></div></div><b>48 h</b></div><p class="note">Limite inicial no comércio e na indústria.</p><div class="barline journey-line"><span>1988</span><div class="track"><div class="bar last" style="width:45.833333%"></div></div><b>44 h</b></div><p class="note">Limite semanal estabelecido pela Constituição naquele ano.</p><div class="barline journey-line"><span>Dezembro de 2026</span><div class="track"><div class="bar last" style="width:43.750000%"></div></div><b>42 h</b></div><p class="note">Primeira etapa da transição: redução para 42 horas e dois dias de repouso remunerado, conforme a emenda.</p><div class="barline journey-line"><span>Dezembro de 2027</span><div class="track"><div class="bar last" style="width:41.666667%"></div></div><b>40 h</b></div><p class="note">Etapa final prevista: limite geral de 40 horas semanais, sem redução salarial.</p><figcaption>Escala comum: 0 a 96 horas. A faixa hachurada representa a amplitude da estimativa histórica. Fontes: <a href="https://www12.senado.leg.br/noticias/especiais/arquivo-s/de-volta-a-pauta-legislativa-jornada-de-trabalho-causou-embates-na-constituinte">Senado Federal, história da jornada e da Constituinte</a>; <a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm">EC nº 141/2026, arts. 1º, 2º, 6º e 10</a>. As duas últimas barras representam as etapas legais da transição, não a duração efetivamente trabalhada por todos os empregados. A emenda prevê exceções e regimes diferenciados.</figcaption></figure><p class="prose">A redução de 48 para 44 horas semanais foi inscrita na Constituição 56 anos depois da regulamentação setorial de 1932. Na Constituinte, organizações sindicais defenderam uma redução maior, enquanto representantes empresariais discutiram os custos da medida. Em 2026, após 38 anos, a Emenda Constitucional nº 141 estabeleceu outra redução do limite geral, com implementação em duas etapas até 2027. A jornada é, portanto, um objeto de disputa sobre a distribuição do tempo e dos resultados da produtividade.</p><h4>O décimo terceiro salário: da reivindicação à lei</h4><p class="prose">Registros de reivindicações pelo abono de Natal remontam a 1921. Nas décadas seguintes, sindicatos de diferentes categorias mobilizaram trabalhadores pela gratificação obrigatória, recorrendo a protestos e paralisações. Em 13 de julho de 1962, a Lei nº 4.090 instituiu a gratificação natalina. O caso mostra como uma demanda de grupos de trabalhadores pode alcançar reconhecimento jurídico nacional.</p><p class="note">Fonte: <a href="https://www12.senado.leg.br/noticias/especiais/arquivo-s/13o-salario-foi-criado-em-meio-a-intensa-disputa-ideologica-entre-esquerda-e-direita">Arquivo S, Senado Federal, história do décimo terceiro salário</a>.</p></div></details>
+<details class="sub" id="p65" open=""><summary><h3>6.3 Direitos trabalhistas como direitos constitucionais</h3></summary><div class="sub-content"><p class="prose" data-source="p66">A Constituição Federal de 1988 passou a reconhecer expressamente o trabalho entre os direitos sociais (art. 6º) e estabeleceu, no art. 7º, direitos de trabalhadores urbanos e rurais. O art. 8º garantiu liberdade de associação sindical e vedou a intervenção estatal, embora tenha preservado a unicidade sindical na mesma base territorial, que não pode ser inferior à área de um município. A passagem ao plano constitucional reforçou a posição jurídica dos direitos sociais.</p><p class="note"><a href="https://commons.wikimedia.org/wiki/File:Constitui%C3%A7%C3%A3o_da_Rep%C3%BAblica_Federativa_do_Brasil_de_1988_-_Aut%C3%B3grafo_%28Arquivo_Nacional%29.djvu">Consultar o autógrafo da Constituição de 1988 no Arquivo Nacional.</a></p><div class="table-scroll"><table data-source="table4"><thead><tr><th scope="col">Art. 7º: direitos selecionados</th><th scope="col">Significado</th></tr></thead><tbody><tr><td>Salário mínimo e 13º salário</td><td>Proteção de patamar remuneratório e gratificação anual.</td></tr><tr><td>Limites de jornada, descanso e férias</td><td>Regulação do tempo de trabalho e de repouso.</td></tr><tr><td>FGTS e seguro-desemprego</td><td>Proteções associadas ao emprego e à dispensa, nas hipóteses legais.</td></tr><tr><td>Licença-maternidade</td><td>Proteção da gestante e da maternidade, conforme a Constituição.</td></tr></tbody></table></div><p class="prose" data-source="p67">A cidadania trabalhista não depende apenas da capacidade individual de conseguir emprego. Ela envolve reconhecimento de garantias públicas, possibilidade de representação e mecanismos de exigibilidade. A proteção constitucional estabelece limites que não podem ser confundidos com simples benefícios oferecidos voluntariamente por uma empresa.</p><p class="note">Fonte: Constituição Federal, arts. 6º, 7º e 8º.</p></div></details></div></details>
+<!-- HTML 03.11 | topico-7 -->
+<details class="chapter" id="topico-7"><summary><h2>7. Flexibilização e reformas trabalhistas de 2017</h2></summary><div class="chapter-content"><p class="prose" data-source="p71">No Brasil, a reestruturação produtiva articulou-se à abertura econômica, às privatizações, ao desemprego, à informalidade e à difusão da terceirização. Diferentemente do ideal de um mercado inteiramente protegido, essas mudanças incidiram sobre relações de trabalho já marcadas por desigualdades históricas. A <strong>regulação trabalhista</strong> tornou-se um dos terrenos em que diferentes projetos de organização econômica passaram a disputar a distribuição de custos e responsabilidades.</p>
+<details class="flash tone-3"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Regulação trabalhista</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Conjunto de normas, instituições e mecanismos que ordenam as relações de trabalho e definem direitos e obrigações.</p><h3>Como funciona?</h3><p>A regulação estabelece limites à contratação individual e coletiva, distribui responsabilidades e prevê mecanismos de fiscalização e resolução de conflitos. Pode ser modificada por reformas legislativas.</p><h3>Exemplos</h3><div class="examples"><p>A EC nº 141/2026 modificou as regras constitucionais de jornada e repouso, com transição para novos limites. É um exemplo de mudança regulatória que altera as condições em que as empresas organizam o trabalho.</p><p>A Lei nº 13.467/2017 alterou dispositivos da CLT relativos à negociação coletiva. A mudança mostra que a regulação também define o espaço em que sindicatos e empresas podem estabelecer regras próprias.</p></div></div></details>
+<details class="sub" id="p72" open=""><summary><h3>7.1 Terceirização e fragmentação dos vínculos</h3></summary><div class="sub-content"><p class="prose" data-source="p73">Na <strong>terceirização</strong>, uma contratante transfere a execução de determinada atividade a uma prestadora de serviços, responsável por contratar e dirigir seus empregados. Dois trabalhadores que atuam no mesmo estabelecimento podem ter empregadores, salários, benefícios e representação sindical diferentes. Essa diferenciação pode dificultar a construção de reivindicações comuns. Serviços de limpeza, vigilância, logística e atendimento são exemplos de atividades que podem ser terceirizadas.</p>
+<details class="flash tone-4"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Terceirização</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Organização da prestação de serviços em que uma empresa contratante transfere a execução de atividades a uma prestadora.</p><h3>Como funciona?</h3><p>A prestadora contrata, remunera e dirige seus trabalhadores, nos termos da legislação. A existência de diferentes empregadores em um mesmo processo produtivo pode fragmentar a representação e as condições de trabalho, sem implicar automaticamente precarização.</p><h3>Exemplos</h3><div class="examples"><p>Uma indústria pode contratar uma empresa especializada para operar seu armazém. Embora os trabalhadores da logística atuem junto à fábrica, seu empregador é a prestadora, que responde pela direção da atividade contratada.</p><p>Um instituto pode contratar uma empresa para executar a limpeza de suas instalações. Servidores e empregados da prestadora compartilham o espaço de trabalho, mas estão submetidos a vínculos jurídicos distintos.</p></div></div></details><p class="prose" data-source="p74">A Lei nº 13.429, de 31 de março de 2017, modificou a Lei nº 6.019/1974, tratando de trabalho temporário e prestação de serviços a terceiros. Posteriormente, a Lei nº 13.467/2017 explicitou a possibilidade de transferência de quaisquer atividades, inclusive a principal. A contratação de uma prestadora não elimina automaticamente as responsabilidades legais da empresa contratante.</p></div></details>
+<details class="sub" id="p75" open=""><summary><h3>7.2 A reforma da CLT</h3></summary><div class="sub-content"><p class="prose" data-source="p76">A Lei nº 13.467, de 13 de julho de 2017, alterou a CLT e outras normas com a finalidade declarada de adequar a legislação às novas relações de trabalho. Entre as mudanças, ampliou possibilidades de negociação de determinadas condições, disciplinou o trabalho intermitente e tornou a contribuição sindical prevista na CLT dependente de autorização prévia e expressa. Essas alterações devem ser distinguidas entre si, pois afetam dimensões diferentes da relação de emprego.</p><div class="table-scroll"><table data-source="table5"><thead><tr><th scope="col">Dispositivo</th><th scope="col">Mudança e questão sociológica</th></tr></thead><tbody><tr><td>Arts. 443 e 452-A</td><td>Contrato intermitente: prestação alternada com períodos de inatividade. Como planejar renda com convocações variáveis?</td></tr><tr><td>Art. 59</td><td>Regras de compensação de jornada e banco de horas. Quem define a distribuição do tempo?</td></tr><tr><td>Arts. 611-A e 611-B</td><td>Prevalência do negociado em matérias legalmente previstas, com limites à supressão de direitos. Que recursos as partes possuem para negociar?</td></tr><tr><td>Arts. 578 e 579</td><td>Autorização para contribuição sindical legal. Como a mudança afeta o financiamento da representação coletiva?</td></tr></tbody></table></div><p class="prose" data-source="p77"><em>Defensores das reformas associam flexibilidade à adaptação contratual, à redução de custos e ao estímulo à contratação.</em> A crítica sociológica questiona se a ampliação dessas possibilidades, em condições de poder desigual, transfere riscos e fragiliza a proteção. A lei, sozinha, não permite concluir qual efeito prevaleceu: é necessário investigar vínculos, renda, emprego, fiscalização e negociação.</p><p class="note">Fontes: Leis nº 13.429 e 13.467/2017 e CLT compilada.</p></div></details></div></details>
+<!-- HTML 03.12 | topico-8 -->
+<details class="chapter" id="topico-8"><summary><h2>8. Precarização, desigualdades e plataformas digitais</h2></summary><div class="chapter-content"><p class="prose" data-source="p81">Druck (2011) caracteriza a <strong>precarização</strong> social do trabalho como um processo que reconfigura vulnerabilidades antigas por meio de formas contemporâneas de gestão e contratação. A precarização compreende insegurança de renda, de proteção e de inserção profissional. Não é sinônimo de terceirização, pois esta é uma modalidade de organização contratual; seus efeitos precisam ser examinados nas condições concretas de trabalho. No Brasil, a flexibilização encontra uma estrutura ocupacional marcada pela escravização, pelo racismo, pela informalidade, pela desigualdade regional e pelo autoritarismo patronal.</p>
+<details class="flash tone-5"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Precarização</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Processo de produção ou agravamento da insegurança nas condições de trabalho, renda e proteção social.</p><h3>Como funciona?</h3><p>Na abordagem de Graça Druck, a precarização combina vulnerabilidades históricas com estratégias contemporâneas de gestão. Deve ser analisada por suas condições efetivas, não deduzida automaticamente do nome do contrato.</p><h3>Exemplos</h3><div class="examples"><p>Imagine uma fábrica que passa a substituir equipes estáveis por sucessivos contratos de curta duração, com períodos sem renda entre contratações. A insegurança decorre da descontinuidade do trabalho e da dificuldade de planejar a vida.</p><p>Em um estabelecimento com alta rotatividade e treinamento insuficiente, empregados podem ter dificuldade para reivindicar medidas de segurança por receio de perder o posto. O exemplo reúne instabilidade e fragilidade da capacidade de defesa coletiva.</p></div></div></details><p class="prose" data-source="p82">Hirata (2009) articula a precarização à divisão internacional e sexual do trabalho. A redução de despesas de uma empresa pode deslocar tarefas e custos para as famílias, as redes comunitárias ou ocupações de baixa remuneração. A conciliação de jornadas variáveis com deslocamentos e responsabilidades de cuidado tende a ser mais difícil quando estas são distribuídas desigualmente entre homens e mulheres. A análise das condições de trabalhadores negros, migrantes e periféricos deve considerar mecanismos de discriminação e acesso desigual a oportunidades, sem naturalizar a vulnerabilidade de qualquer grupo.</p>
+<details class="sub" id="p83" open=""><summary><h3>8.1 Gestão algorítmica: o controle para além da fábrica</h3></summary><div class="sub-content"><div class="pair"><figure class="document" data-vis="VIS-020"><img alt="Entregador ciclista em Moscou, 11/09/2025. A fotografia não demonstra as condições contratuais." data-remote="https://upload.wikimedia.org/wikipedia/commons/5/56/Moscow%2C_Yandex_courier_on_a_bicycle_with_a_hood%2C_Sept_2025_01.jpg" loading="lazy" src="assets/imagens/VIS-020.jpg"/><div class="image-fallback" hidden="">Documento indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:Moscow%2C_Yandex_courier_on_a_bicycle_with_a_hood%2C_Sept_2025_01.jpg">Consultar a fotografia no acervo</a>.</div><figcaption>Entregador ciclista em Moscou, 11/09/2025. A fotografia não demonstra as condições contratuais.<br/>Retired electrician, CC0. <a href="https://commons.wikimedia.org/wiki/File:Moscow%2C_Yandex_courier_on_a_bicycle_with_a_hood%2C_Sept_2025_01.jpg">Ficha do acervo</a>.</figcaption></figure><p class="prose" data-source="p84">O <strong>trabalho plataformizado</strong> é mediado por infraestruturas digitais que podem distribuir solicitações, definir preços, sugerir rotas e horários, registrar avaliações e bloquear acessos. A OIT (2021) distingue plataformas baseadas na localização, como transporte e entregas, das plataformas de trabalho remoto pela internet. Expressões como parceiro e empreendedor não resolvem a questão jurídica do vínculo: é preciso investigar a organização concreta do trabalho, a subordinação, o poder de decisão e a distribuição de custos.</p></div>
+<details class="flash tone-0"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Trabalho plataformizado</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Trabalho cuja organização é mediada por plataformas digitais que conectam pessoas, distribuem solicitações ou administram pagamentos e avaliações.</p><h3>Como funciona?</h3><p>A infraestrutura digital pode ordenar a oferta de tarefas, definir critérios de acesso e acompanhar resultados. O grau de autonomia e o controle exercido pela plataforma variam conforme a atividade e suas regras.</p><h3>Exemplos</h3><div class="examples"><p>Em um serviço de entregas, a plataforma pode distribuir pedidos, informar trajetos e calcular pagamentos. A mediação não se limita a aproximar cliente e entregador: pode organizar aspectos do processo de trabalho.</p><p>Uma plataforma de tradução pode conectar clientes a prestadores, ordenar perfis por avaliações e estabelecer regras de pagamento. Mesmo trabalhando fora de uma fábrica, o prestador pode depender das decisões de uma infraestrutura que controla o acesso às demandas.</p></div></div></details><p class="prose" data-source="p85">No terceiro trimestre de 2024, o IBGE estimou cerca de 1,7 milhão de pessoas trabalhando por plataformas digitais de serviços no trabalho principal, aumento de 25,4% em relação a 2022. A pesquisa considerou pessoas ocupadas de 14 anos ou mais, excluindo empregados do setor público e militares. O indicador não equivale a todos os usuários de aplicativos nem determina, por si, a existência de vínculo empregatício.</p></div></details>
+<details class="sub" id="p86" open=""><summary><h3>8.2 Uma situação para análise</h3></summary><div class="sub-content"><p class="prose" data-source="p87">Imagine um entregador que utiliza motocicleta própria e recebe por entrega. Combustível, manutenção e períodos sem chamadas afetam sua renda líquida. A possibilidade de escolher quando conectar-se deve ser analisada junto com os critérios de distribuição das corridas e a capacidade de recusar solicitações. Quem estabelece o preço? Quem assume as perdas decorrentes de acidente, adoecimento ou bloqueio? O caso hipotético ajuda a separar liberdade formal, autonomia efetiva e proteção social.</p><p class="note">Fonte estatística: PNAD Contínua, módulo de plataformas, divulgado em 17/10/2025.</p></div></details></div></details>
+<!-- HTML 03.13 | topico-9 -->
+<details class="chapter" id="topico-9"><summary><h2>9. Sindicalização e capacidade de organização coletiva</h2></summary><div class="chapter-content"><p class="prose" data-source="p91">As mudanças nos vínculos de emprego e na organização das empresas repercutem na representação coletiva. Locais de trabalho dispersos, terceirização, atividades por conta própria e a informalidade podem dificultar encontros entre trabalhadores e a construção de pautas comuns. Os sindicatos permanecem relevantes para negociar e defender direitos, mas a proporção de associados é apenas uma das dimensões da força coletiva.</p>
+<details class="sub" id="p92" open=""><summary><h3>9.1 Evolução da taxa de sindicalização</h3></summary><div class="sub-content"><figure class="graph"><figcaption>Taxa de sindicalização, anos selecionados (%)</figcaption><div class="barline"><span>2012</span><div class="track"><div class="bar" style="width:80.5%"></div></div><span>16,1%</span></div><div class="barline"><span>2017</span><div class="track"><div class="bar" style="width:71.0%"></div></div><span>14,2%</span></div><div class="barline"><span>2019</span><div class="track"><div class="bar" style="width:55.0%"></div></div><span>11,0%</span></div><div class="barline"><span>2023</span><div class="track"><div class="bar" style="width:42.0%"></div></div><span>8,4%</span></div><div class="barline"><span>2024</span><div class="track"><div class="bar last" style="width:44.5%"></div></div><span>8,9%</span></div><figcaption>Fonte: IBGE, PNAD Contínua 2024. Escala de 0 a 20%. Valores na tabela abaixo.</figcaption></figure><div class="table-scroll"><table data-source="table6"><thead><tr><th scope="col">Ano</th><th scope="col">Pessoas ocupadas associadas a sindicatos (%)</th></tr></thead><tbody><tr><td>2012</td><td>16,1</td></tr><tr><td>2017</td><td>14,2</td></tr><tr><td>2019</td><td>11,0</td></tr><tr><td>2023</td><td>8,4</td></tr><tr><td>2024</td><td>8,9</td></tr></tbody></table></div><p class="prose" data-source="p93"><em>Entre 2012 e 2023, a taxa diminuiu 7,7 pontos percentuais.</em> Em 2024, 9,1 milhões de pessoas estavam associadas a sindicatos, correspondendo a 8,9% dos 101,3 milhões de ocupados. O acréscimo de 0,5 ponto percentual em relação a 2023 interrompeu a sequência de quedas, mas permaneceu distante do patamar de 2012. A tendência não pode ser atribuída exclusivamente à reforma de 2017, porque mudanças no emprego, na estrutura setorial e na organização coletiva também influenciam a série.</p></div></details>
+<details class="sub" id="p94" open=""><summary><h3>9.2 Posição no mercado de trabalho, 2024</h3></summary><div class="sub-content"><figure class="graph"><figcaption>Taxa por posição na ocupação, 2024 (%)</figcaption><div class="barline"><span>Empregados no setor público (inclui estatutários e militares)</span><div class="track"><div class="bar" style="width:94.5%"></div></div><span>18,9%</span></div><div class="barline"><span>Empregados privados com carteira assinada</span><div class="track"><div class="bar" style="width:56.0%"></div></div><span>11,2%</span></div><div class="barline"><span>Trabalhadores por conta própria</span><div class="track"><div class="bar" style="width:25.5%"></div></div><span>5,1%</span></div><div class="barline"><span>Empregados privados sem carteira assinada</span><div class="track"><div class="bar" style="width:19.0%"></div></div><span>3,8%</span></div><div class="barline"><span>Trabalhadores domésticos</span><div class="track"><div class="bar last" style="width:13.0%"></div></div><span>2,6%</span></div><figcaption>Fonte: IBGE, PNAD Contínua 2024. Escala de 0 a 20%. Valores na tabela abaixo.</figcaption></figure><div class="table-scroll"><table data-source="table7"><thead><tr><th scope="col">Categoria do emprego ou ocupação</th><th scope="col">Taxa (%)</th></tr></thead><tbody><tr><td>Empregados no setor público (inclui estatutários e militares)</td><td>18,9</td></tr><tr><td>Empregados privados com carteira assinada</td><td>11,2</td></tr><tr><td>Trabalhadores por conta própria</td><td>5,1</td></tr><tr><td>Empregados privados sem carteira assinada</td><td>3,8</td></tr><tr><td>Trabalhadores domésticos</td><td>2,6</td></tr></tbody></table></div><p class="prose" data-source="p95">A diferença de 16,3 pontos percentuais entre o setor público e o trabalho doméstico evidencia a desigualdade na associação sindical. O contraste sugere investigar estabilidade, dispersão dos locais de trabalho, vínculos formais e trajetória histórica de organização de cada categoria. Não demonstra que todo emprego formal favoreça a sindicalização nem que trabalhadores informais sejam incapazes de se organizar.</p><p class="note">Fonte dos dois quadros: IBGE, PNAD Contínua, Características adicionais do mercado de trabalho 2024, divulgação em 19/11/2025. Universo: ocupados de 14 anos ou mais. A segunda tabela preserva as cinco categorias selecionadas nas pranchas, sem pretender esgotar a classificação do IBGE.</p><p class="note">Atualização externa identificada: o IBGE divulgou em 23/09/2026 taxa de 8,8% para 2025. O recorte de 2024 foi mantido para preservar a comparação original; o dado posterior indica estabilidade aproximada, e não recuperação contínua.</p></div></details></div></details>
+<!-- HTML 03.14 | topico-10 -->
+<details class="chapter" id="topico-10"><summary><h2>10. O trabalho nas produções culturais</h2></summary><div class="chapter-content"><p class="prose" data-source="p100">Uma obra cultural não substitui a investigação empírica, mas permite observar conflitos, experiências subjetivas e formas de representação que uma estatística não descreve. As obras a seguir oferecem caminhos distintos para interpretar a organização do trabalho.</p>
+<details class="sub" id="p101" open=""><summary><h3>10.1 Cinema</h3></summary><div class="sub-content"><div class="table-scroll"><table data-source="table8"><thead><tr><th scope="col">Obra</th><th scope="col">Possibilidade de leitura</th></tr></thead><tbody><tr><td>Tempos modernos (Charles Chaplin, 1936)</td><td>A comédia física revela a submissão dos gestos ao ritmo da máquina durante a crise industrial. Compare a cadência do corpo com a da esteira.</td></tr><tr><td>Sorry We Missed You (Ken Loach, 2019)</td><td>A dívida, o scanner, as rotas e os prazos de um entregador afetam toda a família. Compare controle e responsabilidade pelos custos.</td></tr><tr><td>The Take (Avi Lewis; roteiro de Naomi Klein, 2004)</td><td>Fábricas recuperadas na Argentina após a crise: como a autogestão modifica as decisões sobre a produção?</td></tr><tr><td>Roma (Alfonso Cuarón, 2018)</td><td>Cleo, trabalhadora doméstica indígena, permite discutir cuidado, raça e relações de classe na Cidade do México dos anos 1970.</td></tr></tbody></table></div></div></details>
+<details class="sub" id="p102" open=""><summary><h3>10.2 Música</h3></summary><div class="sub-content"><div class="table-scroll"><table data-source="table9"><thead><tr><th scope="col">Obra</th><th scope="col">Possibilidade de leitura</th></tr></thead><tbody><tr><td>Construção (Chico Buarque, 1971)</td><td>A repetição e o deslocamento das palavras produzem sensação de automatismo. A cidade construída por trabalhadores contrasta com sua desproteção.</td></tr><tr><td>Capitão de indústria (Marcos e Paulo Sérgio Valle, 1972)</td><td>Rotina industrial, cansaço urbano e alienação.</td></tr><tr><td>Admirável gado novo (Zé Ramalho, 1979)</td><td>Massificação e obediência como objetos de crítica social.</td></tr><tr><td>A vida é desafio (Racionais MC’s, 2002)</td><td>Sobrevivência, desigualdade racial, periferia e trabalho no contexto neoliberal.</td></tr></tbody></table></div></div></details>
+<details class="sub" id="p103" open=""><summary><h3>10.3 Literatura</h3></summary><div class="sub-content"><div class="gallery"><figure class="document" data-vis="VIS-023"><img alt="Capa da primeira edição de Germinal, 1885." data-remote="https://upload.wikimedia.org/wikipedia/commons/6/61/Germinal_first_edition_cover.jpg" loading="lazy" src="assets/imagens/VIS-023.jpg"/><div class="image-fallback" hidden="">Documento indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:Germinal_first_edition_cover.jpg">Consultar a fotografia no acervo</a>.</div><figcaption>Capa da primeira edição de Germinal, 1885.<br/>Ficha Wikimedia Commons; domínio público indicado. <a href="https://commons.wikimedia.org/wiki/File:Germinal_first_edition_cover.jpg">Ficha do acervo</a>.</figcaption></figure><figure class="document" data-vis="VIS-024"><img alt="Cartaz italiano de Germinal, 1890." data-remote="https://upload.wikimedia.org/wikipedia/commons/e/e8/Germinal_romanzo_sociale_di_E._Zola%2C_affiche%2C_Tavio.jpg" loading="lazy" src="assets/imagens/VIS-024.jpg"/><div class="image-fallback" hidden="">Documento indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:Germinal_romanzo_sociale_di_E._Zola%2C_affiche%2C_Tavio.jpg">Consultar a fotografia no acervo</a>.</div><figcaption>Cartaz italiano de Germinal, 1890.<br/>Ottavio Rodella (Tavio); BnF / Gallica, ark:/12148/btv1b69096244. Domínio público e CC0 indicados. <a href="https://commons.wikimedia.org/wiki/File:Germinal_romanzo_sociale_di_E._Zola%2C_affiche%2C_Tavio.jpg">Ficha do acervo</a>.</figcaption></figure></div><div class="table-scroll"><table data-source="table10"><thead><tr><th scope="col">Obra</th><th scope="col">Possibilidade de leitura</th></tr></thead><tbody><tr><td>Germinal (Émile Zola, 1885)</td><td>Mineração, fome e greve: a organização do trabalho estrutura relações familiares e conflitos de classe.</td></tr><tr><td>A revolução dos bichos (George Orwell, 1945)</td><td>Poder e exploração, examinados pela linguagem política.</td></tr><tr><td>Quarto de despejo (Carolina Maria de Jesus, 1960)</td><td>A experiência de uma mulher negra que escreve sobre trabalho informal, fome, racismo e a cidade.</td></tr><tr><td>A máquina de fazer espanhóis (Valter Hugo Mãe, 2010)</td><td>Memória, envelhecimento e trajetórias de vida marcadas por regimes de trabalho.</td></tr></tbody></table></div></div></details></div></details>
+<!-- HTML 03.15 | topico-11 -->
+<details class="chapter" id="topico-11"><summary><h2>11. Leitura visual e síntese da aprendizagem</h2></summary><div class="chapter-content">
+<details class="sub" id="p106" open=""><summary><h3>11.1 Artes visuais e documentação</h3></summary><div class="sub-content"><div class="gallery"><figure class="document" data-vis="VIS-025"><img alt="Trabalho infantil em uma fábrica de conservas, Estados Unidos, 1911." data-remote="https://upload.wikimedia.org/wikipedia/commons/7/71/Lewis_Hine%2C_Girl_working_in_a_cannery%2C_1911.jpg" loading="lazy" src="assets/imagens/VIS-025.jpg"/><div class="image-fallback" hidden="">Documento indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:Lewis_Hine%2C_Girl_working_in_a_cannery%2C_1911.jpg">Consultar a fotografia no acervo</a>.</div><figcaption>Trabalho infantil em uma fábrica de conservas, Estados Unidos, 1911.<br/>Lewis Hine; domínio público indicado. <a href="https://commons.wikimedia.org/wiki/File:Lewis_Hine%2C_Girl_working_in_a_cannery%2C_1911.jpg">Ficha do acervo</a>.</figcaption></figure><figure class="document" data-vis="VIS-026"><img alt="Trabalho em fábrica de vidro, Indiana, 1908." data-remote="https://upload.wikimedia.org/wikipedia/commons/3/3a/Midnight_at_the_glassworks.jpg" loading="lazy" src="assets/imagens/VIS-026.jpg"/><div class="image-fallback" hidden="">Documento indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:Midnight_at_the_glassworks.jpg">Consultar a fotografia no acervo</a>.</div><figcaption>Trabalho em fábrica de vidro, Indiana, 1908.<br/>Lewis Hine / Library of Congress. Domínio público nos EUA. <a href="https://commons.wikimedia.org/wiki/File:Midnight_at_the_glassworks.jpg">Ficha do acervo</a>.</figcaption></figure><figure class="document" data-vis="VIS-027"><img alt="Crianças saindo do trabalho na Amoskeag Manufacturing Company, 24/05/1909." data-remote="https://upload.wikimedia.org/wikipedia/commons/3/3d/Lewis_W_Hine_child_workers_coming_out_of_Amoskeag_Mfg_Co_6PM_may_24_1909.jpg" loading="lazy" src="assets/imagens/VIS-027.jpg"/><div class="image-fallback" hidden="">Documento indisponível nesta conexão. <a href="https://commons.wikimedia.org/wiki/File:Lewis_W_Hine_child_workers_coming_out_of_Amoskeag_Mfg_Co_6PM_may_24_1909.jpg">Consultar a fotografia no acervo</a>.</div><figcaption>Crianças saindo do trabalho na Amoskeag Manufacturing Company, 24/05/1909.<br/>Lewis Hine. Domínio público nos EUA. <a href="https://commons.wikimedia.org/wiki/File:Lewis_W_Hine_child_workers_coming_out_of_Amoskeag_Mfg_Co_6PM_may_24_1909.jpg">Ficha do acervo</a>.</figcaption></figure></div><div class="table-scroll"><table data-source="table11"><thead><tr><th scope="col">Material</th><th scope="col">Operação de análise</th></tr></thead><tbody><tr><td>Detroit Industry Murals (Diego Rivera)</td><td>Investigar a relação espacial entre maquinaria, corpos e força coletiva. A capa de Os sentidos do trabalho, de Antunes, remete a esse repertório visual.</td></tr><tr><td>Fotografias de Lewis Hine sobre trabalho infantil</td><td>Examinar idade, tarefas, condições e enquadramento, situando os registros no contexto da industrialização.</td></tr><tr><td>Fotografias de galpões logísticos</td><td>Identificar dispositivos visíveis de circulação e organização espacial; não inferir condições de trabalho sem outras fontes.</td></tr><tr><td>Fotografias de entregadores por aplicativo</td><td>Observar o espaço urbano, os equipamentos e os instrumentos de trabalho. Confrontar a imagem com a distribuição de custos e riscos.</td></tr></tbody></table></div></div></details>
+<details class="sub" id="p107" open=""><summary><h3>11.2 Síntese: três dimensões do problema</h3></summary><div class="sub-content"><p class="prose" data-source="p108"><u>Para analisar uma situação de trabalho, é necessário distinguir a organização da produção (quem planeja, decide e controla), a regulação jurídica (quais direitos, obrigações e contratos se aplicam) e a organização coletiva (quais mecanismos permitem reivindicar ou negociar).</u> Uma mudança em uma dimensão não produz necessariamente a mesma transformação nas demais. Uma empresa pode utilizar tecnologias avançadas e, simultaneamente, recorrer a práticas antigas de controle; uma lei pode reconhecer direitos cuja efetivação depende de mobilização.</p></div></details>
+<details class="sub" id="p109" open=""><summary><h3>11.3 Questões orientadoras para discussão</h3></summary><div class="sub-content"><p class="prose" data-source="p110">• Quando uma empresa precisa de flexibilidade, a quem cabem os benefícios e os riscos?</p><p class="prose" data-source="p111">• Como distinguir redução do esforço físico e intensificação do trabalho em uma inovação tecnológica?</p><p class="prose" data-source="p112">• Quais características de uma atividade por aplicativo são relevantes para analisar autonomia ou relação de emprego?</p><p class="prose" data-source="p113">• Quais mecanismos históricos ajudam a explicar a distribuição desigual da precarização por gênero, raça e território?</p><p class="prose" data-source="p114">• Que evidências permitiriam avaliar se as mudanças de 2017 ampliaram oportunidades ou enfraqueceram a proteção coletiva?</p><p class="prose" data-source="p115">• O que um filme, uma música ou um diário torna perceptível que um indicador estatístico não informa?</p></div></details></div></details>
+<!-- HTML 03.16 | mapa -->
+<details class="chapter" id="mapa"><summary><h2>Mapa conceitual</h2></summary><div class="chapter-content"><div class="concept-map"><div><b>Organização produtiva</b>Taylorismo · fordismo · toyotismo · acumulação flexível<br/>Quem planeja e controla?</div><div><b>Regulação jurídica</b>CLT · Constituição · reformas de 2017<br/>Quais direitos e responsabilidades?</div><div><b>Organização coletiva</b>Sindicatos · negociação · efetivação de direitos<br/>Como reivindicar e negociar?</div></div><p class="note">As três dimensões se relacionam, mas não se transformam necessariamente no mesmo ritmo. Esquema didático elaborado a partir da síntese do plano.</p></div></details>
+<!-- HTML 03.17 | revisao -->
+<details class="chapter" id="revisao"><summary><h2>Revisão da aprendizagem</h2></summary><div class="chapter-content"><div id="quiz"><p class="note">Selecione uma alternativa por questão. Confira cada resposta ou corrija o conjunto ao final.</p><progress aria-label="Progresso das respostas" max="10" value="0"></progress><p aria-live="polite" class="note" id="progress-text">0 de 10 respondidas</p><details class="quiz-item" data-answer="1" data-explanation="Taylor propôs medir e padronizar operações, concentrando o planejamento na gerência." open=""><summary>1. O que caracteriza a administração científica de Taylor?</summary><fieldset aria-label="Alternativas"><label><input name="q0" type="radio" value="0"/><span>A. Autogestão integral das equipes</span></label><label><input name="q0" type="radio" value="1"/><span>B. Medição e padronização das tarefas</span></label><label><input name="q0" type="radio" value="2"/><span>C. Produção exclusivamente sob encomenda</span></label><label><input name="q0" type="radio" value="3"/><span>D. Extinção da separação entre gestão e execução</span></label></fieldset><button class="secondary check-one" type="button">Corrigir questão</button><p aria-live="polite" class="feedback"></p></details><details class="quiz-item" data-answer="0" data-explanation="A linha de montagem e a padronização possibilitam a produção em massa."><summary>2. Qual princípio distingue o fordismo?</summary><fieldset aria-label="Alternativas"><label><input name="q1" type="radio" value="0"/><span>A. Produção seriada e linha de montagem</span></label><label><input name="q1" type="radio" value="1"/><span>B. Produção artesanal individualizada</span></label><label><input name="q1" type="radio" value="2"/><span>C. Estoques reduzidos em resposta à demanda</span></label><label><input name="q1" type="radio" value="3"/><span>D. Negociação coletiva como método de fabricação</span></label></fieldset><button class="secondary check-one" type="button">Corrigir questão</button><p aria-live="polite" class="feedback"></p></details><details class="quiz-item" data-answer="2" data-explanation="O just-in-time sincroniza reposição e produção com a demanda."><summary>3. No toyotismo, o just-in-time está relacionado a:</summary><fieldset aria-label="Alternativas"><label><input name="q2" type="radio" value="0"/><span>A. Aumento permanente de estoques</span></label><label><input name="q2" type="radio" value="1"/><span>B. Eliminação de equipes de trabalho</span></label><label><input name="q2" type="radio" value="2"/><span>C. Reposição e produção ajustadas à demanda</span></label><label><input name="q2" type="radio" value="3"/><span>D. Padronização de todos os contratos de emprego</span></label></fieldset><button class="secondary check-one" type="button">Corrigir questão</button><p aria-live="polite" class="feedback"></p></details><details class="quiz-item" data-answer="3" data-explanation="A categoria abrange a reorganização da produção e dos mercados, e não apenas a técnica."><summary>4. Na análise de Harvey, a acumulação flexível envolve:</summary><fieldset aria-label="Alternativas"><label><input name="q3" type="radio" value="0"/><span>A. Retorno exclusivo ao artesanato</span></label><label><input name="q3" type="radio" value="1"/><span>B. Estabilidade universal dos contratos</span></label><label><input name="q3" type="radio" value="2"/><span>C. Somente substituição de ferramentas por máquinas</span></label><label><input name="q3" type="radio" value="3"/><span>D. Flexibilidade de processos, produtos e mercados</span></label></fieldset><button class="secondary check-one" type="button">Corrigir questão</button><p aria-live="polite" class="feedback"></p></details><details class="quiz-item" data-answer="1" data-explanation="A legislação social foi construída em meio a lutas coletivas, institucionalização e controle estatal."><summary>5. Qual interpretação da formação histórica da CLT é adequada?</summary><fieldset aria-label="Alternativas"><label><input name="q4" type="radio" value="0"/><span>A. Ela decorreu apenas de uma concessão pessoal do governante</span></label><label><input name="q4" type="radio" value="1"/><span>B. Resultou de conflitos sociais e intervenção estatal</span></label><label><input name="q4" type="radio" value="2"/><span>C. Eliminou desde 1943 todas as exclusões ocupacionais</span></label><label><input name="q4" type="radio" value="3"/><span>D. Foi criada pela Constituição de 1988</span></label></fieldset><button class="secondary check-one" type="button">Corrigir questão</button><p aria-live="polite" class="feedback"></p></details><details class="quiz-item" data-answer="0" data-explanation="O reconhecimento jurídico da ocupação condicionava o acesso a direitos."><summary>6. O conceito de cidadania regulada, de Santos, destaca:</summary><fieldset aria-label="Alternativas"><label><input name="q5" type="radio" value="0"/><span>A. A vinculação histórica de direitos ao reconhecimento das ocupações</span></label><label><input name="q5" type="radio" value="1"/><span>B. A ausência de relação entre emprego e proteção social</span></label><label><input name="q5" type="radio" value="2"/><span>C. A igualdade imediata de direitos de todas as ocupações em 1943</span></label><label><input name="q5" type="radio" value="3"/><span>D. A substituição das normas jurídicas pela vontade empresarial</span></label></fieldset><button class="secondary check-one" type="button">Corrigir questão</button><p aria-live="polite" class="feedback"></p></details><details class="quiz-item" data-answer="2" data-explanation="Os artigos 6º, 7º e 8º tratam do trabalho, de direitos e da associação sindical."><summary>7. Qual mudança foi estabelecida pela Constituição de 1988?</summary><fieldset aria-label="Alternativas"><label><input name="q6" type="radio" value="0"/><span>A. Extinção da legislação trabalhista</span></label><label><input name="q6" type="radio" value="1"/><span>B. Proibição de associação sindical</span></label><label><input name="q6" type="radio" value="2"/><span>C. Reconhecimento constitucional de direitos sociais e trabalhistas</span></label><label><input name="q6" type="radio" value="3"/><span>D. Retorno da intervenção estatal como regra da organização sindical</span></label></fieldset><button class="secondary check-one" type="button">Corrigir questão</button><p aria-live="polite" class="feedback"></p></details><details class="quiz-item" data-answer="3" data-explanation="A Lei nº 13.467/2017 disciplinou o trabalho intermitente."><summary>8. Qual alteração de 2017 é tratada na aula?</summary><fieldset aria-label="Alternativas"><label><input name="q7" type="radio" value="0"/><span>A. Criação da CLT</span></label><label><input name="q7" type="radio" value="1"/><span>B. Criação do Ministério do Trabalho</span></label><label><input name="q7" type="radio" value="2"/><span>C. Instituição original do 13º salário</span></label><label><input name="q7" type="radio" value="3"/><span>D. Disciplina do contrato intermitente</span></label></fieldset><button class="secondary check-one" type="button">Corrigir questão</button><p aria-live="polite" class="feedback"></p></details><details class="quiz-item" data-answer="1" data-explanation="A série requer exame da estrutura ocupacional, emprego, organização coletiva e mudanças legais."><summary>9. Como interpretar a queda da sindicalização entre 2012 e 2023?</summary><fieldset aria-label="Alternativas"><label><input name="q8" type="radio" value="0"/><span>A. Como prova de que sindicatos deixaram de existir</span></label><label><input name="q8" type="radio" value="1"/><span>B. Como tendência relacionada a mudanças diversas, que exige investigação</span></label><label><input name="q8" type="radio" value="2"/><span>C. Como consequência comprovada de um único artigo legal</span></label><label><input name="q8" type="radio" value="3"/><span>D. Como aumento da proporção de associados</span></label></fieldset><button class="secondary check-one" type="button">Corrigir questão</button><p aria-live="polite" class="feedback"></p></details><details class="quiz-item" data-answer="0" data-explanation="A suspensão coletiva do trabalho pode ampliar a pressão por negociação, mas não garante automaticamente o atendimento das reivindicações."><summary>10. Qual é a função estratégica da greve nas relações de trabalho?</summary><fieldset aria-label="Alternativas"><label><input name="q9" type="radio" value="0"/><span>A. Interromper coletivamente o trabalho para pressionar por negociação.</span></label><label><input name="q9" type="radio" value="1"/><span>B. Substituir os acordos coletivos por decisões individuais.</span></label><label><input name="q9" type="radio" value="2"/><span>C. Transformar toda reivindicação em lei de forma imediata.</span></label><label><input name="q9" type="radio" value="3"/><span>D. Eliminar a necessidade de organização entre os trabalhadores.</span></label></fieldset><button class="secondary check-one" type="button">Corrigir questão</button><p aria-live="polite" class="feedback"></p></details><div class="quiz-toolbar"><button id="grade">Corrigir todas</button><button class="secondary" id="key">Gerar gabarito</button><button class="secondary" id="reset">Refazer</button></div><p id="result" role="status"></p></div></div></details>
+<!-- HTML 03.18 | flashcards -->
+<section class="chapter" id="flashcards"><div class="chapter-content" style="padding-top:1.2rem"><h2>Flashcards</h2><p class="note">Consulte os conceitos, mecanismos e exemplos em um caderno independente.</p><a aria-label="Acessar flashcards, abre em outra aba" class="button" href="S-T-2-1-modelos-organizacionais-flashcards.html" rel="noopener" target="_blank">Acessar flashcards</a></div></section>
+<!-- HTML 03.19 | referencias -->
+<details class="chapter" id="referencias"><summary><h2>Referências bibliográficas e documentais</h2></summary><div class="chapter-content"><p class="reference">ANTUNES, Ricardo. Os sentidos do trabalho: ensaio sobre a afirmação e a negação do trabalho. São Paulo: Boitempo, 1999.</p><p class="reference">BOLTANSKI, Luc; CHIAPELLO, Ève. O novo espírito do capitalismo. São Paulo: WMF Martins Fontes, 2020. Original francês de 1999.</p><p class="reference">BRAVERMAN, Harry. Labor and monopoly capital: the degradation of work in the twentieth century. New York: Monthly Review Press, 1974.</p><p class="reference">CASTEL, Robert. Les métamorphoses de la question sociale: une chronique du salariat. Paris: Fayard, 1995. Obra referida no material como As metamorfoses da questão social.</p><p class="reference">DRUCK, Graça. Trabalho, precarização e resistências: novos e velhos desafios? Caderno CRH, Salvador, v. 24, n. esp. 1, 2011. <a href="https://doi.org/10.1590/S0103-49792011000400004">https://doi.org/10.1590/S0103-49792011000400004</a></p><p class="reference">FRENCH, John D. Afogados em leis: a CLT e a cultura política dos trabalhadores brasileiros. São Paulo: Fundação Perseu Abramo, 2001.</p><p class="reference">GOMES, Ângela de Castro. A invenção do trabalhismo. 1988. Referência à obra original; edição a definir.</p><p class="reference">HARVEY, David. The condition of postmodernity: an enquiry into the origins of cultural change. Oxford: Blackwell, 1989.</p><p class="reference">HIRATA, Helena. A precarização e a divisão internacional e sexual do trabalho. Sociologias, Porto Alegre, n. 21, 2009. <a href="https://doi.org/10.1590/S1517-45222009000100003">https://doi.org/10.1590/S1517-45222009000100003</a></p><p class="reference">HIRATA, Helena; KERGOAT, Danièle. Novas configurações da divisão sexual do trabalho. Cadernos de Pesquisa, v. 37, n. 132, 2007. Referência complementar do material-base, com coautoria explicitada.</p><p class="reference">PINTO, Geraldo Augusto. A organização do trabalho no século 20: taylorismo, fordismo e toyotismo. 2. ed. São Paulo: Expressão Popular, 2010. Bibliografia da ementa.</p><p class="reference">SANTOS, Wanderley Guilherme dos. Cidadania e justiça: a política social na ordem brasileira. Rio de Janeiro: Campus, 1979.</p><p class="reference">SENNETT, Richard. The corrosion of character: the personal consequences of work in the new capitalism. New York: W. W. Norton, 1998. Obra referida como A corrosão do caráter.</p><p class="reference">STANDING, Guy. The precariat: the new dangerous class. London: Bloomsbury Academic, 2011.</p><p class="reference">TAYLOR, Frederick Winslow. The principles of scientific management. New York: Harper &amp; Brothers, 1911.</p><p class="reference">BRASIL. Decreto-Lei nº 5.452, de 1º de maio de 1943. Aprova a Consolidação das Leis do Trabalho. <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm">https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm</a></p><p class="reference">BRASIL. Constituição da República Federativa do Brasil de 1988. Arts. 6º, 7º e 8º. <a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm">https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm</a></p><p class="reference">BRASIL. Lei nº 13.429, de 31 de março de 2017. Altera disposições relativas ao trabalho temporário e à prestação de serviços a terceiros. <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13429.htm">https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13429.htm</a></p><p class="reference">BRASIL. Lei nº 13.467, de 13 de julho de 2017. Altera a Consolidação das Leis do Trabalho e outras leis. <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13467.htm">https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13467.htm</a></p><p class="reference">BRASIL. Decreto nº 4.982, de 24 de dezembro de 1925. Concede férias anuais aos empregados abrangidos. Câmara dos Deputados. <a href="https://www2.camara.leg.br/legin/fed/decret/1920-1929/decreto-4982-24-dezembro-1925-776548-publicacaooriginal-140498-pl.html">https://www2.camara.leg.br/legin/fed/decret/1920-1929/decreto-4982-24-dezembro-1925-776548-publicacaooriginal-140498-pl.html</a></p><p class="reference">IBGE. Com taxa de 8,9%, sindicalização cresce pela primeira vez desde 2012. PNAD Contínua 2024. 19 nov. 2025. Republicação oficial pela Agência Gov: <a href="https://agenciagov.ebc.com.br/noticias/202511/com-taxa-de-8-9-sindicalizacao-cresce-pela-primeira-vez-desde-2012">https://agenciagov.ebc.com.br/noticias/202511/com-taxa-de-8-9-sindicalizacao-cresce-pela-primeira-vez-desde-2012</a></p><p class="reference">IBGE. Trabalho por meio de plataformas digitais 2024. PNAD Contínua, divulgação em 17 out. 2025. <a href="https://agenciadenoticias.ibge.gov.br/media/com_mediaibge/arquivos/59722d4ac24bd853f52f54f12b9514f7.pdf">https://agenciadenoticias.ibge.gov.br/media/com_mediaibge/arquivos/59722d4ac24bd853f52f54f12b9514f7.pdf</a></p><p class="reference">IBGE. PNAD Contínua: divulgação anual. Características adicionais de mercado de trabalho 2025, 23 set. 2026. <a href="https://www.ibge.gov.br/estatisticas/sociais/trabalho/2511-np-pnad-continua/17270-pnad-continua.html?edicao=37807">https://www.ibge.gov.br/estatisticas/sociais/trabalho/2511-np-pnad-continua/17270-pnad-continua.html?edicao=37807</a></p><p class="reference">INTERNATIONAL LABOUR ORGANIZATION. World employment and social outlook 2021: the role of digital labour platforms in transforming the world of work. Geneva: ILO, 2021. <a href="https://www.ilo.org/publications/flagship-reports/role-digital-labour-platforms-transforming-world-work">https://www.ilo.org/publications/flagship-reports/role-digital-labour-platforms-transforming-world-work</a></p><p class="reference">IFRN. Ementa de Sociologia do Trabalho. Curso Técnico de Nível Médio em Informática, na forma integrada. Minuta, p. 215–217. Material fornecido no projeto.</p><p class="reference">Aula 6 - Reestruturação produtiva, flexibilização e regulação trabalhista base.txt; CLT DIREITOS TRABALHISTAS NO BRASIL.pptx (45 slides, sendo 44 com imagem e um vazio); cinco pranchas de sindicalização anexadas em formato WebP, correspondentes aos slides 41–45. As demais normas históricas são identificadas nas cronologias; a conferência individual de seus textos originais permanece indicada no anexo.</p><p class="reference">BRASIL. Lei nº 7.783, de 28 de junho de 1989. Dispõe sobre o exercício do direito de greve. <a href="https://www.planalto.gov.br/ccivil_03/leis/l7783.htm">Texto oficial</a>.</p><p class="reference">SENADO FEDERAL. De volta à pauta legislativa, jornada de trabalho causou embates na Constituinte. Arquivo S. <a href="https://www12.senado.leg.br/noticias/especiais/arquivo-s/de-volta-a-pauta-legislativa-jornada-de-trabalho-causou-embates-na-constituinte">Texto e documentos</a>.</p><p class="reference">SENADO FEDERAL. 13º salário foi criado em meio a intensa disputa ideológica entre esquerda e direita. Arquivo S, 2021. <a href="https://www12.senado.leg.br/noticias/especiais/arquivo-s/13o-salario-foi-criado-em-meio-a-intensa-disputa-ideologica-entre-esquerda-e-direita">Texto e documentos</a>.</p><p class="reference">SENADO FEDERAL. Patrões disseram que Lei de Férias, criada há 100 anos, quebraria o país. Arquivo S, 2025. <a href="https://www12.senado.leg.br/noticias/especiais/arquivo-s/patroes-disseram-que-lei-de-ferias-criada-ha-100-anos-quebraria-o-pais">Texto e documentos</a>.</p><p class="reference">BRASIL. Emenda Constitucional nº 141, de 16 de outubro de 2026. Reduz a duração máxima semanal do trabalho e amplia o repouso semanal remunerado, sem redução salarial. <a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm">Texto oficial</a>.</p></div></details>
+<!-- HTML 03.20 | top -->
+<a class="top" href="#topo">Voltar ao topo</a></main>
+<!-- HTML | Rodapé -->
+<footer class="footer">Sociologia do Trabalho · Unidade II · Aula 2.1</footer><script>
+/* 01. Tema e navegação */
+const root=document.documentElement;
+const btn=document.querySelector('#theme');
+function setTheme(t){root.dataset.theme=t;
+  btn.textContent=t==='dark'?'Modo claro':'Modo escuro';
+  btn.setAttribute('aria-pressed',String(t==='dark'));
+  try{localStorage.setItem('st21-theme',t)}catch{}}let initial='light';
+try{initial=localStorage.getItem('st21-theme')||'light'}catch{}setTheme(initial==='dark'?'dark':'light');
+btn.addEventListener('click',()=>setTheme(root.dataset.theme==='dark'?'light':'dark'));
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{const id=a.getAttribute('href').slice(1);
+  const target=document.getElementById(id);
+  if(target){let e=target;
+    while(e){if(e.tagName==='DETAILS')e.open=true;
+      e=e.parentElement}}}));
+document.querySelector('#expand')?.addEventListener('click',()=>document.querySelectorAll('.chapter,.sub').forEach(x=>x.open=true));
+document.querySelector('#collapse')?.addEventListener('click',()=>document.querySelectorAll('.chapter,.sub').forEach(x=>x.open=false));
+/* 02. Imagens: usar arquivo local se disponível, recorrer ao MESMO arquivo remoto; jamais substituir por outra foto. */
+document.querySelectorAll('img[data-remote]').forEach(img=>{let tried=false;
+  const fail=()=>{if(!tried){tried=true;
+      img.src=img.dataset.remote}else{img.hidden=true;
+      img.parentElement.querySelector('.image-fallback').hidden=false}};
+  img.addEventListener('error',fail);
+  if(img.complete&&img.naturalWidth===0)fail()});
+/* 03. Avaliação: correção individual, resultado, gabarito e reinício. */
+const quiz=document.querySelector('#quiz');
+if(quiz){const items=[...quiz.querySelectorAll('.quiz-item')];
+  const result=quiz.querySelector('#result');
+  const progress=quiz.querySelector('progress');
+  const status=quiz.querySelector('#progress-text');
+  function update(){const n=items.filter(x=>x.querySelector('input:checked')).length;
+    progress.value=n;
+    status.textContent=n+' de '+items.length+' respondidas'}function grade(item){const checked=item.querySelector('input:checked');
+    const out=item.querySelector('.feedback');
+    if(!checked){out.textContent='Selecione uma alternativa.';
+      out.className='feedback';
+      return false}const good=checked.value===item.dataset.answer;
+    out.textContent=(good?'Correta. ':'Incorreta. ')+item.dataset.explanation;
+    out.className='feedback '+(good?'ok':'bad');
+    return good}items.forEach(item=>{item.addEventListener('change',()=>{item.querySelector('.feedback').textContent='';
+      result.textContent='';
+      update()});
+    item.querySelector('.check-one').addEventListener('click',()=>grade(item))});
+  quiz.querySelector('#grade').addEventListener('click',()=>{let n=0;
+    items.forEach(item=>{if(grade(item))n++;
+      if(!item.querySelector('input:checked'))item.open=true});
+    result.textContent=n+' de '+items.length+' respostas corretas.'});
+  quiz.querySelector('#key').addEventListener('click',()=>{items.forEach(item=>{const out=item.querySelector('.feedback');
+      out.textContent='Gabarito: '+String.fromCharCode(65+Number(item.dataset.answer))+'. '+item.dataset.explanation;
+      out.className='feedback';
+      item.open=true})});
+  quiz.querySelector('#reset').addEventListener('click',()=>{items.forEach(item=>{item.querySelectorAll('input').forEach(x=>x.checked=false);
+      item.querySelector('.feedback').textContent='';
+      item.open=false});
+    items[0].open=true;
+    result.textContent='';
+    update()});
+  update()}
+/* 04. Busca de cartões */
+const search=document.querySelector('#search');
+if(search)search.addEventListener('input',()=>{const q=search.value.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
+  document.querySelectorAll('.card-grid .flash').forEach(x=>x.hidden=!x.textContent.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().includes(q));
+  document.querySelectorAll('.card-group').forEach(x=>x.hidden=![...x.querySelectorAll('.flash')].some(c=>!c.hidden))});
+</script></body></html>

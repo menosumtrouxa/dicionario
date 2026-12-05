@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+
+<!-- GUIA DE EDIÇÃO | FLASHCARDS 2.1
+  CSS: identidade visual e componentes, blocos existentes numerados.
+  HTML: conteúdo principal em seções identificadas; links rápidos em NAVEGAÇÃO.
+  JS: interações nos scripts comentados ao final da página.
+  Mantenha os caminhos relativos e os nomes dos arquivos ao publicar.
+-->
+<html data-theme="light" lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Flashcards | Aula 2.1</title><style>
+/* 01. Identidade cromática e tipografia */
+:root{
+  color-scheme:light;
+  --bg:#f0efec;
+  --paper:#f6f5f2;
+  --ink:#29333b;
+  --primary:#263847;
+  --accent:#8c5945;
+  --muted:#576674;
+  --blue:#e6ecf0;
+  --sand:#eee5df;
+  --line:#bac5cc;
+  --white:#fff;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+html[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#192129;
+  --paper:#222c35;
+  --ink:#edf0f2;
+  --primary:#c4d8e9;
+  --accent:#e0b7a0;
+  --muted:#c0ccd5;
+  --blue:#2b3a47;
+  --sand:#3b302f;
+  --line:#536473;
+  --white:#26323c}
+*{
+  box-sizing:border-box}
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:20px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:18px/1.7 var(--serif)}
+a{
+  color:var(--primary);
+  text-underline-offset:3px}
+button,input,select{
+  font:inherit}
+button,.button{
+  background:#263847;
+  color:#fff;
+  border:1px solid transparent;
+  padding:.6rem 1rem;
+  border-radius:4px;
+  cursor:pointer;
+  font:600 .88rem/1.5 var(--sans);
+  text-decoration:none;
+  display:inline-block;
+  min-height:44px}
+button.secondary{
+  background:var(--paper);
+  color:var(--primary);
+  border-color:var(--line)}
+:focus-visible{
+  outline:3px solid var(--accent);
+  outline-offset:4px}
+h1,h2,h3{
+  color:var(--primary);
+  line-height:1.25;
+  margin:0}
+h1{
+  font-size:clamp(2.1rem,5vw,3.5rem);
+  max-width:1000px;
+  letter-spacing:-.035em}
+h2{
+  font-size:clamp(1.45rem,3vw,2rem)}
+h3{
+  font-size:1.26rem}
+p{
+  margin:0}
+small,figcaption,.note,.eyebrow{
+  font: .83rem/1.55 var(--sans);
+  color:var(--muted)}
+.eyebrow{
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  color:var(--accent)}
+/* 02. Estrutura, sumário e seções */
+.brand{
+  background:#263847;
+  color:#fff;
+  text-align:center;
+  padding:.9rem 1rem;
+  font:600 .9rem var(--sans)}
+.hero{
+  background:var(--paper);
+  border-bottom:4px solid var(--accent)}
+.wrap{
+  width:min(1120px,100%);
+  margin:auto;
+  padding:1.5rem clamp(.9rem,3vw,2.4rem)}
+.hero h1{
+  margin:.7rem 0}
+.subtitle{
+  font-size:1.2rem;
+  color:var(--muted)}
+.toolbar{
+  display:flex;
+  gap:.6rem;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin:1rem 0}
+.toc{
+  width:min(780px,100%);
+  margin:1rem auto 1.6rem;
+  border:1px solid var(--line);
+  background:var(--paper)}
+summary{
+  cursor:pointer;
+  list-style:none}
+summary::-webkit-details-marker{
+  display:none}
+summary:after{
+  content:'+';
+  font:700 1.1rem var(--sans);
+  color:var(--accent);
+  margin-left:auto}
+details[open]>summary:after{
+  content:'−'}
+.toc>summary{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:.6rem;
+  padding:.8rem 1rem;
+  font:700 1rem var(--sans)}
+.toc>summary:after{
+  margin-left:0}
+.toc ol{
+  columns:2;
+  padding:0 1.9rem 1rem 2.6rem;
+  margin:0;
+  font: .88rem/1.6 var(--sans)}
+.toc li{
+  break-inside:avoid;
+  margin:.35rem 0}
+.chapter{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-top:4px solid var(--primary);
+  margin:1.2rem 0;
+  min-width:0}
+.chapter>summary{
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  padding:1.1rem 1.3rem}
+.chapter-content{
+  padding:0 clamp(.85rem,3vw,2rem) 1.6rem}
+.sub{
+  margin:1.1rem 0}
+.sub>summary{
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  border-bottom:1px solid var(--line);
+  padding:.8rem .25rem}
+.sub-content{
+  padding-top:.6rem}
+.prose{
+  padding:1rem 1.25rem;
+  background:var(--blue);
+  margin:.65rem 0;
+  text-align:justify;
+  hyphens:auto;
+  border-radius:3px;
+  max-width:85ch}
+.prose:nth-of-type(even){
+  background:var(--sand)}
+.prose strong{
+  color:var(--primary)}
+.prose em{
+  color:var(--accent)}
+.prose u{
+  text-decoration-color:var(--accent);
+  text-underline-offset:.2em}
+.note{
+  margin:.7rem 0}
+.objectives{
+  margin:.6rem 0;
+  padding-left:1.5rem}
+.objectives li{
+  padding:.35rem 0}
+.pair{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:1.15rem;
+  align-items:center;
+  margin:.8rem 0}
+.pair .prose{
+  margin:0}
+.pair.reverse .prose{
+  order:-1}
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));
+  gap:1rem;
+  margin:1rem 0}
+.gallery figure{
+  align-self:start}
+figure{
+  margin:0;
+  min-width:0}
+figure img{
+  width:100%;
+  height:auto;
+  max-height:470px;
+  object-fit:contain;
+  background:var(--blue);
+  display:block}
+figure.portrait img{
+  max-height:300px}
+figcaption{
+  padding:.5rem 0}
+.image-fallback{
+  padding:1.3rem;
+  background:var(--blue);
+  border:1px dashed var(--line);
+  font: .88rem/1.5 var(--sans);
+  text-align:center}
+.image-fallback[hidden],img[hidden]{
+  display:none}
+.table-scroll{
+  overflow:auto;
+  margin:1rem 0;
+  border:1px solid var(--line)}
+table{
+  width:100%;
+  border-collapse:collapse;
+  font:.9rem/1.55 var(--sans)}
+th,td{
+  padding:.7rem .8rem;
+  text-align:left;
+  border-bottom:1px solid var(--line);
+  vertical-align:top}
+th{
+  background:#263847;
+  color:white}
+tbody tr:nth-child(odd){
+  background:var(--blue)}
+.graph{
+  background:var(--white);
+  padding:1rem;
+  border:1px solid var(--line);
+  margin:1rem 0}
+.barline{
+  display:grid;
+  grid-template-columns:minmax(85px,1.5fr) minmax(90px,2fr) 3.6rem;
+  gap:.5rem;
+  align-items:center;
+  font:.84rem/1.4 var(--sans);
+  margin:.65rem 0}
+.track{
+  background:var(--blue);
+  height:1.25rem}
+.bar{
+  height:100%;
+  background:#526d80}
+.bar.last{
+  background:#8c5945}
+.concept-map{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:.7rem;
+  margin:1rem 0}
+.concept-map div{
+  padding:1rem;
+  background:var(--blue);
+  border-top:3px solid var(--accent);
+  text-align:center}
+.concept-map b{
+  display:block;
+  color:var(--primary)}
+.reference{
+  font-size:.94rem;
+  overflow-wrap:anywhere;
+  margin:.7rem 0}
+.footer{
+  text-align:center;
+  padding:1.4rem;
+  border-top:1px solid var(--line);
+  font:.83rem var(--sans);
+  color:var(--muted)}
+/* 03. Flashcards e avaliação */
+.card-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));
+  gap:.8rem;
+  margin:1rem 0}
+.flash{
+  margin:.7rem 0;
+  min-width:0}
+.flash>summary{
+  background:#263847;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  gap:.8rem;
+  padding:.9rem 1.1rem;
+  border-radius:4px;
+  font-family:var(--sans)}
+.flash:nth-child(even)>summary,.flash.copper>summary{
+  background:#8c5945}
+.flash>summary:after{
+  color:#fff}
+.flash-title{
+  font:700 1.2rem var(--serif);
+  display:block}
+.flash small{
+  color:#f0f3f5}
+.flash-body{
+  background:var(--white);
+  padding:1rem;
+  border:1px solid var(--line)}
+.flash-body h3{
+  font-size:1.04rem;
+  margin:.6rem 0}
+.examples{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:.6rem}
+.examples p{
+  background:var(--blue);
+  padding:.7rem;
+  font-size:.95rem}
+.quiz-item{
+  border-bottom:1px solid var(--line);
+  margin:.5rem 0}
+.quiz-item>summary{
+  display:flex;
+  padding:.8rem 0;
+  font-weight:700;
+  color:var(--primary);
+  gap:1rem}
+.quiz-item fieldset{
+  border:0;
+  padding:.5rem;
+  margin:0}
+.quiz-item label{
+  display:flex;
+  gap:.6rem;
+  align-items:flex-start;
+  background:var(--blue);
+  padding:.55rem .8rem;
+  margin:.4rem 0;
+  cursor:pointer;
+  font:.94rem/1.5 var(--sans)}
+.quiz-item input{
+  margin-top:.3rem;
+  accent-color:#526d80}
+.quiz-item .feedback{
+  font:.88rem var(--sans);
+  padding:.5rem}
+.feedback.ok{
+  color:#126537}
+.feedback.bad{
+  color:#a12f27}
+html[data-theme=dark] .feedback.ok{
+  color:#b4e6bb}
+html[data-theme=dark] .feedback.bad{
+  color:#ffb5a8}
+progress{
+  width:100%;
+  accent-color:#526d80}
+.filter{
+  width:100%;
+  padding:.7rem;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink);
+  border-radius:3px}
+.skip{
+  position:absolute;
+  left:-9999px}
+.skip:focus{
+  left:1rem;
+  top:1rem;
+  z-index:3;
+  background:var(--paper);
+  padding:.7rem}
+.top{
+  display:block;
+  text-align:center;
+  margin:1rem auto}
+ .quiz-toolbar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.5rem;
+  margin:.8rem 0}
+/* 04. Responsividade e impressão */
+@media(max-width:700px){
+  body{
+    font-size:17px}
+  .pair,.examples,.concept-map{
+    grid-template-columns:1fr}
+  .pair.reverse .prose{
+    order:0}
+  .prose{
+    text-align:left;
+    padding:.9rem;
+    hyphens:none}
+  .toc ol{
+    columns:1}
+  .chapter>summary{
+    padding:.8rem}
+  .chapter-content{
+    padding:.25rem .8rem 1rem}
+  .barline{
+    grid-template-columns:minmax(85px,1.3fr) minmax(55px,1fr) 3rem}
+  .table-scroll table{
+    min-width:480px}
+  .flash>summary{
+    padding:.75rem}
+  .wrap{
+    padding:.9rem}
+  }
+@media(prefers-reduced-motion:reduce){
+  *{
+    scroll-behavior:auto!important}
+  }
+@media print{
+  body{
+    font-size:11pt;
+    background:white;
+    color:black}
+  .toolbar,.toc,.top,.brand,.quiz-toolbar{
+    display:none}
+  .chapter{
+    border:0;
+    margin:1rem 0}
+  .prose{
+    background:white!important;
+    padding:0}
+  .wrap{
+    max-width:none;
+    padding:0}
+  .chapter>summary:after,.sub>summary:after{
+    display:none}
+  figure,.graph,.flash,.table-scroll{
+    break-inside:avoid}
+  a{
+    color:black}
+  }
+
+/* 05. Ajustes finos de leitura e janela de conceitos */
+.toc ol{
+  list-style:none;
+  padding-left:1.2rem}
+.prose{
+  max-width:none}
+.pair .prose{
+  max-width:none}
+dialog{
+  width:min(780px,94vw);
+  max-height:85vh;
+  overflow:auto;
+  background:var(--paper);
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:1.2rem;
+  box-shadow:0 12px 50px #0005}
+dialog::backdrop{
+  background:#101a25b0}
+.dialog-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:1rem;
+  margin-bottom:.7rem}
+.dialog-head h2{
+  font-size:1.4rem}
+
+/* 06. Capas de conceitos: variação da paleta industrial, consistente entre as duas páginas */
+.flash.tone-0>summary{
+  background:#263847;
+  color:#fff}
+.flash.tone-1>summary{
+  background:#8C5945;
+  color:#fff}
+.flash.tone-2>summary{
+  background:#405565;
+  color:#fff}
+.flash.tone-3>summary{
+  background:#41484F;
+  color:#fff}
+.flash.tone-4>summary{
+  background:#654337;
+  color:#fff}
+.flash.tone-5>summary{
+  background:#384F60;
+  color:#fff}
+ .journey-graph .track{
+  position:relative}
+.range-extension{
+  position:absolute;
+  top:0;
+  height:100%;
+  background:repeating-linear-gradient(135deg,#8c5945 0 4px,#c8ab9e 4px 8px)}
+.journey-line{
+  grid-template-columns:minmax(90px,1.3fr) minmax(65px,2fr) 4.6rem}
+.journey-line b{
+  font-size:.83rem}
+table caption{
+  font-weight:600;
+  text-align:left;
+  padding:.8rem;
+  color:var(--primary)}
+ .sub-content h4{
+  color:var(--primary);
+  font-size:1.08rem;
+  margin:1rem 0 .4rem}
+</style>
+<style>
+/* NAVEGAÇÃO INTEGRADA | links rápidos, com as cores da página */
+.st-integracao-nav { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin:.8rem 0 1.2rem; font:600 .86rem/1.5 system-ui,sans-serif; }
+.st-integracao-nav a { display:inline-block; padding:.55rem .85rem; border:1px solid currentColor; border-radius:4px; text-decoration:none; }
+.st-integracao-nav a:hover { text-decoration:underline; }
+@media print { .st-integracao-nav { display:none; } }
+</style>
+</head><body id="topo"><a class="skip" href="#main">Ir ao conteúdo</a>
+<!-- HTML | Cabeçalho e navegação -->
+<header class="brand">Dicionário para não ser trouxa | prof. Eliaquim Timóteo</header><div class="hero"><div class="wrap"><div class="eyebrow">Sociologia do Trabalho · Aula 2.1</div><h1>Caderno de flashcards</h1><p class="subtitle">Modelos organizacionais, reestruturação produtiva e legislação trabalhista</p></div></div>
+<!-- HTML 03 | Conteúdo principal: textos, imagens, conceitos, revisão e referências -->
+<main class="wrap" id="main">
+<!-- NAVEGAÇÃO | Edite os dois destinos abaixo se os arquivos forem renomeados. -->
+<nav class="st-integracao-nav" aria-label="Navegação da disciplina">
+  <a href="sociologia-do-trabalho.html#plano-unidade-ii">Voltar ao sumário da disciplina</a>
+  <a href="S-T-2-1-modelos-organizacionais-aula.html">Voltar à aula</a>
+</nav>
+
+<!-- HTML 03.01 | toolbar -->
+<div class="toolbar"><a class="button" href="S-T-2-1-modelos-organizacionais-aula.html">Retornar à aula</a><button id="theme">Modo escuro</button></div><label for="search">Buscar conceito</label><input class="filter" id="search" placeholder="Digite um conceito ou palavra" type="search"/><p class="note">Selecione um cartão para consultar a definição, o mecanismo e os exemplos.</p>
+<!-- HTML 03.02 | card-group -->
+<section class="card-group"><h2 style="margin-top:1.4rem">Organização industrial</h2><div class="card-grid">
+<details class="flash tone-0"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Taylorismo</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Método de administração científica desenvolvido por Frederick W. Taylor para racionalizar as tarefas e controlar sua execução.</p><h3>Como funciona?</h3><p>A gerência estuda movimentos e tempos, estabelece procedimentos e treina os operários para executá-los. A separação entre concepção e execução desloca o controle do saber produtivo para a direção.</p><h3>Exemplos</h3><div class="examples"><p>Suponha que uma indústria de alimentos cronometre a pesagem, o envase e a selagem. A gerência fixa o método de cada operação e determina o tempo esperado, retirando dos operários parte da decisão sobre como realizar o serviço.</p><p>Em um depósito, a direção pode estudar os trajetos de coleta e prescrever a ordem dos movimentos de cada separador. O procedimento passa a ser definido pela gerência, e não pela experiência de quem realiza a tarefa.</p></div></div></details>
+<details class="flash tone-1"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Fordismo</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Modelo de organização industrial associado a Henry Ford, que combina produção em grande escala, padronização dos produtos e linha de montagem móvel.</p><h3>Como funciona?</h3><p>O produto percorre postos sucessivos, nos quais cada operário realiza operações específicas. A cadência da linha integra as tarefas, aumenta a produção e condiciona o ritmo individual.</p><h3>Exemplos</h3><div class="examples"><p>Na fábrica de Highland Park, a Ford introduziu a linha de montagem móvel do Modelo T em 1913. Em vez de os operários se deslocarem continuamente em torno do automóvel, partes do veículo avançavam entre postos de trabalho especializados.</p><p>Imagine uma fábrica de ventiladores que produz milhares de unidades de um mesmo modelo. Um trabalhador instala o motor, outro fixa a hélice e outro testa o aparelho: a velocidade da esteira determina o ritmo de cada posto.</p></div></div></details>
+<details class="flash tone-2"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Toyotismo</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Sistema de organização produtiva desenvolvido na Toyota, caracterizado pela produção orientada pela demanda, redução de estoques e coordenação entre etapas.</p><h3>Como funciona?</h3><p>O just-in-time procura disponibilizar os componentes quando são necessários; sinais de reposição vinculam as etapas. Equipes polivalentes e procedimentos de qualidade permitem ajustes sem eliminar necessariamente a pressão por resultados.</p><h3>Exemplos</h3><div class="examples"><p>Em uma montadora organizada segundo esse sistema, a retirada de uma caixa de componentes pode acionar sua reposição. Isso reduz o estoque acumulado e exige coordenação entre montagem e abastecimento.</p><p>Imagine uma fábrica de aparelhos que precisa alternar modelos conforme os pedidos. Uma equipe treinada em diferentes operações reorganiza os postos e identifica defeitos durante a produção, sem esperar apenas pela inspeção final.</p></div></div></details></div></section>
+<!-- HTML 03.03 | card-group -->
+<section class="card-group"><h2 style="margin-top:1.4rem">Reestruturação produtiva</h2><div class="card-grid">
+<details class="flash tone-3"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Acumulação flexível</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Categoria de David Harvey que descreve um regime de acumulação baseado na flexibilidade dos processos de trabalho, dos mercados, dos produtos e do consumo.</p><h3>Como funciona?</h3><p>As empresas procuram responder rapidamente à concorrência, diversificar produtos e reorganizar investimentos e fornecedores. Trata-se de uma transformação mais ampla do capitalismo, não de uma técnica fabril isolada.</p><h3>Exemplos</h3><div class="examples"><p>Uma rede de vestuário pode contratar fornecedores distintos para fabricar pequenas coleções, ampliar os pedidos dos modelos mais vendidos e suspender os demais. As decisões comerciais passam a determinar rapidamente o volume de trabalho nas fábricas contratadas.</p><p>Imagine um fabricante que mantém o desenvolvimento dos produtos em uma cidade, contrata a produção em outra região e distribui mercadorias por centros logísticos. A coordenação da rede permite deslocar pedidos e investimentos conforme custos e demanda.</p></div></div></details>
+<details class="flash tone-4"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Reestruturação produtiva</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Processo de transformação da organização da produção, envolvendo tecnologia, gestão, divisão do trabalho e relações entre empresas.</p><h3>Como funciona?</h3><p>A reestruturação modifica a maneira de combinar trabalhadores, máquinas e fornecedores. Pode ocorrer por reorganização interna ou por redistribuição das etapas entre empresas, sem depender exclusivamente da automação.</p><h3>Exemplos</h3><div class="examples"><p>Uma indústria de laticínios pode substituir departamentos que executavam etapas isoladas por células responsáveis por grupos de produtos. A alteração exige reorganizar funções, fluxos e decisões de qualidade.</p><p>Uma fabricante pode manter a montagem e o projeto sob sua direção, mas contratar empresas para produzir componentes e transportar mercadorias. A cadeia produtiva é reorganizada mesmo que parte das máquinas permaneça a mesma.</p></div></div></details>
+<details class="flash tone-5"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Flexibilização</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Alteração de regras ou práticas que tornam ajustáveis aspectos da produção ou das relações de trabalho, como horários, funções e contratos.</p><h3>Como funciona?</h3><p>A flexibilidade pode atender à demanda das empresas ou a necessidades dos trabalhadores. Sua distribuição de benefícios e riscos depende das regras, das garantias e do poder de negociação das partes.</p><h3>Exemplos</h3><div class="examples"><p>Uma indústria pode negociar um banco de horas para compensar períodos de maior produção com períodos de menor atividade. O efeito para os empregados depende de limites, prazos e controle das compensações.</p><p>Em uma fábrica de alimentos, trabalhadores podem negociar mudanças nos horários de entrada para compatibilizar o trabalho com o transporte público. A flexibilidade, nesse caso, atende a uma necessidade dos empregados, e não apenas à produção.</p></div></div></details>
+<details class="flash tone-0"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Intensificação</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Aumento da quantidade de trabalho ou do esforço exigido em um mesmo intervalo de tempo.</p><h3>Como funciona?</h3><p>A intensificação pode ocorrer quando se elevam metas, se acumulam funções ou se diminuem pausas. Difere da extensão da jornada: o trabalhador pode permanecer o mesmo número de horas e realizar mais atividades.</p><h3>Exemplos</h3><div class="examples"><p>Imagine que uma linha de embalagem passe a exigir 120 caixas por hora em vez de 80, sem aumentar a equipe nem alterar a jornada. Cada trabalhador precisa realizar mais operações no mesmo tempo.</p><p>Em um supermercado, a redução da equipe pode fazer com que um empregado opere o caixa e organize mercadorias nos intervalos entre clientes. A jornada permanece igual, mas a densidade de tarefas aumenta.</p></div></div></details></div></section>
+<!-- HTML 03.04 | card-group -->
+<section class="card-group"><h2 style="margin-top:1.4rem">Direitos e relações de emprego</h2><div class="card-grid">
+<details class="flash tone-1"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Questão social</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Conjunto de desigualdades e conflitos sociais associados à organização da produção, à distribuição da riqueza e às condições de vida.</p><h3>Como funciona?</h3><p>Problemas que parecem individuais podem decorrer de relações sociais compartilhadas. Quando grupos se organizam para reivindicar direitos, tornam públicas essas contradições e pressionam instituições a responder.</p><h3>Exemplos</h3><div class="examples"><p>Em um bairro de trabalhadores, os salários podem ser insuficientes para pagar aluguel próximo aos empregos. A mobilização por transporte e moradia revela que o problema não se restringe às escolhas de uma família.</p><p>Se acidentes se repetem em diversas fábricas de um setor, a reivindicação por inspeções e normas de segurança transforma ocorrências individuais em uma questão coletiva ligada à organização do trabalho.</p></div></div></details>
+<details class="flash tone-2"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Direito do Trabalho</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Ramo do Direito que disciplina as relações de trabalho, especialmente o emprego, estabelecendo direitos, deveres e formas de solução de conflitos.</p><h3>Como funciona?</h3><p>A desigualdade de poder entre empregado e empregador justifica limites à liberdade de contratação. Normas e instituições permitem reivindicar direitos que não dependem exclusivamente da vontade de cada empresa.</p><h3>Exemplos</h3><div class="examples"><p>Se uma empresa deixa de pagar o décimo terceiro devido a um empregado, a obrigação decorre da legislação e não da generosidade patronal. O trabalhador pode buscar orientação sindical e, quando necessário, a Justiça do Trabalho.</p><p>Uma empresa não pode afastar uma norma obrigatória de segurança apenas porque um empregado concordou em trabalhar sem proteção. O contrato individual encontra limites nas garantias legais.</p></div></div></details>
+<details class="flash tone-3"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Relação de emprego</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Relação jurídica de emprego caracterizada pela prestação de trabalho por pessoa física, com pessoalidade, não eventualidade, remuneração e subordinação.</p><h3>Como funciona?</h3><p>A análise considera como o serviço é efetivamente realizado: quem dirige a atividade, se há obrigação pessoal e inserção não eventual, e como se dá a remuneração. O nome atribuído ao contrato não basta para definir o vínculo.</p><h3>Exemplos</h3><div class="examples"><p>Imagine uma auxiliar de padaria que trabalha regularmente, recebe salário, deve comparecer pessoalmente e segue as ordens da gerência. Esses elementos exemplificam os requisitos da relação de emprego.</p><p>Um eletricista contratado para um reparo isolado, que organiza o próprio método e horário e presta serviços por conta própria, pode atuar de forma autônoma. O contraste ajuda a identificar o papel da subordinação, sem decidir vínculos apenas por uma característica.</p></div></div></details>
+<details class="flash tone-4"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Corporativismo</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Forma de organização política e institucional que enquadra interesses profissionais em categorias e entidades reconhecidas pelo Estado.</p><h3>Como funciona?</h3><p>No corporativismo brasileiro do período Vargas, o reconhecimento estatal dos sindicatos estabeleceu canais de representação e negociação, ao mesmo tempo que submeteu a organização coletiva a mecanismos de controle.</p><h3>Exemplos</h3><div class="examples"><p>O Decreto nº 19.770, de 1931, regulamentou a sindicalização sob reconhecimento do Ministério do Trabalho. A entidade passava a atuar em uma estrutura definida pelo Estado, o que limitava sua autonomia.</p><p>Durante o Estado Novo, a legislação sindical de 1939 disciplinou o funcionamento e o reconhecimento das entidades. O caso mostra como a institucionalização da representação podia coexistir com restrições à organização independente.</p></div></div></details>
+<details class="flash tone-5"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">CLT</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Consolidação das Leis do Trabalho, aprovada em 1943 pelo Decreto-Lei nº 5.452, que sistematizou normas sobre as relações trabalhistas brasileiras.</p><h3>Como funciona?</h3><p>A CLT reúne regras de emprego, jornada e relações coletivas, entre outras matérias. Foi alterada em diferentes períodos, de modo que sua redação atual não deve ser confundida com o texto original de 1943.</p><h3>Exemplos</h3><div class="examples"><p>Uma empregada que completa o período aquisitivo de férias encontra na CLT regras para a concessão e a duração do descanso. A Constituição também garante o adicional de férias, ilustrando a articulação entre diferentes normas.</p><p>A Lei nº 13.467/2017 modificou dispositivos da CLT e disciplinou hipóteses em que acordos e convenções coletivas podem prevalecer sobre a lei. O exemplo mostra que a consolidação é objeto de reformas e disputas.</p></div></div></details>
+<details class="flash tone-0"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Trabalhismo</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Tradição política brasileira associada à questão social, à legislação trabalhista e à incorporação política dos trabalhadores, especialmente a partir da Era Vargas.</p><h3>Como funciona?</h3><p>Na interpretação de Ângela de Castro Gomes, o trabalhismo foi construído por relações entre Estado, lideranças e trabalhadores. A linguagem dos direitos ofereceu recursos de reivindicação, sem reduzir os trabalhadores a receptores passivos.</p><h3>Exemplos</h3><div class="examples"><p>A divulgação da legislação social durante o Estado Novo associava a proteção ao trabalhador à imagem do governo. Essa comunicação integrava um projeto político de aproximação e legitimação junto às classes trabalhadoras.</p><p>Depois de 1945, o Partido Trabalhista Brasileiro disputou representação política mobilizando a linguagem dos direitos sociais. Trabalhadores e lideranças também utilizaram essa tradição para defender a ampliação das garantias existentes.</p></div></div></details>
+<details class="flash tone-1"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Cidadania regulada</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Conceito de Wanderley Guilherme dos Santos que caracteriza uma forma de cidadania social vinculada às ocupações reconhecidas e regulamentadas pelo Estado.</p><h3>Como funciona?</h3><p>Na experiência brasileira, a inserção em uma ocupação regulamentada condicionava o acesso a determinadas garantias. Assim, trabalhar não significava necessariamente possuir a mesma proteção social que outros trabalhadores.</p><h3>Exemplos</h3><div class="examples"><p>Em 1943, um empregado industrial abrangido pela CLT tinha acesso a garantias que, como regra, não se estendiam aos trabalhadores rurais. A diferença decorria do enquadramento jurídico das ocupações.</p><p>O trabalho doméstico remunerado também ficou inicialmente fora da proteção geral da CLT. A ampliação posterior de direitos evidencia que a cidadania social não foi distribuída de maneira uniforme.</p></div></div></details></div></section>
+<!-- HTML 03.05 | card-group -->
+<section class="card-group"><h2 style="margin-top:1.4rem">Organização coletiva e reformas</h2><div class="card-grid">
+<details class="flash tone-2"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Sindicato</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Entidade de representação coletiva de uma categoria profissional ou econômica, voltada à defesa de interesses comuns.</p><h3>Como funciona?</h3><p>Sindicatos profissionais organizam reivindicações, negociam condições de trabalho, orientam empregados e fiscalizam a efetivação de direitos. Sindicatos patronais representam empregadores, cujos interesses podem divergir dos interesses dos trabalhadores.</p><h3>Exemplos</h3><div class="examples"><p>Durante as mobilizações dos metalúrgicos do ABC a partir de 1978, sindicatos e trabalhadores reivindicaram recomposição salarial. A organização coletiva articulou demandas econômicas e disputas por autonomia sindical.</p><p>Em uma categoria do comércio, o sindicato profissional pode reunir relatos sobre atrasos salariais, orientar os empregados e negociar soluções com representantes patronais. A demanda deixa de depender apenas da iniciativa de cada trabalhador.</p></div></div></details>
+<details class="flash tone-3"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Poder de negociação</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Capacidade de influenciar os termos e os resultados de uma negociação, diante dos recursos e das alternativas de cada parte.</p><h3>Como funciona?</h3><p>A adesão dos trabalhadores, a organização sindical, as possibilidades de substituição da mão de obra e a dependência da empresa em relação à atividade afetam essa capacidade. A representação coletiva pode reduzir a desigualdade entre um empregado isolado e a direção.</p><h3>Exemplos</h3><div class="examples"><p>Um empregado sozinho pode ter dificuldade para negociar um reajuste. Se a categoria aprova uma pauta comum e mantém a adesão durante as negociações, a direção precisa considerar uma reivindicação que envolve diversos postos de trabalho.</p><p>Em uma indústria com prazo de entrega próximo, uma equipe especializada e organizada pode ter maior capacidade de negociar condições de trabalho, pois a interrupção de suas atividades comprometeria a produção. Isso não garante que todas as exigências sejam aceitas.</p></div></div></details>
+<details class="flash tone-4"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Greve</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Suspensão coletiva, temporária e pacífica da prestação de trabalho, total ou parcial, para reivindicar interesses dos trabalhadores.</p><h3>Como funciona?</h3><p>A paralisação transforma a dependência da produção ou dos serviços em pressão coletiva por negociação. Seu exercício é disciplinado pela Lei nº 7.783/1989, inclusive quanto às necessidades inadiáveis nos serviços essenciais.</p><h3>Exemplos</h3><div class="examples"><p>Na campanha pelo décimo terceiro salário, antes de sua instituição em 1962, sindicatos recorreram a mobilizações e greves. A paralisação foi um dos instrumentos de pressão pela transformação da reivindicação em direito.</p><p>Imagine que empregados de uma indústria deliberem em assembleia interromper temporariamente a produção após negociações frustradas sobre segurança. A decisão coletiva cria pressão para que a direção retome as tratativas.</p></div></div></details>
+<details class="flash tone-5"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Negociação coletiva</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Processo de discussão entre representantes dos trabalhadores e dos empregadores para definir condições de trabalho de alcance coletivo.</p><h3>Como funciona?</h3><p>As partes apresentam pautas, avaliam propostas e podem formalizar compromissos em acordos ou convenções, respeitando os limites legais. O processo pode ocorrer sem greve e nem sempre termina em consenso.</p><h3>Exemplos</h3><div class="examples"><p>Um sindicato de trabalhadores da alimentação pode reunir reivindicações por reajuste e medidas contra acidentes. Na negociação com os empregadores, discute índices, prazos e condições de implementação antes de levar a proposta à assembleia.</p><p>Uma categoria pode negociar regras sobre alterações de turnos, buscando conciliar a demanda produtiva com a previsibilidade dos horários. A negociação estabelece critérios comuns em vez de deixar cada empregado discutir isoladamente sua escala.</p></div></div></details>
+<details class="flash tone-0"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Acordo coletivo</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Instrumento normativo celebrado entre sindicato profissional e uma ou mais empresas, conforme a CLT, art. 611, § 1º.</p><h3>Como funciona?</h3><p>Estabelece condições de trabalho aplicáveis aos empregados abrangidos no âmbito das empresas signatárias, observados os limites legais e a vigência do instrumento.</p><h3>Exemplos</h3><div class="examples"><p>Imagine que o sindicato dos metalúrgicos firme com uma fábrica um acordo sobre distribuição dos turnos e antecedência para comunicar mudanças. As regras alcançam os empregados abrangidos daquela empresa, não automaticamente todo o setor.</p><p>O sindicato de uma categoria pode celebrar com duas empresas um acordo sobre critérios de compensação de horas. O instrumento vincula as empresas signatárias, sem exigir que o sindicato patronal seja a outra parte.</p></div></div></details>
+<details class="flash tone-1"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Convenção coletiva</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Instrumento normativo firmado entre sindicatos de categorias profissionais e econômicas, conforme a CLT, art. 611.</p><h3>Como funciona?</h3><p>Estabelece condições aplicáveis às relações de trabalho abrangidas pelas categorias, base territorial e vigência pactuadas. Diferencia-se do acordo coletivo por envolver representação sindical também do lado patronal.</p><h3>Exemplos</h3><div class="examples"><p>Em um município, os sindicatos profissional e patronal do comércio podem estabelecer um piso salarial para a categoria abrangida. A regra não fica restrita à empresa em que começou a reivindicação.</p><p>Sindicatos de empregados e empregadores do setor de alimentação podem pactuar condições para fornecimento de refeições e trabalho em feriados. O alcance depende da categoria, da base territorial e das regras do instrumento.</p></div></div></details>
+<details class="flash tone-2"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Direitos trabalhistas</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Garantias jurídicas reconhecidas nas relações de trabalho, resultantes de legislação, Constituição e instrumentos coletivos, dentro de seus respectivos âmbitos.</p><h3>Como funciona?</h3><p>A construção histórica dos direitos envolve mobilizações, negociações e decisões institucionais. Sua existência formal não assegura cumprimento automático, que depende também de fiscalização, organização coletiva e acesso a mecanismos de defesa.</p><h3>Exemplos</h3><div class="examples"><p>A Lei nº 4.090/1962 instituiu a gratificação natalina, conhecida como décimo terceiro salário. Uma reivindicação sustentada por campanhas sindicais passou a integrar as obrigações legais dos empregadores abrangidos.</p><p>A EC nº 141/2026 estabeleceu a redução progressiva da jornada semanal geral para 40 horas e dois dias de repouso remunerado, preservando salários. As etapas previstas evidenciam a distinção entre aprovação de um direito e sua implementação.</p></div></div></details>
+<details class="flash tone-3"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Regulação trabalhista</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Conjunto de normas, instituições e mecanismos que ordenam as relações de trabalho e definem direitos e obrigações.</p><h3>Como funciona?</h3><p>A regulação estabelece limites à contratação individual e coletiva, distribui responsabilidades e prevê mecanismos de fiscalização e resolução de conflitos. Pode ser modificada por reformas legislativas.</p><h3>Exemplos</h3><div class="examples"><p>A EC nº 141/2026 modificou as regras constitucionais de jornada e repouso, com transição para novos limites. É um exemplo de mudança regulatória que altera as condições em que as empresas organizam o trabalho.</p><p>A Lei nº 13.467/2017 alterou dispositivos da CLT relativos à negociação coletiva. A mudança mostra que a regulação também define o espaço em que sindicatos e empresas podem estabelecer regras próprias.</p></div></div></details>
+<details class="flash tone-4"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Terceirização</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Organização da prestação de serviços em que uma empresa contratante transfere a execução de atividades a uma prestadora.</p><h3>Como funciona?</h3><p>A prestadora contrata, remunera e dirige seus trabalhadores, nos termos da legislação. A existência de diferentes empregadores em um mesmo processo produtivo pode fragmentar a representação e as condições de trabalho, sem implicar automaticamente precarização.</p><h3>Exemplos</h3><div class="examples"><p>Uma indústria pode contratar uma empresa especializada para operar seu armazém. Embora os trabalhadores da logística atuem junto à fábrica, seu empregador é a prestadora, que responde pela direção da atividade contratada.</p><p>Um instituto pode contratar uma empresa para executar a limpeza de suas instalações. Servidores e empregados da prestadora compartilham o espaço de trabalho, mas estão submetidos a vínculos jurídicos distintos.</p></div></div></details></div></section>
+<!-- HTML 03.06 | card-group -->
+<section class="card-group"><h2 style="margin-top:1.4rem">Transformações contemporâneas</h2><div class="card-grid">
+<details class="flash tone-5"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Precarização</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Processo de produção ou agravamento da insegurança nas condições de trabalho, renda e proteção social.</p><h3>Como funciona?</h3><p>Na abordagem de Graça Druck, a precarização combina vulnerabilidades históricas com estratégias contemporâneas de gestão. Deve ser analisada por suas condições efetivas, não deduzida automaticamente do nome do contrato.</p><h3>Exemplos</h3><div class="examples"><p>Imagine uma fábrica que passa a substituir equipes estáveis por sucessivos contratos de curta duração, com períodos sem renda entre contratações. A insegurança decorre da descontinuidade do trabalho e da dificuldade de planejar a vida.</p><p>Em um estabelecimento com alta rotatividade e treinamento insuficiente, empregados podem ter dificuldade para reivindicar medidas de segurança por receio de perder o posto. O exemplo reúne instabilidade e fragilidade da capacidade de defesa coletiva.</p></div></div></details>
+<details class="flash tone-0"><summary><span><small>SOCIOLOGIA DO TRABALHO</small><span class="flash-title">Trabalho plataformizado</span><small>Consultar conceito e exemplos</small></span></summary><div class="flash-body"><h3>O que é?</h3><p>Trabalho cuja organização é mediada por plataformas digitais que conectam pessoas, distribuem solicitações ou administram pagamentos e avaliações.</p><h3>Como funciona?</h3><p>A infraestrutura digital pode ordenar a oferta de tarefas, definir critérios de acesso e acompanhar resultados. O grau de autonomia e o controle exercido pela plataforma variam conforme a atividade e suas regras.</p><h3>Exemplos</h3><div class="examples"><p>Em um serviço de entregas, a plataforma pode distribuir pedidos, informar trajetos e calcular pagamentos. A mediação não se limita a aproximar cliente e entregador: pode organizar aspectos do processo de trabalho.</p><p>Uma plataforma de tradução pode conectar clientes a prestadores, ordenar perfis por avaliações e estabelecer regras de pagamento. Mesmo trabalhando fora de uma fábrica, o prestador pode depender das decisões de uma infraestrutura que controla o acesso às demandas.</p></div></div></details></div></section>
+<!-- HTML 03.07 | top -->
+<a class="top" href="#topo">Voltar ao topo</a></main><dialog aria-labelledby="dialog-title" id="concept-dialog"><div class="dialog-head"><h2 id="dialog-title">Conceito</h2><button class="secondary" type="button">Fechar</button></div><div class="dialog-body"></div></dialog>
+<!-- HTML | Rodapé -->
+<footer class="footer">Sociologia do Trabalho · Unidade II · Aula 2.1</footer><script>
+/* 01. Tema e navegação */
+const root=document.documentElement;
+const btn=document.querySelector('#theme');
+function setTheme(t){root.dataset.theme=t;
+  btn.textContent=t==='dark'?'Modo claro':'Modo escuro';
+  btn.setAttribute('aria-pressed',String(t==='dark'));
+  try{localStorage.setItem('st21-theme',t)}catch{}}let initial='light';
+try{initial=localStorage.getItem('st21-theme')||'light'}catch{}setTheme(initial==='dark'?'dark':'light');
+btn.addEventListener('click',()=>setTheme(root.dataset.theme==='dark'?'light':'dark'));
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{const id=a.getAttribute('href').slice(1);
+  const target=document.getElementById(id);
+  if(target){let e=target;
+    while(e){if(e.tagName==='DETAILS')e.open=true;
+      e=e.parentElement}}}));
+document.querySelector('#expand')?.addEventListener('click',()=>document.querySelectorAll('.chapter,.sub').forEach(x=>x.open=true));
+document.querySelector('#collapse')?.addEventListener('click',()=>document.querySelectorAll('.chapter,.sub').forEach(x=>x.open=false));
+/* 02. Imagens: usar arquivo local se disponível, recorrer ao MESMO arquivo remoto; jamais substituir por outra foto. */
+document.querySelectorAll('img[data-remote]').forEach(img=>{let tried=false;
+  const fail=()=>{if(!tried){tried=true;
+      img.src=img.dataset.remote}else{img.hidden=true;
+      img.parentElement.querySelector('.image-fallback').hidden=false}};
+  img.addEventListener('error',fail);
+  if(img.complete&&img.naturalWidth===0)fail()});
+/* 03. Avaliação: correção individual, resultado, gabarito e reinício. */
+const quiz=document.querySelector('#quiz');
+if(quiz){const items=[...quiz.querySelectorAll('.quiz-item')];
+  const result=quiz.querySelector('#result');
+  const progress=quiz.querySelector('progress');
+  const status=quiz.querySelector('#progress-text');
+  function update(){const n=items.filter(x=>x.querySelector('input:checked')).length;
+    progress.value=n;
+    status.textContent=n+' de '+items.length+' respondidas'}function grade(item){const checked=item.querySelector('input:checked');
+    const out=item.querySelector('.feedback');
+    if(!checked){out.textContent='Selecione uma alternativa.';
+      out.className='feedback';
+      return false}const good=checked.value===item.dataset.answer;
+    out.textContent=(good?'Correta. ':'Incorreta. ')+item.dataset.explanation;
+    out.className='feedback '+(good?'ok':'bad');
+    return good}items.forEach(item=>{item.addEventListener('change',()=>{item.querySelector('.feedback').textContent='';
+      result.textContent='';
+      update()});
+    item.querySelector('.check-one').addEventListener('click',()=>grade(item))});
+  quiz.querySelector('#grade').addEventListener('click',()=>{let n=0;
+    items.forEach(item=>{if(grade(item))n++;
+      if(!item.querySelector('input:checked'))item.open=true});
+    result.textContent=n+' de '+items.length+' respostas corretas.'});
+  quiz.querySelector('#key').addEventListener('click',()=>{items.forEach(item=>{const out=item.querySelector('.feedback');
+      out.textContent='Gabarito: '+String.fromCharCode(65+Number(item.dataset.answer))+'. '+item.dataset.explanation;
+      out.className='feedback';
+      item.open=true})});
+  quiz.querySelector('#reset').addEventListener('click',()=>{items.forEach(item=>{item.querySelectorAll('input').forEach(x=>x.checked=false);
+      item.querySelector('.feedback').textContent='';
+      item.open=false});
+    items[0].open=true;
+    result.textContent='';
+    update()});
+  update()}
+/* 04. Busca de cartões */
+const search=document.querySelector('#search');
+if(search)search.addEventListener('input',()=>{const q=search.value.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
+  document.querySelectorAll('.card-grid .flash').forEach(x=>x.hidden=!x.textContent.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().includes(q));
+  document.querySelectorAll('.card-group').forEach(x=>x.hidden=![...x.querySelectorAll('.flash')].some(c=>!c.hidden))});
+
+/* 05. Caderno: janela de leitura, com detalhes nativos quando não houver suporte. */
+const dlg=document.getElementById('concept-dialog');
+if(dlg&&typeof dlg.showModal==='function'){let origin=null;
+  document.querySelectorAll('.card-grid .flash>summary').forEach(s=>s.addEventListener('click',e=>{e.preventDefault();
+    origin=s;
+    dlg.querySelector('h2').textContent=s.querySelector('.flash-title').textContent;
+    dlg.querySelector('.dialog-body').replaceChildren(s.parentElement.querySelector('.flash-body').cloneNode(true));
+    dlg.showModal();
+    dlg.querySelector('button').focus()}));
+  dlg.querySelector('button').addEventListener('click',()=>dlg.close());
+  dlg.addEventListener('close',()=>origin?.focus());
+  dlg.addEventListener('click',e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();
+      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()}})}
+</script></body></html>

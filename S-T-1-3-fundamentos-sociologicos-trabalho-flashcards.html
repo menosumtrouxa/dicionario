@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+
+<!-- GUIA DE EDIÇÃO | FLASHCARDS 1.3
+  CSS: identidade visual e componentes, blocos existentes numerados.
+  HTML: conteúdo principal em seções identificadas; links rápidos em NAVEGAÇÃO.
+  JS: interações nos scripts comentados ao final da página.
+  Mantenha os caminhos relativos e os nomes dos arquivos ao publicar.
+-->
+<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Flashcards | Sociologia do Trabalho 1.3</title><style>
+/* 01. Identidade cromática e tipografia */
+:root{
+  color-scheme:light;
+  --paper:#f4f1e9;
+  --surface:#fffdf7;
+  --text:#242e2c;
+  --muted:#51635d;
+  --line:#c6cec3;
+  --petrol:#234750;
+  --green:#365340;
+  --rust:#8b402f;
+  --marx:#8b402f;
+  --durkheim:#365340;
+  --weber:#234750;
+  --soft:#e5ebe5;
+  --soft2:#ece3d8;
+  --soft3:#e1e9e9;
+  --link:#234750;
+  --key:#793426;
+  --rel:#28553b;
+  --arg:#214c61;
+  --good:#235a3f;
+  --bad:#8c302e;
+  --shadow:0 10px 35px #182f3210;
+  --radius:10px}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --paper:#192323;
+  --surface:#253331;
+  --text:#f1eee3;
+  --muted:#cad5cd;
+  --line:#50635d;
+  --soft:#2e4039;
+  --soft2:#42362f;
+  --soft3:#2c4147;
+  --link:#b7dce5;
+  --key:#f0b19e;
+  --rel:#b0d7ae;
+  --arg:#a9d9ed;
+  --good:#a0d7ad;
+  --bad:#ffb9ae;
+  --shadow:none}
+*{
+  box-sizing:border-box}
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:20px}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--text);
+  font-family:Georgia,'Times New Roman',serif;
+  font-size:17px;
+  line-height:1.7}
+a{
+  color:var(--link);
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+  overflow-wrap:anywhere}
+button,input,select{
+  font:inherit}
+button,.button{
+  font-family:system-ui,sans-serif;
+  font-size:.88rem;
+  font-weight:650;
+  cursor:pointer;
+  background:var(--petrol);
+  color:#fff;
+  border:1px solid transparent;
+  border-radius:5px;
+  padding:.72rem 1rem;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  line-height:1.35}
+button:hover,.button:hover{
+  filter:brightness(1.12)}
+button:disabled{
+  opacity:.45;
+  cursor:not-allowed}
+.secondary{
+  background:var(--surface);
+  border-color:var(--line);
+  color:var(--text)}
+:focus-visible{
+  outline:3px solid #bb823c;
+  outline-offset:4px}
+h1,h2,h3,h4{
+  line-height:1.25;
+  letter-spacing:-.015em;
+  margin:.45em 0 .7em}
+h2{
+  font-size:clamp(1.35rem,3vw,1.9rem)}
+h3{
+  font-size:1.18rem}
+h4{
+  font-size:1rem}
+p{
+  margin:.6em 0 1em}
+small,.eyebrow,.section-label,.caption,.fc-author,.fc-open,figcaption,.qstatus,.qnum{
+  font-family:system-ui,sans-serif}
+ .eyebrow,.section-label{
+  font-size:.72rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.13em;
+  color:var(--muted)}
+.skip{
+  position:absolute;
+  left:-9999px;
+  z-index:99}
+.skip:focus{
+  left:1rem;
+  top:1rem;
+  background:var(--surface);
+  padding:1rem}
+.sr-only{
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap}
+[hidden]{
+  display:none!important}
+/* 02. Cabeçalho, composição panorâmica e sumário */
+.masthead{
+  background:#234750;
+  color:#fffdf4;
+  padding:12px max(20px,calc((100% - 1120px)/2));
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  font:600 .82rem system-ui,sans-serif;
+  letter-spacing:.01em}
+.theme-toggle{
+  border:1px solid #c3d5d6;
+  background:transparent;
+  white-space:nowrap;
+  padding:7px 10px;
+  font-size:.76rem}
+.hero{
+  max-width:1120px;
+  margin:32px auto 20px;
+  padding:clamp(22px,5vw,55px);
+  background:var(--soft3);
+  border-top:6px solid var(--petrol);
+  position:relative;
+  overflow:hidden;
+  box-shadow:var(--shadow)}
+.hero:before{
+  content:'';
+  position:absolute;
+  right:0;
+  top:0;
+  width:170px;
+  height:170px;
+  background:repeating-linear-gradient(135deg,transparent 0 12px,#36534012 12px 13px);
+  pointer-events:none}
+.hero h1{
+  font-size:clamp(2.15rem,5.4vw,4.1rem);
+  max-width:1000px;
+  line-height:1.07;
+  margin:.36em 0 .45em;
+  color:var(--text)}
+.subtitle{
+  font-size:clamp(1rem,2.2vw,1.35rem);
+  color:var(--muted)}
+.hero-map{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin:26px 0}
+.hero-map a{
+  display:flex;
+  flex-direction:column;
+  color:#fff9ec;
+  text-decoration:none;
+  border-radius:3px;
+  padding:18px;
+  min-height:125px}
+.hero-map span{
+  font:650 .78rem system-ui,sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.1em}
+.hero-map strong{
+  font-size:clamp(1.15rem,2.4vw,1.7rem);
+  font-weight:normal;
+  margin:6px 0}
+.hero-map small{
+  font-size:.76rem;
+  color:#f8ebd8}
+.marx{
+  --accent:var(--marx)}
+.durkheim{
+  --accent:var(--durkheim)}
+.weber{
+  --accent:var(--weber)}
+.hero-map a{
+  background:var(--accent)}
+.guiding{
+  border-top:1px solid var(--line);
+  padding-top:18px;
+  margin-bottom:0;
+  font-size:1.08rem}
+.toc{
+  max-width:780px;
+  margin:20px auto 28px;
+  text-align:center}
+.toc details{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:7px}
+.toc summary{
+  font:650 .96rem system-ui,sans-serif;
+  padding:15px;
+  cursor:pointer;
+  display:flex;
+  justify-content:center;
+  gap:12px}
+.toc-links{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:7px 18px;
+  padding:10px 24px 24px;
+  text-align:left;
+  font-size:.93rem}
+.toc-links a{
+  padding:5px 0;
+  border-bottom:1px solid var(--line);
+  text-decoration:none}
+.toc-links a:hover{
+  text-decoration:underline}
+.backlink{
+  display:inline-block;
+  margin-bottom:18px;
+  font:600 .85rem system-ui,sans-serif}
+/* 03. Tópicos, caixas de leitura e destaques semânticos */
+main{
+  width:min(1120px,calc(100% - 36px));
+  margin:0 auto 48px}
+.topic{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  margin:0 0 16px;
+  box-shadow:var(--shadow);
+  --topic-color:var(--petrol)}
+.t3{
+  --topic-color:var(--marx)}
+.t4{
+  --topic-color:var(--durkheim)}
+.t5{
+  --topic-color:var(--weber)}
+summary{
+  cursor:pointer;
+  list-style:none}
+summary::-webkit-details-marker{
+  display:none}
+summary::after{
+  content:'+';
+  font:normal 1.4rem system-ui,sans-serif;
+  flex:0 0 22px;
+  text-align:center;
+  color:var(--muted)}
+details[open]>summary::after{
+  content:'−'}
+.topic>summary,.subtopic>summary{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:20px 25px}
+.topic>summary{
+  border-left:6px solid var(--topic-color);
+  border-radius:8px}
+.topic>summary h2,.subtopic>summary h3{
+  margin:0}
+.topic[open]>summary{
+  border-bottom:1px solid var(--line)}
+.topic-body{
+  padding:clamp(15px,3.4vw,34px)}
+.subtopic{
+  border:1px solid var(--line);
+  margin:12px 0;
+  border-radius:6px;
+  background:var(--surface)}
+.subtopic>summary{
+  padding:14px 17px;
+  background:var(--soft3);
+  border-radius:5px}
+.sub-body{
+  padding:12px 14px}
+.reading-text{
+  background:var(--soft);
+  padding:15px 20px;
+  border-radius:4px;
+  margin:0 0 12px;
+  text-align:justify;
+  hyphens:auto;
+  overflow-wrap:anywhere}
+.t3 .reading-text{
+  background:var(--soft2)}
+.t5 .reading-text{
+  background:var(--soft3)}
+.reading-text.example-text{
+  border-left:3px solid var(--topic-color);
+  background:var(--surface)}
+.reading-text.takeaway{
+  border-left:4px solid var(--topic-color);
+  font-size:1.03rem}
+.key{
+  font-weight:700;
+  color:var(--key)}
+.relation{
+  font-style:italic;
+  color:var(--rel)}
+.argument{
+  color:var(--arg);
+  text-decoration:underline;
+  text-decoration-color:var(--arg);
+  text-underline-offset:3px}
+.time-entry{
+  border-left:3px solid var(--green);
+  padding-left:22px}
+.question-text{
+  border-left:3px solid var(--petrol)}
+.portrait{
+  display:flex;
+  align-items:center;
+  gap:22px;
+  margin:0 0 20px;
+  padding:16px;
+  background:var(--soft3);
+  border-left:5px solid var(--topic-color)}
+.portrait img{
+  width:120px;
+  height:150px;
+  object-fit:contain;
+  background:var(--paper)}
+.portrait figcaption{
+  display:grid;
+  gap:5px}
+.portrait strong{
+  font:1.6rem Georgia,serif}
+.portrait a{
+  font-size:.76rem}
+.objectives li{
+  padding:.2rem 0}
+.reference{
+  font-size:.93rem;
+  overflow-wrap:anywhere;
+  padding-bottom:8px;
+  border-bottom:1px solid var(--line)}
+/* 04. Arquivo visual, tabelas e gráficos */
+.archive{
+  border-top:1px solid var(--line);
+  margin-top:26px;
+  padding-top:18px}
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:15px;
+  margin-top:12px}
+.archive-figure{
+  margin:0;
+  display:flex;
+  flex-direction:column;
+  border:1px solid var(--line);
+  background:var(--surface);
+  border-radius:4px;
+  overflow:hidden}
+.image-link{
+  display:block;
+  background:var(--soft3);
+  min-height:125px;
+  position:relative}
+.image-link img{
+  display:block;
+  width:100%;
+  aspect-ratio:4/3;
+  object-fit:contain}
+.img-fallback{
+  display:none;
+  min-height:110px;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:12px;
+  font:600 .83rem system-ui,sans-serif}
+.image-link.failed img{
+  display:none}
+.image-link.failed .img-fallback{
+  display:flex}
+.archive-figure figcaption{
+  padding:12px;
+  font-size:.75rem;
+  line-height:1.45;
+  display:flex;
+  flex-direction:column;
+  gap:6px}
+.archive-figure figcaption strong{
+  font-size:.86rem}
+.archive-figure figcaption .eyebrow{
+  font-size:.62rem;
+  letter-spacing:.09em}
+.reading-question{
+  background:var(--soft3);
+  border-left:4px solid var(--petrol);
+  padding:15px;
+  text-align:justify;
+  margin:15px 0 0}
+.data-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+  margin:15px 0}
+.data-grid>div{
+  background:var(--soft3);
+  padding:15px;
+  border-top:3px solid var(--petrol)}
+.data-grid strong{
+  display:block;
+  font:700 clamp(1.1rem,2.5vw,1.7rem) Georgia,serif;
+  line-height:1.25}
+.data-grid span{
+  display:block;
+  font:.76rem/1.4 system-ui,sans-serif;
+  margin-top:6px}
+.chart{
+  padding:20px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  margin:18px 0}
+.bar-row{
+  display:grid;
+  grid-template-columns:minmax(90px,180px) 1fr 55px;
+  gap:10px;
+  align-items:center;
+  font:.8rem system-ui,sans-serif;
+  margin:12px 0}
+.bar-track{
+  height:18px;
+  background:var(--soft3)}
+.bar-track>div{
+  height:100%;
+  background:var(--petrol)}
+.bar-row:first-of-type .bar-track>div{
+  background:var(--rust)}
+.chart small{
+  font-size:.73rem;
+  color:var(--muted)}
+.table-scroll{
+  overflow-x:auto;
+  margin:0 0 18px}
+table{
+  border-collapse:collapse;
+  width:100%;
+  min-width:590px;
+  font-size:.92rem}
+th,td{
+  padding:12px;
+  border:1px solid var(--line);
+  text-align:left;
+  vertical-align:top}
+thead th{
+  background:var(--petrol);
+  color:white}
+tbody th{
+  background:var(--soft3)}
+/* 05. Flashcards e leitura em janela ampliada */
+.flash-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));
+  gap:12px;
+  margin:13px 0 22px}
+.flash{
+  border-radius:6px;
+  overflow:hidden;
+  border:1px solid var(--line);
+  align-self:start}
+.flash summary{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:9px;
+  background:var(--accent);
+  color:#fffdf4;
+  padding:20px;
+  min-height:145px;
+  position:relative;
+  border:5px solid var(--accent);
+  box-shadow:inset 0 0 0 1px #ffffff59}
+.flash summary::after{
+  position:absolute;
+  right:12px;
+  bottom:12px;
+  color:#fffdf4}
+.fc-author{
+  font-size:.7rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:#f5e5ce}
+.fc-name{
+  font-size:1.3rem;
+  line-height:1.24;
+  overflow-wrap:anywhere}
+.fc-open{
+  font-size:.72rem;
+  margin-top:auto;
+  color:#fff1d9;
+  padding-right:20px}
+.flash-body{
+  padding:18px;
+  background:var(--surface)}
+.flash-body p{
+  font-size:.98rem;
+  text-align:justify}
+.flash-body h4,#dialog-content h4{
+  margin-top:1.1em;
+  color:var(--muted);
+  font:700 .86rem system-ui,sans-serif}
+.examples{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px}
+.examples p{
+  background:var(--soft3);
+  padding:14px;
+  margin:0;
+  font-size:.95rem;
+  text-align:left}
+.filter-panel{
+  background:var(--surface);
+  padding:20px;
+  border:1px solid var(--line);
+  border-top:4px solid var(--petrol);
+  display:grid;
+  grid-template-columns:1fr 200px;
+  gap:8px 16px;
+  align-items:center}
+.filter-panel label{
+  font:600 .78rem system-ui,sans-serif}
+.filter-panel label[for=search-cards]{
+  grid-column:1;
+  grid-row:1}
+.filter-panel label[for=author-filter]{
+  grid-column:2;
+  grid-row:1}
+.filter-panel input,.filter-panel select{
+  width:100%;
+  padding:10px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--text);
+  border-radius:4px}
+.filter-panel p{
+  margin:4px 0;
+  grid-column:1/-1;
+  font:.82rem system-ui,sans-serif;
+  color:var(--muted)}
+.card-section{
+  margin:30px 0}
+.card-section h2{
+  border-bottom:1px solid var(--line);
+  padding-bottom:8px}
+.card-section .flash-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr))}
+.flash-hero{
+  margin-bottom:24px}
+dialog{
+  width:min(740px,calc(100% - 24px));
+  max-height:85vh;
+  overflow:auto;
+  padding:24px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:var(--surface);
+  color:var(--text);
+  box-shadow:0 20px 70px #0005}
+dialog::backdrop{
+  background:#172526bb}
+.dialog-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:16px;
+  border-bottom:1px solid var(--line);
+  padding-bottom:12px}
+.dialog-head h2{
+  margin:0}
+.dialog-head button{
+  flex:none}
+/* 06. Revisão interativa, Modelo C */
+.review{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-top:6px solid var(--petrol);
+  padding:clamp(18px,4vw,35px);
+  border-radius:7px;
+  margin:25px 0}
+.progress-panel{
+  background:var(--soft3);
+  padding:16px;
+  margin:18px 0}
+.progress-panel p{
+  font:600 .88rem system-ui,sans-serif;
+  margin:0 0 10px}
+progress{
+  width:100%;
+  height:12px;
+  accent-color:var(--petrol)}
+.controls{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:12px 0}
+.question{
+  border:1px solid var(--line);
+  border-radius:5px;
+  margin:10px 0;
+  background:var(--surface)}
+.question summary{
+  padding:14px;
+  display:flex;
+  align-items:flex-start;
+  gap:12px}
+.qnum{
+  font-weight:700;
+  color:var(--link);
+  font-size:.85rem;
+  padding-top:3px}
+.qprompt{
+  flex:1;
+  font-size:1rem;
+  line-height:1.5}
+.qstatus{
+  font-size:.7rem;
+  color:var(--muted);
+  padding-top:3px;
+  max-width:100px;
+  text-align:right}
+.question[data-state=correct] .qstatus{
+  color:var(--good);
+  font-weight:700}
+.question[data-state=wrong] .qstatus{
+  color:var(--bad);
+  font-weight:700}
+.qbody{
+  padding:0 14px 16px}
+fieldset{
+  border:0;
+  margin:0;
+  padding:0;
+  min-width:0}
+.choices{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px}
+.choice{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  border:1px solid var(--line);
+  padding:12px;
+  background:var(--soft3);
+  border-radius:4px;
+  cursor:pointer;
+  font-size:.94rem;
+  line-height:1.5}
+.choice input{
+  margin-top:5px;
+  accent-color:var(--petrol);
+  flex:none}
+.choice:has(input:checked){
+  outline:2px solid var(--petrol);
+  outline-offset:-2px}
+.choice.correct{
+  border:2px solid var(--good)}
+.choice.wrong{
+  border:2px solid var(--bad)}
+.choice-status{
+  font:.72rem system-ui,sans-serif;
+  display:block;
+  color:var(--muted)}
+.choice.correct .choice-status{
+  color:var(--good)}
+.choice.wrong .choice-status{
+  color:var(--bad)}
+.explanation{
+  background:var(--soft);
+  border-left:3px solid var(--good);
+  padding:12px;
+  margin:12px 0 0}
+.result-panel{
+  padding:18px;
+  border:1px solid var(--line);
+  background:var(--soft3);
+  margin:15px 0}
+.result-stats{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap}
+.result-stats strong{
+  font-size:1.6rem;
+  display:block}
+.investigate{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  margin-top:30px;
+  border-top:1px solid var(--line);
+  padding-top:24px}
+.investigate p{
+  margin:0}
+.investigate h3{
+  margin:6px 0}
+.investigate .button{
+  background:var(--green);
+  white-space:nowrap}
+/* 07. Rodapé, impressão e responsividade */
+footer{
+  max-width:1120px;
+  margin:auto;
+  padding:25px 18px;
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  font:.8rem system-ui,sans-serif;
+  color:var(--muted)}
+.top-link{
+  position:fixed;
+  bottom:16px;
+  right:16px;
+  background:var(--petrol);
+  color:#fff;
+  padding:8px 12px;
+  border-radius:4px;
+  font:600 .75rem system-ui,sans-serif;
+  text-decoration:none;
+  z-index:5;
+  box-shadow:var(--shadow)}
+@media(max-width:1160px){
+  .hero,.toc{
+    margin-left:18px;
+    margin-right:18px}
+  .toc{
+    max-width:780px;
+    margin-left:auto;
+    margin-right:auto;
+    width:calc(100% - 36px)}
+  }
+@media(max-width:800px){
+  .gallery{
+    grid-template-columns:repeat(2,minmax(0,1fr))}
+  .data-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card-section .flash-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))}
+  .choices{
+    grid-template-columns:1fr}
+  .hero-map{
+    gap:8px}
+  .hero-map a{
+    padding:12px}
+  .masthead{
+    padding:12px 18px}
+  }
+@media(max-width:520px){
+  body{
+    font-size:16px}
+  .masthead{
+    font-size:.72rem;
+    align-items:flex-start}
+  .hero-map,.gallery,.toc-links,.card-section .flash-grid,.examples{
+    grid-template-columns:1fr}
+  .hero-map a{
+    min-height:85px}
+  .hero{
+    margin-top:16px;
+    padding:20px}
+  .topic>summary{
+    padding:15px}
+  .topic-body{
+    padding:12px}
+  .sub-body{
+    padding:9px}
+  .reading-text{
+    padding:12px;
+    text-align:justify}
+  .filter-panel{
+    grid-template-columns:1fr}
+  .filter-panel label[for=search-cards],.filter-panel label[for=author-filter]{
+    grid-column:auto;
+    grid-row:auto}
+  .filter-panel p{
+    grid-column:auto}
+  .investigate{
+    align-items:flex-start;
+    flex-direction:column}
+  .question summary{
+    gap:7px;
+    padding:10px}
+  .qstatus{
+    max-width:68px;
+    font-size:.65rem}
+  .portrait img{
+    width:95px;
+    height:120px}
+  .bar-row{
+    grid-template-columns:95px 1fr 45px}
+  .top-link span{
+    display:none}
+  }
+@media(prefers-reduced-motion:reduce){
+  html{
+    scroll-behavior:auto}
+  }
+@media print{
+  body{
+    background:white;
+    color:black}
+  .masthead,.toc,.top-link,.controls,.theme-toggle,.skip,dialog,.filter-panel{
+    display:none!important}
+  .hero,.topic,.review{
+    box-shadow:none;
+    break-inside:auto}
+  .topic,.subtopic{
+    border:0}
+  details>summary::after{
+    display:none}
+  details:not([open])>:not(summary){
+    display:block!important}
+  .flash-grid,.gallery{
+    display:block}
+  .archive-figure,.flash{
+    break-inside:avoid;
+    margin:10px 0}
+  .flash summary{
+    min-height:auto;
+    color:black;
+    background:white;
+    box-shadow:none;
+    border:1px solid #555}
+  .fc-author,.fc-open{
+    color:black}
+  .fc-open{
+    display:none}
+  .reading-text{
+    background:white!important;
+    border:0;
+    padding:4px 0}
+  .question{
+    break-inside:avoid}
+  .button{
+    color:black;
+    background:white;
+    border:1px solid black}
+  }
+
+
+
+/* 02A. Revisão editorial dos flashcards */
+body{
+  background:linear-gradient(180deg,var(--paper),#eef1eb 82%)}
+main{
+  max-width:1180px;
+  margin:auto;
+  padding:0 14px 50px}
+.intro,.controls,.legend,.deck{
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--surface);
+  box-shadow:var(--shadow)}
+.intro,.controls,.legend{
+  padding:18px}
+.intro p,.legend p{
+  background:var(--soft);
+  padding:12px 14px;
+  border-left:4px solid var(--petrol);
+  border-radius:8px;
+  line-height:1.68;
+  text-align:justify}
+.controls{
+  display:grid;
+  gap:14px}
+input,select,button{
+  border-radius:8px}
+.deck{
+  padding:16px}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:16px}
+.card{
+  border:1px solid var(--line);
+  border-top:6px solid var(--petrol);
+  border-radius:12px;
+  background:linear-gradient(180deg,var(--surface),rgba(255,255,255,.86));
+  box-shadow:var(--shadow);
+  overflow:hidden}
+.card.marx{
+  border-top-color:var(--marx)}
+ .card.durkheim{
+  border-top-color:var(--durkheim)}
+ .card.weber{
+  border-top-color:var(--weber)}
+.card button{
+  padding:16px;
+  width:100%;
+  text-align:left;
+  background:none;
+  border:none}
+.card .concept{
+  font:700 1.12rem Georgia,serif;
+  color:var(--text)}
+.card .meta{
+  font-size:.76rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--muted)}
+.card .body{
+  padding:0 16px 16px}
+.card .body p{
+  background:var(--soft);
+  padding:10px 12px;
+  border-radius:8px;
+  line-height:1.62;
+  text-align:justify}
+.card .body p+p{
+  margin-top:10px}
+.key, strong, b{
+  font-weight:700;
+  color:var(--key)}
+.relation{
+  font-weight:700;
+  color:var(--rel);
+  text-decoration:underline;
+  text-decoration-thickness:1.5px;
+  text-underline-offset:2px}
+.argument{
+  font-weight:700;
+  color:var(--arg);
+  font-style:italic}
+em,i{
+  color:var(--arg)}
+@media (max-width:640px){
+  main{
+    padding:0 10px 50px}
+  .intro,.controls,.legend,.deck{
+    padding:14px}
+  .cards{
+    grid-template-columns:1fr}
+  }
+</style>
+<style>
+/* NAVEGAÇÃO INTEGRADA | links rápidos, com as cores da página */
+.st-integracao-nav { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin:.8rem 0 1.2rem; font:600 .86rem/1.5 system-ui,sans-serif; }
+.st-integracao-nav a { display:inline-block; padding:.55rem .85rem; border:1px solid currentColor; border-radius:4px; text-decoration:none; }
+.st-integracao-nav a:hover { text-decoration:underline; }
+@media print { .st-integracao-nav { display:none; } }
+</style>
+</head><body><a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<!-- HTML | Cabeçalho e navegação -->
+<header id="topo"><div class="masthead"><span>Dicionário para não ser trouxa | prof. Eliaquim Timóteo</span><button aria-label="Alternar modo de leitura" class="theme-toggle" id="theme-toggle">Modo escuro</button></div><div class="hero flash-hero"><a class="backlink" href="S-T-1-3-fundamentos-sociologicos-trabalho-aula.html">Voltar à aula</a><div class="eyebrow">Sociologia do Trabalho · Aula 1.3</div><h1>Flashcards da aula</h1><p class="subtitle">Fundamentos sociológicos do trabalho na sociedade capitalista</p><p>Explore os conceitos, suas explicações e exemplos. As situações sem indicação de fonte documental são construídas para fins de aprendizagem.</p></div></header>
+<!-- HTML 03 | Conteúdo principal: textos, imagens, conceitos, revisão e referências -->
+<main id="conteudo">
+<!-- NAVEGAÇÃO | Edite os dois destinos abaixo se os arquivos forem renomeados. -->
+<nav class="st-integracao-nav" aria-label="Navegação da disciplina">
+  <a href="sociologia-do-trabalho.html#plano-unidade-i">Voltar ao sumário da disciplina</a>
+  <a href="S-T-1-3-fundamentos-sociologicos-trabalho-aula.html">Voltar à aula</a>
+</nav>
+
+<!-- HTML 03.01 | filter-panel -->
+<div class="filter-panel"><label for="search-cards">Pesquisar conceitos</label><input id="search-cards" placeholder="Conceito, definição ou exemplo" type="search"/><label for="author-filter">Autor</label><select id="author-filter"><option value="">Todos os autores</option><option>Marx</option><option>Durkheim</option><option>Weber</option></select><p id="card-count" role="status">33 conceitos disponíveis</p></div>
+<!-- HTML 03.02 | card-section -->
+<section class="card-section" data-group="Marx"><h2>Marx</h2><div class="flash-grid">
+<details class="flash marx" data-author="Marx" id="fc-trabalho-como-categoria-central-da-critica-da-economia-politica"><summary><span class="fc-author">Marx</span><span class="fc-name">Trabalho como categoria central da crítica da economia política</span><span class="fc-open">Consultar conceito e exemplos</span></summary><div class="flash-body"><h4>O que é?</h4><p>Para Marx, o trabalho é atividade pela qual seres humanos transformam a natureza e produzem sua vida material. No capitalismo, sua organização permite explicar a produção de riqueza e a exploração.</p><h4>Como funciona?</h4><p>A produção envolve relações sociais entre pessoas situadas de modo desigual diante dos meios de produção. A análise do trabalho permite compreender essas relações, e não apenas os objetos produzidos.</p><h4>Exemplos</h4><div class="examples"><p>Uma fábrica de roupas revela quem controla as máquinas, quem costura e quem se apropria do excedente.</p><p>Uma empresa de entregas permite investigar a organização do tempo, os custos suportados pelos trabalhadores e o destino das receitas.</p></div></div></details>
+<details class="flash marx" data-author="Marx" id="fc-mercadoria"><summary><span class="fc-author">Marx</span><span class="fc-name">Mercadoria</span><span class="fc-open">Consultar conceito e exemplos</span></summary><div class="flash-body"><h4>O que é?</h4><p>Na teoria marxiana, é um produto destinado à troca, que possui valor de uso e valor.</p><h4>Como funciona?</h4><p>O valor de uso corresponde à utilidade; o valor de troca é a forma pela qual o valor se manifesta na troca. O preço monetário pode divergir da magnitude do valor.</p><h4>Exemplos</h4><div class="examples"><p>Uma costureira faz uma bolsa para vendê-la em uma feira; a bolsa entra numa relação de troca.</p><p>Uma bolsa costurada para uso próprio tem valor de uso, mas não assume, nessa relação, a forma de mercadoria.</p></div></div></details>
+<details class="flash marx" data-author="Marx" id="fc-valor-trabalho"><summary><span class="fc-author">Marx</span><span class="fc-name">Valor-trabalho</span><span class="fc-open">Consultar conceito e exemplos</span></summary><div class="flash-body"><h4>O que é?</h4><p>Na teoria de Marx, o valor da mercadoria é constituído pelo trabalho humano abstrato, medido pelo tempo de trabalho socialmente necessário.</p><h4>Como funciona?</h4><p>Não basta somar as horas individuais gastas: contam as condições médias de produtividade e habilidade socialmente vigentes. Valor não é sinônimo de preço nem de utilidade.</p><h4>Exemplos</h4><div class="examples"><p>Uma camisa produzida com máquinas mais eficientes pode exigir menos tempo social de produção.</p><p>Se uma pessoa demora o dobro do tempo médio para fabricar uma cadeira, isso não significa que a cadeira automaticamente terá o dobro do valor.</p></div></div></details>
+<details class="flash marx" data-author="Marx" id="fc-fetichismo"><summary><span class="fc-author">Marx</span><span class="fc-name">Fetichismo</span><span class="fc-open">Consultar conceito e exemplos</span></summary><div class="flash-body"><h4>O que é?</h4><p>Em Marx, é a forma pela qual relações sociais entre produtores aparecem como relações entre coisas e propriedades das mercadorias.</p><h4>Como funciona?</h4><p>O caráter social do trabalho aparece na troca como se pertencesse naturalmente aos objetos. O conceito não significa apenas publicidade, consumismo ou desconhecimento da origem de um produto.</p><h4>Exemplos</h4><div class="examples"><p>Uma etiqueta de preço apresenta a mercadoria como portadora de valor, sem tornar imediatamente visíveis as relações entre os produtores.</p><p>Uma corrida por aplicativo aparece como preço calculado na tela, enquanto as relações sociais de trabalho que sustentam o serviço ficam em segundo plano.</p></div></div></details>
+<details class="flash marx" data-author="Marx" id="fc-forca-de-trabalho"><summary><span class="fc-author">Marx</span><span class="fc-name">Força de trabalho</span><span class="fc-open">Consultar conceito e exemplos</span></summary><div class="flash-body"><h4>O que é?</h4><p>É a capacidade física e intelectual de trabalhar. No capitalismo, pode ser vendida em troca de salário.</p><h4>Como funciona?</h4><p>A empresa adquire o direito de utilizar essa capacidade por determinado período, dentro das condições contratuais. Trabalho é o exercício efetivo da capacidade, não a capacidade em si.</p><h4>Exemplos</h4><div class="examples"><p>Uma costureira é contratada por oito horas; vende sua capacidade de costurar, não sua pessoa.</p><p>Um técnico de informática contratado para prestar manutenção mobiliza conhecimentos e habilidades durante o expediente.</p></div></div></details>
+<details class="flash marx" data-author="Marx" id="fc-capital"><summary><span class="fc-author">Marx</span><span class="fc-name">Capital</span><span class="fc-open">Consultar conceito e exemplos</span></summary><div class="flash-body"><h4>O que é?</h4><p>Em Marx, capital é valor que se valoriza por meio de relações sociais de produção; não é simplesmente dinheiro ou um conjunto de máquinas.</p><h4>Como funciona?</h4><p>Recursos são mobilizados para organizar a produção e obter mais valor, mediante a utilização da força de trabalho. A acumulação reproduz a relação entre capital e trabalho assalariado.</p><h4>Exemplos</h4><div class="examples"><p>Máquinas utilizadas por uma empresa na produção de mercadorias integram o processo de valorização.</p><p>Dinheiro guardado para comprar alimentos não constitui, por esse simples fato, capital produtivo.</p></div></div></details>
+<details class="flash marx" data-author="Marx" id="fc-classe-social"><summary><span class="fc-author">Marx</span><span class="fc-name">Classe social</span><span class="fc-open">Consultar conceito e exemplos</span></summary><div class="flash-body"><h4>O que é?</h4><p>Na perspectiva marxiana, é uma posição social definida pelas relações de produção, incluindo propriedade e controle dos meios de produção.</p><h4>Como funciona?</h4><p>Não se reduz a faixas de renda. Posições diferentes produzem interesses distintos, que podem dar origem a organizações e conflitos coletivos.</p><h4>Exemplos</h4><div class="examples"><p>O proprietário de uma fábrica e o trabalhador assalariado ocupam posições distintas no processo produtivo.</p><p>Dois trabalhadores com salários diferentes podem compartilhar a dependência da venda de sua força de trabalho.</p></div></div></details>
+<details class="flash marx" data-author="Marx" id="fc-mais-valor-mais-valia"><summary><span class="fc-author">Marx</span><span class="fc-name">Mais-valor (mais-valia)</span><span class="fc-open">Consultar conceito e exemplos</span></summary><div class="flash-body"><h4>O que é?</h4><p>É a parcela do valor novo produzido pelo trabalho que excede o valor da força de trabalho e é apropriada pelo capital.</p><h4>Como funciona?</h4><p>Parte da jornada repõe o equivalente ao valor da força de trabalho; a outra produz trabalho excedente. O mais-valor fundamenta a acumulação, mas não equivale diretamente ao lucro contábil nem à receita total da empresa.</p><h4>Exemplos</h4><div class="examples"><p>Em uma jornada de dez horas, se cinco repõem o valor da força de trabalho, as outras cinco correspondem ao trabalho excedente.</p><p>Se a produtividade na produção de bens de subsistência reduz o tempo necessário de cinco para quatro horas, mantendo a jornada de dez, o tempo excedente passa de cinco para seis horas.</p></div></div></details>
+<details class="flash marx" data-author="Marx" id="fc-exploracao"><summary><span class="fc-author">Marx</span><span class="fc-name">Exploração</span><span class="fc-open">Consultar conceito e exemplos</span></summary><div class="flash-body"><h4>O que é?</h4><p>Na crítica marxiana, é a apropriação do trabalho excedente pelo capital.</p><h4>Como funciona?</h4><p>Não depende de fraude contratual ou da personalidade do empresário. Pode ocorrer mesmo com pagamento regular do salário, pois decorre da organização capitalista do trabalho.</p><h4>Exemplos</h4><div class="examples"><p>Um operário recebe integralmente o salário contratado; ainda assim, o capital se apropria do valor novo que excede o valor de sua força de trabalho.</p><p>Uma fábrica amplia a produção por hora mantendo a jornada e o valor da força de trabalho; a distribuição do excedente torna-se objeto de análise.</p></div></div></details>
+<details class="flash marx" data-author="Marx" id="fc-alienacao"><summary><span class="fc-author">Marx</span><span class="fc-name">Alienação</span><span class="fc-open">Consultar conceito e exemplos</span></summary><div class="flash-body"><h4>O que é?</h4><p>Nos escritos de Marx, é o estranhamento do trabalhador em relação ao produto, à atividade, às capacidades humanas e aos demais trabalhadores.</p><h4>Como funciona?</h4><p>Sob determinadas relações de produção, o produto e o processo de trabalho são controlados por outros. Alienação não se reduz à insatisfação com o emprego.</p><h4>Exemplos</h4><div class="examples"><p>Um operário fabrica peças sem participar das decisões sobre o produto final.</p><p>Uma trabalhadora precisa repetir um procedimento imposto durante todo o expediente, sem poder desenvolver suas próprias iniciativas na produção.</p></div></div></details>
+<details class="flash marx" data-author="Marx" id="fc-heteronomia"><summary><span class="fc-author">Marx</span><span class="fc-name">Heteronomia</span><span class="fc-open">Consultar conceito e exemplos</span></summary><div class="flash-body"><h4>O que é?</h4><p>É a condição em que a organização da atividade é determinada por regras ou decisões externas ao trabalhador.</p><h4>Como funciona?</h4><p>Metas, máquinas, chefias e sistemas digitais podem definir o ritmo e a forma de execução. O conceito destaca a perda de autonomia, sem ser idêntico ao de alienação.</p><h4>Exemplos</h4><div class="examples"><p>Um centro logístico estabelece por sistema digital a sequência e o tempo das tarefas.</p><p>Uma atendente precisa seguir um roteiro rígido, mesmo quando a situação exige uma solução diferente.</p></div></div></details>
+<details class="flash marx" data-author="Marx" id="fc-conflito-entre-capital-e-trabalho"><summary><span class="fc-author">Marx</span><span class="fc-name">Conflito entre capital e trabalho</span><span class="fc-open">Consultar conceito e exemplos</span></summary><div class="flash-body"><h4>O que é?</h4><p>É a tensão estrutural entre posições e interesses do capital e dos trabalhadores.</p><h4>Como funciona?</h4><p>Salário, jornada, produtividade, segurança e controle da produção podem tornar-se objetos de disputa. Não pressupõe confronto aberto permanente.</p><h4>Exemplos</h4><div class="examples"><p>Uma empresa pretende ampliar a jornada, enquanto trabalhadores reivindicam mais tempo de descanso.</p><p>Trabalhadores reivindicam proteção contra acidentes diante de metas que pressionam o ritmo produtivo.</p></div></div></details>
+<details class="flash marx" data-author="Marx" id="fc-emancipacao"><summary><span class="fc-author">Marx</span><span class="fc-name">Emancipação</span><span class="fc-open">Consultar conceito e exemplos</span></summary><div class="flash-body"><h4>O que é?</h4><p>Em Marx, designa a possibilidade histórica de superar relações sociais de exploração e sujeição.</p><h4>Como funciona?</h4><p>A ação coletiva pode alterar condições de trabalho e desenvolver consciência de classe. Uma conquista salarial isolada, embora importante, não equivale necessariamente à superação da exploração capitalista.</p><h4>Exemplos</h4><div class="examples"><p>Trabalhadores organizam um sindicato para negociar condições de trabalho, como momento de ação coletiva.</p><p>Uma organização de trabalhadores debate formas coletivas de controlar os meios e resultados da produção, colocando em questão a subordinação ao capital.</p></div></div></details></div></section>
+<!-- HTML 03.03 | card-section -->
+<section class="card-section" data-group="Durkheim"><h2>Durkheim</h2><div class="flash-grid">
+<details class="flash durkheim" data-author="Durkheim" id="fc-divisao-social-do-trabalho"><summary><span class="fc-author">Durkheim</span><span class="fc-name">Divisão social do trabalho</span><span class="fc-open">Consultar conceito e exemplos</span></summary><div class="flash-body"><h4>O que é?</h4><p>Em Durkheim, é a diferenciação e especialização das funções sociais.</p><h4>Como funciona?</h4><p>A especialização pode ampliar a dependência recíproca e favorecer vínculos de solidariedade. Isso depende das condições de regulação e justiça das relações.</p><h4>Exemplos</h4><div class="examples"><p>Uma escola reúne funções distintas de ensino, secretaria, alimentação e manutenção.</p><p>Na produção de um livro, autoria, revisão, impressão e distribuição constituem atividades especializadas.</p></div></div></details>
+<details class="flash durkheim" data-author="Durkheim" id="fc-solidariedade-mecanica"><summary><span class="fc-author">Durkheim</span><span class="fc-name">Solidariedade mecânica</span><span class="fc-open">Consultar conceito e exemplos</span></summary><div class="flash-body"><h4>O que é?</h4><p>Forma de coesão que, segundo Durkheim, se apoia principalmente em crenças, normas e práticas compartilhadas.</p><h4>Como funciona?</h4><p>A consciência coletiva exerce forte influência sobre a conduta individual; o autor a associa ao predomínio do direito repressivo. É um tipo analítico, não uma medida de superioridade cultural.</p><h4>Exemplos</h4><div class="examples"><p>Um grupo mantém vínculos principalmente pela participação comum em práticas e regras coletivas.</p><p>Uma coletividade reage de modo intenso à transgressão de uma norma que considera constitutiva de sua identidade.</p></div></div></details>
+<details class="flash durkheim" data-author="Durkheim" id="fc-solidariedade-organica"><summary><span class="fc-author">Durkheim</span><span class="fc-name">Solidariedade orgânica</span><span class="fc-open">Consultar conceito e exemplos</span></summary><div class="flash-body"><h4>O que é?</h4><p>Forma de coesão que decorre da interdependência entre pessoas e funções diferenciadas.</p><h4>Como funciona?</h4><p>A especialização faz com que cada atividade dependa de outras. A regulação dessas relações pode favorecer a integração; a mera dependência econômica não a garante.</p><h4>Exemplos</h4><div class="examples"><p>Uma rede de transporte público depende de condutores, manutenção de veículos, planejamento de rotas e operação de terminais.</p><p>A distribuição de água exige captação, tratamento, manutenção de tubulações e monitoramento de qualidade.</p></div></div></details>
+<details class="flash durkheim" data-author="Durkheim" id="fc-coesao-social"><summary><span class="fc-author">Durkheim</span><span class="fc-name">Coesão social</span><span class="fc-open">Consultar conceito e exemplos</span></summary><div class="flash-body"><h4>O que é?</h4><p>É a manutenção de vínculos que permitem aos indivíduos participar de uma vida coletiva relativamente estável.</p><h4>Como funciona?</h4><p>Normas, instituições e obrigações recíprocas sustentam a integração. Coesão não significa ausência de conflitos ou uniformidade de opiniões.</p><h4>Exemplos</h4><div class="examples"><p>Regras compartilhadas permitem que setores diferentes de uma escola cooperem mesmo quando discordam.</p><p>Instituições de negociação possibilitam que conflitos de trabalho sejam discutidos sem dissolver os vínculos coletivos.</p></div></div></details>
+<details class="flash durkheim" data-author="Durkheim" id="fc-moral-social"><summary><span class="fc-author">Durkheim</span><span class="fc-name">Moral social</span><span class="fc-open">Consultar conceito e exemplos</span></summary><div class="flash-body"><h4>O que é?</h4><p>É o conjunto de valores, deveres e obrigações coletivas que orientam a convivência social.</p><h4>Como funciona?</h4><p>A moral social torna possível o reconhecimento de responsabilidades recíprocas. Para Durkheim, a solidariedade possui dimensão moral.</p><h4>Exemplos</h4><div class="examples"><p>Espera-se que profissionais de saúde atendam segundo necessidades e deveres profissionais.</p><p>Trabalhadores de diferentes setores de uma escola reconhecem responsabilidades compartilhadas com a comunidade escolar.</p></div></div></details>
+<details class="flash durkheim" data-author="Durkheim" id="fc-normatividade"><summary><span class="fc-author">Durkheim</span><span class="fc-name">Normatividade</span><span class="fc-open">Consultar conceito e exemplos</span></summary><div class="flash-body"><h4>O que é?</h4><p>É o conjunto de normas e obrigações que orienta a conduta e regula as relações coletivas.</p><h4>Como funciona?</h4><p>A existência de expectativas compartilhadas permite que diferentes funções se articulem. Uma norma pode existir formalmente sem produzir regulação adequada.</p><h4>Exemplos</h4><div class="examples"><p>Profissionais de saúde seguem protocolos de atendimento e responsabilidades definidas.</p><p>Uma escola estabelece critérios coletivos para matrícula, avaliação e convivência.</p></div></div></details>
+<details class="flash durkheim" data-author="Durkheim" id="fc-anomia"><summary><span class="fc-author">Durkheim</span><span class="fc-name">Anomia</span><span class="fc-open">Consultar conceito e exemplos</span></summary><div class="flash-body"><h4>O que é?</h4><p>Em Durkheim, é uma condição de insuficiência ou fragilização das normas que regulam as relações sociais.</p><h4>Como funciona?</h4><p>Mudanças rápidas podem tornar regras anteriores inadequadas sem que novas formas de regulação estejam estabelecidas. Desemprego ou sofrimento individual, por si sós, não demonstram anomia.</p><h4>Exemplos</h4><div class="examples"><p>Novas formas de contratação se disseminam sem regras claras sobre responsabilidades e proteção dos trabalhadores.</p><p>Uma expansão econômica abrupta altera expectativas de remuneração e concorrência sem mecanismos estáveis de regulação.</p></div></div></details>
+<details class="flash durkheim" data-author="Durkheim" id="fc-divisao-forcada-do-trabalho"><summary><span class="fc-author">Durkheim</span><span class="fc-name">Divisão forçada do trabalho</span><span class="fc-open">Consultar conceito e exemplos</span></summary><div class="flash-body"><h4>O que é?</h4><p>Forma patológica em que desigualdades externas e imposições impedem uma distribuição justa das funções sociais.</p><h4>Como funciona?</h4><p>Barreiras de classe, privilégios e coerções podem restringir o acesso a determinadas posições. Distingue-se da divisão anômica, cujo foco é a insuficiência de regulação.</p><h4>Exemplos</h4><div class="examples"><p>Trabalhadores igualmente qualificados encontram barreiras de acesso a cargos em razão de discriminação racial.</p><p>Pessoas são impedidas de disputar ocupações porque privilégios familiares monopolizam as posições disponíveis.</p></div></div></details>
+<details class="flash durkheim" data-author="Durkheim" id="fc-contrato-justo"><summary><span class="fc-author">Durkheim</span><span class="fc-name">Contrato justo</span><span class="fc-open">Consultar conceito e exemplos</span></summary><div class="flash-body"><h4>O que é?</h4><p>Em Durkheim, é um acordo cuja justiça depende também das condições sociais em que é celebrado, não apenas da formalidade jurídica.</p><h4>Como funciona?</h4><p>Desigualdades externas e coerção econômica podem limitar a liberdade contratual. A função integradora do contrato depende de condições mais equitativas de negociação.</p><h4>Exemplos</h4><div class="examples"><p>Uma pessoa em necessidade extrema aceita condições que não poderia recusar na prática.</p><p>Regras coletivas de proteção e negociação reduzem a desigualdade entre as partes de um contrato de trabalho.</p></div></div></details></div></section>
+<!-- HTML 03.04 | card-section -->
+<section class="card-section" data-group="Weber"><h2>Weber</h2><div class="flash-grid">
+<details class="flash weber" data-author="Weber" id="fc-acao-social"><summary><span class="fc-author">Weber</span><span class="fc-name">Ação social</span><span class="fc-open">Consultar conceito e exemplos</span></summary><div class="flash-body"><h4>O que é?</h4><p>Para Weber, é a ação dotada de sentido para quem age e orientada pela conduta de outras pessoas.</p><h4>Como funciona?</h4><p>A sociologia compreensiva investiga os sentidos que orientam comportamentos, sem presumir que todos possuam as mesmas motivações.</p><h4>Exemplos</h4><div class="examples"><p>Um funcionário cumpre prazos porque deseja obter reconhecimento da equipe.</p><p>Uma trabalhadora escolhe uma profissão porque atribui valor ético ao serviço prestado aos outros.</p></div></div></details>
+<details class="flash weber" data-author="Weber" id="fc-valores"><summary><span class="fc-author">Weber</span><span class="fc-name">Valores</span><span class="fc-open">Consultar conceito e exemplos</span></summary><div class="flash-body"><h4>O que é?</h4><p>São orientações culturais que conferem sentido a escolhas e condutas.</p><h4>Como funciona?</h4><p>Valores religiosos, éticos ou profissionais podem orientar ações econômicas. Weber investiga essas relações historicamente, sem reduzir a economia a uma causa cultural única.</p><h4>Exemplos</h4><div class="examples"><p>Uma pessoa valoriza a sobriedade e prefere reinvestir seus ganhos a utilizá-los em consumo ostensivo.</p><p>Uma trabalhadora escolhe uma ocupação por compromisso com o cuidado e o serviço coletivo.</p></div></div></details>
+<details class="flash weber" data-author="Weber" id="fc-profissao-e-vocacao-beruf"><summary><span class="fc-author">Weber</span><span class="fc-name">Profissão e vocação (Beruf)</span><span class="fc-open">Consultar conceito e exemplos</span></summary><div class="flash-body"><h4>O que é?</h4><p>Beruf possui, na análise de Weber, sentidos associados à profissão e à vocação, ligando a atividade econômica a deveres e significados éticos.</p><h4>Como funciona?</h4><p>Em determinados contextos protestantes, a condução metódica da profissão adquiriu valor religioso. Esse significado não deve ser atribuído indistintamente a todos os trabalhadores ou religiões.</p><h4>Exemplos</h4><div class="examples"><p>Um comerciante de tradição ascética interpreta a dedicação regular ao ofício como dever religioso.</p><p>Uma professora atribui à atividade profissional um sentido de compromisso que ultrapassa a obtenção de renda, sem que isso implique necessariamente uma origem religiosa.</p></div></div></details>
+<details class="flash weber" data-author="Weber" id="fc-etica-protestante"><summary><span class="fc-author">Weber</span><span class="fc-name">Ética protestante</span><span class="fc-open">Consultar conceito e exemplos</span></summary><div class="flash-body"><h4>O que é?</h4><p>Na investigação de Weber, determinadas correntes do protestantismo ascético atribuem valor religioso ao trabalho metódico, à vocação e à contenção do consumo.</p><h4>Como funciona?</h4><p>Essas orientações puderam favorecer condutas compatíveis com o capitalismo moderno. Não significam que todo protestantismo seja idêntico ou que a religião tenha criado sozinha o capitalismo.</p><h4>Exemplos</h4><div class="examples"><p>Um artesão de tradição ascética interpreta a regularidade do ofício como obrigação religiosa.</p><p>Uma família inserida nesse contexto rejeita o consumo ostensivo por convicção religiosa, e não apenas para economizar.</p></div></div></details>
+<details class="flash weber" data-author="Weber" id="fc-espirito-do-capitalismo"><summary><span class="fc-author">Weber</span><span class="fc-name">Espírito do capitalismo</span><span class="fc-open">Consultar conceito e exemplos</span></summary><div class="flash-body"><h4>O que é?</h4><p>É o ethos que valoriza a busca metódica e disciplinada do ganho econômico como dever profissional.</p><h4>Como funciona?</h4><p>Para Weber, não equivale à ganância, presente em diferentes épocas. Envolve uma organização regular da conduta econômica, historicamente relacionada a certas orientações ascéticas.</p><h4>Exemplos</h4><div class="examples"><p>Uma empresa registra receitas e despesas, reinveste excedentes e orienta decisões à acumulação metódica.</p><p>Um comerciante secular organiza a atividade como dever profissional contínuo; sua conduta não depende necessariamente de fé religiosa.</p></div></div></details>
+<details class="flash weber" data-author="Weber" id="fc-racionalidade"><summary><span class="fc-author">Weber</span><span class="fc-name">Racionalidade</span><span class="fc-open">Consultar conceito e exemplos</span></summary><div class="flash-body"><h4>O que é?</h4><p>Em Weber, a racionalidade diz respeito a critérios pelos quais os sujeitos orientam a ação, entre eles fins e valores.</p><h4>Como funciona?</h4><p>A ação racional orientada a fins pondera meios e consequências; a orientada a valores segue uma convicção. Racionalidade é uma dimensão da ação; racionalização designa um processo histórico mais amplo.</p><h4>Exemplos</h4><div class="examples"><p>Uma cooperativa compara custos e prazos para escolher uma rota de entrega: a ação se orienta por fins.</p><p>Uma profissional mantém um compromisso ético mesmo sabendo que uma alternativa lhe traria mais renda: a ação se orienta por valores.</p></div></div></details>
+<details class="flash weber" data-author="Weber" id="fc-racionalizacao"><summary><span class="fc-author">Weber</span><span class="fc-name">Racionalização</span><span class="fc-open">Consultar conceito e exemplos</span></summary><div class="flash-body"><h4>O que é?</h4><p>Processo histórico de expansão de formas sistemáticas de organização da ação e das instituições.</p><h4>Como funciona?</h4><p>A mensuração, a contabilidade e a formalização de procedimentos tornam a organização mais calculável. Isso pode aumentar a previsibilidade sem eliminar conflitos ou garantir justiça.</p><h4>Exemplos</h4><div class="examples"><p>Uma oficina substitui decisões improvisadas por planejamento de estoque e registros sistemáticos.</p><p>Uma rede de transporte passa a coordenar veículos por horários, indicadores e procedimentos padronizados.</p></div></div></details>
+<details class="flash weber" data-author="Weber" id="fc-disciplina"><summary><span class="fc-author">Weber</span><span class="fc-name">Disciplina</span><span class="fc-open">Consultar conceito e exemplos</span></summary><div class="flash-body"><h4>O que é?</h4><p>Organização regular das condutas segundo horários, tarefas, regras e objetivos.</p><h4>Como funciona?</h4><p>A disciplina pode ser imposta por uma instituição ou incorporada pelos próprios sujeitos. Diferentemente da racionalização, que descreve uma transformação histórica, este conceito enfatiza a regularidade da conduta.</p><h4>Exemplos</h4><div class="examples"><p>Uma equipe inicia as atividades em horário determinado e segue a sequência de tarefas acordada.</p><p>Uma trabalhadora organiza a própria rotina para cumprir metas, mesmo sem supervisão presencial constante.</p></div></div></details>
+<details class="flash weber" data-author="Weber" id="fc-burocracia-e-burocratizacao"><summary><span class="fc-author">Weber</span><span class="fc-name">Burocracia e burocratização</span><span class="fc-open">Consultar conceito e exemplos</span></summary><div class="flash-body"><h4>O que é?</h4><p>Burocracia é um tipo de organização baseado em regras impessoais, cargos, competências e registros; burocratização é a expansão desse modo de organizar atividades.</p><h4>Como funciona?</h4><p>A autoridade se vincula ao cargo e às regras, não apenas à pessoa que o ocupa. A previsibilidade pode coexistir com rigidez e redução da autonomia.</p><h4>Exemplos</h4><div class="examples"><p>Matrículas escolares seguem procedimentos que continuam válidos quando muda a direção.</p><p>Um hospital utiliza registros e protocolos para coordenar setores e responsabilidades.</p></div></div></details>
+<details class="flash weber" data-author="Weber" id="fc-dominacao"><summary><span class="fc-author">Weber</span><span class="fc-name">Dominação</span><span class="fc-open">Consultar conceito e exemplos</span></summary><div class="flash-body"><h4>O que é?</h4><p>Em Weber, é a probabilidade de encontrar obediência a uma ordem de determinado conteúdo entre pessoas identificáveis.</p><h4>Como funciona?</h4><p>A dominação legal-racional apoia-se na crença na legalidade das regras e na autoridade dos cargos instituídos. Não equivale automaticamente à exploração marxiana.</p><h4>Exemplos</h4><div class="examples"><p>Uma equipe atende a determinações da chefia nos limites das competências do cargo.</p><p>Uma instituição aplica regras formais de trabalho que continuam em vigor quando muda o dirigente.</p></div></div></details>
+<details class="flash weber" data-author="Weber" id="fc-jaula-de-ferro"><summary><span class="fc-author">Weber</span><span class="fc-name">Jaula de ferro</span><span class="fc-open">Consultar conceito e exemplos</span></summary><div class="flash-body"><h4>O que é?</h4><p>É uma imagem interpretativa associada à análise weberiana do aprisionamento dos indivíduos em uma ordem econômica e institucional racionalizada.</p><h4>Como funciona?</h4><p>Condutas antes orientadas por convicções religiosas podem tornar-se exigências impessoais da vida econômica. A expressão é uma tradução difundida, cuja formulação depende da edição de Weber.</p><h4>Exemplos</h4><div class="examples"><p>Um funcionário não consegue resolver uma demanda excepcional porque o sistema só admite respostas predefinidas.</p><p>Uma trabalhadora com autonomia formal precisa permanecer disponível para manter sua posição em um sistema de avaliação de desempenho.</p></div></div></details></div></section><p hidden="" id="no-cards">Nenhum conceito encontrado.</p>
+<!-- HTML 03.05 | referencias -->
+<details class="topic" id="referencias"><summary><h2>Referências bibliográficas</h2></summary><div class="topic-body"><p class="reference">MARX, Karl. O capital: crítica da economia política. Livro 1, O processo de produção do capital. São Paulo: Boitempo, 2013.</p><p class="reference">MARX, Karl. Capital: a critique of political economy. Volume I. In: MARXISTS INTERNET ARCHIVE. London: Marxists Internet Archive, s.d. Disponível em: <a href="https://www.marxists.org/archive/marx/works/1867-c1/" rel="noopener noreferrer" target="_blank">https://www.marxists.org/archive/marx/works/1867-c1/</a>. Acesso em: 12 abr. 2026.</p><p class="reference">MARX, Karl. Capital: a critique of political economy. Volume I. Chapter One: Commodities. In: MARXISTS INTERNET ARCHIVE. London: Marxists Internet Archive, s.d. Disponível em: <a href="https://www.marxists.org/archive/marx/works/1867-c1/ch01.htm" rel="noopener noreferrer" target="_blank">https://www.marxists.org/archive/marx/works/1867-c1/ch01.htm</a>. Acesso em: 12 abr. 2026.</p><p class="reference">DURKHEIM, Émile. Da divisão do trabalho social. São Paulo: WMF Martins Fontes, 2019.</p><p class="reference">WEBER, Max. A ética protestante e o “espírito” do capitalismo. São Paulo: Companhia das Letras, 2004.</p><p class="reference">SANSON, Cesar. O trabalho nos clássicos da sociologia: Marx, Durkheim e Weber. São Paulo: Expressão Popular; Natal: EDUFRN, 2021.</p><p class="reference">SALES, Ana Patrícia Dias; SANSON, Cesar. A categoria trabalho nos clássicos da Sociologia: Karl Marx, Émile Durkheim e Max Weber, um possível diálogo. Estudos de Sociologia, Recife, v. 2, n. 28, p. 63-80, 2022. DOI: 10.51359/2317-5427.2022.256718. Disponível em: <a href="https://www.researchgate.net/publication/376874404_A_categoria_trabalho_nos_classicos_da_Sociologia_Karl_Marx_Emile_Durkheim_e_Max_Weber_Um_possivel_dialogo" rel="noopener noreferrer" target="_blank">https://www.researchgate.net/publication/376874404_A_categoria_trabalho_nos_classicos_da_Sociologia_Karl_Marx_Emile_Durkheim_e_Max_Weber_Um_possivel_dialogo</a>. Acesso em: 12 abr. 2026.</p><p class="reference">MARX, Karl. Capital: a critique of political economy. Volume I. Chapter One: Commodities. In: MARXISTS INTERNET ARCHIVE. London: Marxists Internet Archive, s.d. Disponível em: <a href="https://www.marxists.org/archive/marx/works/1867-c1/ch01.htm" rel="noopener noreferrer" target="_blank">https://www.marxists.org/archive/marx/works/1867-c1/ch01.htm</a>. Acesso em: 12 abr. 2026.</p></div></details><p><a class="button" href="S-T-1-3-fundamentos-sociologicos-trabalho-aula.html">Voltar à aula</a></p></main>
+<!-- HTML | Rodapé -->
+<footer><span>Sociologia do Trabalho · Aula 1.3</span><a href="#topo">Voltar ao topo</a></footer><dialog aria-labelledby="dialog-title" id="card-dialog"><div class="dialog-head"><h2 id="dialog-title"></h2><button class="secondary" id="close-dialog">Fechar</button></div><div id="dialog-content"></div></dialog><a aria-label="Voltar ao topo" class="top-link" href="#topo">↑ <span>Topo</span></a><script>
+/* 01. Tema e navegação por âncoras */
+(()=>{'use strict';
+  const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const root=document.documentElement,toggle=$('#theme-toggle');
+  let theme='light';
+  try{theme=localStorage.getItem('s-trabalho-theme')||'light'}catch(e){}function applyTheme(v){root.dataset.theme=v;
+    if(toggle){toggle.textContent=v==='dark'?'Modo claro':'Modo escuro';
+      toggle.setAttribute('aria-pressed',String(v==='dark'))}try{localStorage.setItem('s-trabalho-theme',v)}catch(e){}}applyTheme(theme);
+  toggle?.addEventListener('click',()=>applyTheme(root.dataset.theme==='dark'?'light':'dark'));
+function reveal(id){const el=document.getElementById(id);
+    if(!el)return;
+    let p=el;
+    while(p){if(p.tagName==='DETAILS')p.open=true;
+      p=p.parentElement}return el}$$('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{const el=reveal(decodeURIComponent(a.hash.slice(1)));
+    if(el&&a.closest('.toc'))a.closest('details').open=false}));
+  if(location.hash)reveal(decodeURIComponent(location.hash.slice(1)));
+/* 02. Fallback de imagens externas */
+$$('.archive-figure img').forEach(img=>{const fail=()=>img.parentElement.classList.add('failed');
+    img.addEventListener('error',fail);
+    if(img.complete&&!img.naturalWidth)fail()});
+/* 03. Flashcards: modal com melhoria progressiva; details funciona sem JS. */
+const dialog=$('#card-dialog');
+  let lastFocus=null;
+  if(dialog&&typeof dialog.showModal==='function'){$$('.flash>summary').forEach(summary=>summary.addEventListener('click',e=>{e.preventDefault();
+      const fc=summary.parentElement;
+      lastFocus=summary;
+      $('#dialog-title').textContent=$('.fc-name',fc).textContent;
+      $('#dialog-content').replaceChildren($('.flash-body',fc).cloneNode(true));
+      dialog.showModal();
+      $('#close-dialog').focus()}));
+    $('#close-dialog').addEventListener('click',()=>dialog.close());
+    dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();
+        if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
+    dialog.addEventListener('close',()=>lastFocus?.focus())}
+/* 04. Busca e filtro combinados */
+const search=$('#search-cards'),filter=$('#author-filter');
+  function norm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}function filterCards(){const query=norm(search.value.trim()),author=filter.value;
+    let n=0;
+    $$('.flash').forEach(c=>{const show=(!author||c.dataset.author===author)&&norm(c.textContent).includes(query);
+      c.hidden=!show;
+      if(show)n++});
+    $$('.card-section').forEach(g=>g.hidden=!$$('.flash',g).some(c=>!c.hidden));
+    $('#card-count').textContent=`${n} ${n===1?'conceito disponível':'conceitos disponíveis'}`;
+    $('#no-cards').hidden=n!==0}if(search&&filter){search.addEventListener('input',filterCards);
+    filter.addEventListener('change',filterCards);
+    filterCards()}
+/* 05. Revisão: seleção, estados, validação, correção e gabarito */
+const form=$('#review-form');
+  if(!form)return;
+  const questions=$$('.question',form),feedback=$('#review-feedback'),progress=$('#progress'),results=$('#results'),key=$('#answer-key'),keyContent=$('#key-content'),keyButton=$('#key'),check=$('#check');
+  let graded=false,keyText='';
+  function answer(q){return $('input:checked',q)?.value||''}function update(){const n=questions.filter(answer).length;
+    progress.value=n;
+    $('#progress-text').textContent=`${n} de 10 questões respondidas | ${n*10}% concluído.`;
+    if(!graded)questions.forEach(q=>{$('.qstatus',q).textContent=answer(q)?'Respondida':'Pendente';
+      q.dataset.state=answer(q)?'answered':'pending'})}form.addEventListener('submit',e=>e.preventDefault());
+  form.addEventListener('change',()=>{if(!graded){feedback.textContent='';
+      update()}});
+  $('#expand-questions').addEventListener('click',()=>questions.forEach(q=>q.open=true));
+  $('#collapse-questions').addEventListener('click',()=>questions.forEach(q=>q.open=false));
+check.addEventListener('click',()=>{if(graded)return;
+    const missing=questions.filter(q=>!answer(q));
+    if(missing.length){feedback.textContent=`Faltam ${missing.length} questões: ${missing.map(q=>q.dataset.number.padStart(2,'0')).join(', ')}.`;
+      missing[0].open=true;
+      missing[0].scrollIntoView({block:'center'});
+      $('summary',missing[0]).focus({preventScroll:true});
+      return}graded=true;
+    let score=0;
+    keyContent.replaceChildren();
+    keyText='Gabarito comentado | Sociologia do Trabalho 1.3\n';
+    questions.forEach(q=>{const chosen=answer(q),correct=q.dataset.answer,ok=chosen===correct;
+      if(ok)score++;
+      q.dataset.state=ok?'correct':'wrong';
+      $('.qstatus',q).textContent=ok?'Resposta correta':'Resposta incorreta';
+      q.open=true;
+      let text='';
+      $$('.choice',q).forEach(label=>{const input=$('input',label);
+        input.disabled=true;
+        if(input.value===correct){label.classList.add('correct');
+          $('.choice-status',label).textContent='Correta';
+          text=$('span',label).textContent}else if(input.checked){label.classList.add('wrong');
+          $('.choice-status',label).textContent='Incorreta'}});
+      const explanation=$('.explanation',q);
+      explanation.hidden=false;
+      const item=document.createElement('p');
+      item.textContent=`${q.dataset.number.padStart(2,'0')}. ${text} ${explanation.textContent}`;
+      keyContent.append(item);
+      keyText+='\n'+item.textContent+'\n'});
+    const advice=score<=3?'Retome os conceitos fundamentais e refaça a atividade.':score<=6?'Revise os tópicos relacionados às questões incorretas.':score<=8?'Boa compreensão geral. Retome os conteúdos que ainda apresentam dificuldades.':'Excelente compreensão do conteúdo. Utilize o gabarito para consolidar a aprendizagem.';
+    results.innerHTML=`<h3>Resultado geral</h3><div class="result-stats"><div><strong>10</strong>questões</div><div><strong>${score}</strong>acertos</div><div><strong>${10-score}</strong>erros</div><div><strong>${score*10}%</strong>aproveitamento</div></div><progress max="10" value="${score}" aria-label="Aproveitamento"></progress><p>${advice}</p>`;
+    results.hidden=false;
+    keyButton.disabled=false;
+    check.disabled=true;
+    feedback.textContent='Correção concluída.';
+    results.scrollIntoView({block:'nearest'})});
+keyButton.addEventListener('click',()=>{key.hidden=false;
+    key.scrollIntoView({block:'nearest'})});
+  $('#hide-key').addEventListener('click',()=>{key.hidden=true;
+    keyButton.focus()});
+  $('#copy-key').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(keyText);
+      feedback.textContent='Gabarito copiado.'}catch(e){const t=document.createElement('textarea');
+      t.value=keyText;
+      document.body.append(t);
+      t.select();
+      try{if(!document.execCommand('copy'))throw Error();
+        feedback.textContent='Gabarito copiado.'}catch(e){feedback.textContent='Selecione o texto do gabarito para copiar.'}t.remove()}});
+  $('#reset').addEventListener('click',()=>{graded=false;
+    HTMLFormElement.prototype.reset.call(form);
+    questions.forEach((q,i)=>{q.open=i===0;
+      $$('input',q).forEach(input=>input.disabled=false);
+      $$('.choice',q).forEach(l=>{l.classList.remove('correct','wrong');
+        $('.choice-status',l).textContent=''});
+      $('.explanation',q).hidden=true});
+    key.hidden=true;
+    results.hidden=true;
+    keyButton.disabled=true;
+    check.disabled=false;
+    feedback.textContent='';
+    keyText='';
+    update()});
+  update();
+  })();
+
+</script></body></html>
