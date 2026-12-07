@@ -1,0 +1,1293 @@
+<!doctype html>
+<!--
+  SOCIOLOGIA DO TRABALHO | Aula 3.3
+  Código organizado para manutenção.
+  GUIA: CSS em <style> (variáveis :root, temas e componentes);
+  HTML em <main> (seções, textos, cartões, figuras e links);
+  JavaScript ao final (interações e dados dos gráficos).
+  Preserve os IDs, classes e caminhos relativos entre as duas páginas.
+  As imagens incorporadas em data URI e os SVGs são mantidos intactos.
+  As referências externas dependem dos servidores de origem.
+-->
+<html lang="pt-BR" data-theme="light">
+  <!-- 01. Metadados e folha de estilos CSS -->
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Flashcards | Sociedade dos adoecimentos no trabalho</title>
+    <style>
+/* 01. Prisma editorial, identidade e temas */
+:root {
+  color-scheme: light;
+  --bg: #F8F7FA;
+  --paper: #fff;
+  --ink: #292732;
+  --muted: #615c6a;
+  --brand: #34304D;
+  --line: #ddd8e4;
+  --accent: #64528F;
+  --serif: Georgia,'Times New Roman',serif;
+  --sans: system-ui,-apple-system,'Segoe UI',sans-serif;
+  --shadow: 0 5px 16px #34304d10;
+  --focus: #64528F;
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --bg: #191821;
+  --paper: #24232e;
+  --ink: #f0edf4;
+  --muted: #c6bfce;
+  --brand: #302c45;
+  --line: #494456;
+  --shadow: none;
+  --focus: #d6c6ff;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 18px/1.65 var(--serif);
+}
+[hidden] {
+  display: none!important;
+}
+a {
+  color: inherit;
+  text-underline-offset: .16em;
+}
+button,input,select {
+  font: 500 .92rem/1.4 var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  min-height: 44px;
+  padding: .65rem .85rem;
+}
+button,select {
+  cursor: pointer;
+}
+button:hover {
+  border-color: var(--focus);
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  background: var(--paper);
+  padding: 1rem;
+  z-index: 5;
+}
+.brand {
+  background: var(--brand);
+  color: #fff;
+}
+.brand-inner {
+  max-width: 1240px;
+  margin: auto;
+  padding: .75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  flex-wrap: wrap;
+  font: 600 .86rem/1.4 var(--sans);
+}
+.brand button {
+  background: transparent;
+  color: #fff;
+  border-color: #aaa2c0;
+}
+.brand button:focus-visible {
+  outline-color: #fff;
+}
+.rainbow {
+  display: flex;
+  height: 7px;
+}
+.rainbow span {
+  flex: 1;
+}
+.hero {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.hero-inner {
+  max-width: 1240px;
+  margin: auto;
+  padding: clamp(1.8rem,4vw,3.3rem) 1.5rem;
+}
+.eyebrow {
+  display: block;
+  color: var(--muted);
+  font: 700 .76rem/1.5 var(--sans);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-bottom: .65rem;
+}
+h1,h2,h3,p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(2.05rem,4.6vw,3.65rem);
+  line-height: 1.13;
+  letter-spacing: -.04em;
+  max-width: 1000px;
+}
+.hero p {
+  margin-top: .8rem;
+  color: var(--muted);
+  max-width: 760px;
+}
+.return-link {
+  display: inline-block;
+  margin-top: 1.05rem;
+  font: 650 .88rem/1.5 var(--sans);
+  color: var(--focus);
+}
+main {
+  max-width: 1240px;
+  margin: auto;
+  padding: 1.5rem 1.5rem 3rem;
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--muted);
+  font: .82rem/1.65 var(--sans);
+}
+footer a {
+  display: inline-block;
+  margin-top: .5rem;
+}
+
+/* 02. Busca e filtro */
+.controls {
+  display: grid;
+  grid-template-columns: minmax(0,1.4fr) minmax(0,1fr) auto;
+  gap: .85rem;
+  align-items: end;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 1rem;
+  border-radius: 6px;
+}
+.controls label {
+  display: block;
+  font: 650 .82rem/1.4 var(--sans);
+  margin-bottom: .35rem;
+}
+.controls input,.controls select {
+  width: 100%;
+  min-width: 0;
+}
+.guide {
+  font: .89rem/1.6 var(--sans);
+  color: var(--muted);
+  margin: .85rem 0 1.9rem;
+}
+.empty {
+  padding: 2rem;
+  text-align: center;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+
+/* 03. Seções e capas tipográficas, sem contagem nem numeração */
+.study-section {
+  margin: 0 0 2.3rem;
+}
+.section-heading {
+  border-left: 5px solid var(--section-tone);
+  padding: .12rem 0 .15rem .9rem;
+  margin-bottom: 1rem;
+}
+.section-heading h2 {
+  font: 700 clamp(1.35rem,2.3vw,1.85rem)/1.22 var(--serif);
+  color: var(--section-tone);
+  letter-spacing: -.02em;
+}
+.section-heading p {
+  color: var(--muted);
+  font: .88rem/1.5 var(--sans);
+  margin-top: .3rem;
+}
+.study-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 1rem;
+  align-items: stretch;
+}
+.study-card {
+  min-width: 0;
+  --card-tone: #64528F;
+}
+.study-card>summary {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  align-items: center;
+  min-height: 184px;
+  height: 100%;
+  padding: 1.5rem 1.15rem;
+  background: var(--card-tone);
+  color: white;
+  border: 1px solid transparent;
+  border-top: 5px solid #ffffff65;
+  border-radius: 5px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  list-style: none;
+  text-align: center;
+  transition: transform .16s,box-shadow .16s;
+}
+.study-card>summary::marker {
+  content: '';
+}
+.study-card>summary::-webkit-details-marker {
+  display: none;
+}
+.study-card>summary::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid #ffffff4f;
+  border-radius: 2px;
+  pointer-events: none;
+}
+.study-card>summary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px #34304d24;
+}
+.card-term {
+  font: 600 clamp(1.2rem,1.8vw,1.55rem)/1.2 var(--serif);
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.card-cue {
+  font: 600 .68rem/1.35 var(--sans);
+  letter-spacing: .035em;
+  opacity: .97;
+}
+.card-cue span {
+  font-size: 1.02rem;
+  margin-left: .2rem;
+}
+.study-card[open] {
+  grid-column: 1/-1;
+}
+.study-card[open]>summary {
+  min-height: 76px;
+}
+.study-card[open]>.answer {
+  border: 1px solid var(--line);
+  border-top: 0;
+  background: var(--paper);
+  padding: clamp(1rem,3vw,2rem);
+}
+
+/* 04. Conteúdo integral e janela modal */
+.answer {
+  font: 1.04rem/1.65 var(--serif);
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+.answer p {
+  margin: 0;
+  hyphens: auto;
+}
+.flash-part+.flash-part {
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+  margin-top: 1rem;
+}
+.flash-label {
+  display: block;
+  font: 700 .94rem/1.4 var(--sans);
+  color: var(--card-tone);
+  margin-bottom: .4rem;
+}
+.flash-examples {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: .8rem;
+}
+.flash-example {
+  background: color-mix(in srgb,var(--card-tone) 9%,var(--paper));
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  min-width: 0;
+}
+.flash-example>strong {
+  display: block;
+  font: 700 .85rem/1.45 var(--sans);
+  margin-bottom: .4rem;
+  color: var(--card-tone);
+}
+.flash-qualification {
+  font: .84rem/1.5 var(--sans);
+  color: var(--muted);
+  margin-top: .8rem!important;
+}
+:root[data-theme=dark] .flash-label,:root[data-theme=dark] .flash-example>strong,:root[data-theme=dark] .section-heading h2 {
+  color: color-mix(in srgb,var(--card-tone,var(--section-tone)) 35%,white);
+}
+dialog {
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper);
+  color: var(--ink);
+  width: min(860px,calc(100% - 28px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  box-shadow: 0 24px 80px #13111f55;
+}
+dialog::backdrop {
+  background: #191622ac;
+}
+.modal-head {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: var(--card-tone);
+  color: #fff;
+  padding: 1.2rem clamp(1rem,3vw,1.7rem);
+  z-index: 1;
+}
+.modal-head h2 {
+  font: 600 clamp(1.4rem,3vw,1.95rem)/1.18 var(--serif);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.modal-head button {
+  flex: none;
+  color: white;
+  background: transparent;
+  border-color: #ffffff80;
+}
+.modal-head button:focus-visible {
+  outline-color: white;
+}
+.modal-content {
+  padding: clamp(1rem,3vw,1.8rem);
+}
+
+/* 05. Responsividade, movimento reduzido e impressão */
+@media(max-width:1050px) {
+  .study-grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+}
+@media(max-width:760px) {
+  .study-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .controls {
+    grid-template-columns: 1fr 1fr;
+  }
+  .controls button {
+    grid-column: 1/-1;
+  }
+  .flash-examples {
+    grid-template-columns: 1fr;
+  }
+}
+@media(max-width:510px) {
+  main,.hero-inner,.brand-inner {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .study-grid,.controls {
+    grid-template-columns: 1fr;
+  }
+  .study-card>summary {
+    min-height: 138px;
+  }
+  .card-term {
+    font-size: 1.38rem;
+  }
+  .modal-head {
+    align-items: flex-start;
+  }
+  .modal-head button {
+    padding: .5rem;
+  }
+  .modal-head h2 {
+    font-size: 1.3rem;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior: auto!important;
+    transition: none!important;
+  }
+}
+@media print {
+  :root {
+    --paper: #fff;
+    --bg: #fff;
+    --ink: #111;
+    --muted: #444;
+    --line: #ccc;
+  }
+  body {
+    font-size: 11pt;
+  }
+  .brand,.rainbow,.controls,.guide,.return-link,footer,dialog,.card-cue,.skip {
+    display: none!important;
+  }
+  .hero-inner,main {
+    padding: 0;
+  }
+  .hero {
+    border: 0;
+    margin-bottom: 1rem;
+  }
+  h1 {
+    font-size: 22pt;
+  }
+  .study-section[hidden],.study-card[hidden] {
+    display: block!important;
+  }
+  .study-grid {
+    display: block;
+  }
+  .study-card {
+    margin: .7rem 0;
+    break-inside: auto;
+  }
+  .study-card>summary {
+    min-height: 0;
+    height: auto;
+    display: block;
+    color: #111;
+    background: #eee;
+    border: 0;
+    box-shadow: none;
+    text-align: left;
+    padding: .5rem;
+  }
+  .study-card>summary::after {
+    display: none;
+  }
+  .card-term {
+    font-size: 14pt;
+  }
+  .study-card>.answer {
+    display: block!important;
+    padding: .5rem 0 1rem!important;
+    border: 0!important;
+  }
+  .study-card::details-content {
+    content-visibility: visible!important;
+    display: block!important;
+  }
+  .flash-examples {
+    display: block;
+  }
+  .flash-example {
+    background: #fff;
+    break-inside: avoid;
+    margin-bottom: .4rem;
+  }
+  .section-heading h2,.flash-label,.flash-example>strong {
+    color: #222!important;
+  }
+  .section-heading {
+    break-after: avoid;
+  }
+  .empty {
+    display: none!important;
+  }
+}
+
+/* Navegação entre sumário, aula e caderno de conceitos */
+.st-course-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem 1rem;
+  padding: .65rem 1rem;
+  background: var(--paper, var(--bg));
+  border-bottom: 1px solid var(--line);
+  font: 600 .85rem/1.5 var(--sans, system-ui, sans-serif);
+}
+.st-course-nav a {
+  color: var(--accent, var(--green, var(--ink)));
+  text-decoration: underline;
+  text-underline-offset: .16em;
+  padding: .2rem .4rem;
+}
+@media print { .st-course-nav { display: none; } }
+</style>
+  </head>
+  <!-- 02. Estrutura HTML e conteúdo visível -->
+  <body><a class="skip" href="#main">Ir ao conteúdo</a>
+    <!-- 03. Marca institucional e botão de tema -->
+    <header class="brand">
+      <div class="brand-inner"><span>Dicionário para não ser trouxa | prof. Eliaquim Timóteo</span><button aria-pressed="false" id="theme" type="button">Modo escuro</button></div>
+    </header>
+<!-- Navegação entre páginas da disciplina: editar os destinos relativos aqui. -->
+<nav class="st-course-nav" aria-label="Navegação da disciplina">
+  <a href="sociologia-do-trabalho.html">Sumário da disciplina</a>
+  <a href="S-T-3-3-sociedade-dos-adoecimentos-aula.html">Voltar à aula</a>
+</nav>
+
+    <div aria-hidden="true" class="rainbow"><span style="background:#78517E"></span><span style="background:#396487"></span><span style="background:#326C68"></span><span style="background:#64528F"></span><span style="background:#995064"></span><span style="background:#94612F"></span><span style="background:#62713C"></span></div>
+    <!-- 04. Abertura: título e apresentação -->
+    <section class="hero">
+      <div class="hero-inner"><span class="eyebrow">Sociologia do Trabalho · Unidade III · Aula 3.3</span>
+        <h1>Flashcards<br>Sociedade dos adoecimentos no trabalho</h1>
+        <p>Consulte os conceitos, suas explicações e exemplos, organizados de acordo com os tópicos da aula.</p><a class="return-link" href="S-T-3-3-sociedade-dos-adoecimentos-aula.html">← Voltar à aula</a>
+      </div>
+    </section>
+    <!-- 05. Conteúdo principal -->
+    <main id="main">
+<!-- Seções principais (IDs de navegação): topic-1, topic-2, topic-3, topic-4, topic-5 -->
+
+      <div class="controls" role="search" aria-label="Pesquisar e filtrar conceitos">
+        <div><label for="search">Buscar conceito</label><input id="search" type="search" placeholder="Pesquisar termos e exemplos"></div>
+        <div><label for="section-filter">Tópico da aula</label><select id="section-filter"><option value="all">Todas as seções</option><option value="topic-1">O trabalho entre a realização humana e o adoecimento</option><option value="topic-2">O corpo e a mente submetidos à produção</option><option value="topic-3">A sociedade do desempenho e do cansaço</option><option value="topic-4">A normalização social do sofrimento</option><option value="topic-5">A dimensão social e institucional dos adoecimentos</option></select></div><button id="clear" type="button">Limpar busca</button>
+      </div>
+      <noscript>
+        <style>
+.controls {
+  display: none;
+}
+.guide {
+  display: none;
+}
+</style>
+        <p>Selecione um cartão para expandir seu conteúdo.</p>
+      </noscript>
+      <p class="guide">Selecione um cartão para consultar seu conteúdo. Utilize Esc ou Fechar para retornar ao caderno.</p>
+      <!-- 06. Grupo temático: topic-1 -->
+      <section class="study-section" id="topic-1" style="--section-tone:#396487">
+        <div class="section-heading">
+          <h2>O trabalho entre a realização humana e o adoecimento</h2>
+          <p>Trabalho, condições sociais de saúde e produção dos adoecimentos.</p>
+        </div>
+        <div class="study-grid">
+          <!-- 07. Flashcard: flash-24 -->
+          <details class="study-card" id="flash-24" style="--card-tone:#396487">
+            <summary><span class="card-term">Organização do trabalho</span><span class="card-cue">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary>
+            <div class="answer">
+              <div class="flash-part"><strong class="flash-label">O que é?</strong>
+                <p>Conjunto de relações, normas e procedimentos que estruturam a divisão, a execução, a coordenação e o controle das atividades laborais.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Como funciona?</strong>
+                <p>Estabelece tarefas, responsabilidades, hierarquias, ritmos, jornadas e possibilidades de autonomia. Pode favorecer cooperação e realização profissional ou produzir condições de sofrimento e desgaste.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Exemplos</strong>
+                <div class="flash-examples">
+                  <div class="flash-example"><strong>Produção industrial</strong>
+                    <p>A direção de uma fábrica estabelece a velocidade das máquinas, a divisão das tarefas e os horários das pausas.</p>
+                  </div>
+                  <div class="flash-example"><strong>Cooperação na saúde</strong>
+                    <p>Uma equipe de saúde distribui responsabilidades e organiza coletivamente o atendimento conforme as demandas dos pacientes.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <!-- 08. Flashcard: flash-01 -->
+          <details class="study-card" id="flash-01" style="--card-tone:#396487">
+            <summary><span class="card-term">Determinação social da saúde</span><span class="card-cue">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary>
+            <div class="answer">
+              <div class="flash-part"><strong class="flash-label">O que é?</strong>
+                <p>Perspectiva da Saúde Coletiva que compreende a saúde e o adoecimento como processos relacionados às condições históricas, econômicas, políticas e sociais da existência.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Como funciona?</strong>
+                <p>A distribuição desigual da renda, do trabalho, da moradia e dos serviços públicos produz diferentes condições de exposição aos riscos e de proteção à saúde. Essas condições influenciam as possibilidades de adoecimento, sem determinar mecanicamente a saúde de cada indivíduo.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Exemplos</strong>
+                <div class="flash-examples">
+                  <div class="flash-example"><strong>Condições de trabalho</strong>
+                    <p>Dois trabalhadores da mesma profissão possuem diferentes possibilidades de descanso e proteção porque trabalham em empresas com condições distintas de segurança.</p>
+                  </div>
+                  <div class="flash-example"><strong>Desigualdade territorial</strong>
+                    <p>Uma trabalhadora que reside longe dos serviços públicos de saúde pode encontrar maiores dificuldades para realizar exames e receber acompanhamento médico.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <!-- 09. Flashcard: flash-16 -->
+          <details class="study-card" id="flash-16" style="--card-tone:#64528F">
+            <summary><span class="card-term">Sociedade dos adoecimentos no trabalho</span><span class="card-cue">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary>
+            <div class="answer">
+              <div class="flash-part"><strong class="flash-label">O que é?</strong>
+                <p>Expressão empregada por Ricardo Antunes e Luci Praun para analisar a produção social dos adoecimentos nas formas contemporâneas de organização do trabalho.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Como funciona?</strong>
+                <p>A pressão pela acumulação e pela produtividade pode intensificar o trabalho, restringir o descanso e ampliar a insegurança. O conceito não afirma que todos os trabalhadores adoeçam: identifica condições sociais recorrentes de exposição aos riscos.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Exemplos</strong>
+                <div class="flash-examples">
+                  <div class="flash-example"><strong>Produção industrial</strong>
+                    <p>Uma fábrica acelera a linha de produção e reduz pausas, expondo a equipe a maior desgaste físico.</p>
+                  </div>
+                  <div class="flash-example"><strong>Gestão por metas</strong>
+                    <p>Uma empresa utiliza avaliações competitivas e ameaças de demissão, criando condições que podem favorecer o sofrimento psíquico.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 10. Grupo temático: topic-2 -->
+      <section class="study-section" id="topic-2" style="--section-tone:#326C68">
+        <div class="section-heading">
+          <h2>O corpo e a mente submetidos à produção</h2>
+          <p>Ritmos produtivos, desgaste físico e mental, sofrimento e reconhecimento.</p>
+        </div>
+        <div class="study-grid">
+          <!-- 11. Flashcard: flash-02 -->
+          <details class="study-card" id="flash-02" style="--card-tone:#326C68">
+            <summary><span class="card-term">Extensão e intensificação do trabalho</span><span class="card-cue">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary>
+            <div class="answer">
+              <div class="flash-part"><strong class="flash-label">O que é?</strong>
+                <p>Extensão é o aumento do tempo trabalhado; intensificação é a ampliação do esforço físico, mental ou emocional exigido em um mesmo intervalo.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Como funciona?</strong>
+                <p>Os dois processos podem coexistir. A extensão pode reduzir o tempo de recuperação; a intensificação pode aumentar a carga durante a mesma jornada, por mudanças de ritmo, pausas ou responsabilidades.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Exemplos</strong>
+                <div class="flash-examples">
+                  <div class="flash-example"><strong>Extensão da jornada</strong>
+                    <p>Uma atendente passa de oito para dez horas de trabalho em um dia, mantendo aproximadamente o ritmo habitual.</p>
+                  </div>
+                  <div class="flash-example"><strong>Intensificação do trabalho</strong>
+                    <p>Uma fábrica acelera a esteira e exige movimentos mais frequentes dos trabalhadores sem aumentar o horário.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <!-- 12. Flashcard: flash-03 -->
+          <details class="study-card" id="flash-03" style="--card-tone:#64528F">
+            <summary><span class="card-term">Desgaste da força de trabalho</span><span class="card-cue">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary>
+            <div class="answer">
+              <div class="flash-part"><strong class="flash-label">O que é?</strong>
+                <p>Processo de comprometimento das capacidades físicas e psíquicas que os indivíduos mobilizam na realização do trabalho.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Como funciona?</strong>
+                <p>Na tradição marxista e nos estudos sobre saúde do trabalhador, o desgaste deve ser compreendido considerando as exigências da produção e as condições necessárias à recuperação da força de trabalho. Quando o esforço exigido supera repetidamente as possibilidades de recuperação, podem ocorrer perdas cumulativas dessas capacidades.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Exemplos</strong>
+                <div class="flash-examples">
+                  <div class="flash-example"><strong>Trabalho agrícola</strong>
+                    <p>Um trabalhador submetido diariamente a esforço intenso, calor e descanso insuficiente pode experimentar fadiga acumulada.</p>
+                  </div>
+                  <div class="flash-example"><strong>Trabalho noturno</strong>
+                    <p>Uma profissional que alterna turnos prolongados e períodos insuficientes de sono pode apresentar dificuldades crescentes de concentração.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <!-- 13. Flashcard: flash-06 -->
+          <details class="study-card" id="flash-06" style="--card-tone:#326C68">
+            <summary><span class="card-term">LER/DORT</span><span class="card-cue">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary>
+            <div class="answer">
+              <div class="flash-part"><strong class="flash-label">O que é?</strong>
+                <p>Lesões por esforços repetitivos e distúrbios osteomusculares relacionados ao trabalho. Essas denominações abrangem agravos que podem atingir músculos, tendões, articulações, nervos e outras estruturas do organismo.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Como funciona?</strong>
+                <p>Movimentos repetitivos, aplicação excessiva de força, posturas prolongadas e recuperação insuficiente podem contribuir para esses agravos. Sua relação com o trabalho deve ser investigada considerando as atividades realizadas e as condições de saúde do trabalhador.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Exemplos</strong>
+                <div class="flash-examples">
+                  <div class="flash-example"><strong>Indústria de alimentos</strong>
+                    <p>Uma trabalhadora que realiza continuamente movimentos de corte apresenta dores persistentes no punho, cuja relação com a atividade precisa ser investigada.</p>
+                  </div>
+                  <div class="flash-example"><strong>Atividade informatizada</strong>
+                    <p>Um profissional permanece durante longos períodos em uma postura inadequada diante do computador e desenvolve sintomas na região cervical que exigem avaliação.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <!-- 14. Flashcard: flash-18 -->
+          <details class="study-card" id="flash-18" style="--card-tone:#396487">
+            <summary><span class="card-term">Psicodinâmica do trabalho</span><span class="card-cue">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary>
+            <div class="answer">
+              <div class="flash-part"><strong class="flash-label">O que é?</strong>
+                <p>Abordagem desenvolvida por Christophe Dejours que investiga as relações entre a organização do trabalho e a experiência subjetiva de prazer, sofrimento e construção da identidade.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Como funciona?</strong>
+                <p>Examina como os trabalhadores mobilizam inteligência, cooperação e estratégias de defesa diante das dificuldades da atividade real. A possibilidade de transformar a organização do trabalho e receber reconhecimento pode favorecer a saúde; seu bloqueio pode intensificar o sofrimento.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Exemplos</strong>
+                <div class="flash-examples">
+                  <div class="flash-example"><strong>Trabalho real e prescrito</strong>
+                    <p>Uma técnica adapta os procedimentos diante de uma falha inesperada, mobilizando conhecimentos que não estão previstos no manual.</p>
+                  </div>
+                  <div class="flash-example"><strong>Reconhecimento</strong>
+                    <p>Uma equipe consegue discutir os obstáculos cotidianos e recebe reconhecimento pelas soluções que desenvolve coletivamente.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <!-- 15. Flashcard: flash-25 -->
+          <details class="study-card" id="flash-25" style="--card-tone:#396487">
+            <summary><span class="card-term">Reconhecimento no trabalho</span><span class="card-cue">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary>
+            <div class="answer">
+              <div class="flash-part"><strong class="flash-label">O que é?</strong>
+                <p>Na psicodinâmica do trabalho de Dejours, é a valorização das contribuições que o trabalhador oferece à realização das atividades profissionais.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Como funciona?</strong>
+                <p>O reconhecimento dos esforços, conhecimentos e soluções participa da construção da identidade profissional. Sua ausência pode dificultar a elaboração do sofrimento.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Exemplos</strong>
+                <div class="flash-examples">
+                  <div class="flash-example"><strong>Reconhecimento pelos pares</strong>
+                    <p>Os colegas reconhecem a habilidade de uma técnica que desenvolveu uma solução para um problema recorrente.</p>
+                  </div>
+                  <div class="flash-example"><strong>Invisibilidade das contribuições</strong>
+                    <p>Uma trabalhadora realiza atividades essenciais, mas suas contribuições são sistematicamente desconsideradas pela gestão.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <!-- 16. Flashcard: flash-05 -->
+          <details class="study-card" id="flash-05" style="--card-tone:#64528F">
+            <summary><span class="card-term">Sofrimento no trabalho</span><span class="card-cue">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary>
+            <div class="answer">
+              <div class="flash-part"><strong class="flash-label">O que é?</strong>
+                <p>Na psicodinâmica do trabalho de Christophe Dejours, corresponde à experiência subjetiva das tensões produzidas no encontro entre o trabalhador e a organização das atividades profissionais.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Como funciona?</strong>
+                <p>As dificuldades do trabalho real mobilizam inteligência e estratégias de defesa. Cooperação, autonomia e reconhecimento podem ajudar a elaborar o sofrimento; seu bloqueio pode agravá-lo. Sofrimento não é necessariamente doença.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Exemplos</strong>
+                <div class="flash-examples">
+                  <div class="flash-example"><strong>Conflito entre qualidade e produtividade</strong>
+                    <p>Uma enfermeira deseja dedicar mais atenção aos pacientes, mas a sobrecarga de atividades impede que realize o atendimento conforme considera adequado.</p>
+                  </div>
+                  <div class="flash-example"><strong>Cooperação profissional</strong>
+                    <p>Professores que enfrentam dificuldades em suas atividades encontram apoio nos colegas e desenvolvem coletivamente novas estratégias de trabalho.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <!-- 17. Flashcard: flash-04 -->
+          <details class="study-card" id="flash-04" style="--card-tone:#326C68">
+            <summary><span class="card-term">Desgaste mental</span><span class="card-cue">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary>
+            <div class="answer">
+              <div class="flash-part"><strong class="flash-label">O que é?</strong>
+                <p>Conceito desenvolvido por Edith Seligmann-Silva para compreender perdas e comprometimentos das capacidades orgânicas, psíquicas e subjetivas relacionados às condições de vida e trabalho.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Como funciona?</strong>
+                <p>O desgaste pode atingir o organismo, as capacidades mentais e a identidade; as dimensões se relacionam. É uma categoria mais abrangente que burnout, pois investiga perdas associadas às condições de vida e trabalho, sem se limitar a um fenômeno ocupacional específico.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Exemplos</strong>
+                <div class="flash-examples">
+                  <div class="flash-example"><strong>Desgaste orgânico</strong>
+                    <p>A exposição ocupacional a determinadas substâncias neurotóxicas pode comprometer o funcionamento do sistema nervoso.</p>
+                  </div>
+                  <div class="flash-example"><strong>Desgaste da identidade</strong>
+                    <p>Uma profissional submetida à desqualificação sistemática de seus conhecimentos pode desenvolver sentimentos de insegurança e perda de confiança em suas capacidades.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 18. Grupo temático: topic-3 -->
+      <section class="study-section" id="topic-3" style="--section-tone:#64528F">
+        <div class="section-heading">
+          <h2>A sociedade do desempenho e do cansaço</h2>
+          <p>Desempenho, subjetividade e responsabilização individual.</p>
+        </div>
+        <div class="study-grid">
+          <!-- 19. Flashcard: flash-07 -->
+          <details class="study-card" id="flash-07" style="--card-tone:#64528F">
+            <summary><span class="card-term">Sociedade do desempenho</span><span class="card-cue">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary>
+            <div class="answer">
+              <div class="flash-part"><strong class="flash-label">O que é?</strong>
+                <p>Diagnóstico filosófico de Byung-Chul Han sobre a centralidade da produtividade, da iniciativa e da superação permanente nas relações de poder.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Como funciona?</strong>
+                <p>Em contraste com a sociedade disciplinar, centrada nas obrigações e na vigilância, o desempenho mobiliza a iniciativa e a autocobrança. As duas formas de controle coexistem. A sociedade do cansaço designa, nesse diagnóstico, o esgotamento associado à exigência de desempenho sem limites.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Exemplos</strong>
+                <div class="flash-examples">
+                  <div class="flash-example"><strong>Controle disciplinar</strong>
+                    <p>Uma chefia impõe regras rígidas de horário e fiscaliza diretamente a execução de tarefas.</p>
+                  </div>
+                  <div class="flash-example"><strong>Exigência de desempenho</strong>
+                    <p>Uma empresa estimula seus funcionários a superar continuamente as metas, associando seu reconhecimento aos resultados.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <!-- 20. Flashcard: flash-20 -->
+          <details class="study-card" id="flash-20" style="--card-tone:#995064">
+            <summary><span class="card-term">Sujeito de desempenho</span><span class="card-cue">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary>
+            <div class="answer">
+              <div class="flash-part"><strong class="flash-label">O que é?</strong>
+                <p>Na interpretação de Han, indivíduo que incorpora as exigências de produtividade e superação permanente à própria identidade.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Como funciona?</strong>
+                <p>O reconhecimento de si pode ficar condicionado aos resultados alcançados. Sociedade do desempenho caracteriza uma configuração social; sujeito de desempenho, uma forma de subjetividade; autoexploração, um mecanismo pelo qual a pessoa intensifica o próprio trabalho.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Exemplos</strong>
+                <div class="flash-examples">
+                  <div class="flash-example"><strong>Currículo permanente</strong>
+                    <p>Uma estudante considera que cada atividade de sua rotina precisa demonstrar uma nova competência.</p>
+                  </div>
+                  <div class="flash-example"><strong>Identidade profissional</strong>
+                    <p>Um funcionário mede seu valor pessoal pelo número de metas que consegue superar a cada mês.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <!-- 21. Flashcard: flash-08 -->
+          <details class="study-card" id="flash-08" style="--card-tone:#64528F">
+            <summary><span class="card-term">Autoexploração</span><span class="card-cue">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary>
+            <div class="answer">
+              <div class="flash-part"><strong class="flash-label">O que é?</strong>
+                <p>Processo pelo qual o indivíduo incorpora exigências sociais de desempenho e passa a intensificar o próprio trabalho, conforme a interpretação de Byung-Chul Han.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Como funciona?</strong>
+                <p>A competição e a valorização permanente dos resultados transformam pressões sociais em objetivos pessoais. O sujeito cobra de si mesmo uma produtividade crescente, mesmo quando não recebe uma ordem direta. Esse processo pode coexistir com a exploração econômica.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Exemplos</strong>
+                <div class="flash-examples">
+                  <div class="flash-example"><strong>Disponibilidade permanente</strong>
+                    <p>Uma profissional responde a mensagens durante suas férias porque acredita que a disponibilidade contínua demonstra competência.</p>
+                  </div>
+                  <div class="flash-example"><strong>Competição profissional</strong>
+                    <p>Um vendedor que já atingiu suas metas continua trabalhando além do expediente para superar os resultados dos colegas.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <!-- 22. Flashcard: flash-21 -->
+          <details class="study-card" id="flash-21" style="--card-tone:#396487">
+            <summary><span class="card-term">Racionalidade neoliberal</span><span class="card-cue">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary>
+            <div class="answer">
+              <div class="flash-part"><strong class="flash-label">O que é?</strong>
+                <p>Segundo Pierre Dardot e Christian Laval, forma de organizar a vida social que generaliza a concorrência e estimula os indivíduos a administrar a própria existência conforme critérios empresariais.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Como funciona?</strong>
+                <p>O investimento em si, a avaliação permanente e a responsabilização pelos resultados passam a orientar práticas para além das empresas. Dificuldades produzidas por condições sociais podem, assim, ser interpretadas como insuficiências individuais.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Exemplos</strong>
+                <div class="flash-examples">
+                  <div class="flash-example"><strong>Formação profissional</strong>
+                    <p>Uma pessoa passa a escolher cursos e atividades exclusivamente pelo retorno que espera obter na competição por empregos.</p>
+                  </div>
+                  <div class="flash-example"><strong>Responsabilização individual</strong>
+                    <p>Um trabalhador desempregado interpreta sua situação apenas como falta de qualificação pessoal, desconsiderando as condições do mercado de trabalho.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <!-- 23. Flashcard: flash-26 -->
+          <details class="study-card" id="flash-26" style="--card-tone:#78517E">
+            <summary><span class="card-term">Individualização do sofrimento</span><span class="card-cue">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary>
+            <div class="answer">
+              <div class="flash-part"><strong class="flash-label">O que é?</strong>
+                <p>Processo pelo qual problemas produzidos ou agravados por condições sociais e organizacionais passam a ser interpretados predominantemente como dificuldades pessoais.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Como funciona?</strong>
+                <p>A responsabilização individual desloca a atenção das condições de trabalho para as capacidades de adaptação do trabalhador. Distingue-se da naturalização, que faz o sofrimento parecer normal ou inevitável.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Exemplos</strong>
+                <div class="flash-examples">
+                  <div class="flash-example"><strong>Gestão da sobrecarga</strong>
+                    <p>Uma empresa oferece palestras motivacionais a funcionários sobrecarregados, sem modificar metas excessivas.</p>
+                  </div>
+                  <div class="flash-example"><strong>Autoculpabilização</strong>
+                    <p>Um trabalhador interpreta sua exaustão exclusivamente como incapacidade pessoal, desconsiderando jornadas prolongadas e descanso insuficiente.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 24. Grupo temático: topic-4 -->
+      <section class="study-section" id="topic-4" style="--section-tone:#995064">
+        <div class="section-heading">
+          <h2>A normalização social do sofrimento</h2>
+          <p>Riscos, estresse, esgotamento e normalização do sofrimento.</p>
+        </div>
+        <div class="study-grid">
+          <!-- 25. Flashcard: flash-22 -->
+          <details class="study-card" id="flash-22" style="--card-tone:#995064">
+            <summary><span class="card-term">Naturalização do sofrimento</span><span class="card-cue">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary>
+            <div class="answer">
+              <div class="flash-part"><strong class="flash-label">O que é?</strong>
+                <p>Processo social pelo qual situações de sofrimento produzidas por condições históricas e organizacionais passam a ser percebidas como normais, inevitáveis ou necessárias.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Como funciona?</strong>
+                <p>Discursos que associam sacrifício a mérito e desvalorizam o descanso podem legitimar práticas de sobrecarga. A aceitação social dessas condições dificulta seu questionamento, sem significar que todos os trabalhadores as aceitem.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Exemplos</strong>
+                <div class="flash-examples">
+                  <div class="flash-example"><strong>Reconhecimento da dedicação</strong>
+                    <p>Uma equipe elogia colegas que deixam de descansar para cumprir tarefas, tratando a renúncia como sinal de compromisso.</p>
+                  </div>
+                  <div class="flash-example"><strong>Sobrecarga cotidiana</strong>
+                    <p>Um trabalhador considera normal sentir exaustão permanente porque ouve que todo profissional bem-sucedido precisa suportá-la.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <!-- 26. Flashcard: flash-11 -->
+          <details class="study-card" id="flash-11" style="--card-tone:#64528F">
+            <summary><span class="card-term">Riscos psicossociais</span><span class="card-cue">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary>
+            <div class="answer">
+              <div class="flash-part"><strong class="flash-label">O que é?</strong>
+                <p>Fatores relacionados à organização, à gestão e às relações sociais de trabalho que podem comprometer a saúde física e mental dos trabalhadores.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Como funciona?</strong>
+                <p>Demandas elevadas, baixa autonomia, insegurança, jornadas prolongadas e violência podem aumentar a exposição a agravos. Risco é um fator de exposição, enquanto estresse é uma resposta possível às exigências. A prevenção envolve identificar e modificar os fatores organizacionais.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Exemplos</strong>
+                <div class="flash-examples">
+                  <div class="flash-example"><strong>Exigências e autonomia</strong>
+                    <p>Uma atendente recebe várias demandas simultâneas, mas não possui autonomia para definir prioridades ou organizar suas pausas.</p>
+                  </div>
+                  <div class="flash-example"><strong>Insegurança profissional</strong>
+                    <p>Um trabalhador enfrenta ameaças recorrentes de demissão e mudanças imprevisíveis em seus horários.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <!-- 27. Flashcard: flash-10 -->
+          <details class="study-card" id="flash-10" style="--card-tone:#94612F">
+            <summary><span class="card-term">Assédio moral</span><span class="card-cue">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary>
+            <div class="answer">
+              <div class="flash-part"><strong class="flash-label">O que é?</strong>
+                <p>Conjunto de práticas abusivas, geralmente reiteradas, que atingem a dignidade, a integridade psíquica e as relações profissionais dos trabalhadores.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Como funciona?</strong>
+                <p>A humilhação, o isolamento e a desqualificação podem ser empregados para intimidar trabalhadores ou submetê-los a determinadas exigências. Essas práticas podem decorrer de conflitos interpessoais ou integrar métodos organizacionais de gestão e controle.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Exemplos</strong>
+                <div class="flash-examples">
+                  <div class="flash-example"><strong>Humilhação como método de gestão</strong>
+                    <p>Uma empresa expõe repetidamente os nomes dos funcionários que não atingem suas metas, acompanhando a exposição de comentários depreciativos.</p>
+                  </div>
+                  <div class="flash-example"><strong>Isolamento profissional</strong>
+                    <p>Uma chefia exclui sistematicamente uma trabalhadora das reuniões e impede seu acesso às informações necessárias para executar suas funções.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <!-- 28. Flashcard: flash-09 -->
+          <details class="study-card" id="flash-09" style="--card-tone:#995064">
+            <summary><span class="card-term">Burnout</span><span class="card-cue">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary>
+            <div class="answer">
+              <div class="flash-part"><strong class="flash-label">O que é?</strong>
+                <p>Fenômeno ocupacional associado ao estresse crônico no trabalho que não foi administrado com êxito, conforme a classificação da Organização Mundial da Saúde.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Como funciona?</strong>
+                <p>Sobrecarga persistente e desequilíbrios nas condições de trabalho podem favorecer exaustão, distanciamento mental ou negatividade em relação ao trabalho e redução da eficácia profissional. O burnout se restringe ao contexto ocupacional; não equivale a cansaço passageiro, estresse em geral ou depressão.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Exemplos</strong>
+                <div class="flash-examples">
+                  <div class="flash-example"><strong>Sobrecarga profissional</strong>
+                    <p>Após meses de demandas excessivas, uma profissional da saúde relata esgotamento, distanciamento emocional de suas atividades e redução de sua capacidade de trabalho.</p>
+                  </div>
+                  <div class="flash-example"><strong>Esgotamento e perda de envolvimento</strong>
+                    <p>Um funcionário submetido continuamente a metas incompatíveis com os recursos disponíveis passa a experimentar exaustão, atitudes negativas em relação ao emprego e dificuldades de desempenho.</p>
+                  </div>
+                </div>
+              </div>
+              <p class="flash-qualification">As situações ilustram as dimensões do fenômeno, sem constituir diagnósticos.</p>
+            </div>
+          </details>
+          <!-- 29. Flashcard: flash-23 -->
+          <details class="study-card" id="flash-23" style="--card-tone:#64528F">
+            <summary><span class="card-term">Estresse ocupacional</span><span class="card-cue">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary>
+            <div class="answer">
+              <div class="flash-part"><strong class="flash-label">O que é?</strong>
+                <p>Resposta física ou psíquica associada às exigências e pressões presentes no contexto de trabalho.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Como funciona?</strong>
+                <p>Pode ocorrer quando as demandas são percebidas como superiores aos recursos disponíveis para enfrentá-las. Não equivale necessariamente a um transtorno ou a burnout; condições persistentes de sobrecarga e baixa autonomia podem dificultar a recuperação.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Exemplos</strong>
+                <div class="flash-examples">
+                  <div class="flash-example"><strong>Pressão por prazos</strong>
+                    <p>Uma pessoa sente tensão durante uma semana de demandas urgentes e consegue recuperar-se após a conclusão das tarefas.</p>
+                  </div>
+                  <div class="flash-example"><strong>Exigências persistentes</strong>
+                    <p>Uma atendente enfrenta diariamente demandas simultâneas e pouco controle sobre as pausas, experimentando tensão recorrente.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <!-- 30. Flashcard: flash-13 -->
+          <details class="study-card" id="flash-13" style="--card-tone:#94612F">
+            <summary><span class="card-term">Presenteísmo</span><span class="card-cue">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary>
+            <div class="answer">
+              <div class="flash-part"><strong class="flash-label">O que é?</strong>
+                <p>Permanência do trabalhador em atividade profissional apesar de apresentar problemas de saúde que comprometem seu bem-estar ou sua capacidade laboral.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Como funciona?</strong>
+                <p>O medo de perder renda, a insegurança profissional, a falta de substituição e as pressões organizacionais podem levar os indivíduos a continuar trabalhando durante períodos em que necessitam de cuidados ou recuperação.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Exemplos</strong>
+                <div class="flash-examples">
+                  <div class="flash-example"><strong>Dependência da renda</strong>
+                    <p>Um trabalhador autônomo continua realizando suas atividades mesmo estando doente porque a interrupção do trabalho implica perda imediata de rendimento.</p>
+                  </div>
+                  <div class="flash-example"><strong>Responsabilidade pela equipe</strong>
+                    <p>Uma profissional que apresenta problemas de saúde permanece trabalhando por acreditar que sua ausência sobrecarregará os colegas.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <!-- 31. Flashcard: flash-12 -->
+          <details class="study-card" id="flash-12" style="--card-tone:#995064">
+            <summary><span class="card-term">Precarização subjetiva</span><span class="card-cue">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary>
+            <div class="answer">
+              <div class="flash-part"><strong class="flash-label">O que é?</strong>
+                <p>Processo de produção de insegurança e vulnerabilidade na experiência dos trabalhadores, inclusive daqueles que possuem vínculos profissionais formalmente estáveis, conforme a abordagem de Danièle Linhart.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Como funciona?</strong>
+                <p>Mudanças organizacionais permanentes, avaliações competitivas, perda de referências coletivas e desvalorização dos conhecimentos profissionais podem fragilizar o sentimento de domínio sobre o próprio trabalho.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Exemplos</strong>
+                <div class="flash-examples">
+                  <div class="flash-example"><strong>Instabilidade das atribuições</strong>
+                    <p>Uma funcionária efetiva enfrenta reorganizações frequentes que modificam suas responsabilidades e dificultam o planejamento de sua trajetória profissional.</p>
+                  </div>
+                  <div class="flash-example"><strong>Desvalorização da experiência</strong>
+                    <p>Um trabalhador com muitos anos de experiência passa a ser constantemente avaliado segundo novos critérios que desconsideram seus conhecimentos profissionais.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 32. Grupo temático: topic-5 -->
+      <section class="study-section" id="topic-5" style="--section-tone:#94612F">
+        <div class="section-heading">
+          <h2>A dimensão social e institucional dos adoecimentos</h2>
+          <p>Registros, reconhecimento da relação com o trabalho e limites das estatísticas.</p>
+        </div>
+        <div class="study-grid">
+          <!-- 33. Flashcard: flash-27 -->
+          <details class="study-card" id="flash-27" style="--card-tone:#94612F">
+            <summary><span class="card-term">Acidente do trabalho e registros ocupacionais</span><span class="card-cue">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary>
+            <div class="answer">
+              <div class="flash-part"><strong class="flash-label">O que é?</strong>
+                <p>Categoria jurídica e estatística que compreende acidentes típicos e, nas condições previstas em lei, doenças profissionais ou do trabalho e acidentes equiparados, como os de trajeto.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Como funciona?</strong>
+                <p>A comunicação e o reconhecimento dos agravos alimentam sistemas de informação e a proteção previdenciária. A ausência de CAT não equivale necessariamente à inexistência de registro previdenciário; os números registrados não abrangem todos os agravos possíveis.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Exemplos</strong>
+                <div class="flash-examples">
+                  <div class="flash-example"><strong>Acidente típico</strong>
+                    <p>Um trabalhador sofre uma lesão ao utilizar uma máquina durante a atividade profissional.</p>
+                  </div>
+                  <div class="flash-example"><strong>Doença relacionada ao trabalho</strong>
+                    <p>Uma perda auditiva é investigada e reconhecida como relacionada à exposição ocupacional a ruído.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <!-- 34. Flashcard: flash-14 -->
+          <details class="study-card" id="flash-14" style="--card-tone:#94612F">
+            <summary><span class="card-term">Nexo ocupacional</span><span class="card-cue">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary>
+            <div class="answer">
+              <div class="flash-part"><strong class="flash-label">O que é?</strong>
+                <p>Relação identificada entre determinado agravo à saúde e as atividades ou condições de trabalho, incluindo situações nas quais o trabalho contribui para o surgimento ou agravamento do problema.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Como funciona?</strong>
+                <p>Seu estabelecimento envolve a investigação da trajetória profissional, das exposições ocupacionais, das condições de saúde e de outros fatores associados. O reconhecimento dessa relação pode produzir consequências previdenciárias, administrativas e preventivas.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Exemplos</strong>
+                <div class="flash-examples">
+                  <div class="flash-example"><strong>Exposição ao ruído</strong>
+                    <p>A investigação de uma perda auditiva considera o histórico de trabalho em ambientes com níveis elevados de ruído.</p>
+                  </div>
+                  <div class="flash-example"><strong>Saúde mental</strong>
+                    <p>A avaliação de um transtorno mental investiga, entre outros fatores, as jornadas, a organização das atividades e possíveis situações de violência no trabalho.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <!-- 35. Flashcard: flash-15 -->
+          <details class="study-card" id="flash-15" style="--card-tone:#62713C">
+            <summary><span class="card-term">Subnotificação</span><span class="card-cue">Consultar conceito e exemplos <span aria-hidden="true">+</span></span></summary>
+            <div class="answer">
+              <div class="flash-part"><strong class="flash-label">O que é?</strong>
+                <p>Registro incompleto de acontecimentos que deveriam integrar determinado sistema de informação.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Como funciona?</strong>
+                <p>Barreiras administrativas, dificuldades de acesso aos serviços, ausência de comunicação e problemas de identificação dos agravos podem impedir que ocorrências reais sejam registradas. Isso limita o conhecimento sobre sua distribuição e dificulta a formulação de políticas públicas.</p>
+              </div>
+              <div class="flash-part"><strong class="flash-label">Exemplos</strong>
+                <div class="flash-examples">
+                  <div class="flash-example"><strong>Acidente não comunicado</strong>
+                    <p>Um acidente de trabalho ocorre, mas não é comunicado pelos responsáveis nem registrado por outros meios no sistema correspondente.</p>
+                  </div>
+                  <div class="flash-example"><strong>Doença não notificada</strong>
+                    <p>Uma doença relacionada ao trabalho que atende aos critérios de notificação deixa de ser registrada no sistema de vigilância em saúde.</p>
+                  </div>
+                </div>
+              </div>
+              <p class="flash-qualification">A ausência de reconhecimento do nexo ocupacional não equivale automaticamente à ausência de notificação.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+      <p class="empty" id="empty" role="status" hidden>Nenhum conceito encontrado. Experimente outros termos ou altere o filtro.</p>
+    </main>
+    <!-- 36. Janela de leitura ou ampliação -->
+    <dialog id="reader" aria-labelledby="reader-title">
+      <div class="modal-head">
+        <h2 id="reader-title"></h2><button id="reader-close" type="button">Fechar <span aria-hidden="true">×</span></button>
+      </div>
+      <div class="modal-content" id="reader-content"></div>
+    </dialog>
+    <!-- 37. Rodapé e links -->
+    <footer>Dicionário para não ser trouxa | prof. Eliaquim Timóteo<br><a href="S-T-3-3-sociedade-dos-adoecimentos-aula.html">Voltar à aula</a></footer>
+    <!-- 38. JavaScript: interações e dados -->
+    <script>
+/* 01. Tema compartilhado com a aula */
+const root = document.documentElement, themeBtn = document.querySelector('#theme');
+function setTheme(mode) {
+    root.dataset.theme = mode;
+    themeBtn.textContent = mode === 'dark' ? 'Modo claro' : 'Modo escuro';
+    themeBtn.setAttribute('aria-pressed', String(mode === 'dark'));
+    try {
+        localStorage.setItem('st33-prisma-theme', mode);
+    }
+    catch (e) { }
+}
+let saved = 'light';
+try {
+    saved = localStorage.getItem('st33-prisma-theme') || 'light';
+}
+catch (e) { }
+setTheme(saved === 'dark' ? 'dark' : 'light');
+themeBtn.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+window.addEventListener('storage', e => {
+    if (e.key === 'st33-prisma-theme')
+        setTheme(e.newValue === 'dark' ? 'dark' : 'light');
+});
+/* 02. Busca textual integral, combinada com seção, sem contadores */
+const cards = [...document.querySelectorAll('.study-card')], sections = [...document.querySelectorAll('.study-section')], query = document.querySelector('#search'), filter = document.querySelector('#section-filter'), empty = document.querySelector('#empty');
+const normalize = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const index = new Map(cards.map(c => [c, normalize(c.textContent)]));
+function search() {
+    const words = normalize(query.value).trim().split(/\s+/).filter(Boolean);
+    let any = false;
+    sections.forEach(sec => {
+        const matches = filter.value === 'all' || filter.value === sec.id;
+        let visible = false;
+        sec.querySelectorAll('.study-card').forEach(c => {
+            const show = matches && words.every(w => index.get(c).includes(w));
+            c.hidden = !show;
+            visible = visible || show;
+        });
+        sec.hidden = !visible;
+        any = any || visible;
+    });
+    empty.hidden = any;
+}
+query.addEventListener('input', search);
+filter.addEventListener('change', search);
+document.querySelector('#clear').addEventListener('click', () => {
+    query.value = '';
+    filter.value = 'all';
+    search();
+    query.focus();
+});
+search();
+/* 03. Melhoria progressiva: janela de leitura, sem duplicação manual */
+const dialog = document.querySelector('#reader'), title = document.querySelector('#reader-title'), content = document.querySelector('#reader-content'), close = document.querySelector('#reader-close');
+let origin = null;
+if (typeof dialog.showModal === 'function') {
+    cards.forEach(card => {
+        const summary = card.querySelector('summary');
+        summary.setAttribute('aria-haspopup', 'dialog');
+        summary.addEventListener('click', e => {
+            e.preventDefault();
+            origin = summary;
+            title.textContent = card.querySelector('.card-term').textContent;
+            dialog.style.setProperty('--card-tone', card.style.getPropertyValue('--card-tone'));
+            content.replaceChildren(card.querySelector('.answer').cloneNode(true));
+            dialog.showModal();
+            dialog.scrollTop = 0;
+            close.focus();
+        });
+    });
+    close.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', e => {
+        if (e.target !== dialog)
+            return;
+        const r = dialog.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+            dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+        content.replaceChildren();
+        origin?.focus();
+    });
+}
+/* 04. Impressão de todo o caderno, inclusive cartões filtrados */
+let printState = [];
+window.addEventListener('beforeprint', () => {
+    if (dialog.open)
+        dialog.close();
+    printState = cards.map(c => [c, c.open]);
+    cards.forEach(c => c.open = true);
+});
+window.addEventListener('afterprint', () => printState.forEach(([c, open]) => c.open = open));
+</script>
+  </body>
+</html>

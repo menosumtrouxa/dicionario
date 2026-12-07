@@ -1,0 +1,2713 @@
+<!DOCTYPE html>
+<!-- SOCIOLOGIA DO TRABALHO | 3.1 | AULA
+  01. CSS: identidade, cores, tipografia e componentes no bloco style.
+  02. HTML: cabeçalho, navegação, tópicos e cartões em main; imagens e fontes junto às figuras.
+  03. JavaScript: tema, filtros e interações no bloco script ao final.
+  Manter IDs, classes e caminhos relativos; preservar a ordem das regras CSS.
+-->
+
+<html data-theme="light" lang="pt-BR">
+<head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>3.1. Divisão sexual do trabalho, desigualdades e invisibilidade social</title><meta content="O trabalho invisível que sustenta a sociedade" name="description"/><style>
+/* 01. Identidade e tipografia */
+:root {
+  color-scheme: light;
+  --bg: #f8f7f4;
+  --paper: #fffefa;
+  --ink: #303039;
+  --muted: #625e69;
+  --line: #d9d5df;
+  --accent: #414b83;
+  --strong: #414b83;
+  --em: #705093;
+  --under: #88436a;
+  --serif: "Crimson Pro",Georgia,"Times New Roman",serif;
+  --sans: "IBM Plex Sans",system-ui,sans-serif;
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --bg: #181a23;
+  --paper: #222530;
+  --ink: #eeeaf3;
+  --muted: #c8c2d0;
+  --line: #454658;
+  --accent: #b8c4ff;
+  --strong: #c1caff;
+  --em: #dec4ff;
+  --under: #f1b7d7;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1rem;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 19px/1.65 var(--serif);
+}
+a {
+  color: var(--accent);
+  text-underline-offset: .16em;
+  overflow-wrap: anywhere;
+}
+button,input,select {
+  font: 600 .9rem/1.5 var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: .65rem;
+  min-height: 44px;
+}
+button,summary {
+  cursor: pointer;
+}
+button:hover {
+  border-color: var(--accent);
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+h1,h2,h3,h4 {
+  line-height: 1.2;
+  margin: 0 0 .65rem;
+}
+h1 {
+  font-size: clamp(2.1rem,5vw,3.9rem);
+  max-width: 1000px;
+}
+h2 {
+  font-size: clamp(1.4rem,3vw,2.05rem);
+}
+h3 {
+  font-size: 1.4rem;
+}
+h4 {
+  font-size: 1.15rem;
+}
+p {
+  margin: .1rem 0 .95rem;
+}
+p:last-child {
+  margin-bottom: 0;
+}
+figcaption,.caption,.eyebrow,.card-kicker,.card-invite {
+  font: .82rem/1.55 var(--sans);
+  color: var(--muted);
+}
+.eyebrow,.card-kicker {
+  letter-spacing: .10em;
+  text-transform: uppercase;
+  font-weight: 650;
+}
+/* 02. Header, navigation */
+.brand {
+  background: #343956;
+  color: white;
+  padding: .7rem 1.2rem;
+  font: 600 .88rem/1.5 var(--sans);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.brand button {
+  background: transparent;
+  color: white;
+  border-color: #a9adc9;
+}
+.hero {
+  max-width: 1180px;
+  margin: auto;
+  padding: 3.1rem 1.4rem 1.7rem;
+}
+.hero p {
+  font-size: 1.3rem;
+  color: var(--muted);
+}
+.spectrum {
+  height: 7px;
+  display: flex;
+  margin: 1.2rem 0 0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.spectrum span {
+  flex: 1;
+}
+.toc {
+  max-width: 720px;
+  margin: 0 auto 1.3rem;
+  text-align: center;
+  padding: 0 1rem;
+}
+.toc summary {
+  display: inline-block;
+  font: 650 1rem var(--sans);
+  padding: .7rem 1.3rem;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+}
+.toc nav {
+  display: grid;
+  gap: .5rem;
+  padding: 1rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  margin-top: .5rem;
+  text-align: left;
+  font: .95rem var(--sans);
+}
+main {
+  max-width: 1180px;
+  margin: auto;
+  padding: 0 1.4rem 2rem;
+}
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  background: var(--paper);
+  z-index: 9;
+  padding: 1rem;
+}
+/* 03. Chapters & editorial composition */
+.chapter {
+  --ch: #414b83;
+  --tint: #ebedf7;
+  margin: 0 0 1.5rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--ch);
+  border-radius: 5px;
+  min-width: 0;
+}
+.chapter>summary {
+  padding: 1.2rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--ch);
+  background: var(--tint);
+}
+.chapter>summary h2 {
+  margin: 0;
+  flex: 1;
+}
+.chapter>summary:after,.sub>summary:after {
+  content: '+';
+  font: 500 1.4rem var(--sans);
+}
+.chapter[open]>summary:after,.sub[open]>summary:after {
+  content: '−';
+}
+.chapter>summary::-webkit-details-marker,.sub>summary::-webkit-details-marker,.flash>summary::-webkit-details-marker {
+  display: none;
+}
+.chapter-body {
+  padding: clamp(1rem,3vw,2rem);
+}
+.sub {
+  margin-top: 1.45rem;
+  border-top: 1px solid var(--line);
+}
+.sub>summary {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0 .6rem;
+  color: var(--ch);
+}
+.sub>summary h3 {
+  margin: 0;
+}
+.subbody {
+  padding: .4rem 0;
+}
+.prose,.analysis {
+  background: var(--tint);
+  padding: 1.1rem 1.3rem;
+  border-radius: 4px;
+  margin: .8rem 0;
+  text-align: justify;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0,1.22fr) minmax(0,1fr);
+  gap: 1.3rem;
+  align-items: center;
+  margin: 1.65rem 0;
+}
+.pair.reverse {
+  grid-template-columns: minmax(0,1fr) minmax(0,1.22fr);
+}
+.pair.reverse figure {
+  order: 2;
+}
+.pair.reverse .analysis {
+  order: 1;
+}
+.analysis {
+  margin: 0;
+}
+.diptych {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1rem 0;
+  align-items: start;
+}
+figure {
+  margin: 0;
+  min-width: 0;
+}
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  background: var(--bg);
+}
+.photo-link {
+  display: block;
+}
+.photo-link:hover {
+  outline: 2px solid var(--accent);
+}
+figcaption {
+  padding: .6rem 0;
+}
+.unavailable {
+  padding: 1rem;
+  border: 1px dashed var(--line);
+  font: .9rem var(--sans);
+  background: var(--bg);
+}
+[hidden] {
+  display: none!important;
+}
+aside {
+  border-left: 4px solid var(--ch);
+  padding: 1rem;
+  background: var(--tint);
+  margin: 1rem 0;
+}
+/* 04. Semantic emphasis: selective, theme-aware */
+.prose strong,.analysis strong {
+  color: var(--strong);
+  font-weight: 750;
+}
+.prose em,.analysis em {
+  color: var(--em);
+}
+.prose u,.analysis u {
+  color: var(--under);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+}
+.chapter .prose strong {
+  color: var(--ch);
+}
+:root[data-theme=dark] .chapter {
+  --tint: #292c3b!important;
+  --ch: #bdc5f9!important;
+}
+/* 05. Infographics */
+.diagram,.chart {
+  margin: 1.3rem 0;
+  padding: 1.3rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 5px;
+}
+.diagram h4,.chart h4 {
+  color: var(--ch);
+  font-size: 1.3rem;
+}
+.diagram-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+  gap: .8rem;
+  margin: .9rem 0;
+}
+.diagram-grid>div {
+  background: var(--tint);
+  border-top: 4px solid var(--ch);
+  padding: 1rem;
+  border-radius: 3px;
+}
+.diagram-grid b {
+  font: 700 1.08rem var(--sans);
+  color: var(--ch);
+}
+.diagram-grid p {
+  font-size: 1rem;
+  margin: .5rem 0 0;
+}
+.barlabel {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font: .9rem var(--sans);
+  margin: .9rem 0 .35rem;
+}
+.track {
+  height: 27px;
+  background: var(--tint);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.track>div {
+  height: 100%;
+  border-radius: 3px;
+}
+.chart figcaption {
+  margin-top: 1rem;
+}
+/* 06. Flashcards */
+.cards-inline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: .8rem;
+  margin: 1rem 0;
+}
+.flash {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  overflow: hidden;
+  min-width: 0;
+}
+.flash>summary {
+  display: flex;
+  flex-direction: column;
+  min-height: 128px;
+  justify-content: center;
+  gap: .5rem;
+  background: var(--card,#414b83);
+  color: #fff;
+  padding: 1.1rem;
+  text-align: center;
+  list-style: none;
+}
+.card-kicker,.card-invite {
+  color: #fff;
+}
+.card-title {
+  font: 650 1.3rem/1.2 var(--serif);
+}
+.flash[data-sec="1"] {
+  --card: #414b83;
+}
+.flash[data-sec="2"] {
+  --card: #705093;
+}
+.flash[data-sec="3"] {
+  --card: #984e75;
+}
+.flash[data-sec="4"] {
+  --card: #944d3b;
+}
+.flash[data-sec="5"] {
+  --card: #806525;
+}
+.flash[data-sec="6"] {
+  --card: #28656d;
+}
+.answer {
+  padding: 1rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+.answer h4 {
+  color: var(--accent);
+  margin: 1rem 0 .3rem;
+}
+.answer h4:first-child {
+  margin-top: 0;
+}
+.examples {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .7rem;
+}
+.examples p {
+  padding: .7rem;
+  background: var(--bg);
+  margin: 0;
+  border: 1px solid var(--line);
+}
+.deck-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 1rem;
+}
+.deck-section {
+  margin: 1.6rem 0;
+}
+.deck-section h2 {
+  color: var(--accent);
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7rem;
+  align-items: end;
+  margin: 1rem 0;
+}
+.controls label {
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  font: .9rem var(--sans);
+}
+.controls input {
+  width: min(100%,360px);
+}
+dialog {
+  max-width: min(760px,94vw);
+  max-height: 88vh;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1.4rem;
+  overflow: auto;
+}
+dialog::backdrop {
+  background: #111422b8;
+}
+.close {
+  float: right;
+}
+/* 07. Revision */
+.question {
+  margin: .8rem 0;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+}
+.question summary {
+  padding: 1rem;
+  font: 600 1rem/1.5 var(--sans);
+}
+.q-body {
+  padding: 0 1rem 1rem;
+}
+.q-body label {
+  display: flex;
+  gap: .6rem;
+  align-items: start;
+  padding: .6rem;
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+}
+.q-body input {
+  min-height: 0;
+  margin: .45rem .2rem 0;
+  accent-color: #705093;
+}
+.question.answered {
+  border-left: 5px solid #705093;
+}
+.feedback {
+  padding: .7rem;
+  background: var(--bg);
+  margin-top: .6rem;
+}
+.feedback.correct {
+  border-left: 4px solid #367c64;
+}
+.feedback.wrong {
+  border-left: 4px solid #ad534b;
+}
+.progress {
+  height: 9px;
+  background: var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.progress div {
+  background: #705093;
+  height: 100%;
+  width: 0;
+}
+.references p {
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+.top {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: .55rem .8rem;
+  border-radius: 5px;
+  font: .8rem var(--sans);
+}
+footer {
+  padding: 1.4rem;
+  max-width: 1180px;
+  margin: auto;
+  color: var(--muted);
+  font: .85rem var(--sans);
+}
+/* 08. Responsive and print */
+@media(max-width:900px) {
+  .deck-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+@media(max-width:650px) {
+  body {
+    font-size: 18px;
+  }
+  main,.hero {
+    padding-left: .75rem;
+    padding-right: .75rem;
+  }
+  .pair,.pair.reverse,.diptych,.examples {
+    grid-template-columns: 1fr;
+  }
+  .pair.reverse figure,.pair.reverse .analysis {
+    order: initial;
+  }
+  .deck-grid {
+    grid-template-columns: 1fr;
+  }
+  .prose,.analysis {
+    padding: .9rem;
+  }
+  .chapter>summary {
+    padding: .9rem;
+  }
+  .chapter-body {
+    padding: 1rem;
+  }
+  .top {
+    position: static;
+    display: inline-block;
+    margin: 1rem;
+  }
+  .controls label {
+    width: 100%;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+@media print {
+  body {
+    font-size: 11pt;
+    background: white;
+    color: #111;
+  }
+  .brand,.toc,.top,.controls,button,dialog {
+    display: none!important;
+  }
+  .chapter {
+    break-inside: auto;
+  }
+  .chapter>summary {
+    background: white!important;
+  }
+  .prose,.analysis {
+    background: white!important;
+  }
+  .flash>summary {
+    color: #111!important;
+    background: white!important;
+    min-height: 0;
+  }
+  .card-kicker,.card-invite {
+    color: #333;
+  }
+  .deck-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  figure,.flash {
+    break-inside: avoid;
+  }
+}
+/* 09. Biblioteca conceitual e comparação territorial */
+.concept-library {
+  --library-bg: #f1eaf7;
+  --library-ink: #403052;
+  --library-muted: #59476b;
+  background: var(--library-bg);
+  color: var(--library-ink);
+  border: 1px solid #cfc2de;
+  border-radius: 10px;
+  padding: clamp(1rem,3vw,2rem);
+  margin: 1rem 0;
+}
+:root[data-theme=dark] .concept-library {
+  --library-bg: #30283e;
+  --library-ink: #f3eaf9;
+  --library-muted: #e1cfee;
+  border-color: #695a7f;
+}
+.library-intro {
+  display: grid;
+  grid-template-columns: clamp(65px,16%,125px) minmax(0,1fr);
+  align-items: center;
+  gap: clamp(1rem,3vw,2rem);
+  margin-bottom: 1.3rem;
+}
+.library-art {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.library-kicker {
+  font: 650 .75rem/1.4 var(--sans);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--library-muted);
+  margin: 0 0 .5rem;
+}
+.library-intro h3 {
+  font-size: clamp(1.5rem,4vw,2.3rem);
+  color: var(--library-ink);
+}
+.library-intro p:last-child {
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+.library-access {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  background: #705093;
+  color: #fff!important;
+  font: 650 1rem/1.4 var(--sans);
+  text-decoration: none;
+  padding: .95rem 1.2rem;
+  border-radius: 6px;
+  min-height: 48px;
+}
+.library-access:hover {
+  background: #594080;
+}
+.library-access:focus-visible {
+  outline-offset: 4px;
+}
+.card-invite {
+  font: 400 1.4rem/1 var(--sans);
+  color: white;
+}
+.flash>summary {
+  min-height: 122px;
+}
+.flash[open]>summary .card-invite {
+  font-size: 0;
+}
+.flash[open]>summary .card-invite:after {
+  content: '−';
+  font-size: 1.4rem;
+}
+.deck-grid .flash>summary {
+  min-height: 145px;
+}
+.deck-grid .flash:nth-child(even) {
+  --card: #414b83;
+}
+.deck-grid .flash[data-sec="1"]:nth-child(even) {
+  --card: #705093;
+}
+.cards-inline .flash:nth-child(even) {
+  --card: #414b83;
+}
+.income {
+  --male: #414B83;
+  --female: #984E75;
+}
+.income-legend {
+  display: flex;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  align-items: center;
+  font: .88rem var(--sans);
+  margin: .9rem 0;
+}
+.income-legend span {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+.swatch {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  border-radius: 3px;
+}
+.female {
+  background: var(--female,#984E75);
+}
+.male {
+  background: var(--male,#414B83);
+}
+.income-scale {
+  margin: 1.2rem 100px .25rem 90px;
+  display: flex;
+  justify-content: space-between;
+  font: .75rem var(--sans);
+  color: var(--muted);
+}
+.income-group {
+  margin: .7rem 0;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+}
+.income-group h5 {
+  font: 700 1rem/1.4 var(--sans);
+  color: var(--ch);
+  margin: 0 0 1rem;
+}
+.income-area {
+  margin: .8rem 0 1.2rem;
+}
+.income-area>b {
+  display: block;
+  font: 650 .95rem var(--sans);
+  margin-bottom: .55rem;
+}
+.income-row {
+  display: grid;
+  grid-template-columns: 80px minmax(0,1fr) 90px;
+  gap: 10px;
+  align-items: center;
+  font: .82rem var(--sans);
+  margin: .35rem 0;
+}
+.income-row strong {
+  text-align: right;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.income-row .track {
+  height: 25px;
+}
+.income-area>.caption {
+  margin-top: .5rem;
+}
+.income-group:last-of-type {
+  margin-bottom: 0;
+}
+@media(max-width:650px) {
+  .income-scale {
+    margin-left: 68px;
+    margin-right: 77px;
+  }
+  .income-row {
+    grid-template-columns: 60px minmax(0,1fr) 69px;
+    gap: 7px;
+    font-size: .7rem;
+  }
+  .income-row .track {
+    height: 23px;
+  }
+  .income {
+    padding: .8rem;
+  }
+  .library-intro {
+    gap: .8rem;
+  }
+  .library-intro p:last-child {
+    font-size: 1rem;
+  }
+  .deck-grid .flash>summary {
+    min-height: 115px;
+  }
+}
+@media(max-width:370px) {
+  .income-scale {
+    display: none;
+  }
+  .income-row {
+    grid-template-columns: 1fr auto;
+    gap: .3rem;
+  }
+  .income-row .track {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .income-row strong {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .library-intro {
+    grid-template-columns: 60px minmax(0,1fr);
+  }
+}
+/* 10. Incremento: economia do cuidado e segregação na formação profissional */
+.increment-v3 .subbody {
+  min-width: 0;
+}
+.increment-v3 .sub {
+  margin: .9rem 0;
+}
+.increment-v3 .sub summary h3 {
+  font-size: 1.22rem;
+}
+.increment-chart .barlabel,.formation-comparison .barlabel {
+  gap: .65rem;
+  align-items: baseline;
+}
+.increment-chart .barlabel span,.formation-comparison .barlabel span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.increment-chart .barlabel strong,.formation-comparison .barlabel strong {
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+.pct-track {
+  display: flex;
+  gap: 0;
+  overflow: hidden;
+}
+.pct-track>div {
+  height: 100%;
+  flex-shrink: 0;
+}
+.increment-chart .track,.formation-comparison .track {
+  margin-bottom: .8rem;
+}
+.care-metrics {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: .75rem;
+  margin: 1rem 0;
+}
+.care-metrics>div {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+}
+.care-metrics strong {
+  font: 700 clamp(1.3rem,3vw,2rem)/1.2 var(--sans);
+  display: block;
+  color: var(--ink);
+}
+.care-metrics span {
+  font: .85rem var(--sans);
+  display: block;
+  margin-top: .4rem;
+}
+.halo-layout {
+  display: grid;
+  grid-template-columns: minmax(180px,1fr) minmax(0,1.6fr);
+  align-items: center;
+  gap: 1.2rem;
+}
+.halo-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 370px;
+  margin: auto;
+  font-family: var(--sans);
+}
+.halo-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.halo-list li {
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0,1fr) auto;
+  align-items: start;
+  gap: .55rem;
+  padding: .65rem 0;
+  border-bottom: 1px solid var(--line);
+  font: .85rem/1.45 var(--sans);
+}
+.halo-list li:last-child {
+  border-bottom: 0;
+}
+.halo-list li strong {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.halo-list li span:not(.halo-key) {
+  color: var(--muted);
+}
+.halo-key {
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  width: 1.6rem;
+  height: 1.6rem;
+  color: white;
+  font-weight: 700;
+}
+.formation-pair {
+  padding: .85rem 0;
+  border-top: 1px solid var(--line);
+}
+.formation-pair h5 {
+  font: 700 1rem/1.4 var(--sans);
+  margin: 0 0 .8rem;
+  color: var(--ink);
+}
+@media(max-width:760px) {
+  .halo-layout {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .halo-svg {
+    max-width: 300px;
+  }
+  .increment-v3 .subbody {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+@media(max-width:380px) {
+  .care-metrics {
+    grid-template-columns: 1fr;
+  }
+  .increment-chart .barlabel,.formation-comparison .barlabel {
+    font-size: .76rem;
+  }
+  .halo-list li {
+    font-size: .8rem;
+  }
+}
+@media print {
+  .halo-layout {
+    grid-template-columns: 1fr 1.5fr;
+  }
+  .increment-chart,.formation-comparison,.halo-figure {
+    break-inside: avoid;
+  }
+}
+/* Navegação entre sumário, aula e caderno de conceitos */
+.st-course-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem 1rem;
+  padding: .65rem 1rem;
+  background: var(--paper, var(--bg));
+  border-bottom: 1px solid var(--line);
+  font: 600 .85rem/1.5 var(--sans, system-ui, sans-serif);
+}
+.st-course-nav a {
+  color: var(--accent, var(--green, var(--ink)));
+  text-decoration: underline;
+  text-underline-offset: .16em;
+  padding: .2rem .4rem;
+}
+@media print {
+  .st-course-nav {
+    display: none;
+  }
+}
+</style></head>
+<body id="topo"><a class="skip" href="#main">Ir ao conteúdo</a>
+<header class="brand"><span>Dicionário para não ser trouxa | prof. Eliaquim Timóteo</span><button aria-pressed="false" id="theme">Modo escuro</button>
+</header>
+<!-- Navegação entre páginas da disciplina: editar os destinos relativos aqui. -->
+<nav class="st-course-nav" aria-label="Navegação da disciplina">
+  <a href="sociologia-do-trabalho.html">Sumário da disciplina</a>
+  <a href="S-T-3-1-divisao-sexual-do-trabalho-flashcards.html">Acessar flashcards</a>
+</nav>
+<section class="hero">
+<div class="eyebrow">Sociologia do Trabalho · Unidade III</div>
+<h1>3.1. Divisão sexual do trabalho, desigualdades e invisibilidade social</h1>
+<p>O trabalho invisível que sustenta a sociedade</p>
+<div aria-hidden="true" class="spectrum"><span style="background:#414B83"></span><span style="background:#705093"></span><span style="background:#984E75"></span><span style="background:#AC604B"></span><span style="background:#806525"></span><span style="background:#397C83"></span>
+</div>
+</section>
+<details class="toc">
+<summary>Sumário da aula ▾</summary>
+<nav aria-label="Sumário"><a href="#t1">1. Quem trabalha para que os outros possam trabalhar?</a><a href="#t2">2. A construção social da divisão sexual do trabalho</a><a href="#t3">3. O trabalho que sustenta a vida</a><a href="#t4">4. As desigualdades na distribuição do tempo</a><a href="#t5">5. As desigualdades no mercado de trabalho</a><a href="#t6">6. Quem deve cuidar?</a><a href="#t7">7. Síntese</a><a href="#t8">8. Mapa conceitual</a><a href="#t9">9. Revisão da aprendizagem</a><a href="#t10">10. Continue a investigação</a><a href="#t11">11. Referências</a>
+</nav>
+</details>
+<main id="main">
+<!-- Seções principais (IDs de navegação): t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11 -->
+
+<section class="prose">
+<h2>Questão orientadora</h2>
+<p>Por que atividades indispensáveis à manutenção da vida são distribuídas desigualmente e permanecem desvalorizadas?</p>
+<h3>Objetivos de aprendizagem</h3>
+<p>Compreender a divisão sexual do trabalho, distinguir produção e reprodução social, interpretar dados sobre tempo e renda e analisar a organização social do cuidado.</p>
+</section><!-- Tópico 1: Quem trabalha para que os outros possam trabalhar? -->
+<details class="chapter" id="t1" open="" style="--ch:#414B83;--tint:#EBEDF7">
+<summary>
+<h2>1. Quem trabalha para que os outros possam trabalhar?</h2>
+</summary>
+<div class="chapter-body">
+<div class="prose">
+<p>Imagine uma pessoa que acorda, encontra roupas limpas, toma café e sai para trabalhar. Alguém preparou os alimentos, lavou as roupas, organizou a casa e, quando necessário, cuidou de familiares. Enquanto o emprego costuma ser reconhecido por salários, contratos e direitos, muitas dessas atividades não recebem remuneração.</p>
+<p><strong>Nem todo trabalho corresponde a um emprego.</strong> A ausência de remuneração não elimina a utilidade social de uma atividade.</p>
+</div>
+<div class="cards-inline">
+<details class="flash" data-sec="1" id="card-1">
+<summary><span class="card-title">Trabalho e emprego</span><span aria-hidden="true" class="card-invite">＋</span>
+</summary>
+<div class="answer">
+<h4>O que é?</h4>
+<p>Trabalho é a atividade humana socialmente organizada que produz bens, serviços ou condições de vida. Emprego é uma forma de trabalho remunerado em uma relação com empregador.</p>
+<h4>Como funciona?</h4>
+<p>A categoria trabalho é mais ampla que ocupação e emprego. Uma pessoa pode trabalhar por conta própria ou realizar tarefas não remuneradas sem possuir vínculo de emprego; as estatísticas de ocupação seguem critérios específicos.</p>
+<h4>Exemplos</h4>
+<div class="examples">
+<p>Quem prepara as refeições da própria família realiza trabalho doméstico sem emprego.</p>
+<p>Uma cozinheira contratada por uma escola trabalha em uma relação de emprego.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="pair reverse">
+<figure id="VIS-01"><a class="photo-link" href="https://commons.wikimedia.org/wiki/File:Casario_e_lavadeira_%C3%A0s_margens_do_rio_Tamanduate%C3%AD_-_Vincenzo_Pastore.jpg" rel="noopener" target="_blank"><img alt="Lavadeira às margens do Tamanduateí" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/7/77/Casario_e_lavadeira_%C3%A0s_margens_do_rio_Tamanduate%C3%AD_-_Vincenzo_Pastore.jpg"/></a>
+<p class="unavailable" hidden="">Imagem remota indisponível. <a href="https://commons.wikimedia.org/wiki/File:Casario_e_lavadeira_%C3%A0s_margens_do_rio_Tamanduate%C3%AD_-_Vincenzo_Pastore.jpg">Consultar no acervo</a>.</p>
+<figcaption><b>Lavadeira às margens do Tamanduateí</b>. Vincenzo Pastore, c. 1910, IMS. Domínio público indicado. <a href="https://commons.wikimedia.org/wiki/File:Casario_e_lavadeira_%C3%A0s_margens_do_rio_Tamanduate%C3%AD_-_Vincenzo_Pastore.jpg" rel="noopener" target="_blank">Ficha e fonte</a> · Imagem sem alterações.</figcaption>
+</figure>
+<div class="analysis">
+<p>O trabalho de lavagem integra a paisagem urbana, embora frequentemente ocupe posição marginal nas narrativas da modernização.</p>
+</div>
+</div>
+<details class="sub" open="">
+<summary>
+<h3>1.1. A invisibilidade social</h3>
+</summary>
+<div class="subbody">
+<div class="prose">
+<p>A <strong>invisibilidade social do trabalho</strong> ocorre quando atividades indispensáveis recebem reconhecimento insuficiente. O trabalho doméstico pode ser tratado como obrigação familiar, e a pessoa que o executa pode ser descrita como alguém que não trabalha.</p>
+</div>
+<div class="cards-inline">
+<details class="flash" data-sec="1" id="card-2">
+<summary><span class="card-title">Invisibilidade social do trabalho</span><span aria-hidden="true" class="card-invite">＋</span>
+</summary>
+<div class="answer">
+<h4>O que é?</h4>
+<p>Processo pelo qual atividades necessárias à vida coletiva recebem reconhecimento social, econômico ou institucional insuficiente.</p>
+<h4>Como funciona?</h4>
+<p>Quando o cuidado é tratado como obrigação familiar, o esforço, o tempo e as competências de quem o realiza podem deixar de ser reconhecidos. Serviços domésticos não remunerados também ficam fora da mensuração convencional do PIB, embora pesquisas específicas os registrem.</p>
+<h4>Exemplos</h4>
+<div class="examples">
+<p>Uma família pode dizer que uma pessoa dedicada aos cuidados das crianças não trabalha.</p>
+<p>Quem organiza a alimentação e os medicamentos de familiares todos os dias pode ter seu esforço ignorado ao se avaliar a contribuição de cada morador.</p>
+</div>
+</div>
+</details>
+</div>
+<figure class="diagram">
+<h4>Dimensões da invisibilidade</h4>
+<div class="diagram-grid">
+<div><b>Econômica</b>
+<p>Ausência de remuneração ou valorização insuficiente.</p>
+</div>
+<div><b>Social</b>
+<p>Naturalização das responsabilidades.</p>
+</div>
+<div><b>Estatística</b>
+<p>Exclusão de determinados indicadores, embora existam pesquisas específicas.</p>
+</div>
+<div><b>Institucional</b>
+<p>Reconhecimento insuficiente de direitos e necessidades.</p>
+</div>
+</div>
+<figcaption>Elaboração didática.</figcaption>
+</figure>
+<div class="pair">
+<figure id="VIS-02"><a class="photo-link" href="https://commons.wikimedia.org/wiki/File:Women_preparing_food.jpg" rel="noopener" target="_blank"><img alt="Preparação de alimentos" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/e/e8/Women_preparing_food.jpg"/></a>
+<p class="unavailable" hidden="">Imagem remota indisponível. <a href="https://commons.wikimedia.org/wiki/File:Women_preparing_food.jpg">Consultar no acervo</a>.</p>
+<figcaption><b>Preparação de alimentos</b>. Rhoda Baer, 2005, National Cancer Institute. Domínio público indicado. <a href="https://commons.wikimedia.org/wiki/File:Women_preparing_food.jpg" rel="noopener" target="_blank">Ficha e fonte</a> · Imagem sem alterações.</figcaption>
+</figure>
+<div class="analysis">
+<p>O preparo de alimentos é uma atividade material indispensável; a fotografia institucional não determina se o trabalho é remunerado.</p>
+</div>
+</div>
+<div class="pair reverse">
+<figure id="VIS-21"><a class="photo-link" href="https://commons.wikimedia.org/wiki/File:Lavadeiras_no_Rio_Atibaia%2C_Centro_de_Mem%C3%B3ria_-_Unicamp_%28APS_1.1.0929%29.jpg" rel="noopener" target="_blank"><img alt="Lavadeiras no rio Atibaia" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Lavadeiras_no_Rio_Atibaia%2C_Centro_de_Mem%C3%B3ria_-_Unicamp_%28APS_1.1.0929%29.jpg"/></a>
+<p class="unavailable" hidden="">Imagem remota indisponível. <a href="https://commons.wikimedia.org/wiki/File:Lavadeiras_no_Rio_Atibaia%2C_Centro_de_Mem%C3%B3ria_-_Unicamp_%28APS_1.1.0929%29.jpg">Consultar no acervo</a>.</p>
+<figcaption><b>Lavadeiras no rio Atibaia</b>. Centro de Memória da Unicamp, APS 1.1.0929; autoria e data a conferir. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0 indicada</a>. <a href="https://commons.wikimedia.org/wiki/File:Lavadeiras_no_Rio_Atibaia%2C_Centro_de_Mem%C3%B3ria_-_Unicamp_%28APS_1.1.0929%29.jpg" rel="noopener" target="_blank">Ficha e fonte</a> · Imagem sem alterações.</figcaption>
+</figure>
+<div class="analysis">
+<p>A presença de lavadeiras no espaço público evidencia o caráter social do trabalho doméstico.</p>
+</div>
+</div>
+</div>
+</details>
+<details class="sub" open="">
+<summary>
+<h3>1.2. O problema no ENEM</h3>
+</summary>
+<div class="subbody">
+<div class="prose">
+<p>A redação do ENEM 2023 propôs discutir os desafios para enfrentar a invisibilidade do trabalho de cuidado realizado pela mulher no Brasil. <a href="https://download.inep.gov.br/enem/provas_e_gabaritos/tema_redacao_2023.pdf">Consulte o documento original.</a>
+</p>
+</div>
+<aside>Para refletir: quais atividades econômicas seriam afetadas se o cuidado não remunerado fosse interrompido durante uma semana?</aside>
+</div>
+</details>
+</div>
+</details>
+<!-- Tópico 2: A construção social da divisão sexual do trabalho -->
+<details class="chapter" id="t2" open="" style="--ch:#705093;--tint:#F1EAF7">
+<summary>
+<h2>2. A construção social da divisão sexual do trabalho</h2>
+</summary>
+<div class="chapter-body">
+<div class="prose">
+<p>Para Hirata e Kergoat (2007), a <strong>divisão sexual do trabalho</strong> constitui uma forma histórica da divisão social do trabalho. As responsabilidades e expectativas atribuídas às pessoas segundo relações de gênero não decorrem simplesmente de diferenças biológicas.</p>
+</div>
+<div class="cards-inline">
+<details class="flash" data-sec="2" id="card-3">
+<summary><span class="card-title">Divisão sexual do trabalho</span><span aria-hidden="true" class="card-invite">＋</span>
+</summary>
+<div class="answer">
+<h4>O que é?</h4>
+<p>Forma histórica de divisão social do trabalho, estruturada por relações de gênero e pelos princípios de separação e hierarquização, conforme Hirata e Kergoat.</p>
+<h4>Como funciona?</h4>
+<p>Expectativas familiares, práticas escolares, contratação e promoção influenciam quem assume determinadas tarefas e quem obtém renda, prestígio e autoridade. Essa divisão se transforma historicamente e não deriva de aptidões biológicas.</p>
+<h4>Exemplos</h4>
+<div class="examples">
+<p>Uma família pode atribuir às filhas o cuidado de irmãos enquanto reserva aos filhos outras atividades.</p>
+<p>Uma empresa pode concentrar mulheres em funções de atendimento e homens nas atividades técnicas e de direção.</p>
+</div>
+</div>
+</details>
+</div>
+<details class="sub" open="">
+<summary>
+<h3>2.1. Separação e hierarquização</h3>
+</summary>
+<div class="subbody">
+<div class="prose">
+<p>O <strong>princípio da separação</strong> estabelece distinções entre trabalhos considerados masculinos e femininos.</p>
+</div>
+<div class="cards-inline">
+<details class="flash" data-sec="2" id="card-4">
+<summary><span class="card-title">Princípio da separação</span><span aria-hidden="true" class="card-invite">＋</span>
+</summary>
+<div class="answer">
+<h4>O que é?</h4>
+<p>Princípio da divisão sexual do trabalho que distingue socialmente trabalhos considerados masculinos e femininos.</p>
+<h4>Como funciona?</h4>
+<p>A socialização e as práticas institucionais orientam pessoas para diferentes responsabilidades e profissões. A concentração de um gênero em uma ocupação não comprova aptidão natural.</p>
+<h4>Exemplos</h4>
+<div class="examples">
+<p>Uma oficina pode recrutar apenas homens por considerar a mecânica uma atividade masculina.</p>
+<p>Uma escola pode incentivar meninas a participar de atividades de cuidado e meninos a operar equipamentos.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="pair">
+<figure id="VIS-05"><a class="photo-link" href="https://commons.wikimedia.org/wiki/File:Mary_Jackson_working_%28LRC-1980-B701_P-00043%29.jpg" rel="noopener" target="_blank"><img alt="Mary Jackson em atividade profissional" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/f/f8/Mary_Jackson_working_%28LRC-1980-B701_P-00043%29.jpg"/></a>
+<p class="unavailable" hidden="">Imagem remota indisponível. <a href="https://commons.wikimedia.org/wiki/File:Mary_Jackson_working_%28LRC-1980-B701_P-00043%29.jpg">Consultar no acervo</a>.</p>
+<figcaption><b>Mary Jackson em atividade profissional</b>. Bob Nye/NASA, 7 jan. 1980. Domínio público indicado. <a href="https://commons.wikimedia.org/wiki/File:Mary_Jackson_working_%28LRC-1980-B701_P-00043%29.jpg" rel="noopener" target="_blank">Ficha e fonte</a> · Imagem sem alterações.</figcaption>
+</figure>
+<div class="analysis">
+<p>A atuação de uma engenheira negra contrasta com a associação exclusiva entre masculinidade e trabalho técnico.</p>
+</div>
+</div>
+<div class="prose">
+<p>O <strong>princípio da hierarquização</strong> estabelece uma valorização desigual dessas atividades. Trabalhos associados aos homens tendem a receber maior reconhecimento social e econômico. <em>Os dois princípios operam conjuntamente, mas suas formas concretas variam historicamente.</em>
+</p>
+</div>
+<div class="cards-inline">
+<details class="flash" data-sec="2" id="card-5">
+<summary><span class="card-title">Princípio da hierarquização</span><span aria-hidden="true" class="card-invite">＋</span>
+</summary>
+<div class="answer">
+<h4>O que é?</h4>
+<p>Princípio da divisão sexual do trabalho pelo qual as atividades associadas aos homens tendem a receber maior valorização econômica e social que as atribuídas às mulheres.</p>
+<h4>Como funciona?</h4>
+<p>As instituições distribuem prestígio, remuneração e autoridade de modo desigual. A complexidade e a necessidade social de uma atividade nem sempre se traduzem em reconhecimento equivalente.</p>
+<h4>Exemplos</h4>
+<div class="examples">
+<p>Uma organização pode remunerar pouco profissionais de cuidado apesar da qualificação e responsabilidade exigidas.</p>
+<p>Uma família pode considerar prioritário o emprego do homem e desvalorizar o trabalho doméstico realizado pela mulher.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="pair reverse">
+<figure id="VIS-06"><a class="photo-link" href="https://commons.wikimedia.org/wiki/File:Diecasters_-_two_female_factory_workers%28GN15057%29.jpg" rel="noopener" target="_blank"><img alt="Trabalhadoras em atividade industrial" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Diecasters_-_two_female_factory_workers%28GN15057%29.jpg"/></a>
+<p class="unavailable" hidden="">Imagem remota indisponível. <a href="https://commons.wikimedia.org/wiki/File:Diecasters_-_two_female_factory_workers%28GN15057%29.jpg">Consultar no acervo</a>.</p>
+<figcaption><b>Trabalhadoras em atividade industrial</b>. History Trust of South Australia, GN15057. <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 indicada</a>. <a href="https://commons.wikimedia.org/wiki/File:Diecasters_-_two_female_factory_workers%28GN15057%29.jpg" rel="noopener" target="_blank">Ficha e fonte</a> · Imagem sem alterações.</figcaption>
+</figure>
+<div class="analysis">
+<p>O documento ajuda a desnaturalizar a associação entre trabalho industrial e masculinidade.</p>
+</div>
+</div>
+<figure class="diagram">
+<h4>Dois princípios articulados</h4>
+<div class="diagram-grid">
+<div><b>Separação</b>
+<p>Quem realiza quais atividades?</p>
+</div>
+<div><b>Hierarquização</b>
+<p>Quais atividades recebem maior valor?</p>
+</div>
+</div>
+<figcaption>Hirata e Kergoat (2007).</figcaption>
+</figure>
+</div>
+</details>
+<details class="sub" open="">
+<summary>
+<h3>2.2. Naturalização das desigualdades</h3>
+</summary>
+<div class="subbody">
+<div class="prose">
+<p>A <strong>naturalização</strong> apresenta relações historicamente produzidas como inevitáveis ou inatas. Brinquedos, expectativas familiares e práticas escolares podem influenciar escolhas profissionais e responsabilidades domésticas, sem determinar totalmente as trajetórias individuais.</p>
+</div>
+<div class="cards-inline">
+<details class="flash" data-sec="2" id="card-6">
+<summary><span class="card-title">Naturalização</span><span aria-hidden="true" class="card-invite">＋</span>
+</summary>
+<div class="answer">
+<h4>O que é?</h4>
+<p>Processo pelo qual relações historicamente construídas passam a ser percebidas como inatas ou inevitáveis.</p>
+<h4>Como funciona?</h4>
+<p>Expectativas repetidas na família, na escola e no trabalho transformam convenções em supostas evidências naturais. Isso dificulta perceber que normas de gênero podem mudar.</p>
+<h4>Exemplos</h4>
+<div class="examples">
+<p>Afirmar que meninas nascem sabendo cuidar de bebês ignora o aprendizado dessas habilidades.</p>
+<p>Presumir que homens são naturalmente melhores líderes transforma uma expectativa social em suposta capacidade biológica.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="pair">
+<figure id="VIS-04"><a class="photo-link" href="https://commons.wikimedia.org/wiki/File:Brinquedo_-_Boneca_de_Papel%2C_Acervo_do_Museu_Paulista_da_USP_%281%29.jpg" rel="noopener" target="_blank"><img alt="Boneca de papel do acervo do Museu Paulista" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/e/eb/Brinquedo_-_Boneca_de_Papel%2C_Acervo_do_Museu_Paulista_da_USP_%281%29.jpg"/></a>
+<p class="unavailable" hidden="">Imagem remota indisponível. <a href="https://commons.wikimedia.org/wiki/File:Brinquedo_-_Boneca_de_Papel%2C_Acervo_do_Museu_Paulista_da_USP_%281%29.jpg">Consultar no acervo</a>.</p>
+<figcaption><b>Boneca de papel do acervo do Museu Paulista</b>. Museu Paulista da USP, conjunto temático Brinquedos; data da peça não confirmada. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0 indicada</a>. <a href="https://commons.wikimedia.org/wiki/File:Brinquedo_-_Boneca_de_Papel%2C_Acervo_do_Museu_Paulista_da_USP_%281%29.jpg" rel="noopener" target="_blank">Ficha e fonte</a> · Imagem sem alterações.</figcaption>
+</figure>
+<div class="analysis">
+<p>Brinquedos podem participar da socialização de gênero. O objeto, isoladamente, não demonstra quem brincava com ele nem como era utilizado.</p>
+</div>
+</div>
+<figure class="diagram">
+<h4>Da socialização às desigualdades</h4>
+<div class="diagram-grid">
+<div><b>Socialização</b>
+<p>Expectativas e competências incentivadas.</p>
+</div>
+<div><b>Naturalização</b>
+<p>Atribuições tratadas como inatas.</p>
+</div>
+<div><b>Separação e hierarquização</b>
+<p>Distribuição e valorização desiguais.</p>
+</div>
+</div>
+<figcaption>Relações analíticas, não sequência causal inevitável.</figcaption>
+</figure>
+<div class="prose">
+<p><u>Desnaturalizar essas desigualdades é reconhecer sua possibilidade de transformação social.</u>
+</p>
+</div>
+</div>
+</details>
+</div>
+</details>
+<!-- Tópico 3: O trabalho que sustenta a vida -->
+<details class="chapter" id="t3" open="" style="--ch:#984E75;--tint:#F7E9F1">
+<summary>
+<h2>3. O trabalho que sustenta a vida</h2>
+</summary>
+<div class="chapter-body">
+<div class="prose">
+<p>Arruzza, Bhattacharya e Fraser (2019) argumentam que a produção econômica depende das atividades que mantêm a vida das pessoas. A <strong>reprodução social</strong> compreende alimentação, educação, higiene, descanso e cuidados cotidianos e geracionais. Escolas, hospitais, famílias e comunidades participam desse processo; ele não se restringe ao domicílio nem ao trabalho não remunerado.</p>
+</div>
+<div class="cards-inline">
+<details class="flash" data-sec="3" id="card-7">
+<summary><span class="card-title">Reprodução social</span><span aria-hidden="true" class="card-invite">＋</span>
+</summary>
+<div class="answer">
+<h4>O que é?</h4>
+<p>Conjunto de atividades, relações e instituições que sustentam a vida cotidiana e entre gerações, incluindo a manutenção e formação da força de trabalho.</p>
+<h4>Como funciona?</h4>
+<p>Alimentação, saúde, educação, descanso e cuidado garantem condições para a participação na vida social e econômica. Essas atividades ocorrem nas famílias, no Estado, no mercado e nas comunidades, com ou sem remuneração.</p>
+<h4>Exemplos</h4>
+<div class="examples">
+<p>Uma família prepara refeições e organiza o descanso de seus membros, inclusive daqueles que trabalham fora.</p>
+<p>Uma escola pública oferece educação e alimentação, contribuindo para a formação das novas gerações.</p>
+</div>
+</div>
+</details>
+</div>
+<figure class="diagram">
+<h4>Produção e reprodução social</h4>
+<div class="diagram-grid">
+<div><b>Produção econômica</b>
+<p>Bens, serviços e renda sustentam condições de vida.</p>
+</div>
+<div><b>Reprodução social</b>
+<p>Mantém a vida e a capacidade de trabalhar.</p>
+</div>
+</div>
+<figcaption>Interdependência entre esferas, sem separação espacial rígida. Arruzza, Bhattacharya e Fraser (2019).</figcaption>
+</figure>
+<details class="sub" open="">
+<summary>
+<h3>3.1. Capitalismo e trabalho doméstico</h3>
+</summary>
+<div class="subbody">
+<div class="prose">
+<p>Federici (2017) interpreta a formação do capitalismo a partir da expropriação dos meios de subsistência e da reorganização do trabalho necessário à reprodução da força de trabalho. Em determinados contextos, a separação entre atividades remuneradas e domésticas contribuiu para a dependência econômica das mulheres. <em>Trata-se de uma interpretação historiográfica específica, não de um consenso historiográfico.</em>
+</p>
+</div>
+<div class="diptych">
+<figure id="AUT-01"><a class="photo-link" href="https://commons.wikimedia.org/wiki/File:Silvia_Federici.jpg" rel="noopener" target="_blank"><img alt="Silvia Federici, MACBA" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/b/b2/Silvia_Federici.jpg"/></a>
+<p class="unavailable" hidden="">Imagem remota indisponível. <a href="https://commons.wikimedia.org/wiki/File:Silvia_Federici.jpg">Consultar no acervo</a>.</p>
+<figcaption><b>Silvia Federici, MACBA</b>. Kippelboy, 20 maio 2012. <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Silvia_Federici.jpg" rel="noopener" target="_blank">Ficha e fonte</a> · Imagem sem alterações.</figcaption>
+</figure>
+<figure id="AUT-02"><a class="photo-link" href="https://commons.wikimedia.org/wiki/File:NancyFraser.JPG" rel="noopener" target="_blank"><img alt="Nancy Fraser, Jena" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/d/d5/NancyFraser.JPG"/></a>
+<p class="unavailable" hidden="">Imagem remota indisponível. <a href="https://commons.wikimedia.org/wiki/File:NancyFraser.JPG">Consultar no acervo</a>.</p>
+<figcaption><b>Nancy Fraser, Jena</b>. Bunnyfrosch, 2008. <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. <a href="https://commons.wikimedia.org/wiki/File:NancyFraser.JPG" rel="noopener" target="_blank">Ficha e fonte</a> · Imagem sem alterações.</figcaption>
+</figure>
+</div>
+</div>
+</details>
+<details class="sub" open="">
+<summary>
+<h3>3.2. Trabalho doméstico e cuidado</h3>
+</summary>
+<div class="subbody">
+<div class="prose">
+<p>O <strong>trabalho doméstico não remunerado</strong> mantém as condições materiais do domicílio: limpeza, roupas e preparação de refeições.</p>
+</div>
+<div class="cards-inline">
+<details class="flash" data-sec="3" id="card-8">
+<summary><span class="card-title">Trabalho doméstico não remunerado</span><span aria-hidden="true" class="card-invite">＋</span>
+</summary>
+<div class="answer">
+<h4>O que é?</h4>
+<p>Atividades realizadas sem pagamento para manter as condições materiais do domicílio e atender necessidades de seus moradores.</p>
+<h4>Como funciona?</h4>
+<p>Essas tarefas exigem tempo, conhecimentos e recursos, mesmo quando não envolvem uma relação salarial. Sua distribuição desigual pode limitar o acesso de quem as executa a outras atividades.</p>
+<h4>Exemplos</h4>
+<div class="examples">
+<p>Preparar diariamente as refeições da família sem receber pagamento.</p>
+<p>Lavar roupas e higienizar a residência para uso dos moradores.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="prose">
+<p>Hirata e Guimarães (2012) analisam o <strong>trabalho de cuidado</strong> como atividade e relação social que exige tempo, conhecimentos e responsabilidade. O cuidado direto atende imediatamente uma pessoa; o indireto produz as condições materiais necessárias a seu bem-estar.</p>
+</div>
+<div class="cards-inline">
+<details class="flash" data-sec="3" id="card-9">
+<summary><span class="card-title">Trabalho de cuidado</span><span aria-hidden="true" class="card-invite">＋</span>
+</summary>
+<div class="answer">
+<h4>O que é?</h4>
+<p>Atividades que atendem necessidades físicas, sociais e emocionais das pessoas, diretamente ou por meio da criação de condições para seu bem-estar.</p>
+<h4>Como funciona?</h4>
+<p>O cuidado direto envolve interação com quem necessita de assistência; o indireto envolve tarefas materiais que sustentam essa assistência. Ambos podem ocorrer de forma remunerada ou não.</p>
+<h4>Exemplos</h4>
+<div class="examples">
+<p>Auxiliar uma pessoa idosa a se alimentar é cuidado direto.</p>
+<p>Preparar alimentos adequados às necessidades de um familiar é cuidado indireto.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="pair">
+<figure id="VIS-07"><a class="photo-link" href="https://commons.wikimedia.org/wiki/File:For%C3%A7a_Expedicion%C3%A1ria_Brasileira_-_Solenidade_na_Diretoria_de_Sa%C3%BAde_do_Ex%C3%A9rcito_com_a_presen%C3%A7a_das_enfermeiras_expedicion%C3%A1rias.jpg" rel="noopener" target="_blank"><img alt="Enfermeiras da Força Expedicionária Brasileira" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/b/b3/For%C3%A7a_Expedicion%C3%A1ria_Brasileira_-_Solenidade_na_Diretoria_de_Sa%C3%BAde_do_Ex%C3%A9rcito_com_a_presen%C3%A7a_das_enfermeiras_expedicion%C3%A1rias.jpg"/></a>
+<p class="unavailable" hidden="">Imagem remota indisponível. <a href="https://commons.wikimedia.org/wiki/File:For%C3%A7a_Expedicion%C3%A1ria_Brasileira_-_Solenidade_na_Diretoria_de_Sa%C3%BAde_do_Ex%C3%A9rcito_com_a_presen%C3%A7a_das_enfermeiras_expedicion%C3%A1rias.jpg">Consultar no acervo</a>.</p>
+<figcaption><b>Enfermeiras da Força Expedicionária Brasileira</b>. Arquivo Nacional, Fundo Agência Nacional, 1944; autoria não identificada. Domínio público indicado. <a href="https://commons.wikimedia.org/wiki/File:For%C3%A7a_Expedicion%C3%A1ria_Brasileira_-_Solenidade_na_Diretoria_de_Sa%C3%BAde_do_Ex%C3%A9rcito_com_a_presen%C3%A7a_das_enfermeiras_expedicion%C3%A1rias.jpg" rel="noopener" target="_blank">Ficha e fonte</a> · Imagem sem alterações.</figcaption>
+</figure>
+<div class="analysis">
+<p>O registro institucional evidencia o reconhecimento profissional da enfermagem.</p>
+</div>
+</div>
+<div class="pair reverse">
+<figure id="VIS-20"><a class="photo-link" href="https://commons.wikimedia.org/wiki/File:Alimenta%C3%A7%C3%A3o_na_escola_%2816237435876%29.jpg" rel="noopener" target="_blank"><img alt="Alimentação escolar em uma creche" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/3/33/Alimenta%C3%A7%C3%A3o_na_escola_%2816237435876%29.jpg"/></a>
+<p class="unavailable" hidden="">Imagem remota indisponível. <a href="https://commons.wikimedia.org/wiki/File:Alimenta%C3%A7%C3%A3o_na_escola_%2816237435876%29.jpg">Consultar no acervo</a>.</p>
+<figcaption><b>Alimentação escolar em uma creche</b>. Sergio Amaral/MDS, São José dos Campos, 2014. <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0 indicada</a>. <a href="https://commons.wikimedia.org/wiki/File:Alimenta%C3%A7%C3%A3o_na_escola_%2816237435876%29.jpg" rel="noopener" target="_blank">Ficha e fonte</a> · Imagem sem alterações.</figcaption>
+</figure>
+<div class="analysis">
+<p>A alimentação escolar integra a reprodução social mediante serviços institucionais.</p>
+</div>
+</div>
+<div class="pair">
+<figure id="VIS-09"><a class="photo-link" href="https://commons.wikimedia.org/wiki/File:Desenvolvimento_social_%2816263334935%29.jpg" rel="noopener" target="_blank"><img alt="Atividades em creche brasileira" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/d/dd/Desenvolvimento_social_%2816263334935%29.jpg"/></a>
+<p class="unavailable" hidden="">Imagem remota indisponível. <a href="https://commons.wikimedia.org/wiki/File:Desenvolvimento_social_%2816263334935%29.jpg">Consultar no acervo</a>.</p>
+<figcaption><b>Atividades em creche brasileira</b>. Sergio Amaral/MDS, Centro de Educação Infantil Professor Paulo Cesar dos Santos Mortari, 2014. <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0 indicada</a>. <a href="https://commons.wikimedia.org/wiki/File:Desenvolvimento_social_%2816263334935%29.jpg" rel="noopener" target="_blank">Ficha e fonte</a> · Imagem sem alterações.</figcaption>
+</figure>
+<div class="analysis">
+<p>As atividades de educação infantil integram a reprodução social e complementam o cuidado familiar.</p>
+</div>
+</div>
+</div>
+</details>
+<details class="sub" open="">
+<summary>
+<h3>3.3. Economia do cuidado</h3>
+</summary>
+<div class="subbody">
+<div class="prose">
+<p>A <strong>economia do cuidado</strong> reúne atividades, serviços e recursos mobilizados para atender necessidades humanas. Uma refeição preparada para a família, em geral, não integra diretamente o PIB como serviço doméstico não remunerado, ao contrário da refeição produzida em um restaurante. Sua utilidade social não é menor por isso.</p>
+</div>
+<div class="cards-inline">
+<details class="flash" data-sec="3" id="card-10">
+<summary><span class="card-title">Economia do cuidado</span><span aria-hidden="true" class="card-invite">＋</span>
+</summary>
+<div class="answer">
+<h4>O que é?</h4>
+<p>Conjunto de atividades, recursos, serviços e instituições mobilizados para atender necessidades de cuidado, mediante trabalho remunerado ou não.</p>
+<h4>Como funciona?</h4>
+<p>A provisão de cuidado exige pessoas, tempo, infraestrutura e financiamento. As formas de organizar esses recursos influenciam o acesso aos serviços e a autonomia econômica de quem cuida.</p>
+<h4>Exemplos</h4>
+<div class="examples">
+<p>Uma prefeitura mantém creches, contrata profissionais e financia alimentação infantil.</p>
+<p>Uma família distribui turnos não remunerados para acompanhar uma pessoa que precisa de assistência.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="prose">
+<p>A questão 10 da prova Q da FUVEST 2024 relaciona reprodução social e mensuração econômica. <a href="https://www.fuvest.br/wp-content/uploads/fuvest2024_primeira_fase_prova_Q.pdf#page=5">Consulte a prova original.</a>
+</p>
+</div>
+<div class="prose">
+<p>O cuidado não se restringe à esfera familiar. Guimarães e Pinheiro (2023), a partir da PNAD Contínua de 2019, identificam quase 24 milhões de pessoas ocupadas em atividades remuneradas de cuidado no Brasil, aproximadamente um quarto da população ocupada. Dessas pessoas, 75,3% eram mulheres. Trata-se de uma estimativa baseada em uma definição abrangente das ocupações de cuidado, não de um setor único nas classificações oficiais da economia.</p>
+</div>
+<figure class="chart care-scale">
+<h4>O mercado remunerado de cuidado no Brasil</h4>
+<div class="care-metrics">
+<div><strong>23,95 milhões</strong><span>Pessoas ocupadas</span>
+</div>
+<div><strong>≈ 18 milhões</strong><span>Mulheres ocupadas</span>
+</div>
+</div>
+<div class="income-legend"><span><i class="swatch female"></i>Mulheres: 75,3%</span><span><i class="swatch male"></i>Homens: 24,7%</span>
+</div>
+<div aria-hidden="true" class="track pct-track">
+<div style="width:75.3%;background:#984E75">
+</div>
+<div style="width:24.7%;background:#414B83">
+</div>
+</div>
+<figcaption>Brasil, 2019. Guimarães e Pinheiro (2023), tabelas 2 e 3, com base na PNAD Contínua. Estimativa de mulheres calculada a partir do total e da proporção publicada. <a href="https://repositorio.ipea.gov.br/server/api/core/bitstreams/851a8f01-35bf-472f-8da3-c669475d1c54/content">Fonte</a>.</figcaption>
+</figure>
+</div>
+</details>
+<details class="sub increment-v3" id="halo-cuidado-v3" open="">
+<summary>
+<h3>3.4. O halo do cuidado</h3>
+</summary>
+<div class="subbody">
+<div class="prose">
+<p>Para investigar a diversidade das ocupações de cuidado, Guimarães e Pinheiro (2023) organizam o setor em cinco círculos. A classificação considera a interação direta ou indireta com as pessoas cuidadas, a recorrência do contato e o contexto doméstico ou não doméstico do trabalho.</p>
+</div>
+<figure class="diagram halo-figure">
+<h4>O halo do cuidado: participação feminina por círculo</h4>
+<div class="halo-layout"><svg aria-label="Cinco círculos concêntricos do halo do cuidado, do núcleo doméstico direto ao cuidado indireto fora do domicílio." class="halo-svg" role="img" viewbox="0 0 340 340"><circle cx="170" cy="170" fill="#414B83" r="155" stroke="#f8f7f4" stroke-width="2"></circle><circle cx="170" cy="170" fill="#397C83" r="125" stroke="#f8f7f4" stroke-width="2"></circle><circle cx="170" cy="170" fill="#AC604B" r="95" stroke="#f8f7f4" stroke-width="2"></circle><circle cx="170" cy="170" fill="#984E75" r="65" stroke="#f8f7f4" stroke-width="2"></circle><circle cx="170" cy="170" fill="#705093" r="35" stroke="#f8f7f4" stroke-width="2"></circle><text fill="white" font-size="14" font-weight="700" text-anchor="middle" x="170" y="174">97,8%</text><text fill="white" font-size="14" font-weight="700" text-anchor="middle" x="170" y="120">90,5%</text><text fill="white" font-size="14" font-weight="700" text-anchor="middle" x="170" y="90">88,2%</text><text fill="white" font-size="14" font-weight="700" text-anchor="middle" x="170" y="60">73,4%</text><text fill="white" font-size="14" font-weight="700" text-anchor="middle" x="170" y="30">59,1%</text></svg><ol class="halo-list">
+<li><span class="halo-key" style="background:#705093">1</span>
+<div><b>Cuidado doméstico direto e recorrente</b><br/><span>Babás e cuidadores pessoais em domicílios.</span>
+</div><strong>97,8%</strong>
+</li>
+<li><span class="halo-key" style="background:#984E75">2</span>
+<div><b>Cuidado doméstico indireto e recorrente</b><br/><span>Limpeza e preparo de refeições no emprego doméstico.</span>
+</div><strong>90,5%</strong>
+</li>
+<li><span class="halo-key" style="background:#AC604B">3</span>
+<div><b>Cuidado direto e recorrente fora do domicílio</b><br/><span>Equipes de enfermagem e docentes da educação infantil.</span>
+</div><strong>88,2%</strong>
+</li>
+<li><span class="halo-key" style="background:#397C83">4</span>
+<div><b>Cuidado direto menos recorrente fora do domicílio</b><br/><span>Medicina, fisioterapia, docência no ensino fundamental e serviços de beleza.</span>
+</div><strong>73,4%</strong>
+</li>
+<li><span class="halo-key" style="background:#414B83">5</span>
+<div><b>Cuidado indireto menos recorrente fora do domicílio</b><br/><span>Limpeza, restaurantes e lavanderias.</span>
+</div><strong>59,1%</strong>
+</li>
+</ol>
+</div>
+<figcaption>Brasil, 2019. Adaptação de Guimarães e Pinheiro (2023), tabela 3. Percentual de mulheres no interior de cada círculo, não percentual do total de mulheres. O tamanho dos círculos não representa o número de ocupados. <a href="https://repositorio.ipea.gov.br/server/api/core/bitstreams/851a8f01-35bf-472f-8da3-c669475d1c54/content">Fonte</a>.</figcaption>
+</figure>
+<div class="prose">
+<p>A presença feminina é majoritária nos cinco grupos, mas chega a quase 98% no cuidado doméstico direto e recorrente. A proporção diminui à medida que se amplia a definição de cuidado. Isso evidencia a relação entre a divisão sexual do trabalho e as formas de organização das atividades necessárias à vida. A distribuição também é atravessada por desigualdades raciais e de classe, examinadas adiante no trabalho doméstico remunerado.</p>
+</div>
+</div>
+</details>
+</div>
+</details>
+<!-- Tópico 4: As desigualdades na distribuição do tempo -->
+<details class="chapter" id="t4" open="" style="--ch:#AC604B;--tint:#FAEDE8">
+<summary>
+<h2>4. As desigualdades na distribuição do tempo</h2>
+</summary>
+<div class="chapter-body">
+<div class="prose">
+<p>O tempo constitui um recurso social. A distribuição desigual das responsabilidades domésticas limita as possibilidades de descanso, lazer, formação educacional, participação política e desenvolvimento profissional.</p>
+</div>
+<div class="pair">
+<figure id="VIS-10"><a class="photo-link" href="https://commons.wikimedia.org/wiki/File:Naz%C3%A1ria-Piau%C3%AD-mulher_lava_roupa_no_rio_Parna%C3%ADba.jpg" rel="noopener" target="_blank"><img alt="Lavagem de roupas no rio Parnaíba" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Naz%C3%A1ria-Piau%C3%AD-mulher_lava_roupa_no_rio_Parna%C3%ADba.jpg"/></a>
+<p class="unavailable" hidden="">Imagem remota indisponível. <a href="https://commons.wikimedia.org/wiki/File:Naz%C3%A1ria-Piau%C3%AD-mulher_lava_roupa_no_rio_Parna%C3%ADba.jpg">Consultar no acervo</a>.</p>
+<figcaption><b>Lavagem de roupas no rio Parnaíba</b>. Wilson Dias/Agência Brasil, Nazária (PI), 16 nov. 2007. <a href="https://creativecommons.org/licenses/by/3.0/br/">CC BY 3.0 BR</a>. <a href="https://commons.wikimedia.org/wiki/File:Naz%C3%A1ria-Piau%C3%AD-mulher_lava_roupa_no_rio_Parna%C3%ADba.jpg" rel="noopener" target="_blank">Ficha e fonte</a> · Imagem sem alterações.</figcaption>
+</figure>
+<div class="analysis">
+<p>O registro evidencia o esforço material associado à lavagem de roupas; não informa a duração da atividade nem sua remuneração.</p>
+</div>
+</div>
+<details class="sub" open="">
+<summary>
+<h3>4.1. O que revelam os dados?</h3>
+</summary>
+<div class="subbody">
+<figure class="chart">
+<h4>Horas semanais de afazeres domésticos e cuidado. Brasil. 2022</h4>
+<p class="caption">Escala das barras: 0 a 25 h</p>
+<div class="barlabel"><span>Mulheres</span><strong>21,3 h</strong>
+</div>
+<div class="track">
+<div style="width:85.20%;background:#984E75">
+</div>
+</div>
+<div class="barlabel"><span>Homens</span><strong>11,7 h</strong>
+</div>
+<div class="track">
+<div style="width:46.80%;background:#414B83">
+</div>
+</div>
+<figcaption>IBGE, PNAD Contínua 2022, pessoas de 14 anos ou mais que realizaram as atividades. <a href="https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/37621-em-2022-mulheres-dedicaram-9-6-horas-por-semana-a-mais-do-que-os-homens-aos-afazeres-domesticos-ou-ao-cuidado-de-pessoas">Fonte</a>.</figcaption>
+</figure>
+<div class="prose">
+<p>A diferença é de 9,6 horas semanais, ou cerca de 82% a mais em relação aos homens. Uma projeção de 52 semanas corresponde a aproximadamente 499 horas adicionais, não a uma medição anual direta.</p>
+</div>
+</div>
+</details>
+<details class="sub" open="">
+<summary>
+<h3>4.2. Dupla jornada e pobreza de tempo</h3>
+</summary>
+<div class="subbody">
+<div class="prose">
+<p>A <strong>dupla jornada</strong> corresponde à acumulação de trabalho remunerado com atividades domésticas e de cuidado não remuneradas. Bruschini (2007) demonstra que a participação feminina no mercado de trabalho brasileiro cresceu sem redistribuição equivalente das responsabilidades familiares. Entre pessoas ocupadas em 2022, as mulheres dedicavam 6,8 horas semanais a mais ao trabalho doméstico e ao cuidado (IBGE, 2023).</p>
+</div>
+<div class="cards-inline">
+<details class="flash" data-sec="4" id="card-11">
+<summary><span class="card-title">Dupla jornada</span><span aria-hidden="true" class="card-invite">＋</span>
+</summary>
+<div class="answer">
+<h4>O que é?</h4>
+<p>Acumulação de trabalho remunerado com responsabilidades domésticas e de cuidado não remuneradas.</p>
+<h4>Como funciona?</h4>
+<p>Quando a participação no emprego não é acompanhada da redistribuição das tarefas familiares, a carga total de trabalho pode aumentar. Isso reduz o tempo disponível para outras atividades, mesmo entre pessoas com jornadas profissionais iguais.</p>
+<h4>Exemplos</h4>
+<div class="examples">
+<p>Uma atendente pode cumprir o expediente no comércio e preparar sozinha as refeições da família.</p>
+<p>Uma professora pode trabalhar na escola e assumir diariamente o acompanhamento de um familiar que necessita de cuidado.</p>
+</div>
+</div>
+</details>
+</div>
+<figure class="diagram">
+<h4>Um dia de 24 horas</h4>
+<div class="diagram-grid">
+<div><b>Trabalhadora</b>
+<p>8 h emprego + 4 h cuidado + 2 h transporte + 8 h sono + 2 h restantes.</p>
+</div>
+<div><b>Trabalhador</b>
+<p>8 h emprego + 1 h cuidado + 2 h transporte + 8 h sono + 5 h restantes.</p>
+</div>
+</div>
+<figcaption>Distribuição possível de atividades em um dia.</figcaption>
+</figure>
+<div class="prose">
+<p>A <strong>pobreza de tempo</strong> ocorre quando a carga de atividades obrigatórias restringe o tempo disponível para outras necessidades. Duas pessoas com a mesma remuneração podem ter oportunidades de formação e descanso muito diferentes.</p>
+</div>
+<div class="cards-inline">
+<details class="flash" data-sec="4" id="card-12">
+<summary><span class="card-title">Pobreza de tempo</span><span aria-hidden="true" class="card-invite">＋</span>
+</summary>
+<div class="answer">
+<h4>O que é?</h4>
+<p>Insuficiência de tempo disponível para descanso, lazer, formação e outras necessidades diante das atividades obrigatórias.</p>
+<h4>Como funciona?</h4>
+<p>A combinação de emprego, deslocamentos e responsabilidades domésticas pode restringir escolhas. Duas pessoas com rendas semelhantes podem dispor de oportunidades diferentes por causa da distribuição de seu tempo.</p>
+<h4>Exemplos</h4>
+<div class="examples">
+<p>Uma trabalhadora pode deixar de frequentar um curso porque precisa cuidar dos filhos à noite.</p>
+<p>Um cuidador familiar pode não conseguir participar de atividades comunitárias por falta de alguém com quem dividir a assistência.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="pair reverse">
+<figure id="VIS-11"><a class="photo-link" href="https://commons.wikimedia.org/wiki/File:20230505-FNS-UNK-0023_%2853219525811%29.jpg" rel="noopener" target="_blank"><img alt="Participação masculina no cuidado" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/4/4c/20230505-FNS-UNK-0023_%2853219525811%29.jpg"/></a>
+<p class="unavailable" hidden="">Imagem remota indisponível. <a href="https://commons.wikimedia.org/wiki/File:20230505-FNS-UNK-0023_%2853219525811%29.jpg">Consultar no acervo</a>.</p>
+<figcaption><b>Participação masculina no cuidado</b>. USDA, 5 maio 2023. Domínio público indicado. <a href="https://commons.wikimedia.org/wiki/File:20230505-FNS-UNK-0023_%2853219525811%29.jpg" rel="noopener" target="_blank">Ficha e fonte</a> · Imagem sem alterações.</figcaption>
+</figure>
+<div class="analysis">
+<p>A participação de um homem em atividade de cuidado questiona a naturalização das responsabilidades femininas.</p>
+</div>
+</div>
+<div class="pair">
+<figure id="VIS-12"><a class="photo-link" href="https://commons.wikimedia.org/wiki/File:Crian%C3%A7as_de_Sobradinho_ganham_mais_duas_creches_%2816940038257%29.jpg" rel="noopener" target="_blank"><img alt="Cuidado infantil e oferta de creches no Brasil" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/4/43/Crian%C3%A7as_de_Sobradinho_ganham_mais_duas_creches_%2816940038257%29.jpg"/></a>
+<p class="unavailable" hidden="">Imagem remota indisponível. <a href="https://commons.wikimedia.org/wiki/File:Crian%C3%A7as_de_Sobradinho_ganham_mais_duas_creches_%2816940038257%29.jpg">Consultar no acervo</a>.</p>
+<figcaption><b>Cuidado infantil e oferta de creches no Brasil</b>. Pedro Ventura/Agência Brasília, Creche Canela-de-Ema, Sobradinho II (DF), 14 abr. 2015. <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Crian%C3%A7as_de_Sobradinho_ganham_mais_duas_creches_%2816940038257%29.jpg" rel="noopener" target="_blank">Ficha e fonte</a> · Imagem sem alterações.</figcaption>
+</figure>
+<div class="analysis">
+<p>A oferta de creches permite compartilhar responsabilidades de cuidado e pode ampliar a disponibilidade de tempo dos responsáveis para o trabalho. O registro não identifica a situação laboral das mães das crianças.</p>
+</div>
+</div>
+</div>
+</details>
+<details class="sub" open="">
+<summary>
+<h3>4.3. Modelos de organização doméstica</h3>
+</summary>
+<div class="subbody">
+<div class="prose">
+<p>Hirata e Kergoat (2007) distinguem quatro modalidades de articulação entre vida profissional e familiar. Elas podem coexistir na mesma família.</p>
+</div>
+<figure class="diagram">
+<h4>Quatro modelos</h4>
+<div class="diagram-grid">
+<div><b>Tradicional</b>
+<p>Homem provedor, mulher responsável pelo trabalho doméstico.</p>
+</div>
+<div><b>Conciliação</b>
+<p>Mulher acumula emprego e responsabilidades domésticas.</p>
+</div>
+<div><b>Parceria</b>
+<p>Responsabilidades negociadas e compartilhadas, sem igualdade automática.</p>
+</div>
+<div><b>Delegação</b>
+<p>Parte das tarefas transferida a outras pessoas, frequentemente mulheres contratadas.</p>
+</div>
+</div>
+<figcaption>Tipos analíticos, não classificação exaustiva das famílias.</figcaption>
+</figure>
+<div class="prose">
+<p>A <strong>delegação do trabalho doméstico</strong> pode ampliar o tempo disponível de uma mulher mediante a contratação de outra. A redistribuição entre mulheres não necessariamente altera a divisão sexual do trabalho na sociedade; as desigualdades raciais serão aprofundadas na aula 3.2.</p>
+</div>
+<div class="cards-inline">
+<details class="flash" data-sec="4" id="card-13">
+<summary><span class="card-title">Delegação do trabalho doméstico</span><span aria-hidden="true" class="card-invite">＋</span>
+</summary>
+<div class="answer">
+<h4>O que é?</h4>
+<p>Transferência de parte das responsabilidades domésticas ou de cuidado para outras pessoas.</p>
+<h4>Como funciona?</h4>
+<p>A contratação permite que famílias com recursos liberem tempo para outras atividades. Quando as tarefas são transferidas principalmente a outras mulheres, a desigualdade entre gêneros pode persistir e articular-se às desigualdades de classe.</p>
+<h4>Exemplos</h4>
+<div class="examples">
+<p>Um casal pode contratar uma diarista para realizar a limpeza durante o expediente.</p>
+<p>Uma família pode pagar uma cuidadora para acompanhar uma pessoa idosa enquanto seus membros trabalham.</p>
+</div>
+</div>
+</details>
+</div>
+</div>
+</details>
+</div>
+</details>
+<!-- Tópico 5: As desigualdades no mercado de trabalho -->
+<details class="chapter" id="t5" open="" style="--ch:#806525;--tint:#F6F0DC">
+<summary>
+<h2>5. As desigualdades no mercado de trabalho</h2>
+</summary>
+<div class="chapter-body">
+<div class="prose">
+<p>Bruschini (2007) identifica uma contradição na expansão da participação feminina no mercado de trabalho brasileiro: o acesso a profissões qualificadas coexistiu com a permanência de muitas mulheres em ocupações precárias e desvalorizadas.</p>
+</div>
+<details class="sub" open="">
+<summary>
+<h3>5.1. Segregação ocupacional</h3>
+</summary>
+<div class="subbody">
+<div class="prose">
+<p>A <strong>segregação ocupacional</strong> pode ser horizontal, quando grupos se concentram em setores distintos, ou vertical, quando seu acesso aos níveis hierárquicos é desigual.</p>
+</div>
+<div class="cards-inline">
+<details class="flash" data-sec="5" id="card-14">
+<summary><span class="card-title">Segregação ocupacional</span><span aria-hidden="true" class="card-invite">＋</span>
+</summary>
+<div class="answer">
+<h4>O que é?</h4>
+<p>Distribuição desigual de grupos sociais entre profissões, setores e posições hierárquicas no mercado de trabalho.</p>
+<h4>Como funciona?</h4>
+<p>A segregação horizontal diz respeito à concentração em diferentes ocupações; a vertical, ao acesso desigual às posições de autoridade e progressão. Ambas podem ser reproduzidas por práticas de recrutamento, promoção e socialização.</p>
+<h4>Exemplos</h4>
+<div class="examples">
+<p>Uma empresa pode concentrar mulheres no atendimento e homens na manutenção, configurando segregação horizontal.</p>
+<p>Uma instituição pode ter maioria feminina na equipe e poucas mulheres na direção, configurando segregação vertical.</p>
+</div>
+</div>
+</details>
+</div>
+<figure class="diagram">
+<h4>Segregação horizontal e vertical</h4>
+<div class="diagram-grid">
+<div><b>Horizontal</b>
+<p>Distribuição entre profissões e setores.</p>
+</div>
+<div><b>Vertical</b>
+<p>Distribuição entre níveis de autoridade e direção.</p>
+</div>
+</div>
+<figcaption>Representação conceitual.</figcaption>
+</figure>
+<div class="pair">
+<figure id="VIS-14"><a class="photo-link" href="https://commons.wikimedia.org/wiki/File:Crise_e_oportunidade_F%C3%A1brica_Social_muda_a_vida_de_alunos_durante_a_pandemia_%2849942155528%29.jpg" rel="noopener" target="_blank"><img alt="Formação profissional em confecção e costura" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Crise_e_oportunidade_F%C3%A1brica_Social_muda_a_vida_de_alunos_durante_a_pandemia_%2849942155528%29.jpg"/></a>
+<p class="unavailable" hidden="">Imagem remota indisponível. <a href="https://commons.wikimedia.org/wiki/File:Crise_e_oportunidade_F%C3%A1brica_Social_muda_a_vida_de_alunos_durante_a_pandemia_%2849942155528%29.jpg">Consultar no acervo</a>.</p>
+<figcaption><b>Formação profissional em confecção e costura</b>. Paulo H. Carvalho/Agência Brasília, 27 maio 2020. <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Crise_e_oportunidade_F%C3%A1brica_Social_muda_a_vida_de_alunos_durante_a_pandemia_%2849942155528%29.jpg" rel="noopener" target="_blank">Ficha e fonte</a> · Imagem sem alterações.</figcaption>
+</figure>
+<div class="analysis">
+<p>A formação em confecção integra uma cadeia produtiva. A fotografia documenta uma aluna da Fábrica Social, sem estabelecer por si só a distribuição de gênero do setor.</p>
+</div>
+</div>
+<div class="pair reverse">
+<figure id="VIS-15"><a class="photo-link" href="https://commons.wikimedia.org/wiki/File:Women_assembling_Hawker_Hurricanes_1942.jpg" rel="noopener" target="_blank"><img alt="Trabalhadoras na indústria aeronáutica" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Women_assembling_Hawker_Hurricanes_1942.jpg"/></a>
+<p class="unavailable" hidden="">Imagem remota indisponível. <a href="https://commons.wikimedia.org/wiki/File:Women_assembling_Hawker_Hurricanes_1942.jpg">Consultar no acervo</a>.</p>
+<figcaption><b>Trabalhadoras na indústria aeronáutica</b>. Richard Stone, 1942, Imperial War Museums, D 11126. Domínio público indicado. <a href="https://commons.wikimedia.org/wiki/File:Women_assembling_Hawker_Hurricanes_1942.jpg" rel="noopener" target="_blank">Ficha e fonte</a> · Imagem sem alterações.</figcaption>
+</figure>
+<div class="analysis">
+<p>A produção aeronáutica durante a guerra documenta mudanças históricas nas fronteiras ocupacionais.</p>
+</div>
+</div>
+<details class="sub increment-v3" id="formacao-superior-v3" open="">
+<summary>
+<h3>5.1.1. A divisão sexual da formação universitária</h3>
+</summary>
+<div class="subbody">
+<div class="prose">
+<p>A segregação horizontal também aparece na formação educacional. Em 2023, aproximadamente 59% das matrículas da graduação brasileira eram femininas. A distribuição, entretanto, variava amplamente entre os cursos. Educação, saúde e assistência social apresentam forte presença feminina, enquanto determinadas engenharias e áreas de computação concentram homens.</p>
+</div>
+<figure class="chart increment-chart">
+<h4>Participação por sexo nas matrículas de graduação, Brasil, 2023</h4>
+<p class="caption">Escala comum: 0 a 100%. Percentual dentro de cada categoria.</p>
+<div class="income-legend"><span><i class="swatch female"></i>Mulheres</span><span><i class="swatch male"></i>Homens</span>
+</div>
+<div class="barlabel"><span>Pedagogia</span><strong>92,2% / 7,8%</strong>
+</div>
+<div aria-hidden="true" class="track pct-track">
+<div style="width:92.2%;background:#984E75">
+</div>
+<div style="width:7.799999999999997%;background:#414B83">
+</div>
+</div>
+<div class="barlabel"><span>Serviço Social</span><strong>90% / 10%</strong>
+</div>
+<div aria-hidden="true" class="track pct-track">
+<div style="width:90%;background:#984E75">
+</div>
+<div style="width:10%;background:#414B83">
+</div>
+</div>
+<div class="barlabel"><span>Biomedicina</span><strong>87% / 13%</strong>
+</div>
+<div aria-hidden="true" class="track pct-track">
+<div style="width:87%;background:#984E75">
+</div>
+<div style="width:13%;background:#414B83">
+</div>
+</div>
+<div class="barlabel"><span>Enfermagem</span><strong>83,7% / 16,3%</strong>
+</div>
+<div aria-hidden="true" class="track pct-track">
+<div style="width:83.7%;background:#984E75">
+</div>
+<div style="width:16.299999999999997%;background:#414B83">
+</div>
+</div>
+<div class="barlabel"><span>Nutrição</span><strong>80% / 20%</strong>
+</div>
+<div aria-hidden="true" class="track pct-track">
+<div style="width:80%;background:#984E75">
+</div>
+<div style="width:20%;background:#414B83">
+</div>
+</div>
+<div class="barlabel"><span>Psicologia</span><strong>80% / 20%</strong>
+</div>
+<div aria-hidden="true" class="track pct-track">
+<div style="width:80%;background:#984E75">
+</div>
+<div style="width:20%;background:#414B83">
+</div>
+</div>
+<div class="barlabel"><span>Fisioterapia</span><strong>75% / 25%</strong>
+</div>
+<div aria-hidden="true" class="track pct-track">
+<div style="width:75%;background:#984E75">
+</div>
+<div style="width:25%;background:#414B83">
+</div>
+</div>
+<div class="barlabel"><span>Odontologia</span><strong>72% / 28%</strong>
+</div>
+<div aria-hidden="true" class="track pct-track">
+<div style="width:72%;background:#984E75">
+</div>
+<div style="width:28%;background:#414B83">
+</div>
+</div>
+<div class="barlabel"><span>Farmácia</span><strong>72% / 28%</strong>
+</div>
+<div aria-hidden="true" class="track pct-track">
+<div style="width:72%;background:#984E75">
+</div>
+<div style="width:28%;background:#414B83">
+</div>
+</div>
+<div class="barlabel"><span>Medicina</span><strong>62% / 38%</strong>
+</div>
+<div aria-hidden="true" class="track pct-track">
+<div style="width:62%;background:#984E75">
+</div>
+<div style="width:38%;background:#414B83">
+</div>
+</div>
+<div class="barlabel"><span>Sistemas de Informação</span><strong>19,2% / 80,8%</strong>
+</div>
+<div aria-hidden="true" class="track pct-track">
+<div style="width:19.2%;background:#984E75">
+</div>
+<div style="width:80.8%;background:#414B83">
+</div>
+</div>
+<div class="barlabel"><span>Engenharia de Controle e Automação</span><strong>15,2% / 84,8%</strong>
+</div>
+<div aria-hidden="true" class="track pct-track">
+<div style="width:15.2%;background:#984E75">
+</div>
+<div style="width:84.8%;background:#414B83">
+</div>
+</div>
+<div class="barlabel"><span>Ciência da Computação</span><strong>14,2% / 85,8%</strong>
+</div>
+<div aria-hidden="true" class="track pct-track">
+<div style="width:14.2%;background:#984E75">
+</div>
+<div style="width:85.8%;background:#414B83">
+</div>
+</div>
+<figcaption>MEC/Inep, Censo da Educação Superior 2023, <a href="https://download.inep.gov.br/educacao_superior/censo_superior/documentos/2024/estatisticas_do_censo_da_educacao_superior_2023.pdf#page=58">apresentação, p. 58</a>; Ministério das Mulheres, <a href="https://www.gov.br/mulheres/pt-br/central-de-conteudos/publicacoes-defeso/raseam-2026_versao_defeso_eleitoral.pdf/@@display-file/file">RASEAM 2026, tabela 3.35</a>. Alguns valores são arredondados a unidades inteiras, conforme a publicação do Inep. As barras comparam as duas categorias de sexo registradas na fonte.</figcaption>
+</figure>
+<div class="prose">
+<p>Essas diferenças não demonstram aptidões naturais. A socialização, as expectativas de gênero, as condições materiais de acesso e as oportunidades de formação influenciam as escolhas e trajetórias. A predominância feminina na saúde e na educação também não torna todas as carreiras dessas áreas equivalentes em remuneração ou prestígio.</p>
+</div>
+</div>
+</details>
+<details class="sub increment-v3" id="formacao-tecnica-v3" open="">
+<summary>
+<h3>5.1.2. A divisão sexual da formação técnica</h3>
+</summary>
+<div class="subbody">
+<div class="prose">
+<p>A educação profissional apresenta diferenças semelhantes. Em 2024, as mulheres correspondiam a 56,7% das matrículas da educação profissional e a 56,8% do ensino médio técnico integrado, segundo o RASEAM 2026. Essa maioria, contudo, não se distribui uniformemente entre os eixos tecnológicos.</p>
+</div>
+<figure class="chart increment-chart">
+<h4>Participação feminina por área de formação profissional, Brasil, 2024</h4>
+<p class="caption">Escala comum: 0 a 100%. Percentual dentro de cada categoria.</p>
+<div class="income-legend"><span><i class="swatch female"></i>Participação feminina</span>
+</div>
+<div class="barlabel"><span>Ensino médio normal/magistério</span><strong>84,2%</strong>
+</div>
+<div aria-hidden="true" class="track pct-track">
+<div style="width:84.2%;background:#984E75">
+</div>
+</div>
+<div class="barlabel"><span>Desenvolvimento educacional e social</span><strong>82,4%</strong>
+</div>
+<div aria-hidden="true" class="track pct-track">
+<div style="width:82.4%;background:#984E75">
+</div>
+</div>
+<div class="barlabel"><span>Ambiente e saúde</span><strong>81,8%</strong>
+</div>
+<div aria-hidden="true" class="track pct-track">
+<div style="width:81.8%;background:#984E75">
+</div>
+</div>
+<div class="barlabel"><span>Educação profissional (total)</span><strong>56,7%</strong>
+</div>
+<div aria-hidden="true" class="track pct-track">
+<div style="width:56.7%;background:#984E75">
+</div>
+</div>
+<div class="barlabel"><span>Controle e processos industriais</span><strong>18%</strong>
+</div>
+<div aria-hidden="true" class="track pct-track">
+<div style="width:18%;background:#984E75">
+</div>
+</div>
+<div class="barlabel"><span>Formação militar</span><strong>16%</strong>
+</div>
+<div aria-hidden="true" class="track pct-track">
+<div style="width:16%;background:#984E75">
+</div>
+</div>
+<figcaption>Censo Escolar 2024; <a href="https://www.gov.br/mulheres/pt-br/central-de-conteudos/publicacoes-defeso/raseam-2026_versao_defeso_eleitoral.pdf/@@display-file/file">RASEAM 2026, tabelas 3.19 a 3.21</a>. O total da educação profissional é uma referência geral, não um eixo tecnológico.</figcaption>
+</figure>
+<figure class="chart increment-chart">
+<h4>Participação feminina nas matrículas iniciais de cursos técnicos selecionados, Brasil, 2020</h4>
+<p class="caption">Escala comum: 0 a 100%. Percentual dentro de cada categoria.</p>
+<div class="income-legend"><span><i class="swatch female"></i>Participação feminina</span>
+</div>
+<div class="barlabel"><span>Enfermagem</span><strong>85,37%</strong>
+</div>
+<div aria-hidden="true" class="track pct-track">
+<div style="width:85.37%;background:#984E75">
+</div>
+</div>
+<div class="barlabel"><span>Administração</span><strong>63,56%</strong>
+</div>
+<div aria-hidden="true" class="track pct-track">
+<div style="width:63.56%;background:#984E75">
+</div>
+</div>
+<div class="barlabel"><span>Segurança do Trabalho</span><strong>50,84%</strong>
+</div>
+<div aria-hidden="true" class="track pct-track">
+<div style="width:50.84%;background:#984E75">
+</div>
+</div>
+<div class="barlabel"><span>Agropecuária</span><strong>44,04%</strong>
+</div>
+<div aria-hidden="true" class="track pct-track">
+<div style="width:44.04%;background:#984E75">
+</div>
+</div>
+<div class="barlabel"><span>Informática</span><strong>38,46%</strong>
+</div>
+<div aria-hidden="true" class="track pct-track">
+<div style="width:38.46%;background:#984E75">
+</div>
+</div>
+<div class="barlabel"><span>Mecânica</span><strong>13,94%</strong>
+</div>
+<div aria-hidden="true" class="track pct-track">
+<div style="width:13.94%;background:#984E75">
+</div>
+</div>
+<div class="barlabel"><span>Eletrotécnica</span><strong>13,6%</strong>
+</div>
+<div aria-hidden="true" class="track pct-track">
+<div style="width:13.6%;background:#984E75">
+</div>
+</div>
+<figcaption>Lopes, Germine, Bordignon e Gava, <a href="https://generoeeducacao.org.br/biblioteca/mapa-das-matriculas-iniciais-na-educacao-profissional-tecnica-de-nivel-medio-no-brasil-2007-2020-diferencas-de-genero-nos-cursos-tecnicos/">Mapa das Matrículas Iniciais, tabela 3</a>, com base no Censo Escolar. Matrículas iniciais da educação profissional técnica de nível médio; não são dados de concluintes nem de emprego.</figcaption>
+</figure>
+<div class="prose">
+<p>No curso técnico de Enfermagem, o levantamento registrou 257.203 matrículas femininas e 44.086 masculinas em 2020. Compare essa distribuição com a de Informática, Mecânica e Eletrotécnica. Que expectativas sobre habilidades e profissões circulam na família, na escola e no mundo do trabalho? Os dados nacionais não descrevem necessariamente a composição de cada campus ou turma.</p>
+</div>
+</div>
+</details>
+</div>
+</details>
+<details class="sub" open="">
+<summary>
+<h3>5.2. Teto de vidro</h3>
+</summary>
+<div class="subbody">
+<div class="prose">
+<p>O <strong>teto de vidro</strong> designa barreiras culturais e institucionais pouco explícitas à ascensão profissional. Redes informais de contato, critérios de promoção e expectativas sobre maternidade ou disponibilidade podem influenciar trajetórias. Não se pressupõe que todas as mulheres encontrem obstáculos idênticos.</p>
+</div>
+<div class="cards-inline">
+<details class="flash" data-sec="5" id="card-15">
+<summary><span class="card-title">Teto de vidro</span><span aria-hidden="true" class="card-invite">＋</span>
+</summary>
+<div class="answer">
+<h4>O que é?</h4>
+<p>Barreiras institucionais e culturais pouco explícitas que dificultam a ascensão profissional de determinados grupos, apesar de sua qualificação.</p>
+<h4>Como funciona?</h4>
+<p>Mesmo sem proibição formal de acesso a cargos superiores, critérios informais de promoção, redes de contato e expectativas de disponibilidade podem restringir oportunidades. O conceito focaliza obstáculos à progressão hierárquica.</p>
+<h4>Exemplos</h4>
+<div class="examples">
+<p>Uma profissional qualificada pode ser sistematicamente excluída dos projetos que antecedem promoções.</p>
+<p>Uma empresa pode presumir que mães não têm disponibilidade para dirigir equipes sem avaliar seu desempenho individual.</p>
+</div>
+</div>
+</details>
+</div>
+<details class="sub increment-v3" id="ocupacoes-cuidado-v3" open="">
+<summary>
+<h3>5.2.1. A feminização das profissões do cuidado</h3>
+</summary>
+<div class="subbody">
+<div class="prose">
+<p>As desigualdades observadas na formação também aparecem na composição de categorias profissionais. Na docência em creches, na enfermagem e no trabalho doméstico remunerado, a presença feminina é especialmente elevada. Na Medicina, em contraste, a participação estimada em 2025 estava próxima da paridade. Essa diferença convida a investigar a distribuição das profissões e o acesso às posições de autoridade, não a supor que todas as mulheres ocupem as mesmas posições.</p>
+</div>
+<figure class="chart increment-chart">
+<h4>Participação feminina em categorias profissionais selecionadas</h4>
+<p class="caption">Escala comum: 0 a 100%. Percentual dentro de cada categoria.</p>
+<div class="income-legend"><span><i class="swatch female"></i>Participação feminina</span>
+</div>
+<div class="barlabel"><span>Docência em creches (2024)</span><strong>97,1%</strong>
+</div>
+<div aria-hidden="true" class="track pct-track">
+<div style="width:97.1%;background:#984E75">
+</div>
+</div>
+<div class="barlabel"><span>Docência na educação infantil (2024)</span><strong>96,1%</strong>
+</div>
+<div aria-hidden="true" class="track pct-track">
+<div style="width:96.1%;background:#984E75">
+</div>
+</div>
+<div class="barlabel"><span>Docência na pré-escola (2024)</span><strong>93,9%</strong>
+</div>
+<div aria-hidden="true" class="track pct-track">
+<div style="width:93.9%;background:#984E75">
+</div>
+</div>
+<div class="barlabel"><span>Trabalho doméstico remunerado (2025)</span><strong>92%</strong>
+</div>
+<div aria-hidden="true" class="track pct-track">
+<div style="width:92%;background:#984E75">
+</div>
+</div>
+<div class="barlabel"><span>Profissionais da enfermagem, Cofen (2026)</span><strong>87,2%</strong>
+</div>
+<div aria-hidden="true" class="track pct-track">
+<div style="width:87.2%;background:#984E75">
+</div>
+</div>
+<div class="barlabel"><span>Docência na educação básica (2025)</span><strong>78,8%</strong>
+</div>
+<div aria-hidden="true" class="track pct-track">
+<div style="width:78.8%;background:#984E75">
+</div>
+</div>
+<div class="barlabel"><span>Medicina, estimativa demográfica (2025)</span><strong>50,9%</strong>
+</div>
+<div aria-hidden="true" class="track pct-track">
+<div style="width:50.9%;background:#984E75">
+</div>
+</div>
+<figcaption><a href="https://download.inep.gov.br/publicacoes/institucionais/estatisticas_e_indicadores/resumo_tecnico_censo_escolar_2024.pdf#page=44">Inep, Censo Escolar 2024</a>; <a href="https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/institucional/brasil-tem-mais-de-2-4-milhoes-de-docentes-na-educacao-basica/">Inep, Censo Escolar 2025</a>; <a href="https://www.dieese.org.br/infografico/2026/2026trabalhadorasDomesticas.pdf">DIEESE 2026</a>; <a href="https://cofen.gov.br/semana-da-enfermagem-reafirma-protagonismo-da-maior-forca-de-trabalho-da-saude-brasileira/">Cofen 2026</a>; <a href="https://cdn.medblog.estrategiaeducacional.com.br/wp-content/uploads/2025/04/Demografia-Medica-no-Brasil-2025-FMUSP.pdf#page=65">Demografia Médica no Brasil 2025, projeção</a>. Indicadores de universos distintos, categorias docentes sobrepostas e anos diferentes. Não somar os percentuais.</figcaption>
+</figure>
+<figure class="chart formation-comparison">
+<h4>Formação e composição profissional: participação feminina</h4>
+<p class="caption">Brasil. Escala de 0 a 100% em todos os grupos.</p>
+<div class="income-legend"><span><i class="swatch" style="background:#705093"></i>Formação (matrículas)</span><span><i class="swatch female"></i>Categoria profissional</span>
+</div>
+<div class="formation-pair">
+<h5>Educação infantil</h5>
+<div class="barlabel"><span>Pedagogia, matrículas (2023)</span><strong>92,2%</strong>
+</div>
+<div class="track">
+<div style="width:92.2%;background:#705093">
+</div>
+</div>
+<div class="barlabel"><span>Docência na educação infantil (2024)</span><strong>96,1%</strong>
+</div>
+<div class="track">
+<div style="width:96.1%;background:#984E75">
+</div>
+</div>
+</div>
+<div class="formation-pair">
+<h5>Enfermagem</h5>
+<div class="barlabel"><span>Enfermagem, matrículas (2023)</span><strong>83,7%</strong>
+</div>
+<div class="track">
+<div style="width:83.7%;background:#705093">
+</div>
+</div>
+<div class="barlabel"><span>Profissionais da enfermagem (2026)</span><strong>87,2%</strong>
+</div>
+<div class="track">
+<div style="width:87.2%;background:#984E75">
+</div>
+</div>
+</div>
+<div class="formation-pair">
+<h5>Medicina</h5>
+<div class="barlabel"><span>Medicina, matrículas (2023)</span><strong>62%</strong>
+</div>
+<div class="track">
+<div style="width:62%;background:#705093">
+</div>
+</div>
+<div class="barlabel"><span>Medicina, estimativa demográfica (2025)</span><strong>50,9%</strong>
+</div>
+<div class="track">
+<div style="width:50.9%;background:#984E75">
+</div>
+</div>
+</div>
+<figcaption><a href="https://download.inep.gov.br/educacao_superior/censo_superior/documentos/2024/estatisticas_do_censo_da_educacao_superior_2023.pdf#page=58">Inep 2023</a>; <a href="https://www.gov.br/mulheres/pt-br/central-de-conteudos/publicacoes-defeso/raseam-2026_versao_defeso_eleitoral.pdf/@@display-file/file">RASEAM 2026</a>; <a href="https://download.inep.gov.br/publicacoes/institucionais/estatisticas_e_indicadores/resumo_tecnico_censo_escolar_2024.pdf#page=44">Censo Escolar 2024</a>; <a href="https://cofen.gov.br/semana-da-enfermagem-reafirma-protagonismo-da-maior-forca-de-trabalho-da-saude-brasileira/">Cofen 2026</a>; <a href="https://cdn.medblog.estrategiaeducacional.com.br/wp-content/uploads/2025/04/Demografia-Medica-no-Brasil-2025-FMUSP.pdf#page=65">Demografia Médica 2025, tabela de projeções</a>. Os universos, anos e unidades diferem: matrículas não são pessoas acompanhadas até o emprego, e registros profissionais não equivalem necessariamente a vínculos ativos. Pedagogia não é a única formação possível para a docência infantil.</figcaption>
+</figure>
+<div class="prose">
+<p>Os dados permitem comparar padrões coletivos, não acompanhar trajetórias individuais. A concentração de mulheres em determinadas áreas se relaciona ao princípio da separação; as desigualdades de valorização e de acesso à direção remetem ao princípio da hierarquização. A questão dos rendimentos, discutida a seguir, exige indicadores próprios.</p>
+</div>
+</div>
+</details>
+</div>
+</details>
+<details class="sub" open="">
+<summary>
+<h3>5.3. Rendimentos: Brasil e Rio Grande do Norte</h3>
+</summary>
+<div class="subbody">
+<figure class="chart income">
+<h4>Rendimento médio mensal do trabalho: Brasil e Rio Grande do Norte</h4>
+<p class="caption">4º trimestre de 2025 · R$ por mês · escala comum de R$ 0 a R$ 9.000</p>
+<div class="income-legend"><span><i class="swatch female"></i> Mulheres</span><span><i class="swatch male"></i> Homens</span>
+</div>
+<div aria-hidden="true" class="income-scale"><span>0</span><span>3.000</span><span>6.000</span><span>9.000</span>
+</div>
+<div class="income-group">
+<h5>Total das pessoas ocupadas</h5>
+<div class="income-area"><b>Brasil (nacional)</b>
+<div class="income-row"><span>Mulheres</span>
+<div class="track">
+<div class="female" style="width:33.8000%">
+</div>
+</div><strong>R$ 3.042</strong>
+</div>
+<div class="income-row"><span>Homens</span>
+<div class="track">
+<div class="male" style="width:42.9333%">
+</div>
+</div><strong>R$ 3.864</strong>
+</div>
+<p class="caption">Rendimento médio feminino 21,3% inferior ao masculino.</p>
+</div>
+<div class="income-area"><b>Rio Grande do Norte</b>
+<div class="income-row"><span>Mulheres</span>
+<div class="track">
+<div class="female" style="width:27.7556%">
+</div>
+</div><strong>R$ 2.498</strong>
+</div>
+<div class="income-row"><span>Homens</span>
+<div class="track">
+<div class="male" style="width:31.7556%">
+</div>
+</div><strong>R$ 2.858</strong>
+</div>
+<p class="caption">Rendimento médio feminino 12,6% inferior ao masculino.</p>
+</div>
+</div>
+<div class="income-group">
+<h5>Pessoas com ensino superior</h5>
+<div class="income-area"><b>Brasil (nacional)</b>
+<div class="income-row"><span>Mulheres</span>
+<div class="track">
+<div class="female" style="width:60.1000%">
+</div>
+</div><strong>R$ 5.409</strong>
+</div>
+<div class="income-row"><span>Homens</span>
+<div class="track">
+<div class="male" style="width:92.8556%">
+</div>
+</div><strong>R$ 8.357</strong>
+</div>
+<p class="caption">Rendimento médio feminino 35,3% inferior ao masculino.</p>
+</div>
+<div class="income-area"><b>Rio Grande do Norte</b>
+<div class="income-row"><span>Mulheres</span>
+<div class="track">
+<div class="female" style="width:51.6667%">
+</div>
+</div><strong>R$ 4.650</strong>
+</div>
+<div class="income-row"><span>Homens</span>
+<div class="track">
+<div class="male" style="width:84.1889%">
+</div>
+</div><strong>R$ 7.577</strong>
+</div>
+<p class="caption">Rendimento médio feminino 38,6% inferior ao masculino.</p>
+</div>
+</div>
+<figcaption>Fonte: IBGE, PNAD Contínua, 4º trimestre de 2025; DIEESE (2026). <a href="https://www.dieese.org.br/infografico/2026/2026mulherBrasilRegioes.pdf">Levantamento original</a>.</figcaption>
+</figure>
+<figure class="chart">
+<h4>Brasil: cargos de direção e gerência. 4º trimestre de 2025</h4>
+<p class="caption">Escala das barras: 0 a 11.000 R$</p>
+<div class="barlabel"><span>Mulheres</span><strong>7546 R$</strong>
+</div>
+<div class="track">
+<div style="width:68.60%;background:#984E75">
+</div>
+</div>
+<div class="barlabel"><span>Homens</span><strong>10492 R$</strong>
+</div>
+<div class="track">
+<div style="width:95.38%;background:#414B83">
+</div>
+</div>
+<figcaption>Indicador nacional sem valor estadual comparável nesta seleção. IBGE/PNAD Contínua; DIEESE (2026), <a href="https://www.dieese.org.br/infografico/2026/2026mulherBrasilRegioes.pdf">fonte</a>.</figcaption>
+</figure>
+<h4>O cenário nacional</h4>
+<div class="prose">
+<p>As diferenças médias são de aproximadamente 21,3% no conjunto de ocupados, 35,3% entre pessoas com ensino superior e 28,1% nos cargos de direção. A escolarização não elimina as desigualdades. <u>Diferença média de rendimento não equivale, por si só, a discriminação salarial na mesma função.</u> Ocupações, jornadas, empresas e trajetórias também precisam ser consideradas.</p>
+</div>
+<h4>A realidade do Rio Grande do Norte</h4>
+<div class="prose">
+<p>No Rio Grande do Norte, a diferença entre pessoas com ensino superior era de cerca de 38,6%, superior à observada nacionalmente nesse grupo. As taxas de desocupação eram 7,8% entre mulheres e 5,8% entre homens. As desigualdades não se manifestam uniformemente no território.</p>
+</div>
+</div>
+</details>
+<details class="sub" open="">
+<summary>
+<h3>5.4. Trabalho doméstico remunerado</h3>
+</summary>
+<div class="subbody">
+<div class="prose">
+<p>Saffioti (1969) e Gonzalez (2020) permitem compreender a formação do trabalho doméstico brasileiro em uma sociedade marcada pela escravidão, pelo racismo e pelas hierarquias de classe e gênero. A abolição não eliminou automaticamente essas hierarquias; reconhecer permanências históricas não significa equiparar juridicamente trabalho doméstico contemporâneo e escravidão.</p>
+</div>
+<div class="pair">
+<figure id="VIS-13"><a class="photo-link" href="https://commons.wikimedia.org/wiki/File:Boy_woman_Brazil_1874.jpg" rel="noopener" target="_blank"><img alt="Retrato de uma babá com Eugen Keller" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/9/94/Boy_woman_Brazil_1874.jpg"/></a>
+<p class="unavailable" hidden="">Imagem remota indisponível. <a href="https://commons.wikimedia.org/wiki/File:Boy_woman_Brazil_1874.jpg">Consultar no acervo</a>.</p>
+<figcaption><b>Retrato de uma babá com Eugen Keller</b>. Alberto Henschel, Pernambuco, 1874. Domínio público indicado. <a href="https://commons.wikimedia.org/wiki/File:Boy_woman_Brazil_1874.jpg" rel="noopener" target="_blank">Ficha e fonte</a> · Imagem sem alterações.</figcaption>
+</figure>
+<div class="analysis">
+<p>A imagem permite discutir hierarquias do cuidado na sociedade escravista; a identidade da mulher não foi confirmada.</p>
+</div>
+</div>
+<figure class="diagram">
+<h4>Trabalho doméstico remunerado, Brasil, 2025</h4>
+<div class="diagram-grid">
+<div><b>5,6 milhões</b>
+<p>Pessoas ocupadas.</p>
+</div>
+<div><b>92%</b>
+<p>Mulheres; aproximadamente 5,1 milhões.</p>
+</div>
+<div><b>76%</b>
+<p>Trabalhadoras sem carteira assinada.</p>
+</div>
+<div><b>65%</b>
+<p>Trabalhadoras sem contribuição previdenciária.</p>
+</div>
+<div><b>68%</b>
+<p>Trabalhadoras negras.</p>
+</div>
+</div>
+<figcaption>IBGE, PNAD Contínua, 4º trimestre de 2025; DIEESE (2026). <a href="https://www.dieese.org.br/infografico/2026/2026trabalhadorasDomesticas.pdf">Fonte</a>.</figcaption>
+</figure>
+<figure class="chart">
+<h4>Rendimento mensal das mulheres ocupadas. 2025</h4>
+<p class="caption">Escala das barras: 0 a 3.500 R$</p>
+<div class="barlabel"><span>Trabalhadoras domésticas</span><strong>1335 R$</strong>
+</div>
+<div class="track">
+<div style="width:38.14%;background:#984E75">
+</div>
+</div>
+<div class="barlabel"><span>Demais mulheres ocupadas</span><strong>3267 R$</strong>
+</div>
+<div class="track">
+<div style="width:93.34%;background:#414B83">
+</div>
+</div>
+<figcaption>IBGE/DIEESE (2026), <a href="https://www.dieese.org.br/infografico/2026/2026trabalhadorasDomesticas.pdf">fonte</a>.</figcaption>
+</figure>
+<div class="prose">
+<p>O predomínio feminino na categoria ilustra a separação; a remuneração média inferior, cerca de 59,1% em relação às demais mulheres ocupadas, evidencia a hierarquização. A falta de proteção social mostra a distância entre reconhecimento formal e condições concretas.</p>
+</div>
+<div class="pair reverse">
+<figure id="VIS-19"><a class="photo-link" href="https://commons.wikimedia.org/wiki/File:Creuza_Maria_de_Oliveira.jpg" rel="noopener" target="_blank"><img alt="Creuza Maria de Oliveira em seminário de trabalhadoras domésticas" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/6/69/Creuza_Maria_de_Oliveira.jpg"/></a>
+<p class="unavailable" hidden="">Imagem remota indisponível. <a href="https://commons.wikimedia.org/wiki/File:Creuza_Maria_de_Oliveira.jpg">Consultar no acervo</a>.</p>
+<figcaption><b>Creuza Maria de Oliveira em seminário de trabalhadoras domésticas</b>. Valter Campanato/Agência Brasil, 23 ago. 2009. <a href="https://creativecommons.org/licenses/by/3.0/br/">CC BY 3.0 BR</a>. <a href="https://commons.wikimedia.org/wiki/File:Creuza_Maria_de_Oliveira.jpg" rel="noopener" target="_blank">Ficha e fonte</a> · Imagem sem alterações.</figcaption>
+</figure>
+<div class="analysis">
+<p>As trabalhadoras também são agentes coletivos que reivindicam direitos.</p>
+</div>
+</div>
+</div>
+</details>
+<details class="sub" open="">
+<summary>
+<h3>5.5. Cinema e interpretação</h3>
+</summary>
+<div class="subbody">
+<div class="prose">
+<p><em>Que Horas Ela Volta?</em> (Anna Muylaert, 2015) acompanha Val, trabalhadora doméstica residente na casa de seus empregadores, e as tensões geradas pela chegada de sua filha Jéssica. A divisão entre cozinha, quarto de serviço e sala expressa hierarquias de classe. A proximidade afetiva não elimina a relação de trabalho.</p>
+</div>
+<aside>Para refletir: como a organização dos espaços da residência expressa relações de poder?</aside>
+</div>
+</details>
+</div>
+</details>
+<!-- Tópico 6: Quem deve cuidar? -->
+<details class="chapter" id="t6" open="" style="--ch:#397C83;--tint:#E5F2F3">
+<summary>
+<h2>6. Quem deve cuidar?</h2>
+</summary>
+<div class="chapter-body">
+<div class="prose">
+<p>O cuidado é uma necessidade humana ao longo da vida. Sua atribuição predominante às mulheres transforma uma necessidade coletiva em responsabilidade desigualmente distribuída. A <strong>organização social do cuidado</strong> investiga quem assume esse trabalho e seus custos.</p>
+</div>
+<div class="cards-inline">
+<details class="flash" data-sec="6" id="card-16">
+<summary><span class="card-title">Organização social do cuidado</span><span aria-hidden="true" class="card-invite">＋</span>
+</summary>
+<div class="answer">
+<h4>O que é?</h4>
+<p>Forma de distribuição das responsabilidades e recursos de cuidado entre famílias, Estado, mercado e comunidades.</p>
+<h4>Como funciona?</h4>
+<p>Políticas públicas, contratação de serviços e redes de apoio modificam quem realiza o cuidado, quem arca com seus custos e quem tem acesso a ele. A responsabilidade não se limita às famílias nem às mulheres.</p>
+<h4>Exemplos</h4>
+<div class="examples">
+<p>Uma creche pública atende crianças durante o expediente de seus responsáveis, compartilhando responsabilidades com o Estado.</p>
+<p>Moradores podem organizar uma rede comunitária de apoio a pessoas idosas, dividindo tarefas entre diferentes famílias.</p>
+</div>
+</div>
+</details>
+</div>
+<details class="sub" open="">
+<summary>
+<h3>6.1. Diamante do cuidado</h3>
+</summary>
+<div class="subbody">
+<figure class="diagram">
+<h4>O diamante do cuidado</h4>
+<div class="diagram-grid">
+<div><b>Estado</b>
+<p>Creches, escolas, saúde e assistência.</p>
+</div>
+<div><b>Famílias</b>
+<p>Responsabilidades domésticas e familiares.</p>
+</div>
+<div><b>Mercado</b>
+<p>Serviços profissionais remunerados.</p>
+</div>
+<div><b>Comunidades</b>
+<p>Redes de apoio e solidariedade.</p>
+</div>
+</div>
+<figcaption>Adaptação didática da abordagem de Razavi (2007). Os agentes não assumem responsabilidades equivalentes.</figcaption>
+</figure>
+<div class="pair">
+<figure id="VIS-16"><a class="photo-link" href="https://commons.wikimedia.org/wiki/File:Assist%C3%AAncia_%C3%A0_maternidade.jpg" rel="noopener" target="_blank"><img alt="Assistência à maternidade" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/9/97/Assist%C3%AAncia_%C3%A0_maternidade.jpg"/></a>
+<p class="unavailable" hidden="">Imagem remota indisponível. <a href="https://commons.wikimedia.org/wiki/File:Assist%C3%AAncia_%C3%A0_maternidade.jpg">Consultar no acervo</a>.</p>
+<figcaption><b>Assistência à maternidade</b>. Arquivo Nacional; autoria e data a conferir. Domínio público indicado. <a href="https://commons.wikimedia.org/wiki/File:Assist%C3%AAncia_%C3%A0_maternidade.jpg" rel="noopener" target="_blank">Ficha e fonte</a> · Imagem sem alterações.</figcaption>
+</figure>
+<div class="analysis">
+<p>O documento contextualiza a institucionalização da assistência materna.</p>
+</div>
+</div>
+<div class="pair reverse">
+<figure id="VIS-17"><a class="photo-link" href="https://commons.wikimedia.org/wiki/File:Inaugura%C3%A7%C3%A3o_da_Creche_Jequitib%C3%A1_%2816455756424%29.jpg" rel="noopener" target="_blank"><img alt="Inauguração da Creche Jequitibá" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/7/77/Inaugura%C3%A7%C3%A3o_da_Creche_Jequitib%C3%A1_%2816455756424%29.jpg"/></a>
+<p class="unavailable" hidden="">Imagem remota indisponível. <a href="https://commons.wikimedia.org/wiki/File:Inaugura%C3%A7%C3%A3o_da_Creche_Jequitib%C3%A1_%2816455756424%29.jpg">Consultar no acervo</a>.</p>
+<figcaption><b>Inauguração da Creche Jequitibá</b>. Dênio Simões/Agência Brasília, Águas Claras (DF), 8 abr. 2015. <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Inaugura%C3%A7%C3%A3o_da_Creche_Jequitib%C3%A1_%2816455756424%29.jpg" rel="noopener" target="_blank">Ficha e fonte</a> · Imagem sem alterações.</figcaption>
+</figure>
+<div class="analysis">
+<p>A expansão da infraestrutura de educação infantil exemplifica a participação do poder público na organização do cuidado.</p>
+</div>
+</div>
+</div>
+</details>
+<details class="sub" open="">
+<summary>
+<h3>6.2. Recapitulação: organização coletiva e direitos</h3>
+</summary>
+<div class="subbody">
+<div class="prose">
+<p>A trajetória de Laudelina de Campos Melo, ligada à fundação de uma associação de trabalhadoras domésticas em Santos em 1936, integra a história da organização coletiva da categoria. Retomando a aula 3.4, o reconhecimento jurídico é produzido também por reivindicações e disputas políticas.</p>
+</div>
+<div class="pair">
+<figure id="VIS-18"><a class="photo-link" href="https://commons.wikimedia.org/wiki/File:Trabalhadores_aguardando_confer%C3%AAncia_com_Secret%C3%A1rio_de_Justi%C3%A7a_durante_a_greve_geral_de_1917.jpg" rel="noopener" target="_blank"><img alt="Mobilização durante a greve geral de 1917" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/1/11/Trabalhadores_aguardando_confer%C3%AAncia_com_Secret%C3%A1rio_de_Justi%C3%A7a_durante_a_greve_geral_de_1917.jpg"/></a>
+<p class="unavailable" hidden="">Imagem remota indisponível. <a href="https://commons.wikimedia.org/wiki/File:Trabalhadores_aguardando_confer%C3%AAncia_com_Secret%C3%A1rio_de_Justi%C3%A7a_durante_a_greve_geral_de_1917.jpg">Consultar no acervo</a>.</p>
+<figcaption><b>Mobilização durante a greve geral de 1917</b>. São Paulo, 1917; autoria a conferir. Domínio público indicado. <a href="https://commons.wikimedia.org/wiki/File:Trabalhadores_aguardando_confer%C3%AAncia_com_Secret%C3%A1rio_de_Justi%C3%A7a_durante_a_greve_geral_de_1917.jpg" rel="noopener" target="_blank">Ficha e fonte</a> · Imagem sem alterações.</figcaption>
+</figure>
+<div class="analysis">
+<p>Retomada breve da organização coletiva das trabalhadoras, sem equiparar a mobilização à categoria doméstica.</p>
+</div>
+</div>
+<div class="pair reverse">
+<figure id="VIS-22"><a class="photo-link" href="https://commons.wikimedia.org/wiki/File:L%C3%A9lia_Gonzalez_exhibition_at_Edif%C3%ADcio_L%C3%A9lia_Gonzalez.jpg" rel="noopener" target="_blank"><img alt="Homenagem a Lélia Gonzalez" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/2/2b/L%C3%A9lia_Gonzalez_exhibition_at_Edif%C3%ADcio_L%C3%A9lia_Gonzalez.jpg"/></a>
+<p class="unavailable" hidden="">Imagem remota indisponível. <a href="https://commons.wikimedia.org/wiki/File:L%C3%A9lia_Gonzalez_exhibition_at_Edif%C3%ADcio_L%C3%A9lia_Gonzalez.jpg">Consultar no acervo</a>.</p>
+<figcaption><b>Homenagem a Lélia Gonzalez</b>. Tomaz Silva/Agência Brasil, 2015. <a href="https://creativecommons.org/licenses/by/3.0/br/">CC BY 3.0 BR</a>. <a href="https://commons.wikimedia.org/wiki/File:L%C3%A9lia_Gonzalez_exhibition_at_Edif%C3%ADcio_L%C3%A9lia_Gonzalez.jpg" rel="noopener" target="_blank">Ficha e fonte</a> · Imagem sem alterações.</figcaption>
+</figure>
+<div class="analysis">
+<p>Registro de exposição sobre a intelectual; não é retrato individual da autora.</p>
+</div>
+</div>
+<div class="prose">
+<p>A Constituição de 1988 estabeleceu igualdade jurídica e proibiu discriminações profissionais. A EC 72/2013 ampliou direitos dos trabalhadores domésticos; a LC 150/2015 regulamentou seu contrato. A Lei 14.611/2023 estabelece medidas de igualdade salarial e transparência.</p>
+</div>
+</div>
+</details>
+<details class="sub" open="">
+<summary>
+<h3>6.3. Política Nacional de Cuidados</h3>
+</summary>
+<div class="subbody">
+<div class="prose">
+<p>A <strong>Lei 15.069/2024</strong> instituiu a Política Nacional de Cuidados, reconhecendo o cuidado como direito e promovendo a redistribuição das responsabilidades. O Decreto 12.562/2025 regulamenta dispositivos da política. Sua concretização depende da articulação entre instituições, políticas públicas e níveis de governo.</p>
+</div>
+<figure class="diagram">
+<h4>Reconhecer, reduzir e redistribuir</h4>
+<div class="diagram-grid">
+<div><b>Reconhecer</b>
+<p>Mensurar e valorizar o trabalho de cuidado.</p>
+</div>
+<div><b>Reduzir</b>
+<p>Diminuir a sobrecarga, sem reduzir a qualidade da atenção.</p>
+</div>
+<div><b>Redistribuir</b>
+<p>Compartilhar responsabilidades entre agentes sociais.</p>
+</div>
+</div>
+<figcaption>Abordagem internacional do cuidado; a OIT também destaca remuneração e representação coletiva.</figcaption>
+</figure>
+<div class="prose">
+<p>A existência de creches públicas, saneamento e serviços de assistência pode reduzir a sobrecarga. <u>O cuidado não é exclusivamente uma obrigação familiar: constitui uma responsabilidade social.</u>
+</p>
+</div>
+</div>
+</details>
+</div>
+</details>
+<!-- Tópico 7: Síntese da aula -->
+<details class="chapter" id="t7" open="" style="--ch:#414B83;--tint:#EBEDF7">
+<summary>
+<h2>7. Síntese da aula</h2>
+</summary>
+<div class="chapter-body">
+<div class="prose">
+<p>A divisão sexual do trabalho distribui e hierarquiza atividades segundo relações sociais de gênero. A produção econômica depende de trabalhos de reprodução social, muitos deles não remunerados. A distribuição desigual do tempo, dos rendimentos e das oportunidades profissionais evidencia que a igualdade jurídica não elimina automaticamente as desigualdades. Enfrentá-las exige reconhecimento, redistribuição e transformação das relações familiares, profissionais e institucionais.</p>
+<p><u>Nem todo trabalho é emprego; nem todo trabalho socialmente necessário é reconhecido.</u>
+</p>
+<p>A distribuição por gênero das matrículas técnicas e universitárias e a composição das profissões do cuidado mostram que a segregação ocupacional se relaciona tanto à formação quanto às oportunidades de inserção e ascensão profissional.</p>
+</div>
+</div>
+</details>
+<!-- Tópico 8: Mapa conceitual -->
+<details class="chapter" id="t8" open="" style="--ch:#705093;--tint:#F1EAF7">
+<summary>
+<h2>8. Mapa conceitual</h2>
+</summary>
+<div class="chapter-body">
+<figure class="diagram">
+<h4>Divisão sexual do trabalho: relações centrais</h4>
+<div class="diagram-grid">
+<div><b>Separação e hierarquização</b>
+<p>Distribuem e valorizam desigualmente as atividades.</p>
+</div>
+<div><b>Reprodução social</b>
+<p>Sustenta a vida e a produção econômica.</p>
+</div>
+<div><b>Invisibilidade</b>
+<p>Oculta ou desvaloriza trabalhos necessários.</p>
+</div>
+<div><b>Dupla jornada e pobreza de tempo</b>
+<p>Restringem oportunidades e descanso.</p>
+</div>
+<div><b>Segregação e rendimentos</b>
+<p>Expressam desigualdades no mercado de trabalho.</p>
+</div>
+<div><b>Organização social do cuidado</b>
+<p>Redistribui responsabilidades entre agentes sociais.</p>
+</div>
+</div>
+<figcaption>Síntese relacional, não cadeia causal inevitável.</figcaption>
+</figure>
+</div>
+</details>
+<!-- Tópico 9: Revisão da aprendizagem -->
+<details class="chapter" id="t9" open="" style="--ch:#984E75;--tint:#F7E9F1">
+<summary>
+<h2>9. Revisão da aprendizagem</h2>
+</summary>
+<div class="chapter-body">
+<p>Responda às dez questões. A correção será disponibilizada depois de todas as respostas.</p>
+<div class="controls"><button id="expand" type="button">Expandir todas</button><button id="collapse" type="button">Recolher todas</button>
+</div>
+<p aria-live="polite" id="q-count">0 de 10 respondidas</p>
+<div aria-label="Questões respondidas" aria-valuemax="10" aria-valuemin="0" aria-valuenow="0" class="progress" id="q-progress" role="progressbar">
+<div id="q-bar">
+</div>
+</div><form id="review-form">
+<details class="question" data-correct="1" open="">
+<summary>01. Por que a ausência de emprego não implica ausência de trabalho?</summary>
+<div class="q-body"><label><input name="q0" type="radio" value="0"/><span>A. O emprego inclui todas as relações familiares.</span></label><label><input name="q0" type="radio" value="1"/><span>B. Atividades não remuneradas também sustentam a vida social.</span></label><label><input name="q0" type="radio" value="2"/><span>C. Somente atividades contratadas produzem utilidade.</span></label><label><input name="q0" type="radio" value="3"/><span>D. O trabalho doméstico é sempre uma atividade profissional.</span></label>
+<div class="feedback" hidden=""><strong></strong>O conceito sociológico de trabalho abrange atividades não remuneradas. <a href="#t1">Rever tópico 1</a>.</div>
+</div>
+</details>
+<details class="question" data-correct="3">
+<summary>02. Qual situação exemplifica o princípio da separação?</summary>
+<div class="q-body"><label><input name="q1" type="radio" value="0"/><span>A. Uma profissional recebe promoção por mérito.</span></label><label><input name="q1" type="radio" value="1"/><span>B. Duas pessoas dividem tarefas por disponibilidade.</span></label><label><input name="q1" type="radio" value="2"/><span>C. Um serviço de cuidado recebe investimento público.</span></label><label><input name="q1" type="radio" value="3"/><span>D. Uma escola associa ocupações técnicas aos meninos e cuidado às meninas.</span></label>
+<div class="feedback" hidden=""><strong></strong>A separação associa atividades distintas a categorias de gênero. <a href="#t2">Rever tópico 2</a>.</div>
+</div>
+</details>
+<details class="question" data-correct="0">
+<summary>03. O princípio da hierarquização refere-se a quê?</summary>
+<div class="q-body"><label><input name="q2" type="radio" value="0"/><span>A. À valorização desigual de atividades socialmente associadas aos gêneros.</span></label><label><input name="q2" type="radio" value="1"/><span>B. À mera existência de diferentes profissões.</span></label><label><input name="q2" type="radio" value="2"/><span>C. À distribuição igualitária das responsabilidades familiares.</span></label><label><input name="q2" type="radio" value="3"/><span>D. À diferença entre jornada integral e parcial.</span></label>
+<div class="feedback" hidden=""><strong></strong>Hierarquização diz respeito ao valor social e econômico desigual. <a href="#t2">Rever tópico 2</a>.</div>
+</div>
+</details>
+<details class="question" data-correct="2">
+<summary>04. Qual atividade integra a reprodução social?</summary>
+<div class="q-body"><label><input name="q3" type="radio" value="0"/><span>A. Somente a fabricação de mercadorias.</span></label><label><input name="q3" type="radio" value="1"/><span>B. Somente a gestão de recursos financeiros.</span></label><label><input name="q3" type="radio" value="2"/><span>C. A alimentação, a educação e o cuidado que sustentam a vida.</span></label><label><input name="q3" type="radio" value="3"/><span>D. Apenas atividades domésticas sem pagamento.</span></label>
+<div class="feedback" hidden=""><strong></strong>A reprodução social inclui atividades remuneradas ou não, realizadas em diferentes instituições. <a href="#t3">Rever tópico 3</a>.</div>
+</div>
+</details>
+<details class="question" data-correct="1">
+<summary>05. Por que uma refeição familiar sem pagamento geralmente não entra diretamente no PIB como serviço doméstico?</summary>
+<div class="q-body"><label><input name="q4" type="radio" value="0"/><span>A. Porque o PIB mede todos os serviços familiares.</span></label><label><input name="q4" type="radio" value="1"/><span>B. Porque esse serviço está fora da fronteira convencional de produção medida.</span></label><label><input name="q4" type="radio" value="2"/><span>C. Porque a alimentação não possui utilidade econômica.</span></label><label><input name="q4" type="radio" value="3"/><span>D. Porque o trabalho doméstico é sempre informal.</span></label>
+<div class="feedback" hidden=""><strong></strong>A ausência de contabilização direta não elimina o valor social da atividade. <a href="#t3">Rever tópico 3</a>.</div>
+</div>
+</details>
+<details class="question" data-correct="3">
+<summary>06. O que os dados de 21,3 h e 11,7 h semanais do IBGE de 2022 mostram?</summary>
+<div class="q-body"><label><input name="q5" type="radio" value="0"/><span>A. Que todas as mulheres trabalham exatamente 21,3 horas.</span></label><label><input name="q5" type="radio" value="1"/><span>B. Que a diferença resulta somente da jornada profissional.</span></label><label><input name="q5" type="radio" value="2"/><span>C. Que homens não realizam cuidados.</span></label><label><input name="q5" type="radio" value="3"/><span>D. Que há uma diferença média de 9,6 horas no tempo de afazeres e cuidado.</span></label>
+<div class="feedback" hidden=""><strong></strong>São médias da população pesquisada, não valores individuais. <a href="#t4">Rever tópico 4</a>.</div>
+</div>
+</details>
+<details class="question" data-correct="0">
+<summary>07. Uma trabalhadora contrata outra pessoa para assumir parte das tarefas domésticas. Qual modelo descreve essa situação?</summary>
+<div class="q-body"><label><input name="q6" type="radio" value="0"/><span>A. Delegação.</span></label><label><input name="q6" type="radio" value="1"/><span>B. Parceria.</span></label><label><input name="q6" type="radio" value="2"/><span>C. Tradicional.</span></label><label><input name="q6" type="radio" value="3"/><span>D. Conciliação.</span></label>
+<div class="feedback" hidden=""><strong></strong>Delegação transfere tarefas a outras pessoas; não garante igualdade social. <a href="#t4">Rever tópico 4</a>.</div>
+</div>
+</details>
+<details class="question" data-correct="2">
+<summary>08. Qual situação caracteriza segregação vertical?</summary>
+<div class="q-body"><label><input name="q7" type="radio" value="0"/><span>A. Mulheres e homens trabalham em setores diferentes.</span></label><label><input name="q7" type="radio" value="1"/><span>B. Trabalhadores têm diferentes tempos de deslocamento.</span></label><label><input name="q7" type="radio" value="2"/><span>C. Mulheres estão presentes na equipe, mas pouco representadas na direção.</span></label><label><input name="q7" type="radio" value="3"/><span>D. Uma família distribui igualmente o cuidado.</span></label>
+<div class="feedback" hidden=""><strong></strong>Segregação vertical envolve acesso desigual aos níveis hierárquicos. <a href="#t5">Rever tópico 5</a>.</div>
+</div>
+</details>
+<details class="question" data-correct="1">
+<summary>09. O que se pode concluir de uma diferença média de rendimentos entre homens e mulheres?</summary>
+<div class="q-body"><label><input name="q8" type="radio" value="0"/><span>A. Que todos os salários individuais diferem na mesma proporção.</span></label><label><input name="q8" type="radio" value="1"/><span>B. Que há desigualdade agregada, cujas causas precisam ser investigadas.</span></label><label><input name="q8" type="radio" value="2"/><span>C. Que a escolarização é a única causa da diferença.</span></label><label><input name="q8" type="radio" value="3"/><span>D. Que todas as pessoas comparadas exercem a mesma função.</span></label>
+<div class="feedback" hidden=""><strong></strong>Médias agregadas não demonstram, sozinhas, discriminação salarial direta. <a href="#t5">Rever tópico 5</a>.</div>
+</div>
+</details>
+<details class="question" data-correct="0">
+<summary>10. Qual medida exemplifica a redistribuição social do cuidado?</summary>
+<div class="q-body"><label><input name="q9" type="radio" value="0"/><span>A. A ampliação de creches públicas e do compartilhamento familiar.</span></label><label><input name="q9" type="radio" value="1"/><span>B. A transferência obrigatória de todas as tarefas às mães.</span></label><label><input name="q9" type="radio" value="2"/><span>C. A redução da qualidade dos serviços de cuidado.</span></label><label><input name="q9" type="radio" value="3"/><span>D. A exclusão do cuidado das políticas públicas.</span></label>
+<div class="feedback" hidden=""><strong></strong>A redistribuição envolve responsabilidades compartilhadas entre agentes sociais. <a href="#t6">Rever tópico 6</a>.</div>
+</div>
+</details></form>
+<div class="controls"><button disabled="" id="grade" type="button">Corrigir respostas</button><button id="retry" type="button">Refazer</button>
+</div>
+<p hidden="" id="result" role="status" tabindex="-1">
+</p>
+<details hidden="" id="key">
+<summary>Gabarito comentado</summary>
+<p>01. B. O conceito sociológico de trabalho abrange atividades não remuneradas.</p>
+<p>02. D. A separação associa atividades distintas a categorias de gênero.</p>
+<p>03. A. Hierarquização diz respeito ao valor social e econômico desigual.</p>
+<p>04. C. A reprodução social inclui atividades remuneradas ou não, realizadas em diferentes instituições.</p>
+<p>05. B. A ausência de contabilização direta não elimina o valor social da atividade.</p>
+<p>06. D. São médias da população pesquisada, não valores individuais.</p>
+<p>07. A. Delegação transfere tarefas a outras pessoas; não garante igualdade social.</p>
+<p>08. C. Segregação vertical envolve acesso desigual aos níveis hierárquicos.</p>
+<p>09. B. Médias agregadas não demonstram, sozinhas, discriminação salarial direta.</p>
+<p>10. A. A redistribuição envolve responsabilidades compartilhadas entre agentes sociais.</p>
+</details>
+</div>
+</details>
+<!-- Tópico 10: Continue a investigação -->
+<details class="chapter" id="t10" open="" style="--ch:#AC604B;--tint:#FAEDE8">
+<summary>
+<h2>10. Continue a investigação</h2>
+</summary>
+<div class="chapter-body">
+<div class="concept-library">
+<div class="library-intro"><svg aria-hidden="true" class="library-art" viewbox="0 0 110 130"><rect fill="#414B83" height="98" rx="5" transform="rotate(9 56 54)" width="65" x="24" y="8"></rect><rect fill="#984E75" height="98" rx="5" transform="rotate(-8 44 59)" width="65" x="12" y="15"></rect><rect fill="#705093" height="100" rx="5" stroke="#D6C6E5" width="66" x="18" y="20"></rect><path d="M30 20 V120" stroke="#D6C6E5"></path><rect fill="#F1EAF7" height="4" rx="1" width="34" x="40" y="43"></rect><rect fill="#F1EAF7" height="3" rx="1" width="25" x="40" y="54"></rect><rect fill="#F1EAF7" height="14" rx="2" width="34" x="40" y="88"></rect></svg><div>
+<p class="library-kicker">Aprofundamento conceitual</p>
+<h3>Caderno de conceitos</h3>
+<p>Consulte definições, explicações e exemplos sobre trabalho, gênero e desigualdades.</p>
+</div>
+</div><a class="library-access" href="S-T-3-1-divisao-sexual-do-trabalho-flashcards.html" rel="noopener" target="_blank">Acessar flashcards <span aria-hidden="true">→</span></a>
+</div>
+</div>
+</details>
+<!-- Tópico 11: Referências bibliográficas -->
+<details class="chapter" id="t11" open="" style="--ch:#806525;--tint:#F6F0DC">
+<summary>
+<h2>11. Referências bibliográficas</h2>
+</summary>
+<div class="chapter-body">
+<div class="references">
+<p>ARRUZZA, Cinzia; BHATTACHARYA, Tithi; FRASER, Nancy. Feminismo para os 99%: um manifesto. São Paulo: Boitempo, 2019. </p>
+<p>BRUSCHINI, Maria Cristina Aranha. Trabalho e gênero no Brasil nos últimos dez anos. Cadernos de Pesquisa, v. 37, n. 132, p. 537–572, 2007. <a href="https://doi.org/10.1590/S0100-15742007000300003">Consultar fonte</a>
+</p>
+<p>FEDERICI, Silvia. Calibã e a bruxa: mulheres, corpo e acumulação primitiva. São Paulo: Elefante, 2017. </p>
+<p>GONZALEZ, Lélia. Por um feminismo afro-latino-americano: ensaios, intervenções e diálogos. Rio de Janeiro: Zahar, 2020. </p>
+<p>HIRATA, Helena; GUIMARÃES, Nadya Araújo (org.). Cuidado e cuidadoras: as várias faces do trabalho do care. São Paulo: Atlas, 2012. <a href="https://centrodametropole.fflch.usp.br/pt-br/livros/cuidado-e-cuidadoras-varias-faces-do-trabalho-do-care">Consultar fonte</a>
+</p>
+<p>HIRATA, Helena; KERGOAT, Danièle. Novas configurações da divisão sexual do trabalho. Cadernos de Pesquisa, v. 37, n. 132, p. 595–609, 2007. <a href="https://doi.org/10.1590/S0100-15742007000300005">Consultar fonte</a>
+</p>
+<p>RAZAVI, Shahra. The political and social economy of care in a development context. Geneva: UNRISD, 2007. </p>
+<p>SAFFIOTI, Heleieth Iara Bongiovani. A mulher na sociedade de classes: mito e realidade. São Paulo: Quatro Artes, 1969. </p>
+<p>DIEESE. Mulheres: inserção no mercado de trabalho. São Paulo: DIEESE, 2026. <a href="https://www.dieese.org.br/infografico/2026/2026mulherBrasilRegioes.pdf">Consultar fonte</a>
+</p>
+<p>DIEESE. Trabalhadoras domésticas. São Paulo: DIEESE, 2026. <a href="https://www.dieese.org.br/infografico/2026/2026trabalhadorasDomesticas.pdf">Consultar fonte</a>
+</p>
+<p>IBGE. PNAD Contínua: outras formas de trabalho 2022. Rio de Janeiro: IBGE, 2023. <a href="https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/37621-em-2022-mulheres-dedicaram-9-6-horas-por-semana-a-mais-do-que-os-homens-aos-afazeres-domesticos-ou-ao-cuidado-de-pessoas">Consultar fonte</a>
+</p>
+<p>OIT. Care work and care jobs for the future of decent work. Geneva: ILO, 2018. <a href="https://www.ilo.org/publications/major-publications/care-work-and-care-jobs-future-decent-work">Consultar fonte</a>
+</p>
+<p>INEP. ENEM 2023: proposta de redação. Brasília: INEP, 2023. <a href="https://download.inep.gov.br/enem/provas_e_gabaritos/tema_redacao_2023.pdf">Consultar fonte</a>
+</p>
+<p>FUVEST. Concurso Vestibular 2024: primeira fase, prova Q. São Paulo: FUVEST, 2023. <a href="https://www.fuvest.br/wp-content/uploads/fuvest2024_primeira_fase_prova_Q.pdf">Consultar fonte</a>
+</p>
+<p>QUE HORAS ELA VOLTA? Direção: Anna Muylaert. Brasil, 2015. Filme. </p>
+<p>BRASIL. Constituição Federal de 1988. <a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm">Consultar fonte</a>
+</p>
+<p>BRASIL. Emenda Constitucional nº 72/2013. <a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc72.htm">Consultar fonte</a>
+</p>
+<p>BRASIL. Lei Complementar nº 150/2015. <a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp150.htm">Consultar fonte</a>
+</p>
+<p>BRASIL. Lei nº 14.611/2023. <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14611.htm">Consultar fonte</a>
+</p>
+<p>BRASIL. Lei nº 15.069/2024. <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l15069.htm">Consultar fonte</a>
+</p>
+<p>BRASIL. Decreto nº 12.562/2025. <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12562.htm">Consultar fonte</a>
+</p>
+<p>GUIMARÃES, Nadya Araujo; PINHEIRO, Luana. O halo do cuidado: desafios para medir o trabalho remunerado de cuidado no Brasil. In: CAMARANO, Ana Amélia; PINHEIRO, Luana (org.). Cuidar, verbo transitivo: caminhos para a provisão de cuidados no Brasil. Rio de Janeiro: Ipea, 2023. p. 443–485. <a href="https://repositorio.ipea.gov.br/server/api/core/bitstreams/851a8f01-35bf-472f-8da3-c669475d1c54/content">Consultar fonte</a>.</p>
+<p>BRASIL. Ministério das Mulheres. Relatório Anual Socioeconômico da Mulher (RASEAM) 2026. Brasília: Ministério das Mulheres, 2026. <a href="https://www.gov.br/mulheres/pt-br/central-de-conteudos/publicacoes-defeso/raseam-2026_versao_defeso_eleitoral.pdf/@@display-file/file">Consultar fonte</a>.</p>
+<p>INEP. Estatísticas do Censo da Educação Superior 2023. Brasília: Inep, 2024. <a href="https://download.inep.gov.br/educacao_superior/censo_superior/documentos/2024/estatisticas_do_censo_da_educacao_superior_2023.pdf#page=58">Consultar fonte</a>.</p>
+<p>LOPES, Bárbara; GERMINE, Jéssica; BORDIGNON, Liliane; GAVA, Thaís. Mapa das matrículas iniciais na educação profissional técnica de nível médio no Brasil (2007–2020): diferenças de gênero nos cursos técnicos. Gênero e Educação, [s.d.]. <a href="https://generoeeducacao.org.br/biblioteca/mapa-das-matriculas-iniciais-na-educacao-profissional-tecnica-de-nivel-medio-no-brasil-2007-2020-diferencas-de-genero-nos-cursos-tecnicos/">Consultar fonte</a>.</p>
+<p>INEP. Censo Escolar da Educação Básica 2024: resumo técnico. Brasília: Inep, 2025. <a href="https://download.inep.gov.br/publicacoes/institucionais/estatisticas_e_indicadores/resumo_tecnico_censo_escolar_2024.pdf#page=44">Consultar fonte</a>.</p>
+<p>INEP. Brasil tem mais de 2,4 milhões de docentes na educação básica. Brasília: Inep, 2026. <a href="https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/institucional/brasil-tem-mais-de-2-4-milhoes-de-docentes-na-educacao-basica/">Consultar fonte</a>.</p>
+<p>COFEN. Semana da Enfermagem reafirma protagonismo da maior força de trabalho da saúde brasileira. Brasília: Cofen, 2026. <a href="https://cofen.gov.br/semana-da-enfermagem-reafirma-protagonismo-da-maior-forca-de-trabalho-da-saude-brasileira/">Consultar fonte</a>.</p>
+<p>SCHEFFER, Mário et al. Demografia médica no Brasil 2025. Brasília: Ministério da Saúde, 2025. Projeção de composição por sexo. <a href="https://cdn.medblog.estrategiaeducacional.com.br/wp-content/uploads/2025/04/Demografia-Medica-no-Brasil-2025-FMUSP.pdf#page=65">Consultar fonte</a>.</p>
+</div>
+</div>
+</details>
+</main>
+<footer>Sociologia do Trabalho · Aula 3.1 · Sistema 03 | Espectro humanista</footer><a class="top" href="#topo">Voltar ao topo ↑</a><script>
+/* 01. Theme */
+const root = document.documentElement; const theme = document.querySelector('#theme');
+function applyTheme(v) { root.dataset.theme = v; theme.textContent = v === 'dark' ? 'Modo claro' : 'Modo escuro'; theme.setAttribute('aria-pressed', String(v === 'dark')); try { localStorage.setItem('st31-theme', v) } catch (e) { } }
+let saved = 'light'; try { saved = localStorage.getItem('st31-theme') || 'light' } catch (e) { } applyTheme(saved === 'dark' ? 'dark' : 'light'); theme.addEventListener('click', () => applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+/* 02. Remote image fallback and anchor reveal */
+for (const img of document.images) { function failed() { img.closest('.photo-link').hidden = true; const p = img.closest('figure').querySelector('.unavailable'); if (p) p.hidden = false; } img.addEventListener('error', failed); if (img.complete && !img.naturalWidth) failed(); }
+function reveal() { let el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) { for (let p = el; p; p = p.parentElement)if (p.tagName === 'DETAILS') p.open = true; el.scrollIntoView({ block: 'start' }); } } window.addEventListener('hashchange', reveal); if (location.hash) reveal();
+/* 03. Accessible flashcard modal (deck only) */
+const modal = document.querySelector('#card-dialog'); let origin;
+if (modal && typeof modal.showModal === 'function') { for (const d of document.querySelectorAll('.flash')) { const s = d.querySelector('summary'); s.addEventListener('click', e => { e.preventDefault(); origin = s; modal.querySelector('h2').textContent = d.querySelector('.card-title').textContent; modal.querySelector('.modal-body').innerHTML = d.querySelector('.answer').innerHTML; modal.showModal(); modal.querySelector('button').focus(); }); } modal.querySelector('button').addEventListener('click', () => modal.close()); modal.addEventListener('close', () => origin?.focus()); }
+/* 04. Search and filtering */
+const search = document.querySelector('#search'), filter = document.querySelector('#filter');
+if (search && filter) { const normalize = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); const all = [...document.querySelectorAll('.flash')]; function refresh() { let n = 0; for (const c of all) { let yes = (!filter.value || c.dataset.sec === filter.value) && normalize(c.textContent).includes(normalize(search.value)); c.hidden = !yes; if (yes) n++; } for (const section of document.querySelectorAll('.deck-section')) section.hidden = ![...section.querySelectorAll('.flash')].some(c => !c.hidden); document.querySelector('#empty').hidden = n !== 0; } search.addEventListener('input', refresh); filter.addEventListener('change', refresh); refresh(); }
+/* 05. Review */
+const quiz = document.querySelector('#review-form'); if (quiz) { const qs = [...quiz.querySelectorAll('.question')], grade = document.querySelector('#grade'), result = document.querySelector('#result'); let graded = false; function progress() { let n = 0; for (const q of qs) { const selected = !!q.querySelector('input:checked'); q.classList.toggle('answered', selected); if (selected) n++; } document.querySelector('#q-count').textContent = n + ' de ' + qs.length + ' respondidas'; document.querySelector('#q-bar').style.width = (n / qs.length * 100) + '%'; document.querySelector('#q-progress').setAttribute('aria-valuenow', n); grade.disabled = n !== qs.length || graded; } quiz.addEventListener('change', progress); document.querySelector('#expand').addEventListener('click', () => qs.forEach(q => q.open = true)); document.querySelector('#collapse').addEventListener('click', () => qs.forEach(q => q.open = false)); grade.addEventListener('click', () => { if (graded || qs.some(q => !q.querySelector('input:checked'))) return; graded = true; let score = 0; for (const q of qs) { const ok = q.querySelector('input:checked').value === q.dataset.correct; if (ok) score++; const f = q.querySelector('.feedback'); f.hidden = false; f.classList.add(ok ? 'correct' : 'wrong'); f.querySelector('strong').textContent = ok ? 'Correta. ' : 'Incorreta. '; q.querySelectorAll('input').forEach(i => i.disabled = true); } result.hidden = false; result.textContent = 'Resultado: ' + score + ' de ' + qs.length + ' (' + (score * 10) + '%). Consulte as justificativas nas questões.'; document.querySelector('#key').hidden = false; progress(); result.focus(); }); document.querySelector('#retry').addEventListener('click', () => { graded = false; quiz.reset(); qs.forEach((q, i) => { q.open = i === 0; q.querySelectorAll('input').forEach(j => j.disabled = false); let f = q.querySelector('.feedback'); f.hidden = true; f.classList.remove('correct', 'wrong'); }); result.hidden = true; document.querySelector('#key').hidden = true; progress(); qs[0].querySelector('summary').focus(); }); progress(); }
+/* 06. Print: temporarily reveal all cards and sections */
+let printState = []; window.addEventListener('beforeprint', () => { printState = [...document.querySelectorAll('details')].map(d => [d, d.open]); printState.forEach(([d]) => d.open = true) }); window.addEventListener('afterprint', () => printState.forEach(([d, v]) => d.open = v));
+</script></body>
+</html>

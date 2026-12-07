@@ -1,0 +1,2664 @@
+<!DOCTYPE html>
+<html data-theme="light" lang="pt-BR">
+  <head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1" name="viewport"/>
+    <title>Atlas das conquistas | Sociologia do Trabalho 3.4</title>
+    <meta content="Trabalho, sindicalismo e movimentos sociais" name="description"/>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+    <!-- CSS interno: variáveis em :root; ajustes escuros em html[data-theme=dark]. Ordem original da cascata preservada. Edite cores, fontes e espaçamentos comuns aqui. -->
+    <style>
+      /* 01. Identidade editorial: Atlas das conquistas */
+
+      :root {
+        color-scheme: light;
+        --bg: #EDEFEA;
+        --paper: #FCFCF6;
+        --ink: #26343A;
+        --muted: #52605C;
+        --accent: #24566A;
+        --rust: #A45B3E;
+        --line: #B5BDA9;
+        --soft: #e3e9df;
+        --serif: "Source Serif 4",Georgia,"Times New Roman",serif;
+        --sans: "Source Sans 3",system-ui,sans-serif;
+        --shadow: 0 5px 22px #26343a0b;
+        --space-24: 24px;
+        --space-12: 12px;
+        --space-16: 16px;
+        --atlas-petrol: #24566A;
+        --atlas-terracotta: #A45B3E;
+      }
+
+      html[data-theme=dark] {
+        color-scheme: dark;
+        --bg: #17242B;
+        --paper: #23353D;
+        --ink: #E9EFEB;
+        --muted: #BCCBC4;
+        --accent: #93C5D4;
+        --rust: #E7A88B;
+        --line: #78897D;
+        --soft: #30434A;
+        --shadow: none;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 80px;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 18px/1.65 var(--serif);
+      }
+
+      a {
+        color: var(--accent);
+        text-underline-offset: 3px;
+        overflow-wrap: anywhere;
+      }
+
+      button,summary,a {
+        touch-action: manipulation;
+      }
+
+      button {
+        font: 600 .87rem var(--sans);
+        cursor: pointer;
+        padding: .65rem .85rem;
+        background: var(--paper);
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+      }
+
+      button:hover {
+        background: var(--soft);
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--rust);
+        outline-offset: 4px;
+      }
+
+      h1,h2,h3,h4 {
+        line-height: 1.23;
+        margin: 0 0 .65em;
+      }
+
+      h1 {
+        font-size: clamp(2rem,5vw,3.5rem);
+        font-weight: 650;
+        letter-spacing: -.035em;
+      }
+
+      h2 {
+        font-size: clamp(1.5rem,3vw,2.15rem);
+      }
+
+      h3 {
+        font-size: 1.35rem;
+        color: var(--accent);
+        margin-top: 1.35rem;
+      }
+
+      h4 {
+        font-size: 1.04rem;
+        margin-top: .45rem;
+      }
+
+      p {
+        margin: 0 0 .9em;
+      }
+
+      strong {
+        color: var(--accent);
+        font-weight: 750;
+      }
+
+      small,.mini,.source,figcaption,.meta,.label,.eyebrow {
+        font-family: var(--sans);
+        font-size: .81rem;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+
+      .skip {
+        position: absolute;
+        left: -999px;
+      }
+
+      .skip:focus {
+        left: 1rem;
+        top: 1rem;
+        z-index: 99;
+        background: var(--paper);
+        padding: 1rem;
+      }
+
+      /* 02. Cabeçalho, abertura, sumário e navegação */
+
+      .masthead {
+        background: var(--atlas-petrol);
+        color: #fff;
+        border-bottom: 4px solid #A45B3E;
+      }
+
+      .mast-inner {
+        max-width: 1130px;
+        margin: auto;
+        padding: 12px 22px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        font: 600 .87rem var(--sans);
+      }
+
+      .masthead button {
+        color: #fff;
+        background: transparent;
+        border-color: #c9d8d7;
+        white-space: nowrap;
+      }
+
+      main {
+        max-width: 1120px;
+        padding: 24px 24px 50px;
+        margin: auto;
+      }
+
+      .hero {
+        padding: clamp(14px,4vw,44px) 0 10px;
+      }
+
+      .eyebrow {
+        letter-spacing: .12em;
+        font-weight: 700;
+        color: var(--rust);
+        margin-bottom: 1.2rem;
+      }
+
+      .subtitle {
+        font-size: 1.28rem;
+        color: var(--accent);
+        max-width: 850px;
+      }
+
+      .question {
+        border-left: 6px solid var(--rust);
+        background: var(--paper);
+        padding: 20px 24px;
+        margin: 26px 0 8px;
+      }
+
+      .question h2 {
+        font: 700 .85rem var(--sans);
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        color: var(--rust);
+      }
+
+      .question p {
+        font-size: 1.42rem;
+        line-height: 1.4;
+        margin: 0;
+      }
+
+      .toc,.intro,.closing {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        margin: 18px 0;
+        padding: clamp(16px,3vw,32px);
+        box-shadow: var(--shadow);
+      }
+
+      .toc summary {
+        font: 700 1rem var(--sans);
+        cursor: pointer;
+      }
+
+      .toclinks {
+        display: grid;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 7px 20px;
+        padding-top: 12px;
+        font: .9rem/1.5 var(--sans);
+      }
+
+      .controls {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 28px 0 14px;
+      }
+
+      .top-link {
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        background: var(--atlas-petrol);
+        color: white;
+        border-radius: 50%;
+        text-decoration: none;
+        box-shadow: var(--shadow);
+      }
+
+      footer {
+        border-top: 1px solid var(--line);
+        padding: var(--space-24);
+        text-align: center;
+        font: .85rem var(--sans);
+        color: var(--muted);
+      }
+
+      footer a {
+        margin-left: 1rem;
+      }
+
+      /* 03. Tópicos retráteis e revisão tipográfica preliminar */
+
+      .topic {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        margin: 16px 0;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+
+      .topic>summary {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: var(--space-12);
+        padding: 20px 24px;
+        background: var(--section);
+        color: #fff;
+        cursor: pointer;
+      }
+
+      .topic>summary::-webkit-details-marker,.flash>summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .topic>summary h2 {
+        font-size: clamp(1.15rem,2.6vw,1.65rem);
+        margin: 0;
+        flex: 1;
+      }
+
+      .topic>summary:after {
+        content: '+';
+        font: 700 1.6rem var(--sans);
+      }
+
+      .topic[open]>summary:after {
+        content: '−';
+      }
+
+      .topic-body {
+        padding: clamp(14px,3vw,32px);
+      }
+
+      .prose {
+        background: var(--soft);
+        background: color-mix(in srgb,var(--paper) 88%,var(--section,var(--accent)) 12%);
+        padding: 15px 19px;
+        border-radius: 3px;
+        text-align: justify;
+        hyphens: auto;
+        margin: 0 0 12px;
+      }
+
+      .prompt {
+        border-left: 4px solid var(--rust);
+        font-style: italic;
+      }
+
+      .argument {
+        border-bottom: 2px solid var(--line);
+        text-decoration: underline;
+        text-decoration-color: var(--rust);
+        text-underline-offset: 3px;
+      }
+
+      .source {
+        margin: 10px 0 16px;
+      }
+
+      .intro ul {
+        padding-left: 0;
+        list-style: none;
+      }
+
+      .intro li {
+        margin: .4rem 0;
+      }
+
+      .closing>h2 {
+        color: var(--accent);
+        border-bottom: 1px solid var(--line);
+        padding-bottom: .5rem;
+      }
+
+      .refs p {
+        font-size: .96rem;
+        text-align: left;
+        margin: .75rem 0;
+        overflow-wrap: anywhere;
+      }
+
+      /* 04. Documentos, imagens e fontes */
+
+      figure {
+        margin: 1.15rem 0;
+      }
+
+      .document {
+        min-width: 0;
+        border: 1px solid var(--line);
+        background: var(--paper);
+        border-radius: 4px;
+        overflow: hidden;
+      }
+
+      .zoom-image {
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        background: var(--soft);
+        border-radius: 0;
+      }
+
+      .zoom-image img {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 570px;
+        object-fit: contain;
+      }
+
+      .image-fallback {
+        display: block;
+        padding: 1.3rem;
+        font: .85rem var(--sans);
+        color: var(--muted);
+      }
+
+      [hidden] {
+        display: none!important;
+      }
+
+      figcaption {
+        padding: 12px 14px;
+        border-top: 1px solid var(--line);
+      }
+
+      .gallery {
+        display: grid;
+        gap: var(--space-16);
+        align-items: start;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+      }
+
+      .gallery figure {
+        margin: 0;
+      }
+
+      .gallery.g3 {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+      }
+
+      .comparison,.gallery {
+        margin: 18px 0;
+      }
+
+      .resource {
+        border: 1px solid var(--line);
+        border-top: 4px solid var(--accent);
+        padding: 14px 18px;
+        background: var(--paper);
+        border-radius: 4px;
+        margin: 12px 0;
+      }
+
+      .resource h3,.resource h4 {
+        margin: .25rem 0 .45rem;
+        color: var(--ink);
+      }
+
+      .resource p {
+        font-size: .95rem;
+        margin: .4rem 0;
+      }
+
+      .label {
+        font-weight: 750;
+        letter-spacing: .1em;
+        color: var(--accent);
+      }
+
+      .resource-grid {
+        display: grid;
+        grid-template-columns: repeat(3,minmax(0,1fr));
+        gap: var(--space-12);
+      }
+
+      .pending {
+        font: .8rem var(--sans);
+        color: var(--muted);
+        display: block;
+        border-top: 1px solid var(--line);
+        padding-top: .5rem;
+      }
+
+      .doc-links details {
+        padding: var(--space-12);
+        background: var(--soft);
+        margin: 6px 0;
+        border-radius: 3px;
+      }
+
+      .doc-links summary {
+        cursor: pointer;
+        font-weight: bold;
+        color: var(--accent);
+      }
+
+      dialog {
+        max-width: min(94vw,1100px);
+        max-height: 94vh;
+        background: var(--paper);
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: var(--space-16);
+      }
+
+      dialog::backdrop {
+        background: #000b;
+      }
+
+      dialog img {
+        display: block;
+        max-width: 100%;
+        max-height: 73vh;
+        object-fit: contain;
+        margin: auto;
+      }
+
+      .dialog-head {
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: 12px;
+      }
+
+      /* 05. Tabelas, gráficos e diagramas */
+
+      .table-wrap {
+        overflow-x: auto;
+        max-width: 100%;
+        margin: 16px 0;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font: .93rem/1.5 var(--sans);
+      }
+
+      th,td {
+        text-align: left;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+
+      thead th {
+        background: var(--atlas-petrol);
+        color: white;
+      }
+
+      tbody th {
+        font-weight: 650;
+      }
+
+      tbody tr:nth-child(even) {
+        background: var(--soft);
+      }
+
+      .graphic {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        padding: 14px;
+        border-radius: 5px;
+        min-width: 0;
+      }
+
+      .graphic h3 {
+        margin: 0 0 14px;
+        font-size: 1.18rem;
+      }
+
+      .graphic figcaption {
+        padding: 10px 0 0;
+        margin-top: 14px;
+      }
+
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(3,minmax(0,1fr));
+        gap: 8px;
+      }
+
+      .metrics div {
+        padding: var(--space-12);
+        background: var(--soft);
+        border-radius: 4px;
+      }
+
+      .metrics b {
+        display: block;
+        font: 700 clamp(1.2rem,3vw,2rem) var(--serif);
+        color: var(--accent);
+      }
+
+      .chart {
+        width: 100%;
+        height: auto;
+        color: var(--ink);
+        font-family: var(--sans);
+      }
+
+      .bar-row {
+        display: grid;
+        grid-template-columns: minmax(96px,1fr) minmax(60px,1.6fr) 64px;
+        gap: 8px;
+        align-items: center;
+        margin: 12px 0;
+        font: .82rem var(--sans);
+      }
+
+      .bar-track {
+        height: 15px;
+        background: var(--soft);
+        border-radius: 2px;
+        overflow: hidden;
+      }
+
+      .bar-fill {
+        height: 100%;
+        background: var(--atlas-petrol);
+      }
+
+      .bar-row:nth-child(even) .bar-fill {
+        background: var(--atlas-terracotta);
+      }
+
+      .bar-row strong {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .note {
+        border-left: 4px solid var(--rust);
+        background: var(--soft);
+        padding: var(--space-16);
+        margin: 16px 0;
+      }
+
+      .note h3 {
+        margin: 0 0 8px;
+      }
+
+      .flow-diagram {
+        display: grid;
+        gap: 8px;
+        text-align: center;
+        max-width: 680px;
+        margin: 22px auto;
+        font: 600 .95rem/1.45 var(--sans);
+      }
+
+      .flow-diagram>div {
+        background: var(--atlas-petrol);
+        color: #fff;
+        padding: 14px;
+        border-radius: 4px;
+      }
+
+      .flow-diagram>div:nth-of-type(even) {
+        background: #526D70;
+      }
+
+      .flow-diagram>span {
+        color: var(--muted);
+      }
+
+      .flow-diagram .split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        background: none;
+        padding: 0;
+      }
+
+      .split b {
+        background: #677653;
+        color: white;
+        padding: 14px;
+        border-radius: 4px;
+      }
+
+      .timeline {
+        border-left: 3px solid var(--line);
+        margin: 20px 0 20px 12px;
+        padding-left: 20px;
+      }
+
+      .timeline>div {
+        display: grid;
+        grid-template-columns: 120px 1fr;
+        gap: 14px;
+        margin: 15px 0;
+      }
+
+      .timeline b {
+        color: var(--rust);
+      }
+
+      .repertoire,.network-grid {
+        display: grid;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 10px;
+        margin: 14px 0;
+      }
+
+      .repertoire>div,.network-grid span {
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        background: var(--soft);
+      }
+
+      .repertoire span {
+        font: 700 .85rem var(--sans);
+        color: var(--rust);
+      }
+
+      .repertoire p {
+        font-size: .95rem;
+        margin: 0;
+      }
+
+      .network {
+        text-align: center;
+        font-family: var(--sans);
+        margin: 20px 0;
+      }
+
+      .network .center {
+        padding: 14px;
+        background: var(--atlas-petrol);
+        color: white;
+        border-radius: 4px;
+      }
+
+      .network-grid span {
+        font-size: .9rem;
+      }
+
+      /* 06. Cartões conceituais expansíveis */
+
+      .flash-grid {
+        display: grid;
+        grid-template-columns: repeat(3,minmax(0,1fr));
+        gap: 10px;
+        align-items: start;
+        margin: 16px 0;
+      }
+
+      .flash-grid:has(>.flash:only-child) {
+        grid-template-columns: minmax(0,1fr);
+      }
+
+      .flash-grid:has(>.flash:nth-child(2):last-child) {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+      }
+
+      .flash {
+        border-radius: 4px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        overflow: hidden;
+      }
+
+      .flash summary {
+        list-style: none;
+        min-height: 102px;
+        background: var(--fc);
+        color: white;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 8px;
+        padding: 14px;
+        cursor: pointer;
+        font: 650 1.04rem/1.35 var(--serif);
+      }
+
+      .flash summary small {
+        color: white;
+        font: .72rem var(--sans);
+      }
+
+      .flash-body {
+        padding: 14px;
+        font-size: .94rem;
+      }
+
+      .flash-body p {
+        margin: 0 0 12px;
+      }
+
+      .flash-body ul {
+        padding-left: 19px;
+      }
+
+      .flash[open] {
+        grid-column: 1/-1;
+      }
+
+      .flash[open] summary {
+        min-height: 64px;
+      }
+
+      .flash-body h4 {
+        color: var(--accent);
+      }
+
+      /* 07. Responsividade, acessibilidade e impressão */
+
+      @media(max-width:700px) {
+        body {
+          font-size: 17px;
+        }
+        main {
+          padding: 14px 12px 30px;
+        }
+        .mast-inner {
+          padding: 10px 12px;
+          font-size: .74rem;
+        }
+        .masthead button {
+          font-size: .74rem;
+          padding: 6px;
+        }
+        .toclinks,.gallery,.gallery.g3,.resource-grid,.flash-grid,.flash-grid:has(>.flash:nth-child(2):last-child) {
+          grid-template-columns: 1fr;
+        }
+        .topic>summary {
+          padding: var(--space-16);
+        }
+        .prose {
+          text-align: left;
+          padding: 13px;
+        }
+        .timeline>div {
+          grid-template-columns: 90px 1fr;
+        }
+        .bar-row {
+          grid-template-columns: minmax(70px,1fr) minmax(45px,1fr) 58px;
+        }
+        .repertoire {
+          grid-template-columns: 1fr;
+        }
+        .top-link {
+          right: 10px;
+          bottom: 10px;
+        }
+        .chart text {
+          font-size: 14px;
+        }
+        .question p {
+          font-size: 1.18rem;
+        }
+      }
+
+      @media(prefers-reduced-motion:reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+
+      @media print {
+        body {
+          background: #fff;
+          color: #000;
+          font-size: 11pt;
+        }
+        .masthead,.controls,.top-link,.toc,dialog,.skip {
+          display: none!important;
+        }
+        main {
+          max-width: none;
+          padding: 0;
+        }
+        .topic,.intro,.closing {
+          box-shadow: none;
+          break-inside: auto;
+        }
+        .topic>summary {
+          background: #fff;
+          color: #000;
+          border-bottom: 2px solid #24566A;
+        }
+        .topic>summary:after {
+          display: none;
+        }
+        .prose {
+          background: #fff;
+          text-align: justify;
+        }
+        .flash summary {
+          color: #000;
+          background: #fff;
+          min-height: auto;
+        }
+        .flash summary small {
+          display: none;
+        }
+        .flash-grid {
+          display: block;
+        }
+        .flash {
+          margin: 8px 0;
+          break-inside: avoid;
+        }
+        .gallery,.graphic,figure {
+          break-inside: avoid;
+        }
+        .resource-grid {
+          display: block;
+        }
+        a {
+          color: #000;
+        }
+        .zoom-image img {
+          max-height: 330px;
+        }
+        details:not([open])>*:not(summary) {
+          display: block!important;
+        }
+      }
+
+      /* 08. Auditoria tipográfica e editorial: destaques semânticos (Passo 08) */
+
+      :root {
+        --ed-concept: #24566A;
+        --ed-relation: #805044;
+        --ed-argument: #514260;
+      }
+
+      html[data-theme=dark] {
+        --ed-concept: #A5D5E3;
+        --ed-relation: #F0B99F;
+        --ed-argument: #DDCBE7;
+      }
+
+      .prose .ed-strong {
+        font-weight: 750;
+        color: var(--ed-concept);
+      }
+
+      .prose .ed-em {
+        font-style: italic;
+        color: var(--ed-relation);
+      }
+
+      .prose .ed-u {
+        color: var(--ed-argument);
+        text-decoration: underline;
+        text-decoration-color: currentColor;
+        text-decoration-thickness: .075em;
+        text-underline-offset: .16em;
+        text-decoration-skip-ink: auto;
+      }
+
+      #continue .resource-grid {
+        grid-template-columns: minmax(0,1fr);
+      }
+
+      #continue .resource {
+        max-width: none;
+        margin: 0;
+      }
+
+      @media print {
+        .prose .ed-strong,.prose .ed-em,.prose .ed-u {
+          color: #000;
+        }
+      }
+
+      /* 09. Complementação empírica e revisão interativa (Passos 12 e 24) */
+
+      .audit-stack {
+        display: flex;
+        height: 20px;
+        overflow: hidden;
+        border-radius: 3px;
+        margin: 16px 0 10px;
+      }
+
+      .audit-legend {
+        display: grid;
+        gap: 5px;
+        font: .85rem var(--sans);
+      }
+
+      #revisao {
+        --rev-accent: var(--accent);
+        --rev-good: #285D42;
+        --rev-bad: #8E3838;
+        --rev-good-bg: #E4F0E5;
+        --rev-bad-bg: #F7E7E5;
+      }
+
+      html[data-theme=dark] #revisao {
+        --rev-good: #B2E4BE;
+        --rev-bad: #FFC2B8;
+        --rev-good-bg: #263F34;
+        --rev-bad-bg: #4B3034;
+      }
+
+      #revisao [hidden] {
+        display: none!important;
+      }
+
+      #revisao button:disabled {
+        opacity: .55;
+        cursor: not-allowed;
+      }
+
+      .rev-progress {
+        background: var(--soft);
+        padding: 12px 16px;
+        border-radius: 4px;
+        font: .95rem var(--sans);
+        margin: 16px 0;
+      }
+
+      .rev-progress p {
+        margin: 0 0 8px;
+      }
+
+      .rev-progress progress,.rev-panel progress {
+        display: block;
+        width: 100%;
+        height: 12px;
+        accent-color: var(--rev-accent);
+      }
+
+      .rev-controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 14px 0;
+      }
+
+      .rev-primary {
+        background: var(--atlas-petrol);
+        color: white;
+        border-color: var(--atlas-petrol);
+      }
+
+      .rev-primary:hover {
+        background: #1C4454;
+      }
+
+      .rev-item {
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--rev-accent);
+        background: var(--paper);
+        border-radius: 5px;
+        margin: 9px 0;
+      }
+
+      .rev-item>summary {
+        display: grid;
+        grid-template-columns: 2.2rem minmax(0,1fr) auto 1rem;
+        gap: 8px;
+        align-items: center;
+        cursor: pointer;
+        padding: 15px;
+        list-style: none;
+        font: 650 1rem/1.45 var(--serif);
+      }
+
+      .rev-item>summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .rev-item>summary::after {
+        content: '+';
+        font: 700 1.2rem var(--sans);
+        color: var(--accent);
+      }
+
+      .rev-item[open]>summary::after {
+        content: '−';
+      }
+
+      .rev-number {
+        color: var(--accent);
+        font: 700 .9rem var(--sans);
+      }
+
+      .rev-state {
+        font: 600 .75rem var(--sans);
+        color: var(--muted);
+      }
+
+      .rev-item[data-status=correct] .rev-state {
+        color: var(--rev-good);
+      }
+
+      .rev-item[data-status=wrong] .rev-state {
+        color: var(--rev-bad);
+      }
+
+      .rev-body {
+        padding: 0 15px 15px;
+      }
+
+      .rev-options {
+        border: 0;
+        padding: 0;
+        margin: 0;
+        min-width: 0;
+        display: grid;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 9px;
+      }
+
+      .rev-option {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        padding: var(--space-12);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        font: .95rem/1.5 var(--sans);
+        cursor: pointer;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .rev-option input {
+        flex: 0 0 auto;
+        margin: 5px 0 0;
+        accent-color: var(--accent);
+      }
+
+      .rev-option:has(input:checked) {
+        background: var(--soft);
+        border-color: var(--accent);
+      }
+
+      .rev-option:focus-within {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .rev-option[data-result=correct] {
+        background: var(--rev-good-bg);
+        border-color: var(--rev-good);
+        color: var(--rev-good);
+      }
+
+      .rev-option[data-result=wrong] {
+        background: var(--rev-bad-bg);
+        border-color: var(--rev-bad);
+        color: var(--rev-bad);
+      }
+
+      .rev-mark {
+        display: block;
+        font-size: .8rem;
+        font-weight: 700;
+      }
+
+      .rev-explanation {
+        background: var(--soft);
+        border-radius: 4px;
+        padding: var(--space-12);
+        margin: 12px 0 0;
+        font-size: .95rem;
+      }
+
+      .rev-panel {
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        padding: var(--space-16);
+        margin: 16px 0;
+        background: var(--soft);
+      }
+
+      .rev-panel h3 {
+        margin-top: 0;
+      }
+
+      .rev-panel summary {
+        cursor: pointer;
+        font-weight: 700;
+        color: var(--accent);
+      }
+
+      .rev-panel ol {
+        padding-left: 1.6rem;
+      }
+
+      .rev-panel li {
+        padding: 8px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      #rev-message {
+        font: .9rem var(--sans);
+        color: var(--rust);
+      }
+
+      #rev-copy-fallback {
+        width: 100%;
+        min-height: 160px;
+      }
+
+      #rev-result .metrics {
+        grid-template-columns: repeat(4,minmax(0,1fr));
+      }
+
+      .rev-item[data-status=pending] {
+        border-left-color: var(--rust);
+      }
+
+      @media(max-width:700px) {
+        .rev-options {
+          grid-template-columns: 1fr;
+        }
+        .rev-item>summary {
+          grid-template-columns: 1.7rem minmax(0,1fr) 1rem;
+          padding: var(--space-12);
+        }
+        .rev-state {
+          grid-column: 2;
+          grid-row: 2;
+        }
+        .rev-item>summary::after {
+          grid-column: 3;
+          grid-row: 1;
+        }
+        .rev-body {
+          padding: 0 12px 12px;
+        }
+        #rev-result .metrics {
+          grid-template-columns: repeat(2,minmax(0,1fr));
+        }
+      }
+
+      @media print {
+        #revisao .rev-controls,#revisao #rev-message,#revisao .rev-progress {
+          display: none!important;
+        }
+        .rev-item {
+          break-inside: avoid;
+        }
+        .rev-item>summary::after {
+          display: none;
+        }
+        #revisao [hidden] {
+          display: none!important;
+        }
+      }
+
+      /* Passo 13. Acesso ao caderno independente */
+
+      #continue .resource-grid {
+        grid-template-columns: minmax(0,1fr);
+      }
+
+      #continue .flashcards-access {
+        display: inline-block;
+        background: var(--atlas-petrol);
+        color: #fff;
+        padding: .6rem 1rem;
+        border-radius: 4px;
+        font: 600 .95rem var(--sans);
+        text-decoration: none;
+        margin-top: .5rem;
+      }
+
+      #continue .flashcards-access .mini {
+        color: #fff;
+      }
+
+      #continue .flashcards-access:hover {
+        text-decoration: underline;
+      }
+    
+/* Navegação entre sumário, aula e caderno de conceitos */
+.st-course-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem 1rem;
+  padding: .65rem 1rem;
+  background: var(--paper, var(--bg));
+  border-bottom: 1px solid var(--line);
+  font: 600 .85rem/1.5 var(--sans, system-ui, sans-serif);
+}
+.st-course-nav a {
+  color: var(--accent, var(--green, var(--ink)));
+  text-decoration: underline;
+  text-underline-offset: .16em;
+  padding: .2rem .4rem;
+}
+@media print { .st-course-nav { display: none; } }
+</style>
+  </head>
+  <body>
+    <!-- 01. Acessibilidade e cabeçalho institucional -->
+    <a class="skip" href="#main">Ir para o conteúdo</a>
+    <header class="masthead" id="topo">
+      <div class="mast-inner"><span>Dicionário para não ser trouxa | prof. Eliaquim Timóteo</span><button aria-pressed="false" id="theme" type="button">Modo escuro</button></div>
+    </header>
+<!-- Navegação entre páginas da disciplina: editar os destinos relativos aqui. -->
+<nav class="st-course-nav" aria-label="Navegação da disciplina">
+  <a href="sociologia-do-trabalho.html">Sumário da disciplina</a>
+  <a href="S-T-3-4-sindicalismo-flashcards.html">Acessar flashcards</a>
+</nav>
+
+    <main id="main">
+<!-- Seções principais (IDs de navegação): t1, t2, t3, t4, t5, t6, t7, sintese, mapa, continue, revisao, referencias -->
+
+      <!-- 02. Abertura: títulos e questão orientadora -->
+      <div class="hero">
+        <div class="eyebrow">SOCIOLOGIA DO TRABALHO · UNIDADE III · AULA 3.4</div>
+        <h1 data-origin="0">Trabalho, sindicalismo e suas relações com outros movimentos sociais</h1>
+        <p class="subtitle" data-origin="1">Processos de organização, resistência e conquistas da classe trabalhadora</p>
+        <div class="question">
+          <h2 data-origin="3">Questão orientadora</h2>
+          <p data-origin="4">Como os trabalhadores transformam problemas individuais em reivindicações coletivas e conquistas sociais?</p>
+        </div>
+      </div>
+      <!-- 03. Sumário: âncoras para os tópicos -->
+      <nav aria-label="Sumário" class="toc">
+        <details open="">
+          <summary>Sumário da aula</summary>
+          <div class="toclinks"><a href="#abertura">Abertura</a><a href="#t1">1. Da condição de classe à organização coletiva</a><a href="#t2">2. Sindicalismo: organizações, instituições e estratégias</a><a href="#t3">3. História das lutas trabalhistas no Brasil</a><a href="#t4">4. Sindicalismo e outros movimentos sociais</a><a href="#t5">5. Direitos trabalhistas: conquistas, disputas e retrocessos</a><a href="#t6">6. Crise ou transformação do sindicalismo?</a><a href="#t7">7. Novas formas de organização e resistência</a><a href="#sintese">Síntese</a><a href="#mapa">Síntese visual</a><a href="#continue">Continue a investigação</a><a href="#revisao">Revisão da aprendizagem</a><a href="#referencias">Referências</a></div>
+        </details>
+      </nav>
+      <!-- 04. Objetivos, abertura histórica e imagens documentais -->
+      <section class="intro">
+        <h2 data-origin="5">Objetivos de aprendizagem</h2>
+        <ul>
+          <li data-origin="6">• Compreender a formação de interesses coletivos e distinguir classe, ação coletiva, sindicato e sindicalismo.</li>
+          <li data-origin="7">• Interpretar experiências históricas de resistência no Brasil, reconhecendo a participação de trabalhadores negros e de mulheres.</li>
+          <li data-origin="8">• Relacionar sindicalismo, movimentos sociais, Estado e direitos, sem tratar as conquistas como concessões espontâneas ou resultados inevitáveis.</li>
+          <li data-origin="9">• Interpretar indicadores de sindicalização e greves e discutir novas formas de organização no trabalho.</li>
+        </ul>
+        <h2 data-origin="10" id="abertura">Abertura | Uma cidade sem transporte</h2>
+        <p class="prose" data-origin="11">Em 1857, em Salvador, trabalhadores negros conhecidos como <strong class="ed-strong">ganhadores</strong> interromperam atividades de transporte. Mais de um século e meio depois, em 2020, entregadores por aplicativos promoveram paralisações em diferentes cidades brasileiras. As duas experiências ocorreram em <em class="ed-em">regimes de trabalho profundamente distintos</em>. No entanto, ambas permitem investigar como trabalhadores que circulam pela cidade conseguem coordenar uma ação comum e tornar visível a importância social de seu trabalho.</p>
+        <div class="comparison">
+          <div class="gallery g2">
+            <figure class="document">
+              <button aria-label="Ampliar: Gravura de trabalhadores de ganho em atividade urbana" class="zoom-image" data-full="https://upload.wikimedia.org/wikipedia/commons/6/68/Pretos_de_Ganho_%281%29%2C_da_Cole%C3%A7%C3%A3o_Brasiliana_Iconogr%C3%A1fica.jpg" type="button"><img alt="Gravura de trabalhadores de ganho em atividade urbana" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Pretos_de_Ganho_%281%29%2C_da_Cole%C3%A7%C3%A3o_Brasiliana_Iconogr%C3%A1fica.jpg/960px-Pretos_de_Ganho_%281%29%2C_da_Cole%C3%A7%C3%A3o_Brasiliana_Iconogr%C3%A1fica.jpg"/><span class="image-fallback" hidden="">Imagem indisponível nesta conexão. Consulte a ficha abaixo.</span></button>
+              <figcaption>Pretos de Ganho, 1821. Henry Chamberlain / Joaquim Cândido Guillobel; Pinacoteca de São Paulo, Brasiliana Iconográfica, PINA07097. Reprodução de autoria não identificada; domínio público segundo a ficha. Contexto do trabalho de ganho, não registro da greve de 1857. <a href="https://creativecommons.org/publicdomain/mark/1.0/" rel="noopener noreferrer" target="_blank">Domínio público</a>. Sem recorte ou recoloração. <a href="https://commons.wikimedia.org/wiki/File:Pretos_de_Ganho_%281%29%2C_da_Cole%C3%A7%C3%A3o_Brasiliana_Iconogr%C3%A1fica.jpg" rel="noopener noreferrer" target="_blank">Ficha e arquivo original</a></figcaption>
+            </figure>
+            <figure class="document">
+              <button aria-label="Ampliar: Entregadores com motocicletas vistos de uma janela" class="zoom-image" data-full="https://upload.wikimedia.org/wikipedia/commons/4/4d/Mundo_de_Entrega_-_Amanda_Nunes_Moraes_-_Entregadores_vistos_de_janela.jpg" type="button"><img alt="Entregadores com motocicletas vistos de uma janela" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Mundo_de_Entrega_-_Amanda_Nunes_Moraes_-_Entregadores_vistos_de_janela.jpg/960px-Mundo_de_Entrega_-_Amanda_Nunes_Moraes_-_Entregadores_vistos_de_janela.jpg"/><span class="image-fallback" hidden="">Imagem indisponível nesta conexão. Consulte a ficha abaixo.</span></button>
+              <figcaption>Entregadores vistos de janela, Amanda Nunes Moraes, São Paulo, 28/03/2021. Cotidiano do trabalho por aplicativos, não registro da paralisação de 2020. <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>. Sem recorte ou recoloração. <a href="https://commons.wikimedia.org/wiki/File:Mundo_de_Entrega_-_Amanda_Nunes_Moraes_-_Entregadores_vistos_de_janela.jpg" rel="noopener noreferrer" target="_blank">Ficha e arquivo original</a></figcaption>
+            </figure>
+          </div>
+        </div>
+        <p class="prose" data-origin="12">O livro Ganhadores: a greve negra de 1857 na Bahia, de João José Reis (2019), oferece uma entrada histórica para esse problema. O Breque dos Apps, estudado por Carvalho, Pereira e Sobrinho (2020) e por Castelo Branco e Silva (2024), desloca a reflexão para o presente. A comparação não equipara escravidão e trabalho por plataformas: ela investiga <em class="ed-em">formas de organização e resistência em contextos específicos</em>.</p>
+        <p class="source" data-origin="13">Leitura de abertura: apresentação editorial do livro Ganhadores. <a href="https://n.companhiadasletras.com.br/livro/9788535932430/" rel="noopener noreferrer" target="_blank">Consultar obra</a></p>
+        <p class="prose prompt" data-origin="14">Para pensar: o que acontece quando trabalhadores que realizam atividades essenciais decidem interrompê-las coletivamente? O que torna possível essa decisão?</p>
+      </section>
+      <!-- 05. Controles de navegação -->
+      <div class="controls"><button id="open-all">Expandir tópicos</button><button id="close-all">Recolher tópicos</button><button id="print">Imprimir</button></div>
+      <!-- 06. Tópico 1: textos, subtítulos, imagens, fontes e flashcards locais -->
+      <details class="topic" id="t1" open="" style="--section:#24566A">
+        <summary>
+          <h2 data-origin="16">1. Da condição de classe à organização coletiva</h2>
+        </summary>
+        <div class="topic-body">
+          <p class="prose" data-origin="17">As aulas anteriores examinaram a divisão sexual do trabalho, as desigualdades interseccionais e o adoecimento laboral. A questão agora é outra: como as pessoas que vivenciam essas condições podem agir politicamente para transformá-las? Na perspectiva de Marx e Engels (1848), o <strong class="ed-strong">conflito entre capital e trabalho</strong> decorre de interesses que não coincidem necessariamente. Enquanto o capital procura assegurar a valorização dos investimentos, os trabalhadores dependem da remuneração e da preservação das condições de vida. <u class="ed-u">Jornada, salários e controle do processo de trabalho tornam-se objetos de disputa.</u></p>
+          <figure class="document">
+            <button aria-label="Ampliar: Pintura de trabalhadores reunidos diante de um proprietário" class="zoom-image" data-full="https://upload.wikimedia.org/wikipedia/commons/5/57/Robert_Koehler_-_Der_Streik_%281886%29.jpg" type="button"><img alt="Pintura de trabalhadores reunidos diante de um proprietário" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Robert_Koehler_-_Der_Streik_%281886%29.jpg/960px-Robert_Koehler_-_Der_Streik_%281886%29.jpg"/><span class="image-fallback" hidden="">Imagem indisponível nesta conexão. Consulte a ficha abaixo.</span></button>
+            <figcaption>A greve (Der Streik), Robert Koehler, 1886. Deutsches Historisches Museum. Representação artística do conflito industrial; domínio público. <a href="https://creativecommons.org/publicdomain/mark/1.0/" rel="noopener noreferrer" target="_blank">Domínio público</a>. Sem recorte ou recoloração. <a href="https://commons.wikimedia.org/wiki/File:Robert_Koehler_-_Der_Streik_%281886%29.jpg" rel="noopener noreferrer" target="_blank">Ficha e arquivo original</a></figcaption>
+          </figure>
+          <div class="gallery g2">
+            <figure class="document">
+              <button aria-label="Ampliar: Retratos históricos de Marx e Engels" class="zoom-image" data-full="https://upload.wikimedia.org/wikipedia/commons/4/4c/Portraits_of_Marx_and_Engels_1860s.jpg" type="button"><img alt="Retratos históricos de Marx e Engels" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Portraits_of_Marx_and_Engels_1860s.jpg/960px-Portraits_of_Marx_and_Engels_1860s.jpg"/><span class="image-fallback" hidden="">Imagem indisponível nesta conexão. Consulte a ficha abaixo.</span></button>
+              <figcaption>Karl Marx e Friedrich Engels, retratos históricos da década de 1860; autoria indicada na ficha do acervo. <a href="https://creativecommons.org/publicdomain/mark/1.0/" rel="noopener noreferrer" target="_blank">Domínio público</a>. Sem recorte ou recoloração. <a href="https://commons.wikimedia.org/wiki/File:Portraits_of_Marx_and_Engels_1860s.jpg" rel="noopener noreferrer" target="_blank">Ficha e arquivo original</a></figcaption>
+            </figure>
+            <figure class="document">
+              <button aria-label="Ampliar: Thompson em uma manifestação antinuclear" class="zoom-image" data-full="https://upload.wikimedia.org/wikipedia/commons/8/85/E_P_Thompson_at_1980_protest_rally.JPG" type="button"><img alt="Thompson em uma manifestação antinuclear" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/E_P_Thompson_at_1980_protest_rally.JPG/960px-E_P_Thompson_at_1980_protest_rally.JPG"/><span class="image-fallback" hidden="">Imagem indisponível nesta conexão. Consulte a ficha abaixo.</span></button>
+              <figcaption>E. P. Thompson em manifestação antinuclear em Oxford, 1980. Kim Traynor. <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>. Sem recorte ou recoloração. <a href="https://commons.wikimedia.org/wiki/File:E_P_Thompson_at_1980_protest_rally.JPG" rel="noopener noreferrer" target="_blank">Ficha e arquivo original</a></figcaption>
+            </figure>
+          </div>
+          <p class="prose" data-origin="18">Pertencer a uma classe, entretanto, não significa compartilhar automaticamente uma mesma interpretação dos problemas. Thompson (1963) compreende a <strong class="ed-strong">formação de classe como processo histórico</strong>. As experiências vividas em condições sociais determinadas podem ser interpretadas coletivamente, permitindo que as pessoas reconheçam interesses comuns e se organizem. A classe, nessa perspectiva, não é somente uma classificação econômica, mas <em class="ed-em">uma relação histórica que se constitui também por meio de experiências, conflitos e solidariedades</em>.</p>
+          <div class="flash-grid">
+            <details class="flash" style="--fc:#24566A">
+              <summary>Formação de classe<small>Consultar conceito e exemplos</small></summary>
+              <div class="flash-body">
+                <h4>O que é?</h4>
+                <p>Na perspectiva de Thompson, é o processo histórico pelo qual trabalhadores, a partir de experiências sociais e conflitos compartilhados, reconhecem interesses comuns e se constituem como sujeitos coletivos.</p>
+                <h4>Como funciona?</h4>
+                <p>A existência de condições econômicas semelhantes não produz automaticamente uma identidade de classe. As experiências de exploração, as tradições culturais, as relações de solidariedade e a participação em conflitos contribuem para a construção dessa identidade.</p>
+                <h4>Exemplos</h4>
+                <ul>
+                  <li>As mobilizações operárias de 1917, em São Paulo, aproximaram trabalhadores de diferentes fábricas em torno de reivindicações relacionadas aos salários e às condições de trabalho.</li>
+                  <li>Trabalhadores de uma empresa podem superar a competição entre diferentes setores ao reconhecerem problemas comuns relacionados às jornadas e à remuneração.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+          <p class="prose" data-origin="19">A formação de <strong class="ed-strong">solidariedade de classe</strong> exige enfrentar diferenças internas. Trabalhadores podem possuir contratos, rendimentos, origens, experiências de gênero e relações raciais distintas. Essas diferenças não impedem necessariamente a ação conjunta, mas influenciam a capacidade de estabelecer alianças e definir reivindicações. <u class="ed-u">A solidariedade não supõe que todos sejam iguais; supõe a possibilidade de construir compromissos em torno de interesses compartilhados.</u></p>
+          <div class="flash-grid">
+            <details class="flash" style="--fc:#677653">
+              <summary>Solidariedade de classe<small>Consultar conceito e exemplos</small></summary>
+              <div class="flash-body">
+                <h4>O que é?</h4>
+                <p>Relação de cooperação e compromisso mútuo entre trabalhadores, construída mediante o reconhecimento de interesses compartilhados.</p>
+                <h4>Como funciona?</h4>
+                <p>A solidariedade permite enfrentar coletivamente problemas que seriam mais difíceis de resolver individualmente. Sua construção exige lidar com diferenças profissionais, econômicas, raciais e de gênero, sem necessariamente eliminá-las.</p>
+                <h4>Exemplos</h4>
+                <ul>
+                  <li>Trabalhadores de uma categoria podem contribuir financeiramente para manter uma mobilização grevista de outra categoria.</li>
+                  <li>Trabalhadores efetivos podem apoiar reivindicações de trabalhadores terceirizados por melhores condições de segurança e proteção laboral.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+          <h3 data-origin="20">1.1. Da queixa individual à reivindicação comum</h3>
+          <p class="prose" data-origin="21">Imagine a seguinte situação: em uma empresa, alguns trabalhadores consideram excessivo o ritmo de produção. Individualmente, cada um pode tentar negociar, permanecer em silêncio ou buscar outro emprego. Se os trabalhadores conversam, <em class="ed-em">identificam um problema comum, constituem uma comissão e apresentam uma proposta de mudança</em>, passam a realizar uma <strong class="ed-strong">ação coletiva</strong>. O resultado dependerá dos recursos disponíveis, da disposição de participar e da relação de forças com a direção da empresa.</p>
+          <p class="prose" data-origin="22">A ação coletiva consiste na <strong class="ed-strong">atuação coordenada de pessoas em torno de objetivos compartilhados</strong>. <u class="ed-u">Não é consequência mecânica da insatisfação.</u> Medo de punições, competição por empregos, isolamento, dificuldades financeiras e divergências de interesses podem dificultar a mobilização. Em sentido inverso, redes de confiança, organizações, experiências de luta e apoio de outros setores podem favorecer a coordenação.</p>
+          <div class="flash-grid">
+            <details class="flash" style="--fc:#A45B3E">
+              <summary>Ação coletiva<small>Consultar conceito e exemplos</small></summary>
+              <div class="flash-body">
+                <h4>O que é?</h4>
+                <p>Atuação coordenada de indivíduos ou grupos que procuram alcançar objetivos compartilhados ou transformar determinada situação social.</p>
+                <h4>Como funciona?</h4>
+                <p>Depende da comunicação, da organização, da disponibilidade de recursos e da construção de objetivos comuns. Pode ocorrer por meio de sindicatos, associações, movimentos sociais ou redes informais de organização.</p>
+                <h4>Exemplos</h4>
+                <ul>
+                  <li>Em 1857, trabalhadores negros que atuavam como ganhadores em Salvador interromperam coletivamente suas atividades em resistência às imposições das autoridades municipais.</li>
+                  <li>Em 2020, entregadores por aplicativos organizaram paralisações em diferentes cidades brasileiras durante o Breque dos Apps.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+          <div aria-label="Relações possíveis na formação da ação coletiva" class="flow-diagram" role="group">
+            <div>Condições de trabalho compartilhadas</div>
+            <span aria-hidden="true">↓</span>
+            <div>Reconhecimento de interesses comuns</div>
+            <span aria-hidden="true">↓</span>
+            <div>Construção de solidariedades</div>
+            <span aria-hidden="true">↓</span>
+            <div>Organização e ação coletiva</div>
+          </div>
+          <p class="source">Relações possíveis, não automáticas. Elaboração própria a partir do plano de aula.</p>
+          <p class="prose argument" data-origin="23">Relação conceitual: condições compartilhadas → reconhecimento de interesses → construção de solidariedades → organização e ação. <u class="ed-u">As setas indicam possibilidades, não uma sequência inevitável.</u></p>
+        </div>
+      </details>
+      <!-- 07. Tópico 2: textos, subtítulos, imagens, fontes e flashcards locais -->
+      <details class="topic" id="t2" open="" style="--section:#677653">
+        <summary>
+          <h2 data-origin="25">2. Sindicalismo: organizações, instituições e estratégias</h2>
+        </summary>
+        <div class="topic-body">
+          <p class="prose" data-origin="26">Um <strong class="ed-strong">sindicato é uma organização que representa interesses</strong> de trabalhadores ou de empregadores de determinada categoria. Nesta aula, o foco recai sobre os sindicatos de trabalhadores. Entre suas funções estão representar demandas, organizar assembleias, negociar condições de trabalho e defender direitos. O <strong class="ed-strong">sindicalismo é mais abrangente</strong>: designa o conjunto de práticas, instituições e movimentos ligados à organização sindical, incluindo diferentes projetos políticos e formas de atuação.</p>
+          <div class="flash-grid">
+            <details class="flash" style="--fc:#526D70">
+              <summary>Sindicato<small>Consultar conceito e exemplos</small></summary>
+              <div class="flash-body">
+                <h4>O que é?</h4>
+                <p>Organização constituída para representar e defender os interesses coletivos de determinada categoria profissional ou econômica.</p>
+                <h4>Como funciona?</h4>
+                <p>No caso dos sindicatos de trabalhadores, sua atuação envolve a organização de assembleias, a defesa de direitos, a representação institucional e a negociação de condições de trabalho com os empregadores.</p>
+                <h4>Exemplos</h4>
+                <ul>
+                  <li>Um sindicato de professores pode representar a categoria em negociações sobre remuneração, carreira e condições de trabalho.</li>
+                  <li>Um sindicato de trabalhadores rurais pode orientar seus representados sobre direitos trabalhistas e previdenciários.</li>
+                </ul>
+              </div>
+            </details>
+            <details class="flash" style="--fc:#78627A">
+              <summary>Sindicalismo<small>Consultar conceito e exemplos</small></summary>
+              <div class="flash-body">
+                <h4>O que é?</h4>
+                <p>Conjunto de práticas, instituições, movimentos e projetos políticos relacionados à organização sindical e à representação coletiva dos interesses dos trabalhadores.</p>
+                <h4>Como funciona?</h4>
+                <p>Abrange diferentes estratégias de atuação, como negociação coletiva, greves, formação política e participação em debates públicos. Suas orientações variam conforme os contextos históricos e as relações entre trabalhadores, empregadores e Estado.</p>
+                <h4>Exemplos</h4>
+                <ul>
+                  <li>O novo sindicalismo brasileiro, fortalecido pelas mobilizações do ABC paulista entre 1978 e 1980, articulou reivindicações trabalhistas e lutas pela democratização.</li>
+                  <li>Sindicatos de diferentes categorias podem atuar conjuntamente em campanhas nacionais pela ampliação dos direitos trabalhistas.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+          <p class="prose" data-origin="27">A associação a um sindicato <em class="ed-em">não se confunde com a participação ativa na vida sindical</em>. Um trabalhador pode ser filiado e não participar de assembleias; outro pode aderir a uma mobilização coletiva sem ser filiado. Associações de trabalhadores, comissões de fábrica, coletivos e redes de apoio também podem participar de processos de resistência. Portanto, <u class="ed-u">o sindicato é uma forma importante de organização, mas não esgota a ação coletiva.</u></p>
+          <h3 data-origin="28">2.1. Repertórios de ação coletiva</h3>
+          <p class="prose" data-origin="29">Tilly (1995) chama atenção para os <strong class="ed-strong">repertórios de ação coletiva</strong>: formas de reivindicação que se tornam conhecidas e disponíveis em determinados contextos históricos. Trabalhadores e movimentos não inventam suas estratégias do zero a cada conflito. <em class="ed-em">Aprendem, adaptam e transformam práticas existentes</em>, de acordo com recursos, adversários, instituições e experiências anteriores.</p>
+          <figure class="document">
+            <button aria-label="Ampliar: Trabalhadores reunidos em comício de greve" class="zoom-image" data-full="https://upload.wikimedia.org/wikipedia/commons/3/31/Oper%C3%A1rios_em_greve_em_com%C3%ADcio_do_Comit%C3%AA_de_Defesa_Prolet%C3%A1ria_%281917-07-16%29.jpg" type="button"><img alt="Trabalhadores reunidos em comício de greve" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Oper%C3%A1rios_em_greve_em_com%C3%ADcio_do_Comit%C3%AA_de_Defesa_Prolet%C3%A1ria_%281917-07-16%29.jpg/960px-Oper%C3%A1rios_em_greve_em_com%C3%ADcio_do_Comit%C3%AA_de_Defesa_Prolet%C3%A1ria_%281917-07-16%29.jpg"/><span class="image-fallback" hidden="">Imagem indisponível nesta conexão. Consulte a ficha abaixo.</span></button>
+            <figcaption>Comício do Comitê de Defesa Proletária, Praça da Concórdia, São Paulo, 16/07/1917. Autor desconhecido; A Cigarra, n. 71, p. 20–21. <a href="https://creativecommons.org/publicdomain/mark/1.0/" rel="noopener noreferrer" target="_blank">Domínio público</a>. Sem recorte ou recoloração. <a href="https://commons.wikimedia.org/wiki/File:Oper%C3%A1rios_em_greve_em_com%C3%ADcio_do_Comit%C3%AA_de_Defesa_Prolet%C3%A1ria_%281917-07-16%29.jpg" rel="noopener noreferrer" target="_blank">Ficha e arquivo original</a></figcaption>
+          </figure>
+          <div class="flash-grid">
+            <details class="flash" style="--fc:#92713D">
+              <summary>Repertório de ação coletiva<small>Consultar conceito e exemplos</small></summary>
+              <div class="flash-body">
+                <h4>O que é?</h4>
+                <p>Conceito desenvolvido por Charles Tilly para compreender o conjunto de formas de mobilização e reivindicação historicamente conhecidas e disponíveis aos grupos sociais.</p>
+                <h4>Como funciona?</h4>
+                <p>Os grupos aprendem, reproduzem e transformam estratégias de mobilização a partir de experiências anteriores. A escolha dessas estratégias depende dos recursos disponíveis, das relações de poder e das circunstâncias políticas de cada conflito.</p>
+                <h4>Exemplos</h4>
+                <ul>
+                  <li>As mobilizações dos metalúrgicos do ABC paulista combinaram assembleias, greves e organização nos locais de trabalho.</li>
+                  <li>Trabalhadores vinculados a plataformas digitais podem combinar paralisações, campanhas nas redes sociais e mobilizações em espaços públicos.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+          <aside class="resource">
+            <span class="label">ACERVO</span>
+            <h4>Charles Tilly</h4>
+            <p>Universidade Columbia.</p>
+            <a href="https://president.columbia.edu/news/passing-professor-charles-tilly" rel="noopener noreferrer" target="_blank">Consultar fonte original</a>
+          </aside>
+          <div aria-label="Tabela de dados" class="table-wrap" tabindex="0">
+            <table data-origin="30">
+              <thead>
+                <tr>
+                  <th scope="col">Forma de ação</th>
+                  <th scope="col">Como atua</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Assembleia</th>
+                  <td>Reúne participantes para deliberar e formular demandas.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Greve</th>
+                  <td>Suspende coletivamente o trabalho para exercer pressão.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Manifestação e abaixo-assinado</th>
+                  <td>Dão visibilidade pública às reivindicações e procuram ampliar apoio.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Boicote</th>
+                  <td>Procura exercer pressão por meio da recusa coordenada de consumo ou adesão.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Negociação coletiva</th>
+                  <td>Busca estabelecer condições de trabalho por meio de representantes das partes.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="repertoire">
+            <div>
+              <span>01</span>
+              <h4>Assembleia</h4>
+              <p>Reúne participantes para deliberar e formular demandas.</p>
+            </div>
+            <div>
+              <span>02</span>
+              <h4>Greve</h4>
+              <p>Suspende coletivamente o trabalho para exercer pressão.</p>
+            </div>
+            <div>
+              <span>03</span>
+              <h4>Manifestação e abaixo-assinado</h4>
+              <p>Dão visibilidade pública às reivindicações e procuram ampliar apoio.</p>
+            </div>
+            <div>
+              <span>04</span>
+              <h4>Boicote</h4>
+              <p>Procura exercer pressão por meio da recusa coordenada de consumo ou adesão.</p>
+            </div>
+            <div>
+              <span>05</span>
+              <h4>Negociação coletiva</h4>
+              <p>Busca estabelecer condições de trabalho por meio de representantes das partes.</p>
+            </div>
+          </div>
+          <p class="prose" data-origin="31"><u class="ed-u">Greve e negociação não são alternativas necessariamente excludentes.</u> Uma greve pode ser usada para abrir negociações; uma negociação pode evitar uma paralisação ou produzir um compromisso após o conflito. Também é possível que uma mobilização termine sem conquista imediata. No Brasil, <strong class="ed-strong">acordos coletivos</strong> envolvem sindicatos de trabalhadores e empresas; <strong class="ed-strong">convenções coletivas</strong> envolvem sindicatos representativos das categorias profissional e econômica (CLT).</p>
+          <div class="flash-grid">
+            <details class="flash" style="--fc:#805044">
+              <summary>Greve<small>Consultar conceito e exemplos</small></summary>
+              <div class="flash-body">
+                <h4>O que é?</h4>
+                <p>Suspensão coletiva e temporária das atividades de trabalho, utilizada como instrumento de pressão para defender interesses, reivindicar direitos ou contestar determinadas condições laborais.</p>
+                <h4>Como funciona?</h4>
+                <p>Ao interromper suas atividades, os trabalhadores tornam visível a dependência das organizações em relação ao seu trabalho. A greve pode favorecer negociações, mas seus resultados dependem das relações de força e das condições políticas e econômicas.</p>
+                <h4>Exemplos</h4>
+                <ul>
+                  <li>A greve geral de 1917, em São Paulo, mobilizou trabalhadores em torno de reivindicações relacionadas à remuneração, à jornada e às condições de vida.</li>
+                  <li>Uma categoria profissional pode interromper suas atividades para reivindicar o pagamento de salários atrasados ou o cumprimento de direitos existentes.</li>
+                </ul>
+              </div>
+            </details>
+            <details class="flash" style="--fc:#24566A">
+              <summary>Negociação coletiva<small>Consultar conceito e exemplos</small></summary>
+              <div class="flash-body">
+                <h4>O que é?</h4>
+                <p>Processo de discussão entre representantes dos trabalhadores e dos empregadores destinado à definição de condições coletivas de trabalho e à composição de interesses divergentes.</p>
+                <h4>Como funciona?</h4>
+                <p>As partes apresentam reivindicações, propostas e contrapropostas. No Brasil, as negociações podem resultar em acordos ou convenções coletivas de trabalho. Seus resultados dependem da capacidade de representação, mobilização e negociação das partes.</p>
+                <h4>Exemplos</h4>
+                <ul>
+                  <li>Um sindicato de trabalhadores e uma empresa podem negociar um acordo coletivo sobre horários de trabalho e períodos de descanso.</li>
+                  <li>Sindicatos de trabalhadores e de empregadores podem estabelecer uma convenção coletiva que defina reajustes salariais para determinada categoria.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+          <p class="prose prompt" data-origin="32">Exemplo: uma categoria decide em assembleia reivindicar regras de descanso. A negociação pode chegar a um acordo, mas <em class="ed-em">a ausência de resposta pode levar à deliberação de uma greve</em>, respeitadas as condições legais.</p>
+        </div>
+      </details>
+      <!-- 08. Tópico 3: textos, subtítulos, imagens, fontes e flashcards locais -->
+      <details class="topic" id="t3" open="" style="--section:#A45B3E">
+        <summary>
+          <h2 data-origin="34">3. História das lutas trabalhistas no Brasil</h2>
+        </summary>
+        <div class="topic-body">
+          <p class="prose" data-origin="35"><u class="ed-u">A história da resistência laboral no Brasil não começa com a industrialização paulista.</u> Uma leitura que privilegia apenas o operariado fabril masculino apaga experiências de organização negra, de mulheres, de trabalhadores rurais e de outras categorias. Os casos seguintes evidenciam diferentes formas de atuação e contextos de conflito.</p>
+          <h3 data-origin="36">3.1. A greve negra de 1857, Salvador</h3>
+          <p class="prose" data-origin="37">Em uma sociedade escravista, <strong class="ed-strong">trabalhadores negros livres e escravizados</strong> exerciam atividades urbanas de ganho, entre elas o transporte. Reis (2019) reconstrói a paralisação dos ganhadores em Salvador diante de imposições das autoridades. A interrupção do transporte evidenciou <em class="ed-em">a dependência da cidade em relação a esse trabalho</em> e a capacidade de organização de sujeitos submetidos a diferentes formas de dominação.</p>
+          <p class="prose" data-origin="38">O episódio mostra que <u class="ed-u">o trabalho coletivo e a resistência antecedem a constituição dos sindicatos modernos no país.</u> A ação dos ganhadores não deve ser confundida com o funcionamento de um sindicato contemporâneo, nem interpretada como manifestação de um regime de trabalho assalariado homogêneo. A comparação com lutas posteriores deve reconhecer <em class="ed-em">a especificidade da escravidão e da ordem racial</em>.</p>
+          <figure class="document">
+            <button aria-label="Ampliar: Gravura de trabalhadores de ganho em atividade urbana" class="zoom-image" data-full="https://upload.wikimedia.org/wikipedia/commons/6/68/Pretos_de_Ganho_%281%29%2C_da_Cole%C3%A7%C3%A3o_Brasiliana_Iconogr%C3%A1fica.jpg" type="button"><img alt="Gravura de trabalhadores de ganho em atividade urbana" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Pretos_de_Ganho_%281%29%2C_da_Cole%C3%A7%C3%A3o_Brasiliana_Iconogr%C3%A1fica.jpg/960px-Pretos_de_Ganho_%281%29%2C_da_Cole%C3%A7%C3%A3o_Brasiliana_Iconogr%C3%A1fica.jpg"/><span class="image-fallback" hidden="">Imagem indisponível nesta conexão. Consulte a ficha abaixo.</span></button>
+            <figcaption>Pretos de Ganho, 1821. Henry Chamberlain / Joaquim Cândido Guillobel; Pinacoteca de São Paulo, Brasiliana Iconográfica, PINA07097. Reprodução de autoria não identificada; domínio público segundo a ficha. Contexto do trabalho de ganho, não registro da greve de 1857. <a href="https://creativecommons.org/publicdomain/mark/1.0/" rel="noopener noreferrer" target="_blank">Domínio público</a>. Sem recorte ou recoloração. <a href="https://commons.wikimedia.org/wiki/File:Pretos_de_Ganho_%281%29%2C_da_Cole%C3%A7%C3%A3o_Brasiliana_Iconogr%C3%A1fica.jpg" rel="noopener noreferrer" target="_blank">Ficha e arquivo original</a></figcaption>
+          </figure>
+          <aside class="resource">
+            <span class="label">LIVRO</span>
+            <h4>Ganhadores: a greve negra de 1857</h4>
+            <p>João José Reis, 2019. Catálogo editorial.</p>
+            <a href="https://n.companhiadasletras.com.br/livro/9788535932430/" rel="noopener noreferrer" target="_blank">Consultar fonte original</a>
+          </aside>
+          <aside class="resource">
+            <span class="label">VÍDEO</span>
+            <h4>Histórias brasileiras: a greve negra de 1857</h4>
+            <p>Biblioteca Mário de Andrade. Debate com João José Reis.</p>
+            <a href="https://www.youtube.com/watch?v=TttE6JVlVV8" rel="noopener noreferrer" target="_blank">Consultar fonte original</a>
+          </aside>
+          <aside class="resource">
+            <span class="label">ACERVO</span>
+            <h4>Retrato e trajetória de João José Reis</h4>
+            <p>Academia de Ciências da Bahia.</p>
+            <a href="https://cienciasbahia.org.br/novo/membro/joao-jose-reis/" rel="noopener noreferrer" target="_blank">Consultar fonte original</a>
+          </aside>
+          <aside class="resource">
+            <span class="label">ACERVO</span>
+            <h4>Brazillian Lady in her Cadeira</h4>
+            <p>Pinacoteca de São Paulo, Brasiliana Iconográfica. Obra histórica; consulte a ficha e os créditos da reprodução.</p>
+            <a href="https://www.brasilianaiconografica.art.br/obras/19958/brazillian-lady-in-her-cadeira" rel="noopener noreferrer" target="_blank">Consultar fonte original</a>
+          </aside>
+          <aside class="resource">
+            <span class="label">ACERVO</span>
+            <h4>Trabalho de ganho em Salvador</h4>
+            <p>Reportagem com contextualização iconográfica.</p>
+            <a href="https://tab.uol.com.br/noticias/redacao/2020/08/05/entregadores-do-seculo-19-paralisaram-salvador-na-primeira-greve-do-brasil.htm" rel="noopener noreferrer" target="_blank">Consultar fonte original</a>
+          </aside>
+          <h3 data-origin="39">3.2. A greve geral de 1917, São Paulo</h3>
+          <p class="prose" data-origin="40">A <strong class="ed-strong">greve geral de 1917</strong> ocorreu em um contexto de carestia, conflitos trabalhistas e mobilização operária. A paralisação no Cotonofício Crespi, em junho, esteve entre as mobilizações que precederam a ampliação dos protestos. As reivindicações envolveram remuneração e condições da jornada; as mobilizações alcançaram <em class="ed-em">diferentes locais de trabalho e bairros</em> (FGV, s.d.).</p>
+          <p class="prose" data-origin="41">Fraccaro (2017) analisa a participação das mulheres na organização política das greves. <u class="ed-u">As operárias não constituíam apenas uma parcela da mão de obra explorada: atuavam na formulação de demandas e na mobilização sindical e popular.</u> A história da greve evidencia, assim, a relação entre desigualdades no trabalho e capacidade de ação política. Reconhecer essa participação altera a própria compreensão de quem constituiu o movimento operário.</p>
+          <!-- IC-01: resultados da greve de 1917 -->
+          <p class="prose">Em 14 de julho de 1917, as negociações conduzidas pelo Comitê de Defesa Proletária, com a intermediação de representantes da imprensa, produziram uma base de acordo que previa aumentos salariais, reconhecimento do direito de reunião e libertação de trabalhadores presos. Entretanto, parte dos empresários resistiu aos acordos. A experiência também contribuiu para a reorganização sindical, com a refundação da Federação Operária de São Paulo, em agosto daquele ano (Biondi, s.d.).</p>
+          <p class="source">Fonte: <a href="https://atlas.fgv.br/verbetes/greve-geral-de-1917" rel="noopener noreferrer" target="_blank">Biondi, Greve Geral de 1917, Atlas Histórico do Brasil (FGV)</a>.</p>
+          <div class="gallery g2">
+            <figure class="document">
+              <button aria-label="Ampliar: Manifestantes nas ruas de São Paulo durante a greve de 1917" class="zoom-image" data-full="https://upload.wikimedia.org/wikipedia/commons/5/5c/S%C3%A3o_Paulo_%28Greve_de_1917%29.jpg" type="button"><img alt="Manifestantes nas ruas de São Paulo durante a greve de 1917" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/S%C3%A3o_Paulo_%28Greve_de_1917%29.jpg/960px-S%C3%A3o_Paulo_%28Greve_de_1917%29.jpg"/><span class="image-fallback" hidden="">Imagem indisponível nesta conexão. Consulte a ficha abaixo.</span></button>
+              <figcaption>Manifestação operária, São Paulo, julho de 1917. Autor desconhecido; A Cigarra, n. 71, 26/07/1917, p. 12. <a href="https://creativecommons.org/publicdomain/mark/1.0/" rel="noopener noreferrer" target="_blank">Domínio público</a>. Sem recorte ou recoloração. <a href="https://commons.wikimedia.org/wiki/File:S%C3%A3o_Paulo_%28Greve_de_1917%29.jpg" rel="noopener noreferrer" target="_blank">Ficha e arquivo original</a></figcaption>
+            </figure>
+            <figure class="document">
+              <button aria-label="Ampliar: Grupo de trabalhadores reunido durante a greve de 1917" class="zoom-image" data-full="https://upload.wikimedia.org/wikipedia/commons/1/11/Trabalhadores_aguardando_confer%C3%AAncia_com_Secret%C3%A1rio_de_Justi%C3%A7a_durante_a_greve_geral_de_1917.jpg" type="button"><img alt="Grupo de trabalhadores reunido durante a greve de 1917" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Trabalhadores_aguardando_confer%C3%AAncia_com_Secret%C3%A1rio_de_Justi%C3%A7a_durante_a_greve_geral_de_1917.jpg/960px-Trabalhadores_aguardando_confer%C3%AAncia_com_Secret%C3%A1rio_de_Justi%C3%A7a_durante_a_greve_geral_de_1917.jpg"/><span class="image-fallback" hidden="">Imagem indisponível nesta conexão. Consulte a ficha abaixo.</span></button>
+              <figcaption>Mobilização contra a carestia, com participação majoritária de operárias conforme legenda original. São Paulo, julho de 1917. Autor desconhecido; A Cigarra, n. 71, p. 13. <a href="https://creativecommons.org/publicdomain/mark/1.0/" rel="noopener noreferrer" target="_blank">Domínio público</a>. Sem recorte ou recoloração. <a href="https://commons.wikimedia.org/wiki/File:Trabalhadores_aguardando_confer%C3%AAncia_com_Secret%C3%A1rio_de_Justi%C3%A7a_durante_a_greve_geral_de_1917.jpg" rel="noopener noreferrer" target="_blank">Ficha e arquivo original</a></figcaption>
+            </figure>
+          </div>
+          <aside class="resource">
+            <span class="label">VÍDEO</span>
+            <h4>Os 100 anos da greve que parou São Paulo</h4>
+            <p>TV Senado, 2017.</p>
+            <a href="https://www12.senado.leg.br/noticias/videos/2017/06/os-100-anos-da-greve-que-parou-sao-paulo" rel="noopener noreferrer" target="_blank">Consultar fonte original</a>
+          </aside>
+          <aside class="resource">
+            <span class="label">ACERVO</span>
+            <h4>Glaucia Fraccaro e a pesquisa sobre trabalhadoras</h4>
+            <p>CECULT/Unicamp.</p>
+            <a href="https://www.cecult.ifch.unicamp.br/noticias/pesquisadora-analisa-papel-trabalhadoras-origem-feminismo" rel="noopener noreferrer" target="_blank">Consultar fonte original</a>
+          </aside>
+          <aside class="resource">
+            <span class="label">ACERVO</span>
+            <h4>Operárias do Cotonifício Crespi</h4>
+            <p>Reprodução jornalística complementar.</p>
+            <a href="https://www.terra.com.br/noticias/brasil/1-greve-geral-do-pais-ha-100-anos-foi-iniciada-por-mulheres-e-durou-30-dias%2C53c2acd5568e02e8fc7aa95547d7be88l5b060yc.html" rel="noopener noreferrer" target="_blank">Consultar fonte original</a>
+          </aside>
+          <p class="source" data-origin="42">Fonte para leitura: Atlas Histórico do Brasil, FGV, verbete Greve Geral de 1917. <a href="https://atlas.fgv.br/verbetes/greve-geral-de-1917" rel="noopener noreferrer" target="_blank">Acessar documento</a></p>
+          <p class="prose prompt" data-origin="43">Questão de interpretação: por que uma greve localizada pode assumir dimensão mais ampla? Considere as <strong class="ed-strong">redes de solidariedade</strong> e os problemas que ultrapassam uma única fábrica.</p>
+        </div>
+      </details>
+      <!-- 09. Tópico 4: textos, subtítulos, imagens, fontes e flashcards locais -->
+      <details class="topic" id="t4" open="" style="--section:#526D70">
+        <summary>
+          <h2 data-origin="45">4. Sindicalismo e outros movimentos sociais</h2>
+        </summary>
+        <div class="topic-body">
+          <p class="prose" data-origin="46">As condições de vida dos trabalhadores não se limitam ao espaço de produção. Salários, alimentação, moradia, transportes e acesso a serviços públicos estão relacionados à <strong class="ed-strong">reprodução social, isto é, às condições necessárias à manutenção da vida</strong>. Por essa razão, reivindicações trabalhistas podem estabelecer conexões com organizações de bairro, movimentos feministas, negros, rurais e populares. Essas relações envolvem <em class="ed-em">alianças, mas também disputas de prioridades e representação</em>.</p>
+          <h3 data-origin="47">4.1. Movimento do Custo de Vida e mobilização popular</h3>
+          <p class="prose" data-origin="48">Na década de 1970, o <strong class="ed-strong">Movimento do Custo de Vida</strong> articulou demandas contra a carestia e as dificuldades de manutenção das famílias. Em um contexto de ditadura militar, inflação e arrocho salarial, organizações populares e de mulheres transformaram problemas vividos nos domicílios em reivindicações públicas. A experiência demonstra que a reprodução cotidiana da vida também é terreno de conflito político. <u class="ed-u">A luta por salários e a luta pelo acesso à alimentação não constituem problemas inteiramente separados.</u></p>
+          <aside class="resource">
+            <span class="label">ACERVO</span>
+            <h4>Ato contra a carestia, 27/08/1978</h4>
+            <p>Junko Yonashiro. Fundação Perseu Abramo, DSC_F_0364_0004.</p>
+            <a href="https://acervo.fpabramo.org.br/index.php/ato-contra-carestia-organizado-pelo-movimento-custo-de-vida-na-praca-da-se-sao-paulo-sp-27-ago-1978-credito-junko-yonashiro" rel="noopener noreferrer" target="_blank">Consultar fonte original</a>
+          </aside>
+          <aside class="resource">
+            <span class="label">ACERVO</span>
+            <h4>Ato do Movimento do Custo de Vida</h4>
+            <p>Memórias da Ditadura, 1978.</p>
+            <a href="https://memoriasdaditadura.org.br/fotografia/ato-do-movimento-custo-de-vida-em-1978/" rel="noopener noreferrer" target="_blank">Consultar fonte original</a>
+          </aside>
+          <aside class="resource">
+            <span class="label">ACERVO</span>
+            <h4>Centro Pastoral Vergueiro</h4>
+            <p>Guia de acervo do Arquivo Edgard Leuenroth.</p>
+            <a href="https://ael.ifch.unicamp.br/guia-acervo?page=11" rel="noopener noreferrer" target="_blank">Consultar fonte original</a>
+          </aside>
+          <p class="prose" data-origin="49">Essa experiência foi abordada na prova da Unicamp de 2023, em item localizado no dossiê por meio de reprodução. <em class="ed-em">O contexto econômico e político é indispensável para interpretar o movimento</em>, não apenas para reconhecer sua denominação.</p>
+          <h3 data-origin="50">4.2. O novo sindicalismo e a luta pela democracia</h3>
+          <p class="prose" data-origin="51">Entre 1978 e 1980, as mobilizações de trabalhadores metalúrgicos do ABC paulista ganharam projeção nacional. As reivindicações por salários e condições de trabalho ocorreram em meio às limitações da organização política impostas pela ditadura. A <strong class="ed-strong">organização de base</strong>, as assembleias e as greves desafiaram formas de controle sobre a representação sindical e se articularam à <em class="ed-em">luta pela redemocratização</em> (ANPOCS, s.d.).</p>
+          <p class="prose" data-origin="52">A expressão <strong class="ed-strong">novo sindicalismo</strong> identifica um movimento de renovação das práticas sindicais. Ela não significa que as lutas anteriores fossem passivas, mas permite reconhecer formas de mobilização que ganharam destaque no período. Sua relação com a democratização demonstra que <u class="ed-u">a ação sindical pode ultrapassar reivindicações econômicas imediatas</u> e colocar em debate as condições de participação política.</p>
+          <aside class="resource">
+            <span class="label">ACERVO</span>
+            <h4>Metalúrgicos em greve lotam estádio</h4>
+            <p>APESP, álbum n. 04.</p>
+            <a href="https://www.gov.br/memoriasreveladas/pt-br/centrais-de-conteudo/multimidias/imagens-e-documentos-do-periodo-de-1964-1985/arquivo-publico-do-estado-de-sao-paulo-apesp/metalurgicos-em-greve-lotam-estadio-em-sao-bernardo-do-campo-sp-em-finais-dos-anos-70" rel="noopener noreferrer" target="_blank">Consultar fonte original</a>
+          </aside>
+          <aside class="resource">
+            <span class="label">ACERVO</span>
+            <h4>Repressão policial durante greve</h4>
+            <p>APESP, álbum n. 05.</p>
+            <a href="https://www.gov.br/memoriasreveladas/pt-br/centrais-de-conteudo/multimidias/imagens-e-documentos-do-periodo-de-1964-1985/arquivo-publico-do-estado-de-sao-paulo-apesp/repressao-policial-durante-greve-dos-metalurgicos-do-abc-paulista-no-final-dos-anos-1970" rel="noopener noreferrer" target="_blank">Consultar fonte original</a>
+          </aside>
+          <aside class="resource">
+            <span class="label">VÍDEO</span>
+            <h4>ABC da Greve</h4>
+            <p>Leon Hirszman. Filmado em 1979, concluído em 1990. Ficha audiovisual, não exibição integral.</p>
+            <a href="https://tvbrasil.ebc.com.br/cinenacional/episodio/abc-da-greve?page=1" rel="noopener noreferrer" target="_blank">Consultar fonte original</a>
+          </aside>
+          <aside class="resource">
+            <span class="label">ACERVO</span>
+            <h4>Reunião de metalúrgicos em greve</h4>
+            <p>APESP, Memórias Reveladas.</p>
+            <a href="https://www.gov.br/memoriasreveladas/pt-br/centrais-de-conteudo/multimidias/imagens-e-documentos-do-periodo-de-1964-1985/arquivo-publico-do-estado-de-sao-paulo-apesp/reuniao-de-metalurgicos-do-abc-em-greve-em-finais-dos-anos-1970" rel="noopener noreferrer" target="_blank">Consultar fonte original</a>
+          </aside>
+          <aside class="resource">
+            <span class="label">ACERVO</span>
+            <h4>Greves de 1978–1981 pelo olhar de fotógrafas</h4>
+            <p>Ensaio sobre os registros de Nair Benedicto e Rosa Gauditano.</p>
+            <a href="https://wrongwrong.net/artigo/the-1978-81-strikes-in-brazil-through-the-lenses-of-two-female-photographers-nair-benedicto-and-rosa-gauditano" rel="noopener noreferrer" target="_blank">Consultar fonte original</a>
+          </aside>
+          <h3 data-origin="53">4.3. Alianças sem apagar diferenças</h3>
+          <p class="prose" data-origin="54">O <strong class="ed-strong">sindicalismo de movimento social</strong> designa estratégias que procuram aproximar a organização laboral de demandas e atores situados além do local de trabalho. As alianças podem ampliar a base de apoio de uma reivindicação. Movimentos feministas, negros, indígenas e camponeses, contudo, possuem trajetórias e pautas próprias; sua participação não deve ser reduzida a uma extensão da agenda sindical. <u class="ed-u">Uma aliança pressupõe reconhecer a autonomia e as diferenças entre os sujeitos envolvidos</u> (Castelo Branco; Silva, 2024).</p>
+          <!-- IC-02: Marcha das Margaridas -->
+          <h4>Marcha das Margaridas: sindicalismo e organização das trabalhadoras rurais</h4>
+          <p class="prose">Realizada desde 2000, a Marcha das Margaridas articula sindicatos rurais, federações, organizações feministas e movimentos de mulheres do campo, da floresta e das águas. Suas reivindicações envolvem direitos trabalhistas, acesso à terra, autonomia econômica e participação política.</p>
+          <p class="prose">Em resposta a parte das reivindicações apresentadas na edição de 2023, o governo federal instituiu o Programa Quintais Produtivos para Mulheres Rurais, por meio do Decreto nº 11.642, de 16 de agosto de 2023. A experiência demonstra como a articulação entre sindicalismo e outros movimentos sociais pode influenciar a formulação de políticas públicas. A criação de um programa, entretanto, não garante por si só sua implementação efetiva.</p>
+          <p class="source">Fontes: <a href="https://marchadasmargaridas.org.br/?pagina=oquee" rel="noopener noreferrer" target="_blank">Marcha das Margaridas</a>; <a href="https://planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11642.htm" rel="noopener noreferrer" target="_blank">Decreto nº 11.642/2023</a>; <a href="https://agenciagov.ebc.com.br/noticias/202308/governo-cria-programa-de-quintais-produtivos-para-mulheres-rurais-e-retoma-reforma-agraria" rel="noopener noreferrer" target="_blank">Agência Gov, 16 ago. 2023</a>.</p>
+          <div class="network">
+            <div class="center">Alianças e reivindicações comuns</div>
+            <div class="network-grid"><span>Sindicatos</span><span>Movimentos negros</span><span>Movimentos feministas</span><span>Associações de bairro</span><span>Movimentos camponeses</span><span>Movimentos indígenas</span></div>
+          </div>
+          <p class="source">Possibilidades de articulação entre movimentos autônomos, não representação de uma organização real.</p>
+          <div class="flash-grid">
+            <details class="flash" style="--fc:#677653">
+              <summary>Sindicalismo de movimento social<small>Consultar conceito e exemplos</small></summary>
+              <div class="flash-body">
+                <h4>O que é?</h4>
+                <p>Orientação sindical caracterizada pela articulação entre organizações de trabalhadores e outros movimentos sociais, ampliando as reivindicações para além das relações imediatas de trabalho.</p>
+                <h4>Como funciona?</h4>
+                <p>Relaciona demandas trabalhistas a problemas como acesso à moradia, alimentação, transporte, igualdade racial e direitos das mulheres. Essas alianças podem ampliar a capacidade de mobilização política sem exigir a subordinação dos movimentos aos sindicatos.</p>
+                <h4>Exemplos</h4>
+                <ul>
+                  <li>A Marcha das Margaridas articula sindicatos rurais, organizações feministas e movimentos de mulheres do campo, da floresta e das águas em torno de diferentes reivindicações sociais.</li>
+                  <li>Sindicatos podem atuar conjuntamente com movimentos de moradia e associações comunitárias em campanhas pela redução do custo de vida.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </div>
+      </details>
+      <!-- 10. Tópico 5: textos, subtítulos, imagens, fontes e flashcards locais -->
+      <details class="topic" id="t5" open="" style="--section:#78627A">
+        <summary>
+          <h2 data-origin="56">5. Direitos trabalhistas: conquistas, disputas e retrocessos</h2>
+        </summary>
+        <div class="topic-body">
+          <p class="prose" data-origin="57">As relações entre Estado e sindicalismo constituem um campo de disputa. A institucionalização dos direitos pode <em class="ed-em">reconhecer demandas e criar meios de proteção, mas também estabelecer limites à representação e à mobilização</em>. A análise histórica exige superar duas interpretações simplificadoras: a de que os direitos resultam exclusivamente da iniciativa de governantes e a de que toda mobilização produz necessariamente uma conquista.</p>
+          <h3 data-origin="58">5.1. Reconhecimento e controle institucional</h3>
+          <p class="prose" data-origin="59">Na década de 1930 e durante o governo Vargas, consolidou-se uma <strong class="ed-strong">estrutura sindical de orientação corporativista</strong>, na qual o Estado enquadrava e regulava a representação das categorias. A Consolidação das Leis do Trabalho (CLT), instituída em 1943, sistematizou normas de proteção do trabalho. <u class="ed-u">Esse processo combinou reconhecimento de direitos, controle estatal e disputas históricas.</u> Nem todas as categorias receberam as mesmas proteções, e os trabalhadores continuaram a construir formas de resistência (ANPOCS, s.d.).</p>
+          <div class="flash-grid">
+            <details class="flash" style="--fc:#526D70">
+              <summary>Corporativismo sindical<small>Consultar conceito e exemplos</small></summary>
+              <div class="flash-body">
+                <h4>O que é?</h4>
+                <p>Modelo de organização sindical no qual o Estado enquadra e regula a representação dos interesses profissionais e econômicos mediante estruturas institucionalmente reconhecidas.</p>
+                <h4>Como funciona?</h4>
+                <p>O Estado estabelece regras de organização, reconhecimento e representação das categorias. Esse modelo pode combinar a institucionalização de direitos trabalhistas com mecanismos de controle sobre a autonomia e a atuação política dos sindicatos.</p>
+                <h4>Exemplos</h4>
+                <ul>
+                  <li>Durante o governo Vargas, a organização sindical brasileira foi estruturada mediante mecanismos de reconhecimento e controle estatal.</li>
+                  <li>A unicidade sindical, mantida pela Constituição de 1988, constitui uma permanência institucional da tradição corporativista, embora inserida em um contexto de maior liberdade sindical.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+          <div class="timeline">
+            <div><b>1930–1940</b><span>Estrutura sindical corporativista</span></div>
+            <div><b>1943</b><span>Consolidação das Leis do Trabalho</span></div>
+            <div><b>1978–1980</b><span>Mobilizações do ABC</span></div>
+            <div><b>1988</b><span>Constituição Federal</span></div>
+            <div><b>1989</b><span>Lei de Greve</span></div>
+            <div><b>2017</b><span>Reforma trabalhista</span></div>
+          </div>
+          <p class="source">Elaboração própria. A institucionalização dos direitos não implica progresso linear.</p>
+          <p class="prose" data-origin="60">A <strong class="ed-strong">autonomia sindical</strong> consiste na capacidade de organização e decisão sem tutela indevida do Estado ou de empregadores. No Brasil, a Constituição de 1988 afirma a liberdade de associação sindical e veda a interferência estatal na organização, mas mantém a <strong class="ed-strong">unicidade sindical</strong> por categoria e base territorial, cuja extensão mínima é a área de um município. A coexistência desses princípios evidencia <em class="ed-em">tensões entre liberdade de organização e desenho institucional</em>.</p>
+          <figure class="document">
+            <button aria-label="Ampliar: Sessão da Assembleia Nacional Constituinte" class="zoom-image" data-full="https://upload.wikimedia.org/wikipedia/commons/7/72/Assembleia_Constituinte_%2837023751884%29.jpg" type="button"><img alt="Sessão da Assembleia Nacional Constituinte" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Assembleia_Constituinte_%2837023751884%29.jpg/960px-Assembleia_Constituinte_%2837023751884%29.jpg"/><span class="image-fallback" hidden="">Imagem indisponível nesta conexão. Consulte a ficha abaixo.</span></button>
+            <figcaption>Assembleia Nacional Constituinte, Brasília, 22/09/1988. Arquivo/Senado Federal. <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener noreferrer" target="_blank">CC BY 2.0</a>. Sem recorte ou recoloração. <a href="https://commons.wikimedia.org/wiki/File:Assembleia_Constituinte_%2837023751884%29.jpg" rel="noopener noreferrer" target="_blank">Ficha e arquivo original</a></figcaption>
+          </figure>
+          <div class="flash-grid">
+            <details class="flash" style="--fc:#A45B3E">
+              <summary>Autonomia sindical<small>Consultar conceito e exemplos</small></summary>
+              <div class="flash-body">
+                <h4>O que é?</h4>
+                <p>Capacidade das organizações sindicais de definir suas estruturas, representantes, reivindicações e estratégias sem interferência indevida do Estado ou dos empregadores.</p>
+                <h4>Como funciona?</h4>
+                <p>Pressupõe liberdade de deliberação, organização interna e atuação política. Sua efetivação depende tanto das garantias jurídicas quanto das condições materiais e institucionais que permitem aos trabalhadores exercer essa liberdade.</p>
+                <h4>Exemplos</h4>
+                <ul>
+                  <li>O artigo 8º da Constituição Federal de 1988 estabelece a liberdade de associação sindical e proíbe a interferência e a intervenção do poder público na organização sindical.</li>
+                  <li>Trabalhadores exercem sua autonomia sindical quando elegem representantes e definem suas reivindicações sem imposições dos empregadores.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+          <h3 data-origin="61">5.2. Marcos normativos e suas implicações</h3>
+          <div aria-label="Tabela de dados" class="table-wrap" tabindex="0">
+            <table data-origin="62">
+              <thead>
+                <tr>
+                  <th scope="col">Documento</th>
+                  <th scope="col">Relação com as lutas coletivas</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Constituição de 1988, arts. 7º, 8º e 9º</th>
+                  <td>Reconhece direitos sociais trabalhistas, associação sindical e direito de greve.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Lei nº 7.783/1989</th>
+                  <td>Regulamenta o exercício do direito de greve.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Lei nº 13.467/2017</th>
+                  <td>Altera regras trabalhistas, de negociação e da contribuição sindical, exigindo autorização prévia e expressa para seu desconto.</td>
+                </tr>
+                <tr>
+                  <th scope="row">OIT: Convenções 87 e 98</th>
+                  <td>Tratam de liberdade sindical e negociação coletiva. O Brasil ratificou a 98, mas não a 87, conforme o levantamento do dossiê.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="doc-links">
+            <details>
+              <summary>CLT</summary>
+              <p>Decreto-Lei nº 5.452/1943. <a href="https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm" rel="noopener noreferrer" target="_blank">Texto oficial</a></p>
+            </details>
+            <details>
+              <summary>Constituição Federal</summary>
+              <p>Arts. 7º, 8º e 9º. <a href="https://planalto.gov.br/ccivil_03/constituicao/constituicao.htm" rel="noopener noreferrer" target="_blank">Texto oficial</a></p>
+            </details>
+            <details>
+              <summary>Lei de Greve</summary>
+              <p>Lei nº 7.783/1989. <a href="https://www.planalto.gov.br/ccivil_03/leis/l7783.htm" rel="noopener noreferrer" target="_blank">Texto oficial</a></p>
+            </details>
+            <details>
+              <summary>Reforma trabalhista</summary>
+              <p>Lei nº 13.467/2017. <a href="https://planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13467.htm" rel="noopener noreferrer" target="_blank">Texto oficial</a></p>
+            </details>
+            <details>
+              <summary>Convenções da OIT</summary>
+              <p>Convenções 87 e 98. <a href="https://normlex.ilo.org/" rel="noopener noreferrer" target="_blank">Texto oficial</a></p>
+            </details>
+          </div>
+          <p class="prose" data-origin="63">A mudança de 2017 na contribuição sindical não extinguiu todas as possibilidades de financiamento das entidades. Galvão et al. (2019) discutem os desafios do sindicalismo diante da reforma e da fragmentação das bases de representação. A <strong class="ed-strong">negociação coletiva</strong> pode funcionar como instrumento de defesa dos trabalhadores, mas seus efeitos dependem do contexto institucional e da relação de forças. <u class="ed-u">Direitos formalmente reconhecidos também não equivalem à sua aplicação efetiva.</u></p>
+        </div>
+      </details>
+      <!-- 11. Tópico 6: textos, subtítulos, imagens, fontes e flashcards locais -->
+      <details class="topic" id="t6" open="" style="--section:#92713D">
+        <summary>
+          <h2 data-origin="65">6. Crise ou transformação do sindicalismo?</h2>
+        </summary>
+        <div class="topic-body">
+          <p class="prose" data-origin="66">A redução da proporção de trabalhadores filiados aos sindicatos é um indicador importante das transformações do trabalho. <u class="ed-u">Não permite, isoladamente, concluir que toda mobilização coletiva esteja desaparecendo.</u> Para investigar essa hipótese, é necessário comparar indicadores que medem fenômenos distintos.</p>
+          <h3 data-origin="67">6.1. Sindicalização no Brasil</h3>
+          <div aria-label="Tabela de dados" class="table-wrap" tabindex="0">
+            <table data-origin="68">
+              <thead>
+                <tr>
+                  <th scope="col">Ano</th>
+                  <th scope="col">Ocupados associados a sindicato (%)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">2012</th>
+                  <td>16,1</td>
+                </tr>
+                <tr>
+                  <th scope="row">2017</th>
+                  <td>14,2</td>
+                </tr>
+                <tr>
+                  <th scope="row">2019</th>
+                  <td>11,0</td>
+                </tr>
+                <tr>
+                  <th scope="row">2022</th>
+                  <td>9,2</td>
+                </tr>
+                <tr>
+                  <th scope="row">2023</th>
+                  <td>8,4</td>
+                </tr>
+                <tr>
+                  <th scope="row">2024</th>
+                  <td>8,9</td>
+                </tr>
+                <tr>
+                  <th scope="row">2025</th>
+                  <td>8,8</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="graphic">
+            <h3>Sindicalização no Brasil (%)</h3>
+            <div class="metrics">
+              <div><b>16,1%</b><small>2012</small></div>
+              <div><b>8,8%</b><small>2025</small></div>
+              <div><b>−7,3 p.p.</b><small>2012–2025</small></div>
+            </div>
+            <svg aria-label="Taxa de sindicalização em anos selecionados, de 16,1 por cento em 2012 a 8,8 por cento em 2025" class="chart" role="img" viewbox="0 0 610 260"><g fill="currentColor" font-size="12"><path d="M55 220H565" opacity=".16" stroke="currentColor"></path><text text-anchor="end" x="45" y="224">0%</text><path d="M55 175H565" opacity=".16" stroke="currentColor"></path><text text-anchor="end" x="45" y="179">5%</text><path d="M55 130H565" opacity=".16" stroke="currentColor"></path><text text-anchor="end" x="45" y="134">10%</text><path d="M55 85H565" opacity=".16" stroke="currentColor"></path><text text-anchor="end" x="45" y="89">15%</text><path d="M55 40H565" opacity=".16" stroke="currentColor"></path><text text-anchor="end" x="45" y="44">20%</text><polyline fill="none" points="55.00,75.10 251.15,92.20 329.62,121.00 447.31,137.20 486.54,144.40 525.77,139.90 565.00,140.80" stroke="var(--accent)" stroke-width="3"></polyline><circle cx="55.00" cy="75.10" fill="var(--rust)" r="4"></circle><text text-anchor="middle" x="55.00" y="65.10">16,1</text><text text-anchor="middle" x="55.00" y="240">2012</text><circle cx="251.15" cy="92.20" fill="var(--rust)" r="4"></circle><text text-anchor="middle" x="251.15" y="82.20">14,2</text><text text-anchor="middle" x="251.15" y="240">2017</text><circle cx="329.62" cy="121.00" fill="var(--rust)" r="4"></circle><text text-anchor="middle" x="329.62" y="111.00">11</text><text text-anchor="middle" x="329.62" y="240">2019</text><circle cx="447.31" cy="137.20" fill="var(--rust)" r="4"></circle><text text-anchor="middle" x="447.31" y="127.20">9,2</text><text text-anchor="middle" x="447.31" y="240">2022</text><circle cx="486.54" cy="144.40" fill="var(--rust)" r="4"></circle><text text-anchor="middle" x="486.54" y="122.40">8,4</text><text text-anchor="middle" x="486.54" y="240">2023</text><circle cx="525.77" cy="139.90" fill="var(--rust)" r="4"></circle><text text-anchor="middle" x="525.77" y="129.90">8,9</text><text text-anchor="middle" x="525.77" y="240">2024</text><circle cx="565.00" cy="140.80" fill="var(--rust)" r="4"></circle><text text-anchor="middle" x="565.00" y="118.80">8,8</text><text text-anchor="middle" x="565.00" y="240">2025</text></g></svg>
+            <figcaption>IBGE, PNAD Contínua, divulgações de 2025 e 2026. Anos selecionados; segmentos não representam observações anuais intermediárias.</figcaption>
+          </figure>
+          <p class="source">A linha de 2025 foi acrescentada com base na divulgação de 23/09/2026; as demais linhas reproduzem o plano aprovado.</p>
+          <p class="source" data-origin="69">Fonte: IBGE, PNAD Contínua, divulgação de 19 nov. 2025. Pessoas ocupadas de 14 anos ou mais na semana de referência. Anos selecionados da série revisada; não se trata de uma série anual completa.</p>
+          <p class="prose" data-origin="70">Entre 2012 e 2024, a taxa diminuiu <strong class="ed-strong">7,2 pontos percentuais</strong>, embora tenha crescido 0,5 ponto entre 2023 e 2024. Em 2024, aproximadamente 9,1 milhões de ocupados declararam associação sindical. A taxa variava conforme a posição na ocupação: empregados do setor público, 18,9%; empregados privados com carteira, 11,2%; conta própria, 5,1%; privados sem carteira, 3,8%; trabalhadores domésticos, 2,6%. São <em class="ed-em">proporções internas às respectivas categorias, não parcelas do total de filiados</em>.</p>
+          <aside class="note">
+            <h3>Atualização | 2025</h3>
+            <p>Em 2025, 8,8% dos ocupados eram associados a sindicatos, aproximadamente 9,1 milhões de pessoas. Em 2024, eram 8,9% (também cerca de 9,1 milhões). O IBGE caracteriza o resultado como estabilidade. A diferença entre as taxas arredondadas é de −0,1 ponto percentual; em relação a 2012, −7,3 pontos percentuais.</p>
+            <p>Fonte: IBGE, PNAD Contínua, divulgação de 23/09/2026. <a href="https://agenciagov.ebc.com.br/noticias/202609/cresce-o-numero-de-meis-com-cnpj-e-protecao-previdenciaria-mostra-pesquisa-do-ibge" rel="noopener noreferrer" target="_blank">Consultar divulgação via Agência Gov</a>. As categorias de ocupação do gráfico seguinte permanecem identificadas como dados de 2024.</p>
+          </aside>
+          <figure class="graphic">
+            <h3>Sindicalização por categoria de ocupação, 2024</h3>
+            <div class="bars">
+              <div class="bar-row">
+                <span>Setor público</span>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width:94.5000%"></div>
+                </div>
+                <strong>18,9%</strong>
+              </div>
+              <div class="bar-row">
+                <span>Privado com carteira</span>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width:56.0000%"></div>
+                </div>
+                <strong>11,2%</strong>
+              </div>
+              <div class="bar-row">
+                <span>Conta própria</span>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width:25.5000%"></div>
+                </div>
+                <strong>5,1%</strong>
+              </div>
+              <div class="bar-row">
+                <span>Privado sem carteira</span>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width:19.0000%"></div>
+                </div>
+                <strong>3,8%</strong>
+              </div>
+              <div class="bar-row">
+                <span>Trabalhadores domésticos</span>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width:13.0000%"></div>
+                </div>
+                <strong>2,6%</strong>
+              </div>
+            </div>
+            <figcaption>IBGE, PNAD Contínua, 2024. Proporções internas a cada categoria. Barras com origem zero e escala comum.</figcaption>
+          </figure>
+          <div class="flash-grid">
+            <details class="flash" style="--fc:#78627A">
+              <summary>Sindicalização<small>Consultar conceito e exemplos</small></summary>
+              <div class="flash-body">
+                <h4>O que é?</h4>
+                <p>Processo de associação dos trabalhadores a organizações sindicais. A taxa de sindicalização expressa a proporção de trabalhadores associados a sindicatos em determinada população.</p>
+                <h4>Como funciona?</h4>
+                <p>A taxa é calculada dividindo-se o número de trabalhadores associados pelo total de trabalhadores da população considerada e multiplicando-se o resultado por 100. A filiação sindical não equivale necessariamente à participação ativa nas mobilizações coletivas.</p>
+                <p class="mini" aria-label="Taxa de sindicalização: trabalhadores associados divididos pelo total da população considerada, multiplicado por cem">TS = (Trabalhadores associados ÷ Total da população considerada) × 100</p>
+                <h4>Exemplos</h4>
+                <ul>
+                  <li>Segundo o IBGE, a taxa de sindicalização da população ocupada brasileira passou de 16,1%, em 2012, para 8,8%, em 2025.</li>
+                  <li>Se uma categoria possui 2.000 trabalhadores e 500 deles são associados a sindicatos, sua taxa de sindicalização corresponde a 25%.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+          <aside class="note">
+            <h3>Posição na ocupação | comparação 2024–2025</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Categoria</th>
+                    <th>2024</th>
+                    <th>2025</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Empregados no setor público</th>
+                    <td>18,9%</td>
+                    <td>18,4%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Privado com carteira</th>
+                    <td>11,2%</td>
+                    <td>11,3%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Privado sem carteira</th>
+                    <td>3,8%</td>
+                    <td>3,3%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Trabalhadores domésticos</th>
+                    <td>2,6%</td>
+                    <td>2,8%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>O IBGE informa que não houve variação estatisticamente significativa entre 2024 e 2025 nas taxas por categoria de emprego. Categorias selecionadas; o valor de 2025 para trabalhadores por conta própria não consta da divulgação textual consultada.</p>
+            <p class="source">Fonte: IBGE, PNAD Contínua, divulgação de 23/09/2026, via Agência Gov (ver atualização acima).</p>
+          </aside>
+          <h3 data-origin="71">6.2. Greves e duração das paralisações</h3>
+          <div aria-label="Tabela de dados" class="table-wrap" tabindex="0">
+            <table data-origin="72">
+              <thead>
+                <tr>
+                  <th scope="col">Indicador</th>
+                  <th scope="col">2024</th>
+                  <th scope="col">2025</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Greves registradas</th>
+                  <td>880</td>
+                  <td>1.006</td>
+                </tr>
+                <tr>
+                  <th scope="row">Horas paradas (aprox.)</th>
+                  <td>36,7 mil</td>
+                  <td>33,1 mil</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="gallery g2">
+            <figure class="graphic">
+              <h3>Greves registradas</h3>
+              <div class="bars">
+                <div class="bar-row">
+                  <span>2024</span>
+                  <div class="bar-track">
+                    <div class="bar-fill" style="width:87.4751%"></div>
+                  </div>
+                  <strong>880</strong>
+                </div>
+                <div class="bar-row">
+                  <span>2025</span>
+                  <div class="bar-track">
+                    <div class="bar-fill" style="width:100.0000%"></div>
+                  </div>
+                  <strong>1006</strong>
+                </div>
+              </div>
+              <figcaption>DIEESE, 2026, p. 2. Barras com origem zero e escala comum.</figcaption>
+            </figure>
+            <figure class="graphic">
+              <h3>Horas paradas (mil, aprox.)</h3>
+              <div class="bars">
+                <div class="bar-row">
+                  <span>2024</span>
+                  <div class="bar-track">
+                    <div class="bar-fill" style="width:100.0000%"></div>
+                  </div>
+                  <strong>36,7</strong>
+                </div>
+                <div class="bar-row">
+                  <span>2025</span>
+                  <div class="bar-track">
+                    <div class="bar-fill" style="width:90.1907%"></div>
+                  </div>
+                  <strong>33,1</strong>
+                </div>
+              </div>
+              <figcaption>DIEESE, 2026, p. 2. Barras com origem zero e escala comum.</figcaption>
+            </figure>
+          </div>
+          <p class="source" data-origin="73">Fonte: DIEESE, Balanço das greves de 2025, 2026, p. 2. Sistema de Acompanhamento de Greves, baseado em registros da imprensa comercial e sindical.</p>
+          <p class="prose" data-origin="74">O número de greves registradas <em class="ed-em">aumentou cerca de 14%, enquanto as horas paradas diminuíram aproximadamente 10%</em>. Os dados não identificam, por si sós, o total de participantes, a intensidade de cada conflito ou o sucesso das demandas. <u class="ed-u">A filiação, o número de greves, sua duração e o poder de negociação medem aspectos distintos.</u> A comparação também não demonstra que a queda da sindicalização tenha causado a variação das greves.</p>
+          <!-- IC-03: objetivos e resultados das greves -->
+          <div aria-label="Objetivos e resultados das greves de 2025" class="gallery">
+            <figure class="graphic">
+              <h4>Por que os trabalhadores fizeram greve em 2025?</h4>
+              <div class="bar-row">
+                <span>Defensivas</span>
+                <div aria-hidden="true" class="bar-track">
+                  <div class="bar-fill" style="width:81.2%"></div>
+                </div>
+                <strong>81,2%</strong>
+              </div>
+              <div class="bar-row">
+                <span>Propositivas</span>
+                <div aria-hidden="true" class="bar-track">
+                  <div class="bar-fill" style="width:43.3%"></div>
+                </div>
+                <strong>43,3%</strong>
+              </div>
+              <div class="bar-row">
+                <span>Protesto</span>
+                <div aria-hidden="true" class="bar-track">
+                  <div class="bar-fill" style="width:30%"></div>
+                </div>
+                <strong>30%</strong>
+              </div>
+              <figcaption>Universo: 1.006 greves. Uma greve pode apresentar mais de uma motivação. Fonte: DIEESE (2026, p. 5).</figcaption>
+            </figure>
+            <figure class="graphic">
+              <h4>As reivindicações foram atendidas?</h4>
+              <div class="metrics">
+                <div><b>72,9%</b>Algum atendimento</div>
+                <div><b>256</b>Greves com atendimento</div>
+                <div><b>351</b>Casos com informação</div>
+              </div>
+              <div aria-hidden="true" class="audit-stack"><span style="width:20.8%;background:#24566A"></span><span style="width:52.1%;background:#677653"></span><span style="width:27.1%;background:#B5BDA9"></span></div>
+              <div class="audit-legend"><span>Atendimento integral: 20,8%</span><span>Atendimento parcial: 52,1%</span><span>Sem atendimento registrado: 27,1%</span></div>
+              <figcaption>DIEESE (2026, p. 7). A última categoria é o complemento aritmético dos casos com atendimento registrado, não necessariamente derrotas.</figcaption>
+            </figure>
+          </div>
+          <p class="prose">As greves não são realizadas exclusivamente para conquistar novos direitos. Em 2025, 81,2% das greves registradas pelo DIEESE apresentaram reivindicações de caráter defensivo, relacionadas à preservação das condições de trabalho ou ao cumprimento de direitos existentes.</p>
+          <p class="prose">Entre as 351 greves com informações sobre seus resultados, 20,8% obtiveram atendimento integral das reivindicações e 52,1%, atendimento parcial. Esses indicadores demonstram que a resistência coletiva pode produzir resultados concretos, embora não assegure o atendimento de todas as demandas. Como as informações sobre resultados abrangem apenas cerca de 35% das greves registradas, não é possível generalizar essas proporções para a totalidade das mobilizações.</p>
+          <p class="source">Fonte: <a href="https://www.dieese.org.br/estudosepesquisas/2026/estPesq113greves.pdf" rel="noopener noreferrer" target="_blank">DIEESE, Balanço das greves de 2025, p. 5 e 7</a>.</p>
+          <p class="prose prompt" data-origin="75">Para pensar: que outros indicadores seriam necessários para avaliar a capacidade de organização de uma categoria?</p>
+          <div class="gallery g2">
+            <figure class="document">
+              <button aria-label="Ampliar: Retrato de Ricardo Antunes" class="zoom-image" data-full="https://upload.wikimedia.org/wikipedia/commons/f/fe/Portrait_-_Ricardo_Antunes_%284983181776%29.jpg" type="button"><img alt="Retrato de Ricardo Antunes" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Portrait_-_Ricardo_Antunes_%284983181776%29.jpg/960px-Portrait_-_Ricardo_Antunes_%284983181776%29.jpg"/><span class="image-fallback" hidden="">Imagem indisponível nesta conexão. Consulte a ficha abaixo.</span></button>
+              <figcaption>Ricardo Antunes, Henrique Yasuda, 2010. <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener noreferrer" target="_blank">CC BY 2.0</a>. Sem recorte ou recoloração. <a href="https://commons.wikimedia.org/wiki/File:Portrait_-_Ricardo_Antunes_%284983181776%29.jpg" rel="noopener noreferrer" target="_blank">Ficha e arquivo original</a></figcaption>
+            </figure>
+            <figure class="document">
+              <button aria-label="Ampliar: Retrato de Marcio Pochmann" class="zoom-image" data-full="https://upload.wikimedia.org/wikipedia/commons/e/ee/Marcio_Pochmann.jpg" type="button"><img alt="Retrato de Marcio Pochmann" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/e/ee/Marcio_Pochmann.jpg"/><span class="image-fallback" hidden="">Imagem indisponível nesta conexão. Consulte a ficha abaixo.</span></button>
+              <figcaption>Marcio Pochmann, Elza Fiúza/Agência Brasil, 2007. <a href="https://creativecommons.org/licenses/by/3.0/br/" rel="noopener noreferrer" target="_blank">CC BY 3.0 BR</a>. Sem recorte ou recoloração. <a href="https://commons.wikimedia.org/wiki/File:Marcio_Pochmann.jpg" rel="noopener noreferrer" target="_blank">Ficha e arquivo original</a></figcaption>
+            </figure>
+          </div>
+          <aside class="resource">
+            <span class="label">ACERVO</span>
+            <h4>Andréia Galvão</h4>
+            <p>IFCH/Unicamp.</p>
+            <a href="https://www.ifch.unicamp.br/node/408" rel="noopener noreferrer" target="_blank">Consultar fonte original</a>
+          </aside>
+        </div>
+      </details>
+      <!-- 12. Tópico 7: textos, subtítulos, imagens, fontes e flashcards locais -->
+      <details class="topic" id="t7" open="" style="--section:#805044">
+        <summary>
+          <h2 data-origin="77">7. Novas formas de organização e resistência</h2>
+        </summary>
+        <div class="topic-body">
+          <p class="prose" data-origin="78">A <strong class="ed-strong">fragmentação dos vínculos de trabalho</strong>, discutida nas aulas anteriores, coloca novas questões à representação coletiva. Quando trabalhadores se encontram dispersos pelo território, possuem contratos diferentes ou não compartilham um empregador claramente reconhecido, a organização por estabelecimento pode ser insuficiente. <u class="ed-u">Isso não elimina necessariamente a ação coletiva: altera seus recursos, interlocutores e formas de coordenação.</u></p>
+          <h3 data-origin="79">7.1. O Breque dos Apps</h3>
+          <p class="prose" data-origin="80">Em 2020, o <strong class="ed-strong">Breque dos Apps</strong> tornou visíveis reivindicações de entregadores por aplicativos. A mobilização reuniu <em class="ed-em">formas de coordenação que extrapolam o local de trabalho tradicional</em>. Castelo Branco e Silva (2024) examinam experiências de trabalhadores uberizados, incluindo redes horizontais, associações, sindicatos, paralisações, apoio de consumidores e atuação junto a instituições públicas. Esses recursos permitem compreender como trabalhadores dispersos podem construir reivindicações comuns.</p>
+          <!-- IC-04: reivindicações do Breque dos Apps -->
+          <p class="prose">Entre as principais reivindicações do Breque dos Apps estavam o aumento da remuneração pelas entregas, o fim dos bloqueios indevidos nas plataformas, a criação de mecanismos de proteção em caso de acidentes e o fornecimento de equipamentos de proteção durante a pandemia de Covid-19. Essas demandas demonstram que a ação coletiva também questionava o poder das plataformas sobre a remuneração, a segurança e a continuidade do trabalho (Castelo Branco; Silva, 2024).</p>
+          <div class="gallery g2">
+            <figure class="document">
+              <button aria-label="Ampliar: Entregadores com motocicletas vistos de uma janela" class="zoom-image" data-full="https://upload.wikimedia.org/wikipedia/commons/4/4d/Mundo_de_Entrega_-_Amanda_Nunes_Moraes_-_Entregadores_vistos_de_janela.jpg" type="button"><img alt="Entregadores com motocicletas vistos de uma janela" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Mundo_de_Entrega_-_Amanda_Nunes_Moraes_-_Entregadores_vistos_de_janela.jpg/960px-Mundo_de_Entrega_-_Amanda_Nunes_Moraes_-_Entregadores_vistos_de_janela.jpg"/><span class="image-fallback" hidden="">Imagem indisponível nesta conexão. Consulte a ficha abaixo.</span></button>
+              <figcaption>Entregadores vistos de janela, Amanda Nunes Moraes, São Paulo, 28/03/2021. Cotidiano do trabalho por aplicativos, não registro da paralisação de 2020. <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>. Sem recorte ou recoloração. <a href="https://commons.wikimedia.org/wiki/File:Mundo_de_Entrega_-_Amanda_Nunes_Moraes_-_Entregadores_vistos_de_janela.jpg" rel="noopener noreferrer" target="_blank">Ficha e arquivo original</a></figcaption>
+            </figure>
+            <figure class="document">
+              <button aria-label="Ampliar: Entregador por aplicativo em atividade urbana" class="zoom-image" data-full="https://upload.wikimedia.org/wikipedia/commons/0/08/Mundo_de_entrega_-_NicoleLeslie2_-_Entregador_de_app.jpg" type="button"><img alt="Entregador por aplicativo em atividade urbana" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Mundo_de_entrega_-_NicoleLeslie2_-_Entregador_de_app.jpg/960px-Mundo_de_entrega_-_NicoleLeslie2_-_Entregador_de_app.jpg"/><span class="image-fallback" hidden="">Imagem indisponível nesta conexão. Consulte a ficha abaixo.</span></button>
+              <figcaption>Entregador de app, NicoleLeslie2, 2021. Registro do cotidiano, não da paralisação de 2020. <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>. Sem recorte ou recoloração. <a href="https://commons.wikimedia.org/wiki/File:Mundo_de_entrega_-_NicoleLeslie2_-_Entregador_de_app.jpg" rel="noopener noreferrer" target="_blank">Ficha e arquivo original</a></figcaption>
+            </figure>
+          </div>
+          <aside class="resource">
+            <span class="label">ENSAIO FOTOGRÁFICO</span>
+            <h4>#BrequeDosApps: o brado dos entregadores e entregadoras por aplicativos</h4>
+            <p>Sara Sulamita de Oliveira, Ponto Urbe. Ensaio etnográfico.</p>
+            <a href="https://doi.org/10.4000/pontourbe.12262" rel="noopener noreferrer" target="_blank">Consultar fonte original</a>
+          </aside>
+          <aside class="resource">
+            <span class="label">VÍDEO</span>
+            <h4>Entregadores de aplicativos fazem paralisação nacional</h4>
+            <p>Repórter Brasil, TV Brasil, 01/07/2020.</p>
+            <a href="https://tvbrasil.ebc.com.br/reporter-brasil/2020/07/entregadores-de-aplicativos-fazem-paralisacao-nacional?page=2" rel="noopener noreferrer" target="_blank">Consultar fonte original</a>
+          </aside>
+          <p class="prose" data-origin="81">A experiência também evidencia obstáculos: <em class="ed-em">a heterogeneidade de situações de trabalho e a dispersão dos trabalhadores</em> podem dificultar a coordenação e a continuidade da organização. Nem todos os trabalhadores aderem às mesmas estratégias ou se identificam com as mesmas entidades. A pesquisa sobre organização dos uberizados oferece elementos para analisar tais transformações, sem pretender representar todas as categorias ou todos os entregadores.</p>
+          <h3 data-origin="82">7.2. Comparar sem confundir</h3>
+          <p class="prose" data-origin="83">A greve dos ganhadores de 1857 e o Breque dos Apps de 2020 permitem retomar a abertura da aula. Em ambas as situações, a circulação urbana e a interrupção coordenada de atividades ajudam a compreender a relevância da ação coletiva. Os contextos jurídicos, políticos, raciais e econômicos, porém, são distintos. Carvalho, Pereira e Sobrinho (2020) utilizam essa aproximação para discutir a organização coletiva e os problemas de proteção laboral. <u class="ed-u">Uma comparação histórica rigorosa identifica semelhanças analíticas sem apagar diferenças estruturais.</u></p>
+          <div class="table-wrap" tabindex="0">
+            <table>
+              <thead>
+                <tr>
+                  <th>Dimensão</th>
+                  <th>Ganhadores, 1857</th>
+                  <th>Entregadores, 2020</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Contexto</th>
+                  <td>Sociedade escravista</td>
+                  <td>Capitalismo de plataformas</td>
+                </tr>
+                <tr>
+                  <th scope="row">Espaço</th>
+                  <td>Circulação urbana</td>
+                  <td>Circulação urbana</td>
+                </tr>
+                <tr>
+                  <th scope="row">Organização</th>
+                  <td>Redes coletivas dos ganhadores</td>
+                  <td>Redes, coletivos e organizações</td>
+                </tr>
+                <tr>
+                  <th scope="row">Estratégia</th>
+                  <td>Paralisação coordenada</td>
+                  <td>Paralisação coordenada</td>
+                </tr>
+                <tr>
+                  <th scope="row">Problema</th>
+                  <td>Dominação racial e imposições das autoridades</td>
+                  <td>Condições de trabalho e organização diante das plataformas</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+      <!-- 13. Síntese textual -->
+      <section class="closing" id="sintese">
+        <h2 data-origin="84">Síntese</h2>
+        <p class="prose" data-origin="85">A classe trabalhadora não constitui um sujeito político automaticamente unificado. A ação coletiva depende da <strong class="ed-strong">construção histórica de solidariedades</strong>, formas de representação e estratégias de mobilização. No Brasil, diferentes experiências de resistência revelam a participação de trabalhadores negros, mulheres, operários e trabalhadores de plataformas. <u class="ed-u">Os direitos são resultados disputados de conflitos, negociações e instituições.</u> A queda da sindicalização não basta para diagnosticar o desaparecimento da organização coletiva. O problema sociológico consiste em compreender as condições que tornam a resistência possível, seus limites e os resultados que pode produzir.</p>
+      </section>
+      <!-- 14. Síntese visual existente -->
+      <section class="closing" id="mapa">
+        <h2>Síntese visual do conhecimento</h2>
+        <div class="flow-diagram">
+          <div>Relações entre capital e trabalho</div>
+          <span>podem produzir ↓</span>
+          <div>Experiências e interesses comuns</div>
+          <span>podem favorecer ↓</span>
+          <div>Solidariedade e ação coletiva</div>
+          <span>articulam-se em ↓</span>
+          <div class="split"><b>Sindicatos e coletivos</b><b>Movimentos sociais</b></div>
+          <span>disputas e negociações ↓</span>
+          <div>Conquistas, derrotas e retrocessos</div>
+        </div>
+        <p class="source">Estado, direitos e desigualdades atravessam o processo. Relações históricas condicionadas, não automáticas.</p>
+      </section>
+      <!-- 15. Continue a investigação: link relativo para o caderno -->
+      <section class="closing" id="continue">
+        <h2>Continue a investigação</h2>
+        <div class="resource-grid">
+          <div class="resource">
+            <span class="label">FLASHCARDS</span>
+            <h3>Caderno de conceitos</h3>
+            <p>Revise os conceitos, suas explicações e exemplos.</p>
+            <a aria-label="Acessar flashcards (abre em nova aba)" class="flashcards-access" href="S-T-3-4-sindicalismo-flashcards.html" rel="noopener noreferrer" target="_blank">Acessar flashcards <span class="mini"></span></a>
+          </div>
+        </div>
+      </section>
+      <!-- 16. Revisão da aprendizagem: interface; editar banco no JavaScript 04 -->
+      <section aria-labelledby="rev-title" class="closing" id="revisao">
+        <!-- 09. Revisão interativa: Modelo C. Banco no bloco JavaScript 04. -->
+        <h2 id="rev-title">Revisão da aprendizagem</h2>
+        <p>Leia atentamente cada questão e selecione a alternativa que melhor corresponde ao conteúdo estudado. Após responder às dez questões, confira suas respostas e consulte o gabarito comentado.</p>
+        <div class="rev-progress">
+          <p aria-live="polite" id="rev-progress-text" role="status">0 de 10 questões respondidas | 0% concluído.</p>
+          <progress aria-label="Questões respondidas" id="rev-progress" max="10" value="0"></progress>
+        </div>
+        <div class="rev-controls"><button id="rev-expand" type="button">Expandir todas</button><button id="rev-collapse" type="button">Recolher todas</button></div>
+        <div id="rev-questions"></div>
+        <noscript>Ative o JavaScript para realizar a revisão interativa.</noscript>
+        <div class="rev-controls"><button class="rev-primary" id="rev-check" type="button">Conferir respostas</button><button disabled="" id="rev-key" type="button">Gerar gabarito</button><button id="rev-reset" type="button">Refazer questões</button></div>
+        <p aria-live="polite" id="rev-message" role="status" tabindex="-1"></p>
+        <div aria-live="polite" class="rev-panel" hidden="" id="rev-result" role="status"></div>
+        <details class="rev-panel" hidden="" id="rev-answer-key">
+          <summary>Gabarito comentado</summary>
+          <div id="rev-key-content"></div>
+          <div class="rev-controls"><button id="rev-copy" type="button">Copiar gabarito</button><button id="rev-hide" type="button">Ocultar gabarito</button></div>
+          <p id="rev-copy-status" role="status"></p>
+          <textarea aria-label="Gabarito para copiar manualmente" hidden="" id="rev-copy-fallback" readonly=""></textarea>
+        </details>
+      </section>
+      <!-- 17. Referências bibliográficas: textos e URLs -->
+      <section class="closing refs" id="referencias">
+        <h2 data-origin="87">Referências</h2>
+        <p class="prose" data-origin="88">ANPOCS. Sindicalismo. Enciclopédia Brasileira de Ciências Sociais. [S. l.], [s. d.]. Disponível em: <a href="https://ebcs.anpocs.org.br/verbete/sindicalismo" rel="noopener noreferrer" target="_blank">https://ebcs.anpocs.org.br/verbete/sindicalismo</a></p>
+        <p class="prose" data-origin="89">BRASIL. Constituição da República Federativa do Brasil de 1988. Brasília, DF: Presidência da República, 1988. Disponível em: <a href="https://planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm" rel="noopener noreferrer" target="_blank">https://planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm</a></p>
+        <p class="prose" data-origin="90">BRASIL. Decreto-Lei nº 5.452, de 1º de maio de 1943. Aprova a Consolidação das Leis do Trabalho. Disponível em: <a href="https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm" rel="noopener noreferrer" target="_blank">https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm</a></p>
+        <p class="prose" data-origin="91">BRASIL. Lei nº 7.783, de 28 de junho de 1989. Dispõe sobre o exercício do direito de greve. Disponível em: <a href="https://www.planalto.gov.br/ccivil_03/leis/l7783.htm" rel="noopener noreferrer" target="_blank">https://www.planalto.gov.br/ccivil_03/leis/l7783.htm</a></p>
+        <p class="prose" data-origin="92">BRASIL. Lei nº 13.467, de 13 de julho de 2017. Altera a Consolidação das Leis do Trabalho e outras leis. Disponível em: <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13467.htm" rel="noopener noreferrer" target="_blank">https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13467.htm</a></p>
+        <p class="prose" data-origin="93">CARVALHO, Felipe Santos Estrela de; PEREIRA, Súllivan dos Santos; SOBRINHO, Gabriela Sepúlveda. #BrequeDosApps e a organização coletiva dos entregadores por aplicativo no Brasil. Revista Jurídica Trabalho e Desenvolvimento Humano, v. 3, 2020. Disponível em: <a href="https://doi.org/10.33239/rjtdh.v3.85" rel="noopener noreferrer" target="_blank">https://doi.org/10.33239/rjtdh.v3.85</a></p>
+        <p class="prose" data-origin="94">CASTELO BRANCO, Pedro Mendonça; SILVA, Sidney Jard da. Precários, mas organizados: a estratégia de resistência dos uberizados. Cadernos Metrópole, v. 26, n. 59, 2024. Disponível em: <a href="https://doi.org/10.1590/2236-9996.2024-5906" rel="noopener noreferrer" target="_blank">https://doi.org/10.1590/2236-9996.2024-5906</a></p>
+        <p class="prose" data-origin="95">DIEESE. Balanço das greves de 2025. Estudos e Pesquisas, n. 113, 2026. Disponível em: <a href="https://www.dieese.org.br/estudosepesquisas/2026/estPesq113greves.pdf" rel="noopener noreferrer" target="_blank">https://www.dieese.org.br/estudosepesquisas/2026/estPesq113greves.pdf</a></p>
+        <p class="prose" data-origin="96">FGV. Greve Geral de 1917. Atlas Histórico do Brasil. [S. l.], [s. d.]. Disponível em: <a href="https://atlas.fgv.br/verbetes/greve-geral-de-1917" rel="noopener noreferrer" target="_blank">https://atlas.fgv.br/verbetes/greve-geral-de-1917</a></p>
+        <p class="prose" data-origin="97">FRACCARO, Glaucia Cristina Candian. Mulheres, sindicato e organização política nas greves de 1917 em São Paulo. Revista Brasileira de História, v. 37, n. 76, 2017. Disponível em: <a href="https://doi.org/10.1590/1806-93472017v37n76-04" rel="noopener noreferrer" target="_blank">https://doi.org/10.1590/1806-93472017v37n76-04</a></p>
+        <p class="prose" data-origin="98">GALVÃO, Andréia et al. Reforma trabalhista: precarização do trabalho e os desafios para o sindicalismo. Caderno CRH, v. 32, n. 86, 2019. Disponível em: <a href="https://doi.org/10.9771/ccrh.v32i86.30691" rel="noopener noreferrer" target="_blank">https://doi.org/10.9771/ccrh.v32i86.30691</a></p>
+        <p class="prose" data-origin="99">AGÊNCIA GOV, via IBGE. Com 9,1 milhões de filiados, taxa de sindicalização cresce pela primeira vez desde 2012. 19 nov. 2025. Disponível em: <a href="https://agenciagov.ebc.com.br/noticias/202511/com-taxa-de-8-9-sindicalizacao-cresce-pela-primeira-vez-desde-2012" rel="noopener noreferrer" target="_blank">https://agenciagov.ebc.com.br/noticias/202511/com-taxa-de-8-9-sindicalizacao-cresce-pela-primeira-vez-desde-2012</a></p>
+        <p class="prose" data-origin="100">OIT. NORMLEX: ratificações do Brasil. Disponível em: <a href="https://www.ilo.org/dyn/normlex/en/f?p=1000%3A11200%3A0%3A%3ANO%3A11200%3AP11200_COUNTRY_ID%3A102571" rel="noopener noreferrer" target="_blank">https://www.ilo.org/dyn/normlex/en/f?p=1000%3A11200%3A0%3A%3ANO%3A11200%3AP11200_COUNTRY_ID%3A102571</a></p>
+        <h3 data-origin="102">Referências (continuação)</h3>
+        <p class="prose" data-origin="103">REIS, João José. Ganhadores: a greve negra de 1857 na Bahia. São Paulo: Companhia das Letras, 2019. Catálogo editorial. Disponível em: <a href="https://n.companhiadasletras.com.br/livro/9788535932430/" rel="noopener noreferrer" target="_blank">https://n.companhiadasletras.com.br/livro/9788535932430/</a></p>
+        <h3 data-origin="104">Referências teóricas de sustentação</h3>
+        <p class="prose" data-origin="105">MARX, Karl; ENGELS, Friedrich. Manifesto do Partido Comunista. 1848. Obra identificada; edição de estudo a selecionar.</p>
+        <p class="prose" data-origin="106">THOMPSON, E. P. The making of the English working class. London: Victor Gollancz, 1963.</p>
+        <p class="prose" data-origin="107">TILLY, Charles. Popular contention in Great Britain, 1758–1834. Cambridge: Harvard University Press, 1995.</p>
+        <h3 data-origin="108">Leituras complementares da ementa</h3>
+        <p class="prose" data-origin="109">ANTUNES, Ricardo. O privilégio da servidão: o novo proletariado de serviços na era digital. São Paulo: Boitempo, 2018.</p>
+        <p class="prose" data-origin="110">CARDOSO, Adalberto; SANTOS, Fabiano; CRIVELLI, Ericson. Trabalho em transe: raízes e efeitos políticos das mudanças no mundo do trabalho no Brasil. São Paulo: Contracorrente, 2023.</p>
+        <p class="prose" data-origin="111">POCHMANN, Marcio. O sindicato tem futuro? São Paulo: Expressão Popular; Fundação Rosa Luxemburgo, 2022. Disponível em: <a href="https://www.fnucut.org.br/wp-content/uploads/2022/12/O-Sindicato-tem-futuro-livro.pdf" rel="noopener noreferrer" target="_blank">https://www.fnucut.org.br/wp-content/uploads/2022/12/O-Sindicato-tem-futuro-livro.pdf</a></p>
+        <h3 data-origin="112">Fontes para interpretação de dados e provas</h3>
+        <p class="prose" data-origin="113">IBGE. Pesquisa Nacional por Amostra de Domicílios Contínua. Divulgação anual. Disponível em: <a href="https://www.ibge.gov.br/estatisticas/sociais/rendimento-despesa-e-consumo/17270-pnad-continua.html" rel="noopener noreferrer" target="_blank">https://www.ibge.gov.br/estatisticas/sociais/rendimento-despesa-e-consumo/17270-pnad-continua.html</a></p>
+        <p class="prose" data-origin="114">INEP. ENEM: provas e gabaritos, 2023. Disponível em: <a href="https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2023" rel="noopener noreferrer" target="_blank">https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2023</a></p>
+        <p class="prose" data-origin="115">ELITE CAMPINAS. Reprodução comentada da prova Unicamp 2023, primeira fase, questões 61 e 62. Disponível em: <a href="https://sisq.elitecampinas.com.br/GabaritoVestibulares/VisualizarProvaCompleta?ano=2023&amp;dia=1&amp;pagina=7&amp;prova_id=90&amp;sem_layout=&amp;vestibular=unicamp" rel="noopener noreferrer" target="_blank">https://sisq.elitecampinas.com.br/GabaritoVestibulares/VisualizarProvaCompleta?ano=2023&amp;dia=1&amp;pagina=7&amp;prova_id=90&amp;sem_layout=&amp;vestibular=unicamp</a></p>
+        <p>IBGE. PNAD Contínua: características adicionais do mercado de trabalho, 2025. Divulgação de 23 set. 2026. <a href="https://agenciagov.ebc.com.br/noticias/202609/cresce-o-numero-de-meis-com-cnpj-e-protecao-previdenciaria-mostra-pesquisa-do-ibge" rel="noopener noreferrer" target="_blank">https://agenciagov.ebc.com.br/noticias/202609/cresce-o-numero-de-meis-com-cnpj-e-protecao-previdenciaria-mostra-pesquisa-do-ibge</a></p>
+        <!-- Referências acrescentadas na auditoria científica -->
+        <p class="prose">BIONDI, Luigi. Greve Geral de 1917. Atlas Histórico do Brasil, FGV, [s.d.]. Disponível em: <a href="https://atlas.fgv.br/verbetes/greve-geral-de-1917" rel="noopener noreferrer" target="_blank">https://atlas.fgv.br/verbetes/greve-geral-de-1917</a></p>
+        <p class="prose">MARCHA DAS MARGARIDAS. O que é a Marcha das Margaridas. [s.d.]. Disponível em: <a href="https://marchadasmargaridas.org.br/?pagina=oquee" rel="noopener noreferrer" target="_blank">https://marchadasmargaridas.org.br/?pagina=oquee</a></p>
+        <p class="prose">BRASIL. Decreto nº 11.642, de 16 de agosto de 2023. Institui o Programa Quintais Produtivos para Mulheres Rurais. Disponível em: <a href="https://planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11642.htm" rel="noopener noreferrer" target="_blank">https://planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11642.htm</a></p>
+        <p class="prose">AGÊNCIA GOV. Governo cria programa de quintais produtivos para mulheres rurais e retoma reforma agrária. 16 ago. 2023. Disponível em: <a href="https://agenciagov.ebc.com.br/noticias/202308/governo-cria-programa-de-quintais-produtivos-para-mulheres-rurais-e-retoma-reforma-agraria" rel="noopener noreferrer" target="_blank">https://agenciagov.ebc.com.br/noticias/202308/governo-cria-programa-de-quintais-produtivos-para-mulheres-rurais-e-retoma-reforma-agraria</a></p>
+      </section>
+    </main>
+    <!-- 18. Rodapé e retorno ao topo -->
+    <footer>Atlas das conquistas · Sociologia do Trabalho · Aula 3.4 <a href="#topo">Voltar ao topo ↑</a></footer>
+    <a aria-label="Voltar ao topo" class="top-link" href="#topo">↑</a>
+    <!-- 19. Janela de ampliação das imagens -->
+    <dialog id="lightbox">
+      <div class="dialog-head"><button id="close-image" type="button">Fechar ×</button></div>
+      <img alt="" id="large-image"/>
+      <p id="large-caption"></p>
+      <a id="original-link" rel="noopener noreferrer" target="_blank">Abrir arquivo original</a>
+    </dialog>
+    <!-- 20. JavaScript: tema, navegação, imagens, impressão e revisão -->
+    <script>
+/* 01. Tema e navegação */
+const root = document.documentElement, theme = document.getElementById('theme');
+function setTheme(t) {
+  root.dataset.theme = t; theme.textContent = t === 'dark' ? 'Modo claro' : 'Modo escuro'; theme.setAttribute('aria-pressed', String(t === 'dark')); try {
+    localStorage.setItem('atlas34-theme', t);
+  }
+    catch (e) { }
+}
+let initial = 'light';
+try {
+  initial = localStorage.getItem('atlas34-theme') || 'light';
+}
+catch (e) { }
+;
+setTheme(initial === 'dark' ? 'dark' : 'light');
+theme.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+const topics = [...document.querySelectorAll('.topic')];
+document.getElementById('open-all').addEventListener('click', () => topics.forEach(d => d.open = true));
+document.getElementById('close-all').addEventListener('click', () => topics.forEach(d => d.open = false));
+document.querySelectorAll('.toc a').forEach(a => a.addEventListener('click', () => {
+  const target = document.getElementById(a.hash.slice(1)); if (target instanceof HTMLDetailsElement)
+    target.open = true;
+}));
+/* 02. Imagens: ampliação, retorno de foco, alternativa documental */
+const dialog = document.getElementById('lightbox'), large = document.getElementById('large-image'), cap = document.getElementById('large-caption'), original = document.getElementById('original-link');
+let trigger = null;
+function fail(img) { img.hidden = true; img.parentElement.querySelector('.image-fallback').hidden = false; img.parentElement.classList.add('failed'); }
+document.querySelectorAll('.zoom-image img').forEach(img => {
+  img.addEventListener('error', () => {
+    const full = img.parentElement.dataset.full; if (!img.dataset.retried && img.src !== full && !full.includes('Robert_Koehler')) {
+      img.dataset.retried = '1';
+      img.src = full;
+    }
+    else
+      fail(img);
+  }); img.addEventListener('load', () => { img.hidden = false; img.parentElement.classList.remove('failed'); img.parentElement.querySelector('.image-fallback').hidden = true; }); if (img.complete && !img.naturalWidth)
+    fail(img);
+});
+document.querySelectorAll('.zoom-image').forEach(btn => btn.addEventListener('click', () => {
+  trigger = btn; const img = btn.querySelector('img'); if (btn.classList.contains('failed')) {
+    const link = btn.closest('figure').querySelector('figcaption a:last-child');
+    window.open(link.href, '_blank', 'noopener,noreferrer');
+    return;
+  } large.alt = img.alt; large.hidden = false; large.src = btn.dataset.full; original.href = btn.dataset.full; cap.textContent = btn.closest('figure').querySelector('figcaption').textContent; dialog.showModal(); document.getElementById('close-image').focus();
+}));
+large.addEventListener('error', () => { large.hidden = true; });
+document.getElementById('close-image').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', e => {
+  if (e.target === dialog)
+    dialog.close();
+});
+dialog.addEventListener('close', () => { trigger?.focus(); large.removeAttribute('src'); });
+/* 03. Impressão: expande e restaura o estado original */
+let printState = [];
+window.addEventListener('beforeprint', () => { printState = [...document.querySelectorAll('details')].map(d => [d, d.open]); printState.forEach(([d]) => d.open = true); });
+window.addEventListener('afterprint', () => printState.forEach(([d, open]) => d.open = open));
+document.getElementById('print').addEventListener('click', () => window.print());
+/* 04. Revisão da aprendizagem: banco único e controles locais */
+(() => {
+  const bank = [
+    {
+      "stem": "Para Thompson, o que permite compreender a formação de classe?",
+      "options": [
+        "A classificação profissional determinada pelo contrato de trabalho.",
+        "A construção histórica de interesses e solidariedades por meio de experiências e conflitos.",
+        "A identidade política produzida automaticamente por condições econômicas semelhantes.",
+        "A reunião de trabalhadores em uma categoria definida exclusivamente pelo Estado."
+      ],
+      "correct": 1,
+      "why": "Thompson distingue posição econômica de formação histórica de classe: a interpretação das experiências, os conflitos e as solidariedades podem produzir organização coletiva.",
+      "topic": "1. Da condição de classe à organização coletiva",
+      "target": "t1"
+    },
+    {
+      "stem": "Qual situação exemplifica a passagem da queixa individual à ação coletiva?",
+      "options": [
+        "Um trabalhador procura outra empresa após discordar do ritmo de produção.",
+        "Um empregado negocia individualmente a mudança de sua jornada.",
+        "Uma direção empresarial modifica as metas sem consultar os empregados.",
+        "Trabalhadores constituem uma comissão e apresentam uma reivindicação compartilhada."
+      ],
+      "correct": 3,
+      "why": "A comissão e a reivindicação comum constituem atuação coordenada em torno de objetivos compartilhados. A insatisfação individual, isoladamente, não configura ação coletiva.",
+      "topic": "1.1. Da queixa individual à reivindicação comum",
+      "target": "t1"
+    },
+    {
+      "stem": "Qual é a relação entre greve e negociação coletiva?",
+      "options": [
+        "A greve substitui a negociação quando existe representação sindical.",
+        "A negociação coletiva só ocorre quando a greve termina sem acordo.",
+        "A greve pode pressionar pela abertura de negociações, e a negociação pode produzir acordos.",
+        "A negociação elimina a necessidade de mobilização em qualquer contexto."
+      ],
+      "correct": 2,
+      "why": "Greve e negociação não são estratégias necessariamente excludentes: a paralisação pode abrir negociações e a negociação pode evitar ou encerrar conflitos.",
+      "topic": "2.1. Repertórios de ação coletiva",
+      "target": "t2"
+    },
+    {
+      "stem": "O que a greve dos ganhadores de 1857 evidencia?",
+      "options": [
+        "A capacidade de organização de trabalhadores negros antes dos sindicatos modernos.",
+        "A homogeneidade jurídica do trabalho assalariado urbano em Salvador.",
+        "A consolidação da estrutura sindical corporativista no século XIX.",
+        "A dependência das mobilizações urbanas em relação à industrialização fabril."
+      ],
+      "correct": 0,
+      "why": "A paralisação de trabalhadores negros livres e escravizados evidencia formas de resistência anteriores ao sindicalismo moderno, em uma sociedade escravista.",
+      "topic": "3.1. A greve negra de 1857",
+      "target": "t3"
+    },
+    {
+      "stem": "Qual interpretação reúne a participação das mulheres e os resultados da greve de 1917?",
+      "options": [
+        "As negociações decorreram da atuação exclusiva das lideranças masculinas.",
+        "As operárias participaram da mobilização, e os acordos produziram conquistas disputadas.",
+        "O reconhecimento de reivindicações encerrou os conflitos entre empresários e operários.",
+        "A mobilização feminina ocorreu somente depois da reorganização da federação operária."
+      ],
+      "correct": 1,
+      "why": "Fraccaro evidencia o protagonismo das operárias. As negociações de julho produziram uma base de acordo, mas houve resistência empresarial à sua aplicação.",
+      "topic": "3.2. A greve geral de 1917",
+      "target": "t3"
+    },
+    {
+      "stem": "O que aproxima o Movimento do Custo de Vida e a Marcha das Margaridas?",
+      "options": [
+        "A organização exclusiva de trabalhadores industriais em torno dos salários.",
+        "A substituição das organizações populares pela representação estatal.",
+        "A articulação de demandas trabalhistas com questões da reprodução da vida e da participação política.",
+        "A concentração das reivindicações no espaço imediato da produção."
+      ],
+      "correct": 2,
+      "why": "As experiências articulam organização coletiva e demandas que ultrapassam o local de trabalho, preservando a especificidade histórica e a autonomia dos movimentos.",
+      "topic": "4. Sindicalismo e outros movimentos sociais",
+      "target": "t4"
+    },
+    {
+      "stem": "Qual tensão caracteriza a institucionalização dos direitos trabalhistas no Brasil?",
+      "options": [
+        "A autonomia sindical depende da tutela permanente do Estado sobre as decisões das entidades.",
+        "O reconhecimento de direitos pressupõe a ausência de conflitos entre Estado e sindicatos.",
+        "A criação de normas trabalhistas elimina a necessidade de resistência coletiva.",
+        "O reconhecimento de proteções pode coexistir com mecanismos de controle da organização sindical."
+      ],
+      "correct": 3,
+      "why": "A estrutura corporativista e a CLT ilustram a coexistência de proteção e controle. A Constituição de 1988 também combina liberdade de organização e unicidade sindical.",
+      "topic": "5.1. Reconhecimento e controle institucional",
+      "target": "t5"
+    },
+    {
+      "stem": "Entre 2024 e 2025, o número de greves aumentou e as horas paradas diminuíram. O que esses dados permitem concluir?",
+      "options": [
+        "Frequência e duração das greves são dimensões distintas da mobilização.",
+        "A redução das horas paradas comprova a perda de poder de negociação.",
+        "O número de participantes das greves aumentou na mesma proporção das paralisações.",
+        "O crescimento das greves demonstra que a sindicalização também cresceu."
+      ],
+      "correct": 0,
+      "why": "Quantidade de greves e horas paradas medem fenômenos diferentes. Os dados não permitem inferir diretamente participação, poder de negociação ou filiação sindical.",
+      "topic": "6.2. Greves e duração das paralisações",
+      "target": "t6"
+    },
+    {
+      "stem": "Em 2025, 72,9% das 351 greves com informação sobre resultados tiveram algum atendimento. Como interpretar esse percentual?",
+      "options": [
+        "Ele representa a proporção de todas as 1.006 greves com atendimento comprovado.",
+        "Ele corresponde à proporção de trabalhadores sindicalizados que participaram de greves.",
+        "Ele indica que 72,9% das greves obtiveram atendimento integral.",
+        "Ele descreve os casos com informação disponível, sem garantir a mesma proporção no conjunto de greves."
+      ],
+      "correct": 3,
+      "why": "O denominador é de 351 casos com informação sobre resultados, não 1.006 greves. O atendimento inclui resultados integrais e parciais; não é possível generalizar a proporção.",
+      "topic": "6.2. Objetivos e resultados das greves",
+      "target": "t6"
+    },
+    {
+      "stem": "O que as reivindicações do Breque dos Apps revelam sobre a organização coletiva no trabalho por plataformas?",
+      "options": [
+        "A dispersão territorial impediu a formulação de demandas comuns entre entregadores.",
+        "A coordenação de trabalhadores dispersos permitiu contestar remuneração, bloqueios e condições de segurança.",
+        "A resistência dependeu exclusivamente de vínculos com um único estabelecimento.",
+        "A mobilização se concentrou na substituição dos aplicativos por fábricas tradicionais."
+      ],
+      "correct": 1,
+      "why": "O Breque dos Apps mostrou que redes, coletivos e paralisações podem coordenar trabalhadores dispersos e questionar o controle das plataformas sobre condições de trabalho.",
+      "topic": "7.1. O Breque dos Apps",
+      "target": "t7"
+    }
+  ];
+  const $ = id => document.getElementById(id);
+  const letters = ['A', 'B', 'C', 'D'];
+  const number = i => String(i + 1).padStart(2, '0');
+  const container = $('rev-questions');
+  let answers = Array(bank.length).fill(null), corrected = false;
+  // Renderização sem inserir HTML oriundo do banco de questões.
+  function el(tag, cls, txt) {
+    const node = document.createElement(tag); if (cls)
+      node.className = cls; if (txt !== undefined)
+      node.textContent = txt; return node;
+  }
+  bank.forEach((q, i) => {
+    const card = el('details', 'rev-item');
+    card.id = 'rev-q' + (i + 1);
+    card.open = i === 0;
+    const header = el('summary');
+    header.append(el('span', 'rev-number', number(i) + '.'), el('span', 'rev-stem', q.stem), el('span', 'rev-state', 'Pendente'));
+    card.append(header);
+    const body = el('div', 'rev-body'), options = el('fieldset', 'rev-options');
+    options.setAttribute('aria-label', 'Alternativas da questão ' + number(i));
+    q.options.forEach((text, j) => {
+      const label = el('label', 'rev-option'), input = el('input'); input.type = 'radio'; input.name = 'rev-answer-' + i; input.value = j; const span = el('span', 'rev-option-text', letters[j] + '. ' + text); label.append(input, span); options.append(label); input.addEventListener('change', () => {
+        if (!corrected) {
+          answers[i] = j;
+          card.dataset.status = 'answered';
+          card.querySelector('.rev-state').textContent = 'Respondida';
+          updateProgress();
+          $('rev-message').textContent = '';
+        }
+      });
+    });
+    const exp = el('div', 'rev-explanation');
+    exp.hidden = true;
+    body.append(options, exp);
+    card.append(body);
+    container.append(card);
+  });
+  const cards = [...container.querySelectorAll('.rev-item')];
+  // Progresso e expansão: não alteram as escolhas.
+  function updateProgress() { const n = answers.filter(x => x !== null).length; $('rev-progress').value = n; $('rev-progress-text').textContent = `${n} de 10 questões respondidas | ${n * 10}% concluído.`; }
+  $('rev-expand').addEventListener('click', () => cards.forEach(c => c.open = true));
+  $('rev-collapse').addEventListener('click', () => cards.forEach(c => c.open = false));
+  // Validação, correção e orientação formativa.
+  const guidance = n => n <= 3 ? 'Retome os conceitos fundamentais e refaça a atividade.' : n <= 6 ? 'Revise os tópicos relacionados às questões incorretas.' : n <= 8 ? 'Boa compreensão geral. Retome os conteúdos que ainda apresentam dificuldades.' : 'Excelente compreensão do conteúdo. Utilize o gabarito para consolidar a aprendizagem.';
+  $('rev-check').addEventListener('click', () => {
+    if (corrected)
+      return;
+    const pending = answers.map((a, i) => a === null ? i : null).filter(i => i !== null);
+    if (pending.length) {
+      $('rev-message').textContent = `${pending.length} questão(ões) pendente(s): ${pending.map(number).join(', ')}.`;
+      pending.forEach(i => cards[i].dataset.status = 'pending');
+      cards[pending[0]].open = true;
+      cards[pending[0]].querySelector('summary').focus();
+      return;
+    }
+    corrected = true;
+    let score = 0;
+    $('rev-message').textContent = '';
+    cards.forEach((card, i) => {
+      const q = bank[i], ok = answers[i] === q.correct;
+      if (ok)
+        score++;
+      card.dataset.status = ok ? 'correct' : 'wrong';
+      card.querySelector('.rev-state').textContent = ok ? 'Resposta correta' : 'Resposta incorreta';
+      card.open = true;
+      card.querySelectorAll('.rev-option').forEach((opt, j) => {
+        opt.querySelector('input').disabled = true; if (j === q.correct) {
+          opt.dataset.result = 'correct';
+          opt.querySelector('.rev-option-text').append(el('span', 'rev-mark', 'Alternativa correta'));
+        }
+        else if (j === answers[i]) {
+          opt.dataset.result = 'wrong';
+          opt.querySelector('.rev-option-text').append(el('span', 'rev-mark', 'Sua resposta incorreta'));
+        }
+      });
+      const exp = card.querySelector('.rev-explanation');
+      exp.replaceChildren(el('strong', '', `Resposta: ${letters[q.correct]}. `), document.createTextNode(q.why + ' '));
+      const a = el('a', '', q.topic);
+      a.href = '#' + q.target;
+      a.addEventListener('click', () => { $(q.target).open = true; });
+      exp.append(a);
+      exp.hidden = false;
+    });
+    const panel = $('rev-result'), metrics = el('div', 'metrics');
+    [['Total', 10], ['Acertos', score], ['Erros', 10 - score], ['Aproveitamento', score * 10 + '%']].forEach(([label, value]) => { const box = el('div'); box.append(el('b', '', String(value)), document.createTextNode(label)); metrics.append(box); });
+    const bar = el('progress');
+    bar.max = 10;
+    bar.value = score;
+    bar.setAttribute('aria-label', 'Aproveitamento');
+    panel.replaceChildren(el('h3', '', 'Resultado geral'), metrics, bar, el('p', '', guidance(score)));
+    panel.hidden = false;
+    $('rev-key').disabled = false;
+    $('rev-check').disabled = true;
+  });
+  // Gabarito gerado a partir do banco único, somente depois da correção.
+  function keyText() { return bank.map((q, i) => `${number(i)}. ${letters[q.correct]} — ${q.options[q.correct]}\n${q.why}\nTópico: ${q.topic}`).join('\n\n'); }
+  $('rev-key').addEventListener('click', () => {
+    if (!corrected)
+      return; const list = el('ol'); bank.forEach((q, i) => { const li = el('li'); li.append(el('strong', '', letters[q.correct] + '. ' + q.options[q.correct]), el('p', '', q.why), el('small', '', q.topic)); list.append(li); }); $('rev-key-content').replaceChildren(list); $('rev-answer-key').hidden = false; $('rev-answer-key').open = true;
+  });
+  $('rev-hide').addEventListener('click', () => { $('rev-answer-key').open = false; $('rev-answer-key').hidden = true; $('rev-key').focus(); });
+  $('rev-copy').addEventListener('click', async () => {
+    const value = keyText(); try {
+      await navigator.clipboard.writeText(value);
+      $('rev-copy-status').textContent = 'Gabarito copiado.';
+    }
+      catch (e) {
+        const t = $('rev-copy-fallback');
+        t.hidden = false;
+        t.value = value;
+        t.focus();
+        t.select();
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        }
+        catch (e) { }
+        $('rev-copy-status').textContent = ok ? 'Gabarito copiado.' : 'Selecione e copie o texto do gabarito abaixo.';
+        if (ok)
+          t.hidden = true;
+      }
+  });
+  // Reinicialização integral, sem recarregar a página.
+  $('rev-reset').addEventListener('click', () => { answers = Array(bank.length).fill(null); corrected = false; cards.forEach((c, i) => { c.open = i === 0; delete c.dataset.status; c.querySelector('.rev-state').textContent = 'Pendente'; c.querySelectorAll('input').forEach(r => { r.checked = false; r.disabled = false; }); c.querySelectorAll('.rev-option').forEach(o => { delete o.dataset.result; o.querySelector('.rev-mark')?.remove(); }); const exp = c.querySelector('.rev-explanation'); exp.hidden = true; exp.replaceChildren(); }); $('rev-result').hidden = true; $('rev-result').replaceChildren(); $('rev-answer-key').hidden = true; $('rev-answer-key').open = false; $('rev-key-content').replaceChildren(); $('rev-copy-fallback').hidden = true; $('rev-copy-fallback').value = ''; $('rev-copy-status').textContent = ''; $('rev-message').textContent = ''; $('rev-key').disabled = true; $('rev-check').disabled = false; updateProgress(); cards[0].querySelector('summary').focus(); });
+})();
+</script>
+  </body>
+</html>

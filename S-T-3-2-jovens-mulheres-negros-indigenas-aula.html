@@ -1,0 +1,3176 @@
+<!DOCTYPE html>
+<!-- SOCIOLOGIA DO TRABALHO | 3.2 | AULA
+  01. CSS: identidade, cores, tipografia e componentes no bloco style.
+  02. HTML: cabeçalho, navegação, tópicos e cartões em main; imagens e fontes junto às figuras.
+  03. JavaScript: tema, filtros e interações no bloco script ao final.
+  Manter IDs, classes e caminhos relativos; preservar a ordem das regras CSS.
+-->
+
+
+<html data-theme="light" lang="pt-BR">
+<head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>3.2 | Condições de trabalho em perspectiva interseccional</title>
+<style>
+/* 01 Identidade editorial C */
+:root {
+  color-scheme: light;
+  --bg: #f3efe5;
+  --paper: #fffcf4;
+  --ink: #292922;
+  --muted: #5e5b51;
+  --green: #234b3c;
+  --wine: #823c35;
+  --ochre: #856239;
+  --line: #d8cdbb;
+  --soft: #eee8da;
+  --sage: #e6ece3;
+  --rose: #f1e3dc;
+  --sagebar: #78917c;
+  --blue: #557a8b;
+  --serif: Georgia,"Times New Roman",serif;
+  --sans: system-ui,Arial,sans-serif;
+}
+html[data-theme=dark] {
+  color-scheme: dark;
+  --bg: #171d1b;
+  --paper: #202a25;
+  --ink: #ede9dd;
+  --muted: #c3c5b9;
+  --green: #a8cfb9;
+  --wine: #edb4a5;
+  --ochre: #dfc18c;
+  --line: #45534a;
+  --soft: #27332b;
+  --sage: #233c32;
+  --rose: #392c2c;
+  --sagebar: #91ad9c;
+  --blue: #9bc0d0;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 18px/1.72 var(--serif);
+}
+a {
+  color: var(--green);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+button,summary {
+  cursor: pointer;
+}
+button {
+  font: 600 .85rem var(--sans);
+  padding: .75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--green);
+}
+:focus-visible {
+  outline: 3px solid var(--ochre);
+  outline-offset: 3px;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 16px;
+}
+h1,h2,h3,h4 {
+  line-height: 1.22;
+  color: var(--green);
+  margin: 0 0 .7rem;
+}
+h1 {
+  font-size: clamp(2.15rem,5vw,3.8rem);
+  letter-spacing: -.035em;
+  max-width: 1000px;
+}
+h2 {
+  font-size: clamp(1.65rem,3.2vw,2.35rem);
+  letter-spacing: -.025em;
+}
+h3 {
+  font-size: 1.36rem;
+  color: var(--wine);
+  margin-top: 1.7rem;
+}
+h4 {
+  font-size: 1.1rem;
+}
+p {
+  margin: 0 0 1rem;
+}
+p:last-child {
+  margin-bottom: 0;
+}
+.eyebrow,.caption,figcaption,.note,.meta {
+  font: .82rem/1.5 var(--sans);
+  color: var(--muted);
+}
+.eyebrow {
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--wine);
+}
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+.skip:focus {
+  left: 10px;
+  top: 10px;
+  z-index: 100;
+  background: var(--paper);
+  padding: 1rem;
+}
+/* 02 Cabeçalho e sumário */
+.brand {
+  background: #233d32;
+  color: #fff9ea;
+  border-bottom: 4px solid #a56d4a;
+}
+.brand-inner,.hero-inner,main,.nav-inner,footer {
+  max-width: 1160px;
+  margin: auto;
+  padding: 0 1.5rem;
+}
+.brand-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: .7rem;
+  padding-bottom: .7rem;
+  font: 600 .85rem var(--sans);
+}
+.brand button {
+  background: transparent;
+  color: #fff9ea;
+  border-color: #b6c5bc;
+}
+.hero {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.hero-inner {
+  padding-top: 3rem;
+  padding-bottom: 2.4rem;
+}
+.hero .eyebrow {
+  margin-bottom: 1rem;
+}
+.hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0,2fr) minmax(0,1fr);
+  gap: 2rem;
+  align-items: end;
+}
+.hero-ask {
+  border-left: 4px solid var(--ochre);
+  padding: 1rem 1.1rem;
+  background: var(--sage);
+  font-size: 1.18rem;
+}
+.meta {
+  margin-top: 1.4rem;
+}
+.nav-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding-top: 1.1rem;
+  padding-bottom: 1.1rem;
+}
+.nav-inner a {
+  font: 600 .79rem var(--sans);
+  padding: .5rem .7rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  text-decoration: none;
+  border-radius: 3px;
+}
+main {
+  padding-bottom: 2rem;
+}
+.chapter {
+  padding: clamp(1.1rem,3vw,2.5rem);
+  margin: 0 0 1.5rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--green);
+  box-shadow: 0 5px 22px #453b2510;
+}
+.chapter:nth-child(3n/**/+2) {
+  border-top-color: var(--wine);
+}
+.chapter:nth-child(3n) {
+  border-top-color: var(--ochre);
+}
+.chapter h2 {
+  padding-bottom: .8rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 1.2rem;
+}
+.chapter>p:not(.note):not(.caption) {
+  text-align: justify;
+  hyphens: auto;
+  max-width: 86ch;
+  margin-inline: auto;
+}
+.chapter>h3,.chapter>h2 {
+  max-width: 100%;
+}
+.chapter .lead {
+  font-size: 1.1em;
+}
+.chapter ul {
+  padding-left: 1.3em;
+}
+.note {
+  margin: .7rem 0 1.1rem;
+}
+.objective {
+  background: var(--sage);
+  padding: 1rem 1.3rem;
+  border-left: 4px solid var(--green);
+}
+/* 03 Documentação integrada */
+.document-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 1rem;
+  margin: 1.2rem 0 1.6rem;
+  align-items: start;
+}
+.document-grid.single {
+  grid-template-columns: 1fr;
+  max-width: 86ch;
+  margin-inline: auto;
+}
+.document-grid.n3 {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+}
+.document {
+  margin: 0;
+  min-width: 0;
+  padding: 1rem;
+  border-top: 2px solid var(--ochre);
+  background: var(--soft);
+  font-size: .95rem;
+}
+.document h4 {
+  margin: .4rem 0;
+}
+.document p {
+  margin: .45rem 0;
+}
+.document a {
+  font: 600 .82rem var(--sans);
+}
+.document img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+  object-fit: contain;
+  background: var(--soft);
+}
+.photo figcaption {
+  margin-top: .7rem;
+}
+.photo .interpret,.source .interpret {
+  border-top: 1px solid var(--line);
+  padding-top: .5rem;
+  color: var(--ink);
+  font-size: .95rem;
+}
+.document-grid.single .photo {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap: 1rem;
+}
+.document-grid.single .photo img {
+  max-height: 360px;
+}
+.document-grid.single .photo .interpret {
+  grid-column: 1/-1;
+}
+.fallback {
+  font: .8rem var(--sans);
+  color: var(--muted);
+}
+/* 04 Dados, diagramas e tabelas */
+.tablewrap {
+  overflow-x: auto;
+  margin: 1rem 0 1.3rem;
+  border: 1px solid var(--line);
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font: .91rem/1.5 var(--sans);
+}
+th,td {
+  padding: .75rem .8rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+thead th {
+  background: #234b3c;
+  color: #fffaf1;
+}
+tbody th {
+  font-weight: 600;
+}
+tbody tr:nth-child(odd) {
+  background: var(--soft);
+}
+.chart,.diagram {
+  margin: 1.3rem 0;
+  padding: 1.2rem;
+  background: var(--soft);
+  border: 1px solid var(--line);
+}
+.chart h3,.diagram h3 {
+  margin: 0 0 1rem;
+}
+.barrow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .3rem 1rem;
+  margin: .7rem 0;
+  font: .9rem var(--sans);
+}
+.track {
+  grid-column: 1/-1;
+  height: 19px;
+  background: var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.track>div {
+  height: 100%;
+  border-radius: 2px;
+}
+.chart figcaption,.diagram figcaption {
+  margin-top: 1rem;
+}
+.diagram-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(135px,1fr));
+  gap: .6rem;
+}
+.diagram-grid div {
+  padding: .9rem .8rem;
+  background: var(--sage);
+  border: 1px solid var(--line);
+  color: var(--green);
+  font: 600 .88rem/1.4 var(--sans);
+  text-align: center;
+  display: grid;
+  place-items: center;
+}
+.diagram-grid.flow {
+  grid-template-columns: 1fr;
+  max-width: 600px;
+  margin: auto;
+}
+.diagram-grid.flow div+div:before {
+  content: "↓";
+  display: block;
+  margin-top: -.6rem;
+  color: var(--ochre);
+  font-size: 1.2rem;
+}
+/* 05 Cartões conceituais */
+.flashgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: .8rem;
+  margin: 1.4rem 0;
+}
+.flash {
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--green);
+  background: var(--sage);
+  border-radius: 4px;
+  min-width: 0;
+}
+.flash:nth-child(even) {
+  border-top-color: var(--wine);
+  background: var(--rose);
+}
+.flash summary {
+  padding: 1rem;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .4rem;
+  color: var(--green);
+  font-size: 1.18rem;
+}
+.flash summary:after {
+  content: "+";
+  font: 600 1.15rem var(--sans);
+  align-self: end;
+}
+.flash[open] summary:after {
+  content: "−";
+}
+.flash summary small {
+  font: .8rem var(--sans);
+}
+.flashbody {
+  padding: 1rem;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 1rem;
+}
+.flashbody h4 {
+  margin-top: .7rem;
+}
+.flashbody ul {
+  margin: 0;
+}
+.top {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: .55rem .8rem;
+  border-radius: 4px;
+  font: .8rem var(--sans);
+  text-decoration: none;
+}
+footer {
+  font: .82rem var(--sans);
+  padding: 1rem 1.5rem 2rem;
+  color: var(--muted);
+}
+/* 06 Responsividade e impressão */
+@media (max-width:720px) {
+  body {
+    font-size: 17px;
+  }
+  .hero-layout,.document-grid,.document-grid.n3,.document-grid.single .photo {
+    grid-template-columns: 1fr;
+  }
+  .hero-inner,main,.nav-inner {
+    padding-left: .75rem;
+    padding-right: .75rem;
+  }
+  .hero-inner {
+    padding-top: 2rem;
+    padding-bottom: 1.6rem;
+  }
+  .chapter>p:not(.note):not(.caption) {
+    text-align: left;
+  }
+  .top {
+    position: static;
+    display: inline-block;
+    margin: 0 1rem 1rem;
+  }
+  .tablewrap table {
+    min-width: 390px;
+  }
+  .flashgrid {
+    grid-template-columns: 1fr;
+  }
+  .brand-inner {
+    padding-left: .75rem;
+    padding-right: .75rem;
+  }
+  .chapter {
+    padding: 1rem;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+@media print {
+  body {
+    font-size: 11pt;
+    background: white;
+    color: #111;
+  }
+  .brand,nav,.top,.skip {
+    display: none;
+  }
+  .chapter {
+    box-shadow: none;
+    border: 0;
+    padding: 0;
+    break-inside: auto;
+  }
+  .document,.chart,.diagram,.flash {
+    break-inside: avoid;
+  }
+  .hero-inner,main {
+    padding: 0;
+  }
+  .flashbody {
+    display: block !important;
+  }
+  a {
+    color: #222;
+  }
+}
+/* 07. Navegação e seções retráteis */
+[hidden] {
+  display: none !important;
+}
+.brand-inner {
+  flex-wrap: wrap;
+}
+.toc {
+  max-width: 1160px;
+  margin: 1.2rem auto;
+  text-align: center;
+}
+.toc>summary {
+  display: inline-block;
+  padding: .7rem 1.4rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--green);
+  font: 700 .95rem var(--sans);
+  border-radius: 4px;
+}
+.toc>summary:after,.topic-head:after,.subtopic>summary:after {
+  content: " +";
+  font-family: var(--sans);
+}
+.toc[open]>summary:after,.topic[open]>.topic-head:after,.subtopic[open]>summary:after {
+  content: " −";
+}
+.nav-inner {
+  justify-content: center;
+}
+.topic-head {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  gap: .45rem;
+  list-style: none;
+  cursor: pointer;
+}
+.topic-head .eyebrow {
+  grid-column: 1;
+}
+.topic-head h2 {
+  grid-column: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.topic-head:after {
+  grid-column: 2;
+  grid-row: 1/3;
+  font-size: 1.6rem;
+  color: var(--green);
+}
+.topic-content {
+  padding-top: 1.25rem;
+}
+.topic[open]>.topic-head {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1rem;
+}
+.subtopic {
+  margin-top: 1.3rem;
+  border-top: 1px solid var(--line);
+  padding-top: .75rem;
+}
+.subtopic>summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  list-style: none;
+}
+.subtopic>summary h3 {
+  margin: 0;
+  color: var(--wine);
+}
+.subtopic>summary:after {
+  font-size: 1.25rem;
+  color: var(--wine);
+}
+.subcontent {
+  padding-top: .85rem;
+}
+.topic-head::-webkit-details-marker,.subtopic>summary::-webkit-details-marker,.toc>summary::-webkit-details-marker {
+  display: none;
+}
+.topic-head:focus-visible,.subtopic>summary:focus-visible {
+  outline: 3px solid var(--ochre);
+}
+/* 08. Revisão tipográfica e composição documental */
+.reading-box {
+  background: var(--sage);
+  padding: 1rem 1.25rem;
+  border-radius: 3px;
+  margin: 0 0 1rem;
+  line-height: 1.75;
+  text-align: justify;
+  hyphens: auto;
+}
+.reading-box:nth-of-type(even) {
+  background: var(--soft);
+}
+.concept-emphasis {
+  color: var(--green);
+  font-weight: 700;
+}
+.document-grid {
+  align-items: stretch;
+}
+.document-grid.single .photo {
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  align-items: center;
+}
+.document-grid.single .photo .interpret {
+  grid-column: 1/-1;
+  text-align: justify;
+}
+.document p {
+  text-align: justify;
+  hyphens: auto;
+}
+.document img[hidden] {
+  display: none;
+}
+.fallback {
+  padding: .5rem;
+  background: var(--paper);
+}
+.pending-source {
+  border-top: 1px solid var(--line);
+  border-left: 3px solid var(--ochre);
+  background: var(--soft);
+}
+.pending-source h4 {
+  font-size: 1rem;
+}
+.pending-source .eyebrow {
+  font-size: .69rem;
+}
+.concept-map {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.concept-map svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.concept-map figcaption {
+  margin-top: .5rem;
+}
+/* 09. Flashcards — mesmo componente nos dois arquivos */
+.flash {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  overflow: hidden;
+}
+.flash summary,.flash:nth-child(even) summary {
+  background: var(--cover,#234b3c);
+  color: #fff9ed;
+  padding: 1.1rem 1.25rem;
+  min-height: 124px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .4rem;
+  list-style: none;
+  border: 0;
+}
+.flash summary::-webkit-details-marker {
+  display: none;
+}
+.flash summary small,.card-discipline {
+  color: #f3e9d9;
+  font: .78rem/1.45 var(--sans);
+}
+.card-discipline {
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  font-size: .66rem;
+}
+.card-concept {
+  font-size: 1.22rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.flash summary:after {
+  color: #fff9ed;
+}
+.flashbody {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 1.2rem;
+  font-size: 1rem;
+}
+.flashbody h4 {
+  margin: .85rem 0 .4rem;
+  color: var(--green);
+}
+.flashbody p {
+  text-align: justify;
+  hyphens: auto;
+}
+.example-note {
+  font: .8rem/1.5 var(--sans);
+  color: var(--muted);
+}
+.examples {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: .8rem;
+}
+.examples>div {
+  padding: .9rem;
+  background: var(--sage);
+  border-radius: 3px;
+}
+.examples>div:nth-child(even) {
+  background: var(--rose);
+}
+.examples h5 {
+  font: 700 .88rem var(--sans);
+  margin: 0 0 .45rem;
+  color: var(--green);
+}
+.flashgrid:has(>.flash:only-child) {
+  grid-template-columns: 1fr;
+}
+.flashgrid:has(>.flash:only-child)>.flash:not([open]) {
+  max-width: 440px;
+  width: 100%;
+}
+.flashgrid:has(>.flash[open]) {
+  grid-template-columns: 1fr;
+}
+/* 10. Avaliação formativa — Modelo C */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.quiz-tools {
+  padding: 1rem;
+  background: var(--sage);
+  margin: 1rem 0;
+}
+.quiz-tools p {
+  font: 600 .9rem var(--sans);
+}
+progress {
+  width: 100%;
+  height: 16px;
+  accent-color: #527866;
+}
+.actions {
+  display: flex;
+  gap: .6rem;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+}
+.primary,.action-link {
+  background: #234b3c;
+  color: #fff9ed;
+  border: 1px solid #234b3c;
+}
+.action-link {
+  display: inline-block;
+  padding: .7rem 1.1rem;
+  border-radius: 4px;
+  font: 600 .9rem var(--sans);
+  text-decoration: none;
+}
+.question {
+  margin: .7rem 0;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+}
+.question>summary {
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: start;
+  font-weight: 600;
+  list-style: none;
+  background: var(--soft);
+  border-radius: 3px;
+}
+.question>summary:after {
+  content: "+";
+  color: var(--wine);
+}
+.question[open]>summary:after {
+  content: "−";
+}
+.q-status {
+  font: 600 .72rem var(--sans);
+  margin-left: auto;
+  white-space: nowrap;
+}
+.question fieldset {
+  border: 0;
+  margin: 0;
+  padding: 1rem;
+  min-width: 0;
+}
+.alternatives {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: .55rem;
+}
+.alternatives label {
+  display: flex;
+  align-items: start;
+  gap: .5rem;
+  padding: .75rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: .95rem;
+}
+.alternatives input {
+  accent-color: #234b3c;
+  margin-top: .35rem;
+  flex: none;
+}
+.alternatives label:has(input:checked) {
+  outline: 2px solid var(--ochre);
+}
+.alternatives label.correct {
+  background: var(--sage);
+  border: 2px solid var(--green);
+}
+.alternatives label.wrong {
+  background: var(--rose);
+  border: 2px solid var(--wine);
+}
+.explanation {
+  margin: 0 1rem 1rem;
+  padding: .8rem;
+  background: var(--soft);
+  font-size: .94rem;
+}
+.question.pending>summary {
+  outline: 2px solid var(--wine);
+}
+#quiz-result,#answer-key {
+  padding: 1rem;
+  background: var(--sage);
+  margin: 1rem 0;
+  border: 1px solid var(--line);
+}
+#answer-key li {
+  margin: .7rem 0;
+}
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+.continue {
+  margin: 1rem 0 1.5rem;
+  padding: 1.3rem;
+  background: var(--sage);
+  border-left: 4px solid var(--green);
+}
+.continue h3 {
+  margin: 0 0 .5rem;
+}
+/* 11. Ajustes responsivos e impressão */
+@media (max-width:720px) {
+  .reading-box {
+    padding: .85rem;
+    line-height: 1.65;
+    text-align: justify;
+  }
+  .examples,.alternatives,.document-grid.single .photo {
+    grid-template-columns: 1fr;
+  }
+  .topic-head h2 {
+    font-size: 1.42rem;
+  }
+  .q-status {
+    white-space: normal;
+  }
+  .concept-map {
+    padding: .3rem;
+  }
+  .flashgrid:has(>.flash:only-child)>.flash:not([open]) {
+    max-width: none;
+  }
+  .brand-inner {
+    justify-content: center;
+    text-align: center;
+  }
+  .question>summary {
+    font-size: .95rem;
+  }
+  .nav-inner a {
+    max-width: 100%;
+  }
+}
+@media print {
+  details:not([open])>*:not(summary) {
+    display: block !important;
+  }
+  .topic-head:after,.subtopic>summary:after,.flash summary:after,.question>summary:after,.actions,.toc {
+    display: none !important;
+  }
+  .reading-box {
+    background: white !important;
+    padding: 0;
+  }
+  .flash summary {
+    background: white !important;
+    color: #111 !important;
+    min-height: 0;
+  }
+  .flash summary small,.card-discipline {
+    color: #333 !important;
+  }
+  .continue {
+    display: none;
+  }
+}
+/* 12. Ajustes finais de legibilidade e documentação */
+.supplemental img {
+  max-width: 640px;
+  margin-inline: auto;
+}
+.supplemental figcaption {
+  align-self: center;
+}
+.answer-marker {
+  font: 700 .75rem/1.4 var(--sans);
+  align-self: center;
+}
+.alternatives label {
+  flex-wrap: wrap;
+}
+.alternatives label > span:first-of-type {
+  flex: 1 1 85%;
+}
+@media (max-width: 720px) {
+  .tablewrap table {
+    min-width: 0;
+    font-size: .78rem;
+  }
+  .tablewrap th, .tablewrap td {
+    padding: .45rem .4rem;
+    overflow-wrap: anywhere;
+  }
+  .tablewrap table:has(th:nth-child(4)) {
+    min-width: 420px;
+  }
+  .document-grid.single .photo {
+    grid-template-columns: 1fr;
+  }
+}
+/* 13. Composição fotográfica: documento e leitura sociológica (v03).
+   Créditos exclusivamente abaixo da imagem; editar cada figure e seu parágrafo. */
+.editorial-pair {
+  display: grid;
+  grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr);
+  gap: 1.35rem;
+  align-items: center;
+  margin: 1.35rem 0;
+  min-width: 0;
+}
+.editorial-pair.reverse {
+  grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr);
+}
+.editorial-pair.reverse>.photo {
+  grid-column: 2;
+  grid-row: 1;
+}
+.editorial-pair.reverse>.photo-analysis {
+  grid-column: 1;
+  grid-row: 1;
+}
+.editorial-pair>.photo {
+  display: block;
+  margin: 0;
+  padding: .35rem;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  min-width: 0;
+  text-align: left;
+}
+.editorial-pair>.photo>a {
+  display: block;
+  text-align: center;
+}
+.editorial-pair>.photo img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 400px;
+  object-fit: contain;
+  margin: 0 auto;
+  border-radius: 2px;
+  background: transparent;
+}
+.editorial-pair.portrait-pair>.photo img {
+  max-height: 330px;
+}
+.editorial-pair>.photo figcaption {
+  display: block;
+  text-align: left;
+  font: 400 .72rem/1.45 var(--sans);
+  color: var(--muted);
+  margin: .4rem 0 0;
+  padding: 0;
+  border: 0;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+.editorial-pair>.photo figcaption a {
+  font-size: inherit;
+  font-weight: 400;
+}
+.editorial-pair>.photo-analysis {
+  margin: 0;
+  font-size: 1rem;
+  text-align: justify;
+  hyphens: auto;
+  background: var(--sage);
+  padding: 1.1rem 1.25rem;
+  align-self: center;
+}
+.editorial-pair.reverse>.photo-analysis {
+  background: var(--soft);
+}
+.editorial-pair>.photo .fallback {
+  font: .8rem/1.4 var(--sans);
+  color: var(--muted);
+  margin: .4rem 0;
+  background: transparent;
+  border: 0;
+  padding: .3rem;
+}
+@media(max-width:720px) {
+  .editorial-pair,.editorial-pair.reverse {
+    grid-template-columns: minmax(0,1fr);
+    gap: .65rem;
+  }
+  .editorial-pair.reverse>.photo,.editorial-pair.reverse>.photo-analysis {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .editorial-pair>.photo img {
+    max-height: 340px;
+  }
+  .editorial-pair>.photo-analysis {
+    padding: .8rem 1rem;
+  }
+  .editorial-pair>.photo figcaption {
+    font-size: .72rem;
+  }
+}
+@media print {
+  .editorial-pair {
+    break-inside: avoid;
+  }
+  .editorial-pair>.photo figcaption {
+    font-size: 8pt;
+  }
+}
+/* 12 | V04 - Laboratórios estatísticos: painéis, controles, barras e cartograma */
+.stat-panel {
+  margin: 1.35rem 0;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--green);
+  background: var(--paper);
+  border-radius: 4px;
+  min-width: 0;
+}
+.stat-panel>summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .45rem;
+  padding: .8rem 1rem;
+  font: 700 1.05rem/1.45 var(--serif);
+  color: var(--green);
+  background: var(--sage);
+  list-style: none;
+}
+.stat-panel>summary::before {
+  content: '+';
+  font: 700 1.2rem var(--sans);
+}
+.stat-panel[open]>summary::before {
+  content: '−';
+}
+.stat-tag {
+  font: 600 .74rem var(--sans);
+  color: var(--muted);
+  margin-left: auto;
+}
+.stat-inner {
+  padding: clamp(.75rem,2vw,1.3rem);
+  min-width: 0;
+}
+.stat-inner h4 {
+  margin: 1rem 0 .35rem;
+}
+.stat-inner .reading-box {
+  margin: .8rem 0;
+}
+.stat-bars {
+  margin: .7rem 0;
+  display: grid;
+  gap: .6rem;
+  font: .86rem/1.4 var(--sans);
+}
+.stat-row {
+  display: grid;
+  grid-template-columns: minmax(100px,1.1fr) minmax(0,2fr) 65px;
+  gap: .6rem;
+  align-items: center;
+}
+.stat-row strong {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.stat-track {
+  height: 16px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.stat-track i {
+  height: 100%;
+  display: block;
+  background: #527565;
+}
+.stat-row:nth-child(2n) .stat-track i {
+  background: #a26850;
+}
+.stat-controls {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+  font: .86rem var(--sans);
+}
+.stat-controls label {
+  display: grid;
+  gap: .35rem;
+  flex: 1 1 190px;
+  min-width: 0;
+  color: var(--ink);
+}
+.stat-controls select {
+  width: 100%;
+  padding: .6rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font: inherit;
+}
+.stat-result {
+  display: block;
+  background: var(--soft);
+  padding: .7rem .9rem;
+  border-left: 3px solid var(--ochre);
+  margin: .7rem 0;
+  font: 600 .92rem/1.5 var(--sans);
+  color: var(--ink);
+}
+.stat-group {
+  padding: .55rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.stat-group>strong {
+  display: block;
+  font: 600 .88rem var(--sans);
+}
+.stat-group .stat-bars {
+  margin: .4rem 0;
+}
+.stat-table {
+  margin: .9rem 0;
+}
+.stat-table summary {
+  font: 600 .85rem var(--sans);
+  color: var(--green);
+}
+.stat-table th,.stat-table td {
+  font-size: .8rem;
+}
+.stat-map {
+  display: grid;
+  grid-template-columns: repeat(8,minmax(0,1fr));
+  grid-template-rows: repeat(8,auto);
+  gap: 4px;
+  max-width: 680px;
+  margin: 1rem auto;
+}
+.stat-tile {
+  padding: .4rem .12rem;
+  min-height: 48px;
+  font: 700 .75rem/1.25 var(--sans);
+  border: 1px solid #968c78;
+  display: grid;
+  place-content: center;
+  gap: 2px;
+  color: #242922;
+}
+.stat-tile span {
+  font-size: .68rem;
+  font-weight: 500;
+}
+.stat-tile[aria-pressed=true] {
+  outline: 3px solid var(--green);
+  outline-offset: 1px;
+}
+.stat-legend {
+  display: flex;
+  gap: .35rem;
+  flex-wrap: wrap;
+  font: .71rem var(--sans);
+  margin: .6rem 0;
+}
+.stat-legend span {
+  padding: .3rem .5rem;
+  border: 1px solid #968c78;
+  color: #242922;
+}
+.stat-legend span:nth-child(1) {
+  background: #e1eadb;
+}
+.stat-legend span:nth-child(2) {
+  background: #c0d2b5;
+}
+.stat-legend span:nth-child(3) {
+  background: #e7ce9e;
+}
+.stat-legend span:nth-child(4) {
+  background: #d7a481;
+}
+.stat-legend span:nth-child(5) {
+  background: #a45e4e;
+  color: white;
+}
+.stat-tile[data-band="0"] {
+  background: #e1eadb;
+}
+.stat-tile[data-band="1"] {
+  background: #c0d2b5;
+}
+.stat-tile[data-band="2"] {
+  background: #e7ce9e;
+}
+.stat-tile[data-band="3"] {
+  background: #d7a481;
+}
+.stat-tile[data-band="4"] {
+  background: #a45e4e;
+  color: white;
+}
+@media(max-width:600px) {
+  .stat-row {
+    grid-template-columns: minmax(0,1fr) 58px;
+    gap: .25rem;
+  }
+  .stat-row>span {
+    grid-column: 1/-1;
+  }
+  .stat-map {
+    gap: 2px;
+  }
+  .stat-tile {
+    font-size: .68rem;
+    min-height: 40px;
+    padding: .2rem 0;
+  }
+  .stat-tile span {
+    font-size: .57rem;
+  }
+  .stat-inner {
+    padding: .65rem;
+  }
+  .stat-controls {
+    gap: .6rem;
+  }
+  .stat-tag {
+    font-size: .68rem;
+  }
+}
+@media print {
+  .stat-controls,.stat-tag {
+    display: none!important;
+  }
+  .stat-panel {
+    break-inside: auto;
+  }
+  .stat-tile {
+    print-color-adjust: exact;
+  }
+  .stat-track i {
+    print-color-adjust: exact;
+  }
+}
+/* Navegação entre sumário, aula e caderno de conceitos */
+.st-course-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem 1rem;
+  padding: .65rem 1rem;
+  background: var(--paper, var(--bg));
+  border-bottom: 1px solid var(--line);
+  font: 600 .85rem/1.5 var(--sans, system-ui, sans-serif);
+}
+.st-course-nav a {
+  color: var(--accent, var(--green, var(--ink)));
+  text-decoration: underline;
+  text-underline-offset: .16em;
+  padding: .2rem .4rem;
+}
+@media print {
+  .st-course-nav {
+    display: none;
+  }
+}
+</style>
+</head>
+<body id="topo"><a class="skip" href="#main">Ir ao conteúdo</a>
+<header class="brand">
+<div class="brand-inner"><span>Dicionário para não ser trouxa | prof. Eliaquim Timóteo</span><button aria-pressed="false" id="theme" type="button">Modo escuro</button>
+</div>
+</header>
+<!-- Navegação entre páginas da disciplina: editar os destinos relativos aqui. -->
+<nav class="st-course-nav" aria-label="Navegação da disciplina">
+  <a href="sociologia-do-trabalho.html">Sumário da disciplina</a>
+  <a href="S-T-3-2-jovens-mulheres-negros-indigenas-flashcards.html">Acessar flashcards</a>
+</nav>
+
+<section class="hero">
+<div class="hero-inner">
+<div class="eyebrow">Unidade III · Aula 3.2</div>
+<div class="hero-layout">
+<h1>Condições de trabalho em perspectiva interseccional: jovens, mulheres, negros e indígenas</h1>
+<div class="hero-ask">Por que as oportunidades de trabalho são desigualmente distribuídas na sociedade?</div>
+</div>
+</div>
+</section>
+<nav aria-label="Sumário">
+<details class="toc">
+<summary>Sumário da aula</summary>
+<div class="nav-inner"><a href="#t3">1. O ponto de partida: somos todos iguais perante o mercado de trabalho?</a><a href="#t4">2. Interseccionalidade: compreendendo as desigualdades combinadas</a><a href="#t5">3. Divisão racial do trabalho e desigualdades ocupacionais</a><a href="#t6">4. Raça, gênero e hierarquias profissionais</a><a href="#t7">5. Juventudes: desigualdades na transição entre escola e trabalho</a><a href="#t8">6. Povos indígenas e mundo do trabalho</a><a href="#t9">7. Meritocracia e desigualdade de oportunidades</a><a href="#t10">8. Síntese da aula</a><a href="#mapa">9. Mapa conceitual</a><a href="#revisao">10. Revisão da aprendizagem</a><a href="#t12">11. Referências bibliográficas</a>
+</div>
+</details>
+</nav>
+<main id="main">
+<!-- Seções principais (IDs de navegação): t3, t4, t5, t6, t7, t8, t9, t10, mapa, revisao, t12 -->
+
+<!-- TÓPICO 02: 2. Identificação e objetivos de aprendizagem -->
+<!-- TÓPICO 03: 3. O ponto de partida: somos todos iguais perante o mercado de trabalho? -->
+<!-- 01. Tópico t3 — editar conteúdo, fotografias e recursos nesta seção -->
+<section class="chapter" id="t3">
+<details class="topic" open="">
+<summary class="topic-head"><span class="eyebrow">01 · Sociologia do Trabalho</span>
+<h2>1. O ponto de partida: somos todos iguais perante o mercado de trabalho?</h2>
+</summary>
+<div class="topic-content">
+<p class="reading-box">Imaginemos quatro estudantes que concluíram o mesmo curso técnico, possuem formação semelhante e disputam uma vaga de emprego. Embora apresentem qualificações equivalentes, suas trajetórias familiares, condições econômicas, pertencimentos étnico-raciais e experiências sociais são diferentes.</p>
+<div class="editorial-pair" data-record="VIS-01"><figure class="document photo" data-visual="VIS-01" id="VIS-01"><a href="https://commons.wikimedia.org/wiki/File:Jovens_Embaixadores_2018_%2824747092497%29.jpg" rel="noopener noreferrer" target="_blank"><img alt="Estudantes da rede pública brasileira selecionados para o programa Jovens Embaixadores, Brasília, 10 de janeiro de 2018." data-backup="https://upload.wikimedia.org/wikipedia/commons/e/e1/Jovens_Embaixadores_2018_%2824747092497%29.jpg" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://commons.wikimedia.org/wiki/Special:FilePath/Jovens_Embaixadores_2018_%2824747092497%29.jpg?width=960"/></a><figcaption>Estudantes da rede pública brasileira selecionados para o programa Jovens Embaixadores, Brasília, 10 de janeiro de 2018. Missão dos EUA no Brasil. Domínio público indicado na ficha / PDM. <a href="https://commons.wikimedia.org/wiki/File:Jovens_Embaixadores_2018_%2824747092497%29.jpg" rel="noopener noreferrer" target="_blank">Acervo e licença</a></figcaption><p class="fallback" hidden="">Fotografia indisponível nesta conexão. Consulte o acervo na legenda.</p></figure><p class="reading-box photo-analysis">As oportunidades profissionais são construídas também durante a escolarização. Programas de intercâmbio podem ampliar experiências, competências e redes de contato. A participação no programa da fotografia não equivale a uma contratação profissional.</p></div>
+<p class="reading-box">O acesso ao transporte, a possibilidade de realizar estágios, o domínio de outros idiomas, as redes de contatos profissionais e os recursos disponíveis para continuar estudando podem variar entre eles. Além disso, preconceitos e práticas discriminatórias podem interferir nos processos de contratação.</p>
+<div class="editorial-pair reverse" data-record="VIS-02"><figure class="document photo" data-visual="VIS-02" id="VIS-02"><a href="https://commons.wikimedia.org/wiki/File:People_waiting_to_be_interviewed_at_the_employment_agency_8d18038v.jpg" rel="noopener noreferrer" target="_blank"><img alt="Pessoas aguardando entrevista em uma agência de emprego, Estados Unidos, 1943." data-backup="https://upload.wikimedia.org/wikipedia/commons/1/1a/People_waiting_to_be_interviewed_at_the_employment_agency_8d18038v.jpg" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://commons.wikimedia.org/wiki/Special:FilePath/People_waiting_to_be_interviewed_at_the_employment_agency_8d18038v.jpg?width=960"/></a><figcaption>Pessoas aguardando entrevista em uma agência de emprego, Estados Unidos, 1943. Acervo Library of Congress. Domínio público nos EUA. <a href="https://commons.wikimedia.org/wiki/File:People_waiting_to_be_interviewed_at_the_employment_agency_8d18038v.jpg" rel="noopener noreferrer" target="_blank">Acervo e licença</a></figcaption><p class="fallback" hidden="">Fotografia indisponível nesta conexão. Consulte o acervo na legenda.</p></figure><p class="reading-box photo-analysis">A espera por uma entrevista documenta a existência de um processo de seleção. A mesma fila não significa condições iguais de acesso: escolarização, transporte e redes de indicação podem interferir nas possibilidades de contratação.</p></div><div class="editorial-pair" data-record="VIS-03"><figure class="document photo" data-visual="VIS-03" id="VIS-03"><a href="https://commons.wikimedia.org/wiki/File:Job_fair_conversation_%287713574%29.jpg" rel="noopener noreferrer" target="_blank"><img alt="Conversa em feira de empregos em Nuremberg, Alemanha, 29 de março de 2023." data-backup="https://upload.wikimedia.org/wikipedia/commons/f/f6/Job_fair_conversation_%287713574%29.jpg" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://commons.wikimedia.org/wiki/Special:FilePath/Job_fair_conversation_%287713574%29.jpg?width=960"/></a><figcaption>Conversa em feira de empregos em Nuremberg, Alemanha, 29 de março de 2023. Jacqueline Haderlein / U.S. Army. Domínio público nos EUA. <a href="https://commons.wikimedia.org/wiki/File:Job_fair_conversation_%287713574%29.jpg" rel="noopener noreferrer" target="_blank">Acervo e licença</a></figcaption><p class="fallback" hidden="">Fotografia indisponível nesta conexão. Consulte o acervo na legenda.</p></figure><p class="reading-box photo-analysis">O contato entre candidatos e recrutadores é um dos momentos em que critérios de seleção são aplicados. A qualificação pode ser relevante, mas a interação também pode ser atravessada por expectativas sociais e preconceitos. A imagem não demonstra que tenha ocorrido discriminação.</p></div>
+<p class="reading-box">A Sociologia questiona a ideia de que o mercado de trabalho constitui um espaço neutro, no qual os indivíduos competem exclusivamente mediante suas capacidades pessoais. As oportunidades profissionais também são condicionadas pela posição que os indivíduos ocupam na estrutura social.</p>
+<details class="subtopic" id="t3-s1" open="">
+<summary>
+<h3>1.1. Questão para reflexão</h3>
+</summary>
+<div class="subcontent">
+<p class="reading-box">Se duas pessoas possuem a mesma formação profissional, por que suas possibilidades de conseguir um emprego, receber uma boa remuneração e ocupar cargos de direção podem ser diferentes?</p>
+</div>
+</details>
+</div>
+</details>
+</section>
+<!-- TÓPICO 04: 4. Interseccionalidade: compreendendo as desigualdades combinadas -->
+<!-- 02. Tópico t4 — editar conteúdo, fotografias e recursos nesta seção -->
+<section class="chapter" id="t4">
+<details class="topic">
+<summary class="topic-head"><span class="eyebrow">02 · Sociologia do Trabalho</span>
+<h2>2. Interseccionalidade: compreendendo as desigualdades combinadas</h2>
+</summary>
+<div class="topic-content">
+<p class="reading-box">Kimberlé Crenshaw, jurista e intelectual feminista negra, formulou o conceito de <strong class="concept-emphasis">interseccionalidade</strong> em 1989, no contexto dos debates sobre discriminação racial e de gênero no sistema jurídico estadunidense.</p>
+<div class="editorial-pair portrait-pair reverse" data-record="AUT-01"><figure class="document photo" data-visual="AUT-01" id="AUT-01"><a href="https://commons.wikimedia.org/wiki/File:NicNichols_EDITS_070326A-173.jpg" rel="noopener noreferrer" target="_blank"><img alt="Kimberlé Crenshaw em painel com Jelani Cobb e Nikole Hannah-Jones, Nova Orleans, 3 de julho de 2026." data-backup="https://upload.wikimedia.org/wikipedia/commons/4/4b/NicNichols_EDITS_070326A-173.jpg" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://commons.wikimedia.org/wiki/Special:FilePath/NicNichols_EDITS_070326A-173.jpg?width=960"/></a><figcaption>Kimberlé Crenshaw em painel com Jelani Cobb e Nikole Hannah-Jones, Nova Orleans, 3 de julho de 2026. Nicholas A. Nichols. CC0 1.0. <a href="https://commons.wikimedia.org/wiki/File:NicNichols_EDITS_070326A-173.jpg" rel="noopener noreferrer" target="_blank">Acervo e licença</a></figcaption><p class="fallback" hidden="">Fotografia indisponível nesta conexão. Consulte o acervo na legenda.</p></figure><p class="reading-box photo-analysis">Crenshaw formulou a interseccionalidade para analisar formas de discriminação que não são adequadamente explicadas quando raça e gênero são tratados como categorias isoladas. A fotografia documenta sua participação em um debate público contemporâneo.</p></div>
+<p class="reading-box">Ao analisar casos de discriminação, Crenshaw identificou que determinados instrumentos jurídicos tratavam o racismo e a discriminação de gênero como problemas independentes. Essa separação dificultava o reconhecimento das experiências específicas das mulheres negras.</p>
+<p class="reading-box">A <strong class="concept-emphasis">interseccionalidade</strong> permite investigar como diferentes relações de subordinação interagem, produzindo condições sociais que não podem ser compreendidas adequadamente mediante a análise isolada de cada categoria (Crenshaw, 2002). Assim, uma mulher negra pode experimentar formas de discriminação que não correspondem integralmente àquelas vividas por homens negros ou por mulheres brancas.</p>
+<div class="flashgrid">
+<details class="flash" id="fc-01" style="--cover:#234b3c">
+<summary><span class="card-discipline">Sociologia do Trabalho</span><span class="card-concept">Interseccionalidade</span><small>Consultar conceito e exemplos</small>
+</summary>
+<div class="flashbody">
+<h4>O que é?</h4>
+<p>Perspectiva analítica formulada por Kimberlé Crenshaw para compreender como relações de poder, como racismo e sexismo, interagem na produção de desigualdades.</p>
+<h4>Como funciona?</h4>
+<p>As relações sociais não operam isoladamente. A análise de uma situação exige observar como classe, raça, gênero, geração e outros marcadores se articulam em seu contexto, sem presumir que produzam sempre os mesmos efeitos.</p>
+<h4>Exemplos</h4>
+<p class="example-note">As situações abaixo são hipotéticas.</p>
+<div class="examples">
+<div>
+<h5>Exemplo</h5>
+<p>Uma jovem negra de baixa renda enfrenta tanto o custo do transporte quanto critérios racialmente discriminatórios numa seleção de emprego.</p>
+</div>
+<div>
+<h5>Exemplo</h5>
+<p>Uma profissional indígena pode ter sua liderança questionada por expectativas de gênero articuladas a preconceitos sobre seu pertencimento étnico.</p>
+</div>
+</div>
+</div>
+</details>
+</div>
+<div class="editorial-pair" data-record="VIS-04"><figure class="document photo" data-visual="VIS-04" id="VIS-04"><a href="https://commons.wikimedia.org/wiki/File:A_class_in_sloyd_%28woodworking%29_LCCN98518686.jpg" rel="noopener noreferrer" target="_blank"><img alt="Jovens afro-americanas aprendendo marcenaria no Hampton Institute, Virgínia, Estados Unidos." data-backup="https://upload.wikimedia.org/wikipedia/commons/e/e7/A_class_in_sloyd_%28woodworking%29_LCCN98518686.jpg" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://commons.wikimedia.org/wiki/Special:FilePath/A_class_in_sloyd_%28woodworking%29_LCCN98518686.jpg?width=960"/></a><figcaption>Jovens afro-americanas aprendendo marcenaria no Hampton Institute, Virgínia, Estados Unidos. Acervo Library of Congress. Domínio público indicado na ficha. <a href="https://commons.wikimedia.org/wiki/File:A_class_in_sloyd_%28woodworking%29_LCCN98518686.jpg" rel="noopener noreferrer" target="_blank">Acervo e licença</a></figcaption><p class="fallback" hidden="">Fotografia indisponível nesta conexão. Consulte o acervo na legenda.</p></figure><p class="reading-box photo-analysis">A formação profissional de jovens mulheres negras em uma atividade técnica permite articular geração, raça e gênero. O contexto histórico estadunidense é distinto do brasileiro; a imagem ajuda a formular questões comparativas, não a generalizar suas condições.</p></div>
+<details class="subtopic" id="t4-s1" open="">
+<summary>
+<h3>2.1. Marcadores sociais da diferença</h3>
+</summary>
+<div class="subcontent">
+<p class="reading-box">Os <strong class="concept-emphasis">marcadores sociais da diferença</strong> são categorias mediante as quais as sociedades classificam indivíduos e grupos, atribuindo-lhes determinados lugares, expectativas e possibilidades de participação social. Raça, gênero, idade, classe e pertencimento étnico adquirem sentidos em contextos históricos específicos. Essas diferenças não produzem necessariamente desigualdades, mas podem transformar-se em instrumentos de hierarquização quando associadas a relações de poder.</p>
+<div class="flashgrid">
+<details class="flash" id="fc-02" style="--cover:#823c35">
+<summary><span class="card-discipline">Sociologia do Trabalho</span><span class="card-concept">Marcadores sociais da diferença</span><small>Consultar conceito e exemplos</small>
+</summary>
+<div class="flashbody">
+<h4>O que é?</h4>
+<p>Categorias historicamente construídas pelas quais indivíduos e grupos são classificados e reconhecidos na sociedade.</p>
+<h4>Como funciona?</h4>
+<p>Raça, gênero, geração, classe e pertencimento étnico adquirem sentidos em contextos específicos. Quando vinculadas a relações de poder, diferenças podem tornar-se hierarquias e desigualdades de oportunidades.</p>
+<h4>Exemplos</h4>
+<p class="example-note">As situações abaixo são hipotéticas.</p>
+<div class="examples">
+<div>
+<h5>Exemplo</h5>
+<p>Uma vaga de primeiro emprego exige experiência prévia, criando um obstáculo associado à idade e à trajetória profissional de jovens.</p>
+</div>
+<div>
+<h5>Exemplo</h5>
+<p>Uma estudante de área rural dispõe de menos opções de transporte até a instituição de formação, revelando como o território interfere no acesso.</p>
+</div>
+</div>
+</div>
+</details>
+</div>
+<div class="editorial-pair reverse" data-record="VIS-05"><figure class="document photo" data-visual="VIS-05" id="VIS-05"><a href="https://commons.wikimedia.org/wiki/File:Recife%2C_the_Brazilian_capital_of_social_inequality_color_version.jpg" rel="noopener noreferrer" target="_blank"><img alt="Vista urbana do Recife." data-backup="https://upload.wikimedia.org/wikipedia/commons/8/87/Recife%2C_the_Brazilian_capital_of_social_inequality_color_version.jpg" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://commons.wikimedia.org/wiki/Special:FilePath/Recife%2C_the_Brazilian_capital_of_social_inequality_color_version.jpg?width=960"/></a><figcaption>Vista urbana do Recife. Wilfredor. CC0 1.0. <a href="https://commons.wikimedia.org/wiki/File:Recife%2C_the_Brazilian_capital_of_social_inequality_color_version.jpg" rel="noopener noreferrer" target="_blank">Acervo e licença</a></figcaption><p class="fallback" hidden="">Fotografia indisponível nesta conexão. Consulte o acervo na legenda.</p></figure><p class="reading-box photo-analysis">O território integra a análise das oportunidades: distância entre moradia, escolas e postos de trabalho pode ampliar ou restringir possibilidades de formação. A paisagem urbana não revela a renda individual de seus moradores.</p></div><div class="editorial-pair" data-record="VIS-06"><figure class="document photo" data-visual="VIS-06" id="VIS-06"><a href="https://commons.wikimedia.org/wiki/File:STEAM_Power_for_Girls_2020_%2849627313382%29.jpg" rel="noopener noreferrer" target="_blank"><img alt="Representantes de instituições participantes do programa STEAM Power for Girls, Brasil, 5 de março de 2020." data-backup="https://upload.wikimedia.org/wikipedia/commons/1/1f/STEAM_Power_for_Girls_2020_%2849627313382%29.jpg" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://commons.wikimedia.org/wiki/Special:FilePath/STEAM_Power_for_Girls_2020_%2849627313382%29.jpg?width=960"/></a><figcaption>Representantes de instituições participantes do programa STEAM Power for Girls, Brasil, 5 de março de 2020. Embaixada dos EUA no Brasil. Domínio público indicado na ficha / PDM. <a href="https://commons.wikimedia.org/wiki/File:STEAM_Power_for_Girls_2020_%2849627313382%29.jpg" rel="noopener noreferrer" target="_blank">Acervo e licença</a></figcaption><p class="fallback" hidden="">Fotografia indisponível nesta conexão. Consulte o acervo na legenda.</p></figure><p class="reading-box photo-analysis">O programa buscou aproximar meninas das áreas de ciência, tecnologia, engenharia, artes e matemática. A iniciativa torna visível a dimensão institucional da distribuição de oportunidades, sem permitir inferir pela fotografia a raça das participantes ou seus resultados profissionais.</p></div>
+<div aria-label="Tabela de consulta" class="tablewrap" role="region" tabindex="0">
+<table>
+<thead>
+<tr><th scope="col">Marcador</th><th scope="col">Possível expressão no mundo do trabalho</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Classe social</th><td>Acesso desigual à formação profissional e às redes de contatos.</td>
+</tr>
+<tr><th scope="row">Raça</th><td>Discriminação em processos seletivos e promoções.</td>
+</tr>
+<tr><th scope="row">Gênero</th><td>Barreiras à contratação e à ascensão profissional.</td>
+</tr>
+<tr><th scope="row">Geração</th><td>Exigência de experiência profissional para o primeiro emprego.</td>
+</tr>
+<tr><th scope="row">Pertencimento étnico</th><td>Discriminação de identidades, línguas e práticas culturais.</td>
+</tr>
+<tr><th scope="row">Território</th><td>Distribuição desigual de oportunidades educacionais e profissionais.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<figure class="diagram">
+<h3>Marcadores e condições de trabalho</h3>
+<div class="diagram-grid">
+<div>Classe social</div>
+<div>Raça</div>
+<div>Gênero</div>
+<div>Geração</div>
+<div>Pertencimento étnico</div>
+<div>Território</div>
+</div>
+<figcaption>Esquema de síntese: os marcadores interagem na produção das condições de trabalho e não possuem necessariamente o mesmo peso em todas as situações.</figcaption>
+</figure>
+</div>
+</details>
+<details class="subtopic" id="t4-s2" open="">
+<summary>
+<h3>2.2. Interseccionalidade e consubstancialidade</h3>
+</summary>
+<div class="subcontent">
+<p class="reading-box">Hirata (2014) examina como compreender a interdependência das relações de gênero, raça e classe. Enquanto a perspectiva interseccional investiga a interação entre diferentes relações de poder, a <strong class="concept-emphasis">consubstancialidade</strong>, desenvolvida especialmente por Danièle Kergoat, enfatiza como essas relações se constituem e se reproduzem mutuamente.</p>
+<div class="flashgrid">
+<details class="flash" id="fc-03" style="--cover:#856239">
+<summary><span class="card-discipline">Sociologia do Trabalho</span><span class="card-concept">Consubstancialidade</span><small>Consultar conceito e exemplos</small>
+</summary>
+<div class="flashbody">
+<h4>O que é?</h4>
+<p>Na abordagem de Danièle Kergoat, as relações sociais de classe, gênero e raça constituem-se e reproduzem-se mutuamente.</p>
+<h4>Como funciona?</h4>
+<p>Não se trata de somar relações independentes. A organização do trabalho e as hierarquias de gênero e raça podem constituir umas às outras, assumindo formas específicas em cada contexto. Hirata examina a relação entre essa abordagem e a interseccionalidade.</p>
+<h4>Exemplos</h4>
+<p class="example-note">As situações abaixo são hipotéticas.</p>
+<div class="examples">
+<div>
+<h5>Exemplo</h5>
+<p>Numa empresa, a atribuição de tarefas de cuidado a mulheres de grupos racializados combina hierarquias de gênero, raça e classe na própria organização das ocupações.</p>
+</div>
+<div>
+<h5>Exemplo</h5>
+<p>Uma organização distribui postos operacionais e de chefia por critérios informais que articulam expectativas de masculinidade, racialização e posição econômica.</p>
+</div>
+</div>
+</div>
+</details>
+</div>
+<p class="reading-box">As duas abordagens questionam explicações que tratam uma única dimensão da desigualdade como suficiente para compreender a totalidade das experiências sociais. Entretanto, possuem tradições teóricas e ênfases distintas. Utilizaremos prioritariamente a <strong class="concept-emphasis">interseccionalidade</strong>.</p>
+</div>
+</details>
+</div>
+</details>
+</section>
+<!-- TÓPICO 05: 5. Divisão racial do trabalho e desigualdades ocupacionais -->
+<!-- 03. Tópico t5 — editar conteúdo, fotografias e recursos nesta seção -->
+<section class="chapter" id="t5">
+<details class="topic">
+<summary class="topic-head"><span class="eyebrow">03 · Sociologia do Trabalho</span>
+<h2>3. Divisão racial do trabalho e desigualdades ocupacionais</h2>
+</summary>
+<div class="topic-content">
+<p class="reading-box">A formação do mercado de trabalho brasileiro foi acompanhada pela produção de hierarquias raciais que condicionaram as oportunidades econômicas de diferentes grupos sociais. Três interpretações sociológicas permitem examinar a formação histórica e a reprodução contemporânea dessas hierarquias.</p>
+<details class="subtopic" id="t5-s1" open="">
+<summary>
+<h3>3.1. Florestan Fernandes: a integração desigual na sociedade de classes</h3>
+</summary>
+<div class="subcontent">
+<p class="reading-box">Em A integração do negro na sociedade de classes (1965), Fernandes investiga a passagem da ordem escravista para a ordem social competitiva, concentrando sua pesquisa na cidade de São Paulo. A instituição jurídica do trabalho livre não assegurou à população negra condições equivalentes de participação na sociedade de classes.</p>
+<div class="editorial-pair portrait-pair reverse" data-record="AUT-04"><figure class="document photo" data-visual="AUT-04" id="AUT-04"><a href="https://commons.wikimedia.org/wiki/File:Florestan_Fernandes_em_confer%C3%AAncia_no_Museu_de_Belas_Artes_(1964).tif" rel="noopener noreferrer" target="_blank"><img alt="Florestan Fernandes em conferência no Museu de Belas Artes, 1964." decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Florestan_Fernandes_em_confer%C3%AAncia_no_Museu_de_Belas_Artes_%281964%29.tif/lossy-page1-500px-Florestan_Fernandes_em_confer%C3%AAncia_no_Museu_de_Belas_Artes_%281964%29.tif.jpg"/></a><figcaption>Florestan Fernandes em conferência no Museu de Belas Artes, 1964. Arquivo Nacional / Fundo Correio da Manhã; fotógrafo não identificado. Domínio público indicado na ficha. <a href="https://commons.wikimedia.org/wiki/File:Florestan_Fernandes_em_confer%C3%AAncia_no_Museu_de_Belas_Artes_(1964).tif" rel="noopener noreferrer" target="_blank">Acervo e licença</a></figcaption><p class="fallback" hidden="">Fotografia indisponível nesta conexão. Consulte o acervo na legenda.</p></figure><p class="reading-box photo-analysis">Fernandes investigou as barreiras à integração da população negra na ordem social competitiva após a abolição. Sua análise, centrada em São Paulo, examina como a igualdade jurídica coexistiu com obstáculos concretos de acesso ao trabalho, à educação e à mobilidade social.</p></div>
+<p class="reading-box">A abolição não foi acompanhada de medidas suficientes de acesso à educação, aos recursos econômicos e às oportunidades profissionais. A população negra encontrou barreiras à obtenção de empregos e à mobilidade social, em uma sociedade que preservava privilégios raciais apesar da afirmação de princípios de liberdade e igualdade.</p>
+<div class="editorial-pair" data-record="VIS-07"><figure class="document photo" data-visual="VIS-07" id="VIS-07"><a href="https://commons.wikimedia.org/wiki/File:Negros_de_Porto_Alegre_em_1895.jpg" rel="noopener noreferrer" target="_blank"><img alt="Pessoas negras em Porto Alegre, 1895." decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/7/70/Negros_de_Porto_Alegre_em_1895.jpg"/></a><figcaption>Pessoas negras em Porto Alegre, 1895. Herr Colembusch. Domínio público indicado na ficha. <a href="https://commons.wikimedia.org/wiki/File:Negros_de_Porto_Alegre_em_1895.jpg" rel="noopener noreferrer" target="_blank">Acervo e licença</a></figcaption><p class="fallback" hidden="">Fotografia indisponível nesta conexão. Consulte o acervo na legenda.</p></figure><p class="reading-box photo-analysis">O registro é posterior à abolição e documenta a presença de pessoas negras em Porto Alegre. Não permite identificar suas ocupações. Para compreender a integração desigual no mercado de trabalho, é preciso relacionar o documento às pesquisas de Fernandes, cujo recorte principal foi São Paulo.</p></div>
+<p class="reading-box">O autor questiona o mito da democracia racial e demonstra a distância entre a <strong class="concept-emphasis">igualdade formal</strong> e a integração social efetiva. Sua contribuição permite compreender por que a existência de um mercado de trabalho livre não significa que todos os trabalhadores possam disputar oportunidades em condições iguais (Fernandes, 1965).</p>
+</div>
+</details>
+<details class="subtopic" id="t5-s2" open="">
+<summary>
+<h3>3.2. Carlos Hasenbalg: a reprodução das desigualdades raciais</h3>
+</summary>
+<div class="subcontent">
+<p class="reading-box">Em Discriminação e desigualdades raciais no Brasil (1979), Hasenbalg investiga os mecanismos contemporâneos de reprodução das desigualdades raciais. Embora tenham raízes históricas no colonialismo e na escravização, sua permanência não pode ser explicada exclusivamente pelo passado.</p>
+<p class="reading-box">As práticas discriminatórias contemporâneas, o acesso desigual à educação, as diferenças de oportunidades profissionais e as barreiras à mobilidade social também contribuem para reproduzir essas desigualdades. O racismo não é incompatível com a modernização capitalista: as hierarquias raciais podem ser reproduzidas pelo próprio funcionamento da sociedade contemporânea. Esse processo de reprodução institucional das hierarquias raciais é analisado pelo conceito de <strong class="concept-emphasis">racismo estrutural</strong>.</p>
+<div class="flashgrid">
+<details class="flash" id="fc-05" style="--cover:#234b3c">
+<summary><span class="card-discipline">Sociologia do Trabalho</span><span class="card-concept">Racismo estrutural</span><small>Consultar conceito e exemplos</small>
+</summary>
+<div class="flashbody">
+<h4>O que é?</h4>
+<p>Reprodução de hierarquias raciais pelo funcionamento das relações sociais e das instituições, e não somente por atitudes individuais.</p>
+<h4>Como funciona?</h4>
+<p>A desigualdade pode persistir mesmo sem normas explicitamente racistas. Regras, práticas de recrutamento e trajetórias educacionais podem se articular e produzir oportunidades desiguais de forma recorrente.</p>
+<h4>Exemplos</h4>
+<p class="example-note">As situações abaixo são hipotéticas.</p>
+<div class="examples">
+<div>
+<h5>Exemplo</h5>
+<p>Empresas contratam sobretudo por indicações de redes profissionais racialmente pouco diversas, mantendo desigualdades de acesso.</p>
+</div>
+<div>
+<h5>Exemplo</h5>
+<p>Uma seleção exige certificações caras, sem considerar oportunidades educacionais racialmente desiguais; a regra pode reforçar hierarquias preexistentes.</p>
+</div>
+</div>
+</div>
+</details>
+</div>
+<div class="editorial-pair reverse" data-record="VIS-08"><figure class="document photo" data-visual="VIS-08" id="VIS-08"><a href="https://commons.wikimedia.org/wiki/File:Carolina_Maria_de_Jesus_assinando_seu_livro_Quarto_de_Despejo_em_1960.jpg" rel="noopener noreferrer" target="_blank"><img alt="Carolina Maria de Jesus assinando Quarto de Despejo, 1960." data-backup="https://upload.wikimedia.org/wikipedia/commons/1/14/Carolina_Maria_de_Jesus_assinando_seu_livro_Quarto_de_Despejo_em_1960.jpg" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://commons.wikimedia.org/wiki/Special:FilePath/Carolina_Maria_de_Jesus_assinando_seu_livro_Quarto_de_Despejo_em_1960.jpg?width=960"/></a><figcaption>Carolina Maria de Jesus assinando Quarto de Despejo, 1960. Arquivo Nacional / acervo Correio da Manhã. Domínio público indicado na ficha. <a href="https://commons.wikimedia.org/wiki/File:Carolina_Maria_de_Jesus_assinando_seu_livro_Quarto_de_Despejo_em_1960.jpg" rel="noopener noreferrer" target="_blank">Acervo e licença</a></figcaption><p class="fallback" hidden="">Fotografia indisponível nesta conexão. Consulte o acervo na legenda.</p></figure><p class="reading-box photo-analysis">A trajetória de Carolina Maria de Jesus mostra que produção intelectual e trabalho são atravessados por condições materiais e hierarquias de reconhecimento. Sua atuação literária também questiona associações racializadas entre certos sujeitos e ocupações.</p></div>
+<!-- V04 | ampliação estatística: dados, fonte e interação --><details class="stat-panel" id="stats-race" open=""><summary>Desigualdades raciais no acesso ao trabalho <span class="stat-tag">Explorar os dados</span></summary><div class="stat-inner"><p class="reading-box">Em 2025, as taxas de desocupação foram diferentes segundo a classificação de cor ou raça. A persistência dessas diferenças é compatível com a investigação de Hasenbalg sobre mecanismos contemporâneos de reprodução das desigualdades.</p><h4>Taxa de desocupação por cor ou raça</h4><p class="caption">Brasil, 2025 · % da força de trabalho de cada grupo · escala de 0 a 10%</p><div class="stat-bars"><div class="stat-row"><span>Branca</span><div aria-hidden="true" class="stat-track"><i style="width:43.000%"></i></div><strong>4,3%</strong></div><div class="stat-row"><span>Preta</span><div aria-hidden="true" class="stat-track"><i style="width:71.000%"></i></div><strong>7,1%</strong></div><div class="stat-row"><span>Parda</span><div aria-hidden="true" class="stat-track"><i style="width:65.000%"></i></div><strong>6,5%</strong></div></div><p class="note">Fonte: IBGE, Desigualdades sociais por cor ou raça no Brasil, 3ª edição (18 nov. 2026). <a href="https://agenciagov.ebc.com.br/noticias/202611/ibge-desigualdade-racial-ainda-marca-acesso-a-emprego-educacao-e-seguranca" rel="noopener noreferrer" target="_blank">Consultar fonte</a>.</p><p class="reading-box">A diferença entre pessoas pretas e brancas foi de 2,8 pontos percentuais; entre pardas e brancas, de 2,2 pontos. O indicador mede a desocupação entre pessoas na força de trabalho, não entre todos os habitantes. As diferenças não identificam, isoladamente, a causa de cada situação.</p></div></details></div>
+</details>
+<details class="subtopic" id="t5-s3" open="">
+<summary>
+<h3>3.3. Lélia Gonzalez: racismo, sexismo e divisão racial do trabalho</h3>
+</summary>
+<div class="subcontent">
+<p class="reading-box">Gonzalez, em trabalhos de 1979 reunidos na coletânea de 2020, analisou como as desigualdades raciais se articulavam à exploração econômica, produzindo condições específicas de trabalho para mulheres negras e jovens negros.</p>
+<div class="editorial-pair portrait-pair" data-record="AUT-06"><figure class="document photo" data-visual="AUT-06" id="AUT-06"><a href="https://commons.wikimedia.org/wiki/File:L%C3%A9lia_Gonzalez_by_Cezar_Loureiro.jpg" rel="noopener noreferrer" target="_blank"><img alt="Lélia Gonzalez." decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/4/44/L%C3%A9lia_Gonzalez_by_Cezar_Loureiro.jpg"/></a><figcaption>Lélia Gonzalez. Cézar Loureiro; Arquivo Nacional, conforme ficha. Domínio público indicado na ficha. <a href="https://commons.wikimedia.org/wiki/File:L%C3%A9lia_Gonzalez_by_Cezar_Loureiro.jpg" rel="noopener noreferrer" target="_blank">Acervo e licença</a></figcaption><p class="fallback" hidden="">Fotografia indisponível nesta conexão. Consulte o acervo na legenda.</p></figure><p class="reading-box photo-analysis">Gonzalez investigou a articulação entre racismo, sexismo e exploração econômica. Sua interpretação evidencia que a distribuição das ocupações e oportunidades não depende somente da qualificação profissional ou da posição econômica.</p></div>
+<p class="reading-box">Sua interpretação permite compreender que a divisão social do trabalho não se organiza exclusivamente mediante diferenças de qualificação ou propriedade econômica. Ela também é atravessada pela <strong class="concept-emphasis">divisão racial do trabalho</strong>, isto é, pela distribuição desigual das ocupações e oportunidades segundo hierarquias raciais historicamente constituídas. A articulação entre racismo, sexismo e classe evidencia que a condição das mulheres negras não se explica apenas pela desigualdade de gênero.</p>
+<div class="flashgrid">
+<details class="flash" id="fc-04" style="--cover:#315950">
+<summary><span class="card-discipline">Sociologia do Trabalho</span><span class="card-concept">Divisão racial do trabalho</span><small>Consultar conceito e exemplos</small>
+</summary>
+<div class="flashbody">
+<h4>O que é?</h4>
+<p>Distribuição racialmente desigual de ocupações, oportunidades e posições profissionais, produzida por hierarquias historicamente constituídas.</p>
+<h4>Como funciona?</h4>
+<p>A análise de Gonzalez relaciona a organização do trabalho ao racismo, ao sexismo e à exploração econômica. Critérios de seleção, formação e promoção podem reproduzir essas diferenças sem que elas decorram de capacidades naturais.</p>
+<h4>Exemplos</h4>
+<p class="example-note">As situações abaixo são hipotéticas.</p>
+<div class="examples">
+<div>
+<h5>Exemplo</h5>
+<p>Uma empresa admite pessoas negras em funções operacionais, mas elas permanecem sub-representadas nos postos de gestão.</p>
+</div>
+<div>
+<h5>Exemplo</h5>
+<p>Em um setor econômico, redes de recrutamento e oportunidades educacionais desiguais restringem o ingresso de profissionais negros em ocupações valorizadas.</p>
+</div>
+</div>
+</div>
+</details>
+</div>
+<div class="editorial-pair reverse" data-record="VIS-09"><figure class="document photo" data-visual="VIS-09" id="VIS-09"><a href="https://commons.wikimedia.org/wiki/File:Dorothy_Vaughan_2.jpg" rel="noopener noreferrer" target="_blank"><img alt="Dorothy Vaughan trabalhando com equipamento IBM na NASA, Estados Unidos." data-backup="https://upload.wikimedia.org/wikipedia/commons/9/98/Dorothy_Vaughan_2.jpg" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://commons.wikimedia.org/wiki/Special:FilePath/Dorothy_Vaughan_2.jpg?width=960"/></a><figcaption>Dorothy Vaughan trabalhando com equipamento IBM na NASA, Estados Unidos. NASA. Domínio público nos EUA. <a href="https://commons.wikimedia.org/wiki/File:Dorothy_Vaughan_2.jpg" rel="noopener noreferrer" target="_blank">Acervo e licença</a></figcaption><p class="fallback" hidden="">Fotografia indisponível nesta conexão. Consulte o acervo na legenda.</p></figure><p class="reading-box photo-analysis">O trabalho de Vaughan, matemática e supervisora, oferece um contraponto histórico às associações estereotipadas entre raça, gênero e competência técnica. Sua trajetória não substitui os indicadores sobre a distribuição desigual das oportunidades no Brasil.</p></div>
+</div>
+</details>
+<details class="subtopic" id="t5-s4" open="">
+<summary>
+<h3>3.4. Aproximações e divergências entre os autores</h3>
+</summary>
+<div class="subcontent">
+<div aria-label="Tabela de consulta" class="tablewrap" role="region" tabindex="0">
+<table>
+<thead>
+<tr><th scope="col">Autor</th><th scope="col">Problema central</th><th scope="col">Contribuição explicativa</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Fernandes</th><td>Como se constituiu a integração desigual na ordem competitiva?</td><td>A formação histórica do mercado de trabalho e os limites da igualdade formal.</td>
+</tr>
+<tr><th scope="row">Hasenbalg</th><td>Por que as desigualdades raciais persistem com a modernização?</td><td>A reprodução contemporânea das hierarquias raciais e a discriminação.</td>
+</tr>
+<tr><th scope="row">Gonzalez</th><td>Como racismo, sexismo e exploração econômica se articulam?</td><td>A divisão racial e sexual do trabalho e as experiências específicas da população negra.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="reading-box">As interpretações não são excludentes. Fernandes permite investigar a formação histórica da desigualdade; Hasenbalg desloca a ênfase para sua reprodução na ordem capitalista; Gonzalez explicita a articulação entre hierarquias raciais, de gênero e de classe. Essa comparação não reduz Fernandes à simples ideia de uma herança escravista, nem transforma as diferenças de abordagem em uma sucessão linear de teorias.</p>
+</div>
+</details>
+<details class="subtopic" id="t5-s5" open="">
+<summary>
+<h3>3.5. Mecanismos contemporâneos de produção das desigualdades no trabalho</h3>
+</summary>
+<div class="subcontent">
+<p class="reading-box">A <strong class="concept-emphasis">discriminação ocupacional</strong> pode ocorrer em processos de contratação, permanência e promoção. Os mecanismos abaixo mostram como práticas explícitas ou critérios aparentemente neutros podem produzir exclusão.</p>
+<div class="flashgrid">
+<details class="flash" id="fc-06" style="--cover:#823c35">
+<summary><span class="card-discipline">Sociologia do Trabalho</span><span class="card-concept">Discriminação ocupacional</span><small>Consultar conceito e exemplos</small>
+</summary>
+<div class="flashbody">
+<h4>O que é?</h4>
+<p>Tratamento desigual que restringe acesso, permanência ou progressão no trabalho em razão de características socialmente atribuídas, como raça, gênero ou pertencimento étnico.</p>
+<h4>Como funciona?</h4>
+<p>Pode ocorrer diretamente, quando uma decisão se baseia em preconceito explícito, ou indiretamente, quando um critério aparentemente neutro produz efeitos excludentes injustificados. É necessário examinar as práticas e seu contexto.</p>
+<h4>Exemplos</h4>
+<p class="example-note">As situações abaixo são hipotéticas.</p>
+<div class="examples">
+<div>
+<h5>Exemplo</h5>
+<p>Um recrutador rejeita uma candidata indígena por estereótipos sobre sua capacidade de atuar com tecnologia.</p>
+</div>
+<div>
+<h5>Exemplo</h5>
+<p>Uma empresa usa um requisito de aparência sem relação com a função, que acaba excluindo candidatos negros.</p>
+</div>
+</div>
+</div>
+</details>
+</div>
+<div aria-label="Tabela de consulta" class="tablewrap" role="region" tabindex="0">
+<table>
+<thead>
+<tr><th scope="col">Mecanismo</th><th scope="col">Como funciona</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Seleção profissional</th><td>Critérios de contratação podem excluir candidatos mediante discriminações explícitas ou exigências aparentemente neutras que produzem efeitos desiguais.</td>
+</tr>
+<tr><th scope="row">Redes de contatos</th><td>Indicações profissionais e relações pessoais podem favorecer quem já possui acesso a determinados grupos e instituições.</td>
+</tr>
+<tr><th scope="row">Distribuição das ocupações</th><td>Determinados grupos podem encontrar obstáculos ao ingresso em profissões socialmente valorizadas.</td>
+</tr>
+<tr><th scope="row">Promoção e ascensão profissional</th><td>As oportunidades de alcançar posições de liderança podem ser distribuídas desigualmente.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="reading-box">Esses mecanismos não operam necessariamente de maneira independente. Uma desigualdade experimentada no início da trajetória educacional pode interferir nas oportunidades profissionais posteriores, constituindo um processo de <strong class="concept-emphasis">desvantagens cumulativas</strong>.</p>
+<div class="flashgrid">
+<details class="flash" id="fc-11" style="--cover:#856239">
+<summary><span class="card-discipline">Sociologia do Trabalho</span><span class="card-concept">Desvantagens cumulativas</span><small>Consultar conceito e exemplos</small>
+</summary>
+<div class="flashbody">
+<h4>O que é?</h4>
+<p>Processo pelo qual obstáculos vividos em etapas anteriores de uma trajetória podem restringir oportunidades posteriores.</p>
+<h4>Como funciona?</h4>
+<p>Uma desigualdade inicial pode reduzir o acesso a recursos, formação e experiências que seriam úteis em outras etapas. A acumulação não é inevitável: condições sociais e políticas públicas podem alterar a trajetória.</p>
+<h4>Exemplos</h4>
+<p class="example-note">As situações abaixo são hipotéticas.</p>
+<div class="examples">
+<div>
+<h5>Exemplo</h5>
+<p>A necessidade de trabalhar cedo dificulta a conclusão de um curso, o que pode limitar o acesso futuro a determinadas ocupações.</p>
+</div>
+<div>
+<h5>Exemplo</h5>
+<p>A ausência de transporte regular impede uma estudante de frequentar estágios e adquirir experiência exigida em futuras seleções.</p>
+</div>
+</div>
+</div>
+</details>
+</div>
+</div>
+</details>
+</div>
+</details>
+</section>
+<!-- TÓPICO 06: 6. Raça, gênero e hierarquias profissionais -->
+<!-- 04. Tópico t6 — editar conteúdo, fotografias e recursos nesta seção -->
+<section class="chapter" id="t6">
+<details class="topic">
+<summary class="topic-head"><span class="eyebrow">04 · Sociologia do Trabalho</span>
+<h2>4. Raça, gênero e hierarquias profissionais</h2>
+</summary>
+<div class="topic-content">
+<details class="subtopic" id="t6-s1" open="">
+<summary>
+<h3>4.1. Interpretando os dados do mercado de trabalho</h3>
+</summary>
+<div class="subcontent">
+<p class="reading-box">A FUVEST 2023 apresentou uma questão que relacionava a <strong class="concept-emphasis">interseccionalidade</strong>, formulada por Crenshaw, a indicadores produzidos pelo DIEESE sobre o mercado de trabalho brasileiro em 2021. Os dados permitem analisar conjuntamente as desigualdades de remuneração e de posição hierárquica.</p>
+<figure class="chart">
+<h3>Rendimento médio mensal</h3>
+<div aria-hidden="true" class="bars">
+<div class="barrow"><span>Homens não negros</span><b>R$ 3.471</b>
+<div class="track">
+<div style="width:100.000%;background:var(--green)">
+</div>
+</div>
+</div>
+<div class="barrow"><span>Mulheres não negras</span><b>R$ 2.674</b>
+<div class="track">
+<div style="width:77.038%;background:var(--sagebar)">
+</div>
+</div>
+</div>
+<div class="barrow"><span>Homens negros</span><b>R$ 1.968</b>
+<div class="track">
+<div style="width:56.698%;background:var(--ochre)">
+</div>
+</div>
+</div>
+<div class="barrow"><span>Mulheres negras</span><b>R$ 1.617</b>
+<div class="track">
+<div style="width:46.586%;background:var(--wine)">
+</div>
+</div>
+</div>
+</div>
+<figcaption>Brasil, 2021. Fonte: DIEESE, conforme FUVEST 2023. Escala linear iniciada em zero. Valores completos na tabela.</figcaption>
+</figure><details class="stat-panel" id="stats-income"><summary>Laboratório de comparação de rendimentos <span class="stat-tag">Explorar os dados</span></summary><div class="stat-inner"><p class="caption">Brasil, 2021 · valores mensais do gráfico acima (DIEESE/FUVEST 2023).</p><div class="stat-controls"><label>Grupo de referência<select id="inc-a"><option selected="" value="0">Homens não negros</option><option value="1">Mulheres não negras</option><option value="2">Homens negros</option><option value="3">Mulheres negras</option></select></label><label>Grupo comparado<select id="inc-b"><option value="0">Homens não negros</option><option value="1">Mulheres não negras</option><option value="2">Homens negros</option><option selected="" value="3">Mulheres negras</option></select></label></div><div class="stat-bars" id="inc-chart"></div><output aria-live="polite" class="stat-result" id="inc-result">Diferença de R$ 1.854; rendimento comparado: 46,6% da referência.</output><p class="note">A comparação é descritiva, sem controle de profissão, jornada ou experiência. Os valores são os do gráfico original.</p></div></details>
+<figure class="chart">
+<h3>Em cargos de direção</h3>
+<div aria-hidden="true" class="bars">
+<div class="barrow"><span>Homens não negros</span><b>6,4%</b>
+<div class="track">
+<div style="width:80.000%;background:var(--green)">
+</div>
+</div>
+</div>
+<div class="barrow"><span>Mulheres não negras</span><b>5,0%</b>
+<div class="track">
+<div style="width:62.500%;background:var(--sagebar)">
+</div>
+</div>
+</div>
+<div class="barrow"><span>Homens negros</span><b>2,2%</b>
+<div class="track">
+<div style="width:27.500%;background:var(--ochre)">
+</div>
+</div>
+</div>
+<div class="barrow"><span>Mulheres negras</span><b>1,9%</b>
+<div class="track">
+<div style="width:23.750%;background:var(--wine)">
+</div>
+</div>
+</div>
+</div>
+<figcaption>Brasil, 2021. Percentual em cada grupo. Fonte: DIEESE, conforme FUVEST 2023. Escala linear iniciada em zero. Valores completos na tabela.</figcaption>
+</figure>
+<div aria-label="Tabela de consulta" class="tablewrap" role="region" tabindex="0">
+<table>
+<thead>
+<tr><th scope="col">Grupo</th><th scope="col">Rendimento médio mensal</th><th scope="col">Em cargos de direção</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Homens não negros</th><td>R$ 3.471</td><td>6,4%</td>
+</tr>
+<tr><th scope="row">Mulheres não negras</th><td>R$ 2.674</td><td>5,0%</td>
+</tr>
+<tr><th scope="row">Homens negros</th><td>R$ 1.968</td><td>2,2%</td>
+</tr>
+<tr><th scope="row">Mulheres negras</th><td>R$ 1.617</td><td>1,9%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="note">Fonte: DIEESE (2021), reproduzido na FUVEST 2023, caderno Q, questão 05. Percentuais de ocupação em cargos de direção em cada grupo.</p>
+<p class="note"><a href="https://www.fuvest.br/wp-content/uploads/fuvest2023_primeira_fase_prova_Q.pdf" rel="noopener noreferrer" target="_blank">Prova oficial da FUVEST 2023</a>
+</p>
+<p class="reading-box">Os indicadores demonstram que a desigualdade de gênero não se manifesta de maneira idêntica entre mulheres negras e não negras. Da mesma forma, as desigualdades raciais apresentam configurações distintas quando examinadas em relação ao gênero. As mulheres negras ocupavam a posição de menor rendimento médio e apresentavam o menor percentual de ocupação em cargos de direção entre os quatro grupos analisados.</p>
+<div class="editorial-pair" data-record="VIS-10"><figure class="document photo" data-visual="VIS-10" id="VIS-10"><a href="https://commons.wikimedia.org/wiki/File:Mary_Jackson_at_podium_%28LRC-1984-B701_P-12240%29.jpg" rel="noopener noreferrer" target="_blank"><img alt="Mary Jackson em atividade do Federal Women’s Program, NASA, 1984." data-backup="https://upload.wikimedia.org/wikipedia/commons/0/09/Mary_Jackson_at_podium_%28LRC-1984-B701_P-12240%29.jpg" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://commons.wikimedia.org/wiki/Special:FilePath/Mary_Jackson_at_podium_%28LRC-1984-B701_P-12240%29.jpg?width=960"/></a><figcaption>Mary Jackson em atividade do Federal Women’s Program, NASA, 1984. NASA. Domínio público nos EUA. <a href="https://commons.wikimedia.org/wiki/File:Mary_Jackson_at_podium_%28LRC-1984-B701_P-12240%29.jpg" rel="noopener noreferrer" target="_blank">Acervo e licença</a></figcaption><p class="fallback" hidden="">Fotografia indisponível nesta conexão. Consulte o acervo na legenda.</p></figure><p class="reading-box photo-analysis">A participação de mulheres negras em programas institucionais e posições de influência torna visível uma dimensão da ascensão profissional. Para avaliar a distribuição dos cargos de direção, contudo, é necessário recorrer a indicadores coletivos.</p></div><div class="editorial-pair reverse" data-record="VIS-13"><figure class="document photo" data-visual="VIS-13" id="VIS-13"><a href="https://commons.wikimedia.org/wiki/File:Coletiva_de_imprensa_com_Anielle_Franco%2C_Ministra_da_Igualdade_Racial_do_Governo_Brasileiro_%2853070965813%29.jpg" rel="noopener noreferrer" target="_blank"><img alt="Anielle Franco em coletiva de imprensa como ministra da Igualdade Racial." data-backup="https://upload.wikimedia.org/wikipedia/commons/f/f8/Coletiva_de_imprensa_com_Anielle_Franco%2C_Ministra_da_Igualdade_Racial_do_Governo_Brasileiro_%2853070965813%29.jpg" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://commons.wikimedia.org/wiki/Special:FilePath/Coletiva_de_imprensa_com_Anielle_Franco%2C_Ministra_da_Igualdade_Racial_do_Governo_Brasileiro_%2853070965813%29.jpg?width=960"/></a><figcaption>Anielle Franco em coletiva de imprensa como ministra da Igualdade Racial. Embaixada dos EUA no Brasil. Public Domain Mark indicada na ficha. <a href="https://commons.wikimedia.org/wiki/File:Coletiva_de_imprensa_com_Anielle_Franco%2C_Ministra_da_Igualdade_Racial_do_Governo_Brasileiro_%2853070965813%29.jpg" rel="noopener noreferrer" target="_blank">Acervo e licença</a></figcaption><p class="fallback" hidden="">Fotografia indisponível nesta conexão. Consulte o acervo na legenda.</p></figure><p class="reading-box photo-analysis">A atuação de uma mulher negra em um cargo de direção pública documenta uma trajetória de participação institucional. A presença individual deve ser interpretada em relação aos indicadores coletivos de acesso a posições de comando.</p></div>
+<!-- V04 | ampliação estatística: dados, fonte e interação --></div>
+</details>
+<details class="subtopic" id="t6-s2" open="">
+<summary>
+<h3>4.2. Segregação ocupacional</h3>
+</summary>
+<div class="subcontent">
+<p class="reading-box">A <strong class="concept-emphasis">segregação ocupacional</strong> consiste na distribuição desigual de grupos sociais entre profissões, setores econômicos e posições hierárquicas.</p>
+<div class="editorial-pair" data-record="VIS-11"><figure class="document photo" data-visual="VIS-11" id="VIS-11"><a href="https://commons.wikimedia.org/wiki/File:Woman_welding_1919.jpg" rel="noopener noreferrer" target="_blank"><img alt="Mulher trabalhando com soldagem, Estados Unidos, 1919." data-backup="https://upload.wikimedia.org/wikipedia/commons/4/40/Woman_welding_1919.jpg" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://commons.wikimedia.org/wiki/Special:FilePath/Woman_welding_1919.jpg?width=960"/></a><figcaption>Mulher trabalhando com soldagem, Estados Unidos, 1919. Women’s Bureau / National Archives and Records Administration. Domínio público nos EUA. <a href="https://commons.wikimedia.org/wiki/File:Woman_welding_1919.jpg" rel="noopener noreferrer" target="_blank">Acervo e licença</a></figcaption><p class="fallback" hidden="">Fotografia indisponível nesta conexão. Consulte o acervo na legenda.</p></figure><p class="reading-box photo-analysis">A soldagem, como outras atividades industriais e técnicas, foi historicamente associada ao trabalho masculino em diferentes sociedades. A fotografia permite questionar a naturalização dessa associação, sem informar por si só salários ou condições contratuais.</p></div><div class="editorial-pair reverse" data-record="VIS-12"><figure class="document photo" data-visual="VIS-12" id="VIS-12"><a href="https://commons.wikimedia.org/wiki/File:Mae_Carol_Jemison.jpg" rel="noopener noreferrer" target="_blank"><img alt="Mae Jemison, médica, engenheira e astronauta, Estados Unidos." data-backup="https://upload.wikimedia.org/wikipedia/commons/5/55/Mae_Carol_Jemison.jpg" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://commons.wikimedia.org/wiki/Special:FilePath/Mae_Carol_Jemison.jpg?width=960"/></a><figcaption>Mae Jemison, médica, engenheira e astronauta, Estados Unidos. NASA. Domínio público nos EUA. <a href="https://commons.wikimedia.org/wiki/File:Mae_Carol_Jemison.jpg" rel="noopener noreferrer" target="_blank">Acervo e licença</a></figcaption><p class="fallback" hidden="">Fotografia indisponível nesta conexão. Consulte o acervo na legenda.</p></figure><p class="reading-box photo-analysis">A trajetória de Jemison documenta a presença de mulheres negras em campos científicos e tecnológicos. A existência de trajetórias bem-sucedidas não elimina os obstáculos estruturais evidenciados pelos dados de segregação ocupacional.</p></div>
+<div aria-label="Tabela de consulta" class="tablewrap" role="region" tabindex="0">
+<table>
+<thead>
+<tr><th scope="col">Segregação horizontal</th><th scope="col">Segregação vertical</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Concentração desigual em diferentes profissões e setores de atividade.</th><td>Distribuição desigual dos grupos entre posições superiores e inferiores de uma hierarquia.</td>
+</tr>
+<tr><th scope="row">Exemplo hipotético: grupos concentrados em setores distintos de uma empresa.</th><td>Exemplo hipotético: grupos presentes no setor operacional, mas pouco representados na direção.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="flashgrid">
+<details class="flash" id="fc-07" style="--cover:#856239">
+<summary><span class="card-discipline">Sociologia do Trabalho</span><span class="card-concept">Segregação ocupacional horizontal</span><small>Consultar conceito e exemplos</small>
+</summary>
+<div class="flashbody">
+<h4>O que é?</h4>
+<p>Distribuição desigual de grupos sociais entre profissões, atividades e setores econômicos.</p>
+<h4>Como funciona?</h4>
+<p>Barreiras de formação, recrutamento e expectativas sociais podem concentrar grupos em determinados campos profissionais. O conceito compara tipos de ocupação, não níveis de autoridade.</p>
+<h4>Exemplos</h4>
+<p class="example-note">As situações abaixo são hipotéticas.</p>
+<div class="examples">
+<div>
+<h5>Exemplo</h5>
+<p>Em uma região, mulheres encontram barreiras de ingresso nas atividades de manutenção industrial, embora tenham formação técnica.</p>
+</div>
+<div>
+<h5>Exemplo</h5>
+<p>Um setor de tecnologia recruta por redes pouco diversas, deixando determinados grupos sub-representados em suas ocupações.</p>
+</div>
+</div>
+</div>
+</details>
+<details class="flash" id="fc-08" style="--cover:#315950">
+<summary><span class="card-discipline">Sociologia do Trabalho</span><span class="card-concept">Segregação ocupacional vertical</span><small>Consultar conceito e exemplos</small>
+</summary>
+<div class="flashbody">
+<h4>O que é?</h4>
+<p>Distribuição desigual de grupos sociais entre níveis hierárquicos e posições de autoridade no trabalho.</p>
+<h4>Como funciona?</h4>
+<p>Mesmo quando há diversidade na base de uma organização, as oportunidades de promoção podem ser distribuídas de forma desigual. O conceito compara posições na hierarquia, diferentemente da segregação horizontal.</p>
+<h4>Exemplos</h4>
+<p class="example-note">As situações abaixo são hipotéticas.</p>
+<div class="examples">
+<div>
+<h5>Exemplo</h5>
+<p>Um hospital possui equipes diversas, mas as funções de direção são ocupadas predominantemente por um único grupo social.</p>
+</div>
+<div>
+<h5>Exemplo</h5>
+<p>Em uma indústria, trabalhadores de um grupo concentram-se nas funções operacionais e raramente chegam à supervisão.</p>
+</div>
+</div>
+</div>
+</details>
+</div>
+<!-- V04 | ampliação estatística: dados, fonte e interação --><details class="stat-panel" id="stats-occ" open=""><summary>Quem ocupa quais profissões? <span class="stat-tag">Explorar os dados</span></summary><div class="stat-inner"><p class="reading-box">A distribuição das ocupações ajuda a identificar a segregação horizontal. Em 2024, 17,7% dos trabalhadores brancos estavam no grupo de profissionais das ciências e intelectuais, ante 8,6% dos trabalhadores pretos ou pardos. A distribuição das ocupações elementares apresenta outra configuração.</p><p class="caption">Brasil, 2024 · pessoas ocupadas de 14 anos ou mais · % dentro de cada grupo populacional · escala comum de 0 a 35%</p><div class="stat-controls"><label>Recorte<select id="occ-filter"><option value="race">Cor ou raça</option><option value="sex">Sexo</option></select></label><label>Ocupações<select id="occ-scope"><option value="selected" selected>Seis grupos selecionados</option><option value="all">Todos os grupos</option></select></label></div><div id="occ-chart"></div><details class="stat-table"><summary>Consultar tabela completa</summary><div class="tablewrap"><table><thead><tr><th scope="col">Grupo ocupacional</th><th scope="col">Branca</th><th scope="col">Preta ou parda</th><th scope="col">Homens</th><th scope="col">Mulheres</th></tr></thead><tbody><tr><td>Diretores e gerentes</td><td>5,3%</td><td>2,1%</td><td>3,6%</td><td>3,3%</td></tr><tr><td>Profissionais das ciências e intelectuais</td><td>17,7%</td><td>8,6%</td><td>9,1%</td><td>17,4%</td></tr><tr><td>Técnicos e profissionais de nível médio</td><td>10,3%</td><td>7,2%</td><td>8,2%</td><td>9,1%</td></tr><tr><td>Apoio administrativo</td><td>9,1%</td><td>7,8%</td><td>5,8%</td><td>11,8%</td></tr><tr><td>Serviços, comércio e mercados</td><td>20,9%</td><td>23,4%</td><td>16,6%</td><td>29,8%</td></tr><tr><td>Agropecuária, florestas, caça e pesca</td><td>4,8%</td><td>5,0%</td><td>7,0%</td><td>2,1%</td></tr><tr><td>Construção, artes mecânicas e outros ofícios</td><td>11,6%</td><td>14,8%</td><td>19,9%</td><td>5,0%</td></tr><tr><td>Operadores de instalações e máquinas</td><td>8,8%</td><td>9,9%</td><td>14,4%</td><td>2,9%</td></tr><tr><td>Ocupações elementares</td><td>10,9%</td><td>20,3%</td><td>14,3%</td><td>18,5%</td></tr><tr><td>Forças armadas, policiais e bombeiros militares</td><td>0,7%</td><td>0,8%</td><td>1,2%</td><td>0,2%</td></tr></tbody></table></div></details><p class="note">Fonte: IBGE, Síntese de Indicadores Sociais 2025, p. 33, Tabela 5 (PNAD Contínua 2024). Percentuais calculados a partir dos totais publicados em milhares, arredondados a uma casa; valores destacados na publicação foram preservados. Totais incluem ocupações mal definidas. Os filtros não cruzam sexo com raça. <a href="https://www2.ufjf.br/nutricaogv/wp-content/uploads/sites/363/2026/10/S%C3%ADntese-de-Indicadores-Sociais-IBGE-2025-Pop.-brasileira.pdf#page=35" rel="noopener noreferrer" target="_blank">Tabela original</a>.</p><p class="reading-box">Compare construção e serviços: as distribuições apontam para diferentes formas de inserção profissional. A fotografia de uma profissional em determinada ocupação não informa, por si só, a frequência de seu grupo naquele setor.</p></div></details></div>
+</details>
+<details class="subtopic" id="t6-s3" open="">
+<summary>
+<h3>4.3. Teto de vidro</h3>
+</summary>
+<div class="subcontent">
+<p class="reading-box">O conceito de <strong class="concept-emphasis">teto de vidro</strong> designa barreiras frequentemente pouco visíveis que dificultam a ascensão de determinados grupos a posições superiores nas organizações. O fenômeno ajuda a explicar por que uma organização pode apresentar diversidade entre seus trabalhadores, mas manter pouca diversidade em seus cargos de comando.</p>
+<div class="flashgrid">
+<details class="flash" id="fc-09" style="--cover:#234b3c">
+<summary><span class="card-discipline">Sociologia do Trabalho</span><span class="card-concept">Teto de vidro</span><small>Consultar conceito e exemplos</small>
+</summary>
+<div class="flashbody">
+<h4>O que é?</h4>
+<p>Conjunto de barreiras frequentemente pouco visíveis que dificultam a ascensão de grupos socialmente desfavorecidos a cargos superiores.</p>
+<h4>Como funciona?</h4>
+<p>Não é necessária uma proibição formal. Critérios informais de promoção, redes de confiança e estereótipos de liderança podem limitar o acesso de pessoas qualificadas às posições de comando.</p>
+<h4>Exemplos</h4>
+<p class="example-note">As situações abaixo são hipotéticas.</p>
+<div class="examples">
+<div>
+<h5>Exemplo</h5>
+<p>Uma profissional com experiência de gestão é sistematicamente excluída de processos de promoção por expectativas de que a liderança seja masculina.</p>
+</div>
+<div>
+<h5>Exemplo</h5>
+<p>Uma organização divulga vagas de direção, mas as indicações informais favorecem repetidamente uma rede profissional pouco diversa.</p>
+</div>
+</div>
+</div>
+</details>
+</div>
+<p class="reading-box">Não se trata necessariamente de uma proibição formal. As barreiras podem manifestar-se nos critérios de promoção, nas expectativas sobre quem possui perfil de liderança ou nas redes de relacionamento que favorecem determinados profissionais.</p>
+<div class="editorial-pair" data-record="VIS-14"><figure class="document photo" data-visual="VIS-14" id="VIS-14"><a href="https://commons.wikimedia.org/wiki/File:%22Academia_para_Mulheres_Empreendedoras_%28AWE%2C_sigla_em_ingl%C3%AAs_para_Academy_for_Women_Entrepreneurs%29.jpg" rel="noopener noreferrer" target="_blank"><img alt="Academia para Mulheres Empreendedoras, Brasil, 28 de abril de 2022." data-backup="https://upload.wikimedia.org/wikipedia/commons/4/48/%22Academia_para_Mulheres_Empreendedoras_%28AWE%2C_sigla_em_ingl%C3%AAs_para_Academy_for_Women_Entrepreneurs%29.jpg" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://commons.wikimedia.org/wiki/Special:FilePath/%22Academia_para_Mulheres_Empreendedoras_%28AWE%2C_sigla_em_ingl%C3%AAs_para_Academy_for_Women_Entrepreneurs%29.jpg?width=960"/></a><figcaption>Academia para Mulheres Empreendedoras, Brasil, 28 de abril de 2022. Embaixada dos EUA no Brasil. Domínio público indicado na ficha / PDM. <a href="https://commons.wikimedia.org/wiki/File:%22Academia_para_Mulheres_Empreendedoras_%28AWE%2C_sigla_em_ingl%C3%AAs_para_Academy_for_Women_Entrepreneurs%29.jpg" rel="noopener noreferrer" target="_blank">Acervo e licença</a></figcaption><p class="fallback" hidden="">Fotografia indisponível nesta conexão. Consulte o acervo na legenda.</p></figure><p class="reading-box photo-analysis">Programas de formação para empreendedoras podem ampliar conhecimentos e redes de contato necessários à direção de negócios. A existência dessas iniciativas não significa que tenham sido eliminadas as barreiras de gênero, classe ou raça ao acesso a recursos econômicos.</p></div>
+<figure class="diagram">
+<h3>Teto de vidro</h3>
+<div class="diagram-grid flow">
+<div>Profissionais qualificados</div>
+<div>Barreiras pouco visíveis à promoção</div>
+<div>Cargos de comando</div>
+</div>
+<figcaption>Ilustração conceitual, não dado empírico.</figcaption>
+</figure>
+</div>
+</details>
+</div>
+</details>
+</section>
+<!-- TÓPICO 07: 7. Juventudes: desigualdades na transição entre escola e trabalho -->
+<!-- 05. Tópico t7 — editar conteúdo, fotografias e recursos nesta seção -->
+<section class="chapter" id="t7">
+<details class="topic">
+<summary class="topic-head"><span class="eyebrow">05 · Sociologia do Trabalho</span>
+<h2>5. Juventudes: desigualdades na transição entre escola e trabalho</h2>
+</summary>
+<div class="topic-content">
+<p class="reading-box">A juventude não constitui uma experiência social homogênea. Embora pessoas de idades semelhantes compartilhem determinadas expectativas, suas possibilidades de estudar, ingressar no mercado de trabalho e conquistar autonomia econômica são condicionadas pelas desigualdades sociais.</p>
+<div class="editorial-pair reverse" data-record="VIS-15"><figure class="document photo" data-visual="VIS-15" id="VIS-15"><a href="https://commons.wikimedia.org/wiki/File:Engineering_Trades_School_Students_Welding%28GN08961%29.jpg" rel="noopener noreferrer" target="_blank"><img alt="Estudantes de formação técnica em atividade de soldagem, 1944." data-backup="https://upload.wikimedia.org/wikipedia/commons/8/88/Engineering_Trades_School_Students_Welding%28GN08961%29.jpg" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://commons.wikimedia.org/wiki/Special:FilePath/Engineering_Trades_School_Students_Welding%28GN08961%29.jpg?width=960"/></a><figcaption>Estudantes de formação técnica em atividade de soldagem, 1944. Acervo indicado na ficha Wikimedia Commons. CC0 1.0. <a href="https://commons.wikimedia.org/wiki/File:Engineering_Trades_School_Students_Welding%28GN08961%29.jpg" rel="noopener noreferrer" target="_blank">Acervo e licença</a></figcaption><p class="fallback" hidden="">Fotografia indisponível nesta conexão. Consulte o acervo na legenda.</p></figure><p class="reading-box photo-analysis">A formação profissional envolve aprendizagens práticas que podem facilitar a transição entre escola e trabalho. O registro histórico não corresponde ao SENAI; serve como documento comparativo da educação técnica.</p></div>
+<p class="reading-box">Enquanto alguns jovens podem dedicar vários anos exclusivamente à formação escolar e universitária, outros precisam procurar trabalho antes mesmo de concluir a educação básica. A <strong class="concept-emphasis">transição escola-trabalho</strong> corresponde ao conjunto de experiências e processos que caracterizam a passagem da formação educacional para a inserção profissional. Essa passagem não é necessariamente linear: os jovens podem estudar e trabalhar simultaneamente, interromper os estudos, retornar à escola ou enfrentar períodos de desemprego.</p>
+<div class="flashgrid">
+<details class="flash" id="fc-10" style="--cover:#823c35">
+<summary><span class="card-discipline">Sociologia do Trabalho</span><span class="card-concept">Transição escola-trabalho</span><small>Consultar conceito e exemplos</small>
+</summary>
+<div class="flashbody">
+<h4>O que é?</h4>
+<p>Processos pelos quais os jovens passam da formação escolar para experiências de inserção profissional.</p>
+<h4>Como funciona?</h4>
+<p>Esses percursos não são lineares: estudo e trabalho podem ocorrer ao mesmo tempo, e a trajetória pode incluir desemprego, interrupções e retorno à escola. Recursos econômicos e oportunidades condicionam os caminhos disponíveis.</p>
+<h4>Exemplos</h4>
+<p class="example-note">As situações abaixo são hipotéticas.</p>
+<div class="examples">
+<div>
+<h5>Exemplo</h5>
+<p>Uma estudante de curso técnico realiza estágio durante o período de formação, adquirindo experiência profissional antes de concluir os estudos.</p>
+</div>
+<div>
+<h5>Exemplo</h5>
+<p>Um jovem interrompe o ensino médio para trabalhar e, posteriormente, retorna à escola buscando ampliar suas possibilidades profissionais.</p>
+</div>
+</div>
+</div>
+</details>
+</div>
+<div class="editorial-pair" data-record="VIS-16"><figure class="document photo" data-supplemental="SUP-01" data-visual="VIS-16" id="VIS-16"><span hidden="" id="SUP-01"></span><a href="https://commons.wikimedia.org/wiki/File:Alunos.jpg" rel="noopener noreferrer" target="_blank"><img alt="Laboratório de informática no Paraná, 2009." data-backup="https://upload.wikimedia.org/wikipedia/commons/8/86/Alunos.jpg" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://commons.wikimedia.org/wiki/Special:FilePath/Alunos.jpg?width=960"/></a><figcaption>Laboratório de informática no Paraná, 2009. Carla Rizzotto / C3SL. Domínio público por declaração da titular. <a href="https://commons.wikimedia.org/wiki/File:Alunos.jpg" rel="noopener noreferrer" target="_blank">Acervo e licença</a></figcaption><p class="fallback" hidden="">Fotografia indisponível nesta conexão. Consulte o acervo na legenda.</p></figure><p class="reading-box photo-analysis">A disponibilidade de laboratórios e equipamentos participa das condições de formação dos estudantes. O acesso a essas experiências depende de recursos educacionais e institucionais; a fotografia não é do IFRN.</p></div><div class="editorial-pair reverse" data-record="VIS-17"><figure class="document photo" data-visual="VIS-17" id="VIS-17"><a href="https://commons.wikimedia.org/wiki/File:Escola_Profissional_Feminina_-_Curso_de_confec%C3%A7%C3%B5es.jpg" rel="noopener noreferrer" target="_blank"><img alt="Alunas da Escola Profissional Feminina de São Paulo, 1919." data-backup="https://upload.wikimedia.org/wikipedia/commons/c/ca/Escola_Profissional_Feminina_-_Curso_de_confec%C3%A7%C3%B5es.jpg" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://commons.wikimedia.org/wiki/Special:FilePath/Escola_Profissional_Feminina_-_Curso_de_confec%C3%A7%C3%B5es.jpg?width=960"/></a><figcaption>Alunas da Escola Profissional Feminina de São Paulo, 1919. Revista Feminina, edição de novembro de 1919. CC0 1.0 indicada na ficha. <a href="https://commons.wikimedia.org/wiki/File:Escola_Profissional_Feminina_-_Curso_de_confec%C3%A7%C3%B5es.jpg" rel="noopener noreferrer" target="_blank">Acervo e licença</a></figcaption><p class="fallback" hidden="">Fotografia indisponível nesta conexão. Consulte o acervo na legenda.</p></figure><p class="reading-box photo-analysis">A formação escolar também pode refletir expectativas sociais sobre profissões consideradas apropriadas para cada gênero. O documento histórico permite contrastar essas expectativas com a diversidade de cursos técnicos e trajetórias atuais.</p></div>
+<details class="subtopic" id="t7-s1" open="">
+<summary>
+<h3>5.1. Juventude, raça, gênero e classe social</h3>
+</summary>
+<div class="subcontent">
+<p class="reading-box">Pires, Senkevics e Sposito (2026), utilizando dados da PNAD Contínua entre 2016 e 2023, investigaram como as desigualdades combinadas influenciam as experiências educacionais e profissionais dos jovens brasileiros. As condições de inserção variam conforme a idade, o gênero, a raça e a renda familiar.</p>
+<figure class="chart">
+<h3>Jovens fora da escola e da força de trabalho: raça e gênero</h3>
+<div aria-hidden="true" class="bars">
+<div class="barrow"><span>Mulheres negras</span><b>27,9%</b>
+<div class="track">
+<div style="width:93.000%;background:var(--green)">
+</div>
+</div>
+</div>
+<div class="barrow"><span>Mulheres brancas</span><b>18,8%</b>
+<div class="track">
+<div style="width:62.667%;background:var(--sagebar)">
+</div>
+</div>
+</div>
+<div class="barrow"><span>Homens negros</span><b>8,8%</b>
+<div class="track">
+<div style="width:29.333%;background:var(--ochre)">
+</div>
+</div>
+</div>
+<div class="barrow"><span>Homens brancos</span><b>6,7%</b>
+<div class="track">
+<div style="width:22.333%;background:var(--wine)">
+</div>
+</div>
+</div>
+</div>
+<figcaption>Brasil, 2023; 25 a 29 anos. Pires, Senkevics e Sposito (2026), PNAD Contínua 2023. Escala linear iniciada em zero. Valores completos na tabela.</figcaption>
+</figure>
+<figure class="chart">
+<h3>Jovens fora da escola e da força de trabalho: renda domiciliar</h3>
+<div aria-hidden="true" class="bars">
+<div class="barrow"><span>50% mais pobres</span><b>28,2%</b>
+<div class="track">
+<div style="width:94.000%;background:var(--green)">
+</div>
+</div>
+</div>
+<div class="barrow"><span>40% intermediários</span><b>5,2%</b>
+<div class="track">
+<div style="width:17.333%;background:var(--sagebar)">
+</div>
+</div>
+</div>
+<div class="barrow"><span>10% mais ricos</span><b>3,1%</b>
+<div class="track">
+<div style="width:10.333%;background:var(--ochre)">
+</div>
+</div>
+</div>
+</div>
+<figcaption>Brasil, 2023; 25 a 29 anos. Pires, Senkevics e Sposito (2026), PNAD Contínua 2023. Escala linear iniciada em zero. Valores completos na tabela.</figcaption>
+</figure>
+<div aria-label="Tabela de consulta" class="tablewrap" role="region" tabindex="0">
+<table>
+<thead>
+<tr><th scope="col">Raça e gênero</th><th scope="col">Percentual</th><th scope="col">Renda domiciliar</th><th scope="col">Percentual</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Mulheres negras</th><td>27,9%</td><td>50% mais pobres</td><td>28,2%</td>
+</tr>
+<tr><th scope="row">Mulheres brancas</th><td>18,8%</td><td>40% intermediários</td><td>5,2%</td>
+</tr>
+<tr><th scope="row">Homens negros</th><td>8,8%</td><td>10% mais ricos</td><td>3,1%</td>
+</tr>
+<tr><th scope="row">Homens brancos</th><td>6,7%</td><td></td><td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="note">Jovens de 25 a 29 anos que não estudam e estão fora da força de trabalho, Brasil, 2023. Fonte: Pires, Senkevics e Sposito (2026), Tabela 1, PNAD Contínua 2023.</p>
+<p class="reading-box">Os dados evidenciam que os obstáculos à inserção educacional e profissional não são distribuídos uniformemente entre os jovens. Os dois conjuntos de indicadores devem ser interpretados separadamente, pois uma jovem negra também pode pertencer a qualquer um dos estratos de renda apresentados.</p>
+</div>
+</details>
+<details class="subtopic" id="t7-s2" open="">
+<summary>
+<h3>5.2. O problema da expressão “geração nem-nem”</h3>
+</summary>
+<div class="subcontent">
+<p class="reading-box">A expressão costuma designar jovens que não estudam nem possuem ocupação no mercado de trabalho. Entretanto, pode produzir interpretações equivocadas quando associa essas situações à ausência de esforço, interesse ou responsabilidade individual. Existem diferenças entre estar desocupado e estar fora da força de trabalho.</p>
+<div aria-label="Tabela de consulta" class="tablewrap" role="region" tabindex="0">
+<table>
+<thead>
+<tr><th scope="col">Situação</th><th scope="col">Característica</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Ocupado</th><td>Possui trabalho conforme os critérios da pesquisa.</td>
+</tr>
+<tr><th scope="row">Desocupado</th><td>Não possui ocupação, procura trabalho e atende aos critérios de disponibilidade.</td>
+</tr>
+<tr><th scope="row">Fora da força de trabalho</th><td>Não está ocupado nem classificado como desocupado.</td>
+</tr>
+<tr><th scope="row">Não estuda e está fora da força de trabalho</th><td>Não frequenta instituições de ensino consideradas pela pesquisa e não integra a força de trabalho.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="reading-box">Uma pessoa classificada como fora da força de trabalho pode realizar atividades domésticas, cuidar de familiares ou enfrentar obstáculos que dificultam a procura por emprego. A análise sociológica procura compreender essas condições sem responsabilizar exclusivamente os indivíduos pelas desigualdades que experimentam.</p>
+<div class="editorial-pair" data-record="VIS-18"><figure class="document photo" data-visual="VIS-18" id="VIS-18"><a href="https://commons.wikimedia.org/wiki/File:Summer_Youth_Program_-_DPLA_-_db4a5edd4bb0ecb5a8a64d7a89a9bb24.jpg" rel="noopener noreferrer" target="_blank"><img alt="Programa de formação e emprego juvenil para estudantes de baixa renda, Estados Unidos." data-backup="https://upload.wikimedia.org/wikipedia/commons/4/46/Summer_Youth_Program_-_DPLA_-_db4a5edd4bb0ecb5a8a64d7a89a9bb24.jpg" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://commons.wikimedia.org/wiki/Special:FilePath/Summer_Youth_Program_-_DPLA_-_db4a5edd4bb0ecb5a8a64d7a89a9bb24.jpg?width=960"/></a><figcaption>Programa de formação e emprego juvenil para estudantes de baixa renda, Estados Unidos. Hennepin County Library / DPLA. Domínio público nos EUA. <a href="https://commons.wikimedia.org/wiki/File:Summer_Youth_Program_-_DPLA_-_db4a5edd4bb0ecb5a8a64d7a89a9bb24.jpg" rel="noopener noreferrer" target="_blank">Acervo e licença</a></figcaption><p class="fallback" hidden="">Fotografia indisponível nesta conexão. Consulte o acervo na legenda.</p></figure><p class="reading-box photo-analysis">A oferta de formação remunerada ou de programas de emprego juvenil pode alterar as condições de transição escola-trabalho. O registro não identifica desemprego entre os retratados nem constitui evidência estatística brasileira.</p></div>
+<!-- V04 | ampliação estatística: dados, fonte e interação --><details class="stat-panel" id="stats-youth"><summary>Juventudes e território: comparar unidades da Federação <span class="stat-tag">Explorar os dados</span></summary><div class="stat-inner"><p class="reading-box">A distribuição territorial das oportunidades também importa. Em 2025, 19,2% dos jovens brasileiros de 15 a 29 anos não estudavam nem estavam ocupados. No Rio Grande do Norte, o percentual divulgado foi de 26,0% (aproximadamente 199 mil jovens).</p><h4>Brasil e Rio Grande do Norte, 2025</h4><div class="stat-bars"><div class="stat-row"><span>Brasil</span><div aria-hidden="true" class="stat-track"><i style="width:48.000%"></i></div><strong>19,2%</strong></div><div class="stat-row"><span>Rio Grande do Norte</span><div aria-hidden="true" class="stat-track"><i style="width:65.000%"></i></div><strong>26,0%</strong></div></div><p class="note">Fonte: IBGE, SIS 2026, divulgação nacional de 4 dez. 2026; resultado estadual conforme reportagem regional da mesma data. <a href="https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/48858-taxa-de-jovens-que-nao-estudam-nem-trabalham-e-a-menor-desde-2012-desigualdade-de-genero-persiste" rel="noopener noreferrer" target="_blank">IBGE</a> · <a href="https://www.radiorural.com/fm-1027/rn-se-torna-o-estado-proporcionalmente-mais-idoso-do-nordeste/" rel="noopener noreferrer" target="_blank">Divulgação estadual</a>.</p><h4>Cartograma interativo: 27 unidades da Federação, 2023</h4><p class="caption">Jovens de 18 a 24 anos · recorte do Observatório das Juventudes/PUCRS. Cada quadrícula representa uma UF; a posição é aproximada e não corresponde aos limites geográficos reais. Selecione uma UF ou use o seletor.</p><div class="stat-controls"><label>Unidade da Federação<select id="uf-select"><option value="RO">Rondônia</option><option value="AC">Acre</option><option value="AM">Amazonas</option><option value="RR">Roraima</option><option value="PA">Pará</option><option value="AP">Amapá</option><option value="TO">Tocantins</option><option value="MA">Maranhão</option><option value="PI">Piauí</option><option value="CE">Ceará</option><option selected="" value="RN">Rio Grande do Norte</option><option value="PB">Paraíba</option><option value="PE">Pernambuco</option><option value="AL">Alagoas</option><option value="SE">Sergipe</option><option value="BA">Bahia</option><option value="MG">Minas Gerais</option><option value="ES">Espírito Santo</option><option value="RJ">Rio de Janeiro</option><option value="SP">São Paulo</option><option value="PR">Paraná</option><option value="SC">Santa Catarina</option><option value="RS">Rio Grande do Sul</option><option value="MS">Mato Grosso do Sul</option><option value="MT">Mato Grosso</option><option value="GO">Goiás</option><option value="DF">Distrito Federal</option></select></label></div><div aria-label="Cartograma esquemático das unidades da Federação" class="stat-map" role="group"><button aria-label="Rondônia" aria-pressed="false" class="stat-tile" data-uf="RO" style="grid-column:2;grid-row:4" type="button">RO<span>24,1%</span></button><button aria-label="Acre" aria-pressed="false" class="stat-tile" data-uf="AC" style="grid-column:1;grid-row:3" type="button">AC<span>32,0%</span></button><button aria-label="Amazonas" aria-pressed="false" class="stat-tile" data-uf="AM" style="grid-column:2;grid-row:2" type="button">AM<span>25,4%</span></button><button aria-label="Roraima" aria-pressed="false" class="stat-tile" data-uf="RR" style="grid-column:3;grid-row:1" type="button">RR<span>22,9%</span></button><button aria-label="Pará" aria-pressed="false" class="stat-tile" data-uf="PA" style="grid-column:4;grid-row:2" type="button">PA<span>23,2%</span></button><button aria-label="Amapá" aria-pressed="false" class="stat-tile" data-uf="AP" style="grid-column:5;grid-row:1" type="button">AP<span>22,4%</span></button><button aria-label="Tocantins" aria-pressed="false" class="stat-tile" data-uf="TO" style="grid-column:4;grid-row:4" type="button">TO<span>18,9%</span></button><button aria-label="Maranhão" aria-pressed="false" class="stat-tile" data-uf="MA" style="grid-column:5;grid-row:2" type="button">MA<span>35,8%</span></button><button aria-label="Piauí" aria-pressed="false" class="stat-tile" data-uf="PI" style="grid-column:6;grid-row:3" type="button">PI<span>27,7%</span></button><button aria-label="Ceará" aria-pressed="false" class="stat-tile" data-uf="CE" style="grid-column:7;grid-row:2" type="button">CE<span>27,9%</span></button><button aria-label="Rio Grande do Norte" aria-pressed="true" class="stat-tile" data-uf="RN" style="grid-column:8;grid-row:2" type="button">RN<span>24,0%</span></button><button aria-label="Paraíba" aria-pressed="false" class="stat-tile" data-uf="PB" style="grid-column:8;grid-row:3" type="button">PB<span>26,4%</span></button><button aria-label="Pernambuco" aria-pressed="false" class="stat-tile" data-uf="PE" style="grid-column:7;grid-row:3" type="button">PE<span>25,3%</span></button><button aria-label="Alagoas" aria-pressed="false" class="stat-tile" data-uf="AL" style="grid-column:8;grid-row:4" type="button">AL<span>30,3%</span></button><button aria-label="Sergipe" aria-pressed="false" class="stat-tile" data-uf="SE" style="grid-column:7;grid-row:4" type="button">SE<span>19,9%</span></button><button aria-label="Bahia" aria-pressed="false" class="stat-tile" data-uf="BA" style="grid-column:6;grid-row:4" type="button">BA<span>21,8%</span></button><button aria-label="Minas Gerais" aria-pressed="false" class="stat-tile" data-uf="MG" style="grid-column:5;grid-row:5" type="button">MG<span>16,1%</span></button><button aria-label="Espírito Santo" aria-pressed="false" class="stat-tile" data-uf="ES" style="grid-column:6;grid-row:5" type="button">ES<span>17,3%</span></button><button aria-label="Rio de Janeiro" aria-pressed="false" class="stat-tile" data-uf="RJ" style="grid-column:6;grid-row:6" type="button">RJ<span>17,1%</span></button><button aria-label="São Paulo" aria-pressed="false" class="stat-tile" data-uf="SP" style="grid-column:5;grid-row:6" type="button">SP<span>12,2%</span></button><button aria-label="Paraná" aria-pressed="false" class="stat-tile" data-uf="PR" style="grid-column:4;grid-row:7" type="button">PR<span>14,0%</span></button><button aria-label="Santa Catarina" aria-pressed="false" class="stat-tile" data-uf="SC" style="grid-column:5;grid-row:7" type="button">SC<span>10,7%</span></button><button aria-label="Rio Grande do Sul" aria-pressed="false" class="stat-tile" data-uf="RS" style="grid-column:4;grid-row:8" type="button">RS<span>11,1%</span></button><button aria-label="Mato Grosso do Sul" aria-pressed="false" class="stat-tile" data-uf="MS" style="grid-column:3;grid-row:5" type="button">MS<span>14,2%</span></button><button aria-label="Mato Grosso" aria-pressed="false" class="stat-tile" data-uf="MT" style="grid-column:3;grid-row:4" type="button">MT<span>19,1%</span></button><button aria-label="Goiás" aria-pressed="false" class="stat-tile" data-uf="GO" style="grid-column:4;grid-row:5" type="button">GO<span>10,8%</span></button><button aria-label="Distrito Federal" aria-pressed="false" class="stat-tile" data-uf="DF" style="grid-column:5;grid-row:4" type="button">DF<span>10,5%</span></button></div><div class="stat-legend"><span>10–14,9%</span><span>15–19,9%</span><span>20–24,9%</span><span>25–29,9%</span><span>30% ou mais</span></div><output aria-live="polite" class="stat-result" id="uf-result"></output><div id="uf-chart"></div><details class="stat-table"><summary>Consultar tabela por UF (2023)</summary><div class="tablewrap"><table><thead><tr><th scope="col">UF</th><th scope="col">Só estuda</th><th scope="col">Estuda e trabalha</th><th scope="col">Só trabalha</th><th scope="col">Não estuda nem trabalha</th></tr></thead><tbody><tr><td>Rondônia</td><td>14,2%</td><td>10,2%</td><td>51,4%</td><td>24,1%</td></tr><tr><td>Acre</td><td>21,5%</td><td>9,2%</td><td>37,3%</td><td>32,0%</td></tr><tr><td>Amazonas</td><td>15,4%</td><td>14,0%</td><td>45,2%</td><td>25,4%</td></tr><tr><td>Roraima</td><td>16,1%</td><td>15,5%</td><td>45,4%</td><td>22,9%</td></tr><tr><td>Pará</td><td>17,0%</td><td>16,8%</td><td>43,0%</td><td>23,2%</td></tr><tr><td>Amapá</td><td>20,7%</td><td>14,7%</td><td>42,1%</td><td>22,4%</td></tr><tr><td>Tocantins</td><td>12,7%</td><td>19,6%</td><td>48,7%</td><td>18,9%</td></tr><tr><td>Maranhão</td><td>16,3%</td><td>10,9%</td><td>37,0%</td><td>35,8%</td></tr><tr><td>Piauí</td><td>17,5%</td><td>12,5%</td><td>42,4%</td><td>27,7%</td></tr><tr><td>Ceará</td><td>12,6%</td><td>11,5%</td><td>48,0%</td><td>27,9%</td></tr><tr><td>Rio Grande do Norte</td><td>19,9%</td><td>10,6%</td><td>45,5%</td><td>24,0%</td></tr><tr><td>Paraíba</td><td>18,1%</td><td>12,6%</td><td>42,8%</td><td>26,4%</td></tr><tr><td>Pernambuco</td><td>15,5%</td><td>10,2%</td><td>49,1%</td><td>25,3%</td></tr><tr><td>Alagoas</td><td>15,0%</td><td>12,2%</td><td>42,5%</td><td>30,3%</td></tr><tr><td>Sergipe</td><td>15,5%</td><td>14,7%</td><td>49,9%</td><td>19,9%</td></tr><tr><td>Bahia</td><td>13,4%</td><td>15,5%</td><td>49,3%</td><td>21,8%</td></tr><tr><td>Minas Gerais</td><td>9,0%</td><td>16,0%</td><td>58,8%</td><td>16,1%</td></tr><tr><td>Espírito Santo</td><td>12,6%</td><td>17,3%</td><td>52,8%</td><td>17,3%</td></tr><tr><td>Rio de Janeiro</td><td>18,8%</td><td>16,9%</td><td>47,2%</td><td>17,1%</td></tr><tr><td>São Paulo</td><td>8,5%</td><td>20,5%</td><td>58,8%</td><td>12,2%</td></tr><tr><td>Paraná</td><td>10,5%</td><td>21,2%</td><td>54,3%</td><td>14,0%</td></tr><tr><td>Santa Catarina</td><td>7,3%</td><td>22,4%</td><td>59,6%</td><td>10,7%</td></tr><tr><td>Rio Grande do Sul</td><td>10,6%</td><td>22,6%</td><td>55,6%</td><td>11,1%</td></tr><tr><td>Mato Grosso do Sul</td><td>12,2%</td><td>19,1%</td><td>54,5%</td><td>14,2%</td></tr><tr><td>Mato Grosso</td><td>7,8%</td><td>16,8%</td><td>56,3%</td><td>19,1%</td></tr><tr><td>Goiás</td><td>8,4%</td><td>20,5%</td><td>60,3%</td><td>10,8%</td></tr><tr><td>Distrito Federal</td><td>19,2%</td><td>25,3%</td><td>45,0%</td><td>10,5%</td></tr><tr><td>Brasil</td><td>12,4%</td><td>17,1%</td><td>52,1%</td><td>18,3%</td></tr></tbody></table></div></details><p class="note">Fonte: PUCRS, Observatório das Juventudes, boletim de agosto de 2024, p. 11, dados de 2023. <a href="https://www.pucrs.br/datasocial/wp-content/uploads/sites/300/2024/08/2024-08-22-datasocial-Observatorio-Juventudes_boletim-agosto_PPT-1.pdf#page=11" rel="noopener noreferrer" target="_blank">Documento</a>. Valores arredondados pela fonte. O mapa não é de 2025: sua faixa etária e seu levantamento são diferentes. Não confundir essas categorias com o indicador anterior de jovens fora da força de trabalho.</p></div></details></div>
+</details>
+<details class="subtopic" id="t7-s3" open="">
+<summary>
+<h3>5.3. Desvantagens cumulativas</h3>
+</summary>
+<div class="subcontent">
+<p class="reading-box">As desigualdades podem reproduzir-se ao longo das trajetórias individuais, restringindo oportunidades futuras. Um exemplo didático possível é apresentado a seguir.</p>
+<figure class="diagram">
+<h3>Desvantagens cumulativas</h3>
+<div class="diagram-grid flow">
+<div>Baixa renda familiar · Menor disponibilidade de recursos econômicos.</div>
+<div>Necessidade de trabalhar precocemente · Dificuldade de conciliar trabalho e escolarização.</div>
+<div>Interrupções na trajetória escolar · Restrições de acesso a determinadas qualificações.</div>
+<div>Menores oportunidades profissionais · Obstáculos ao ingresso em ocupações mais valorizadas.</div>
+<div>Reprodução das desigualdades · Dificuldades de mobilidade econômica e social.</div>
+</div>
+<figcaption>Exemplo didático de trajetória possível, não destino inevitável.</figcaption>
+</figure>
+<div aria-label="Tabela de consulta" class="tablewrap" role="region" tabindex="0">
+<table>
+<thead>
+<tr><th scope="col">Etapa</th><th scope="col">Possível consequência</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Baixa renda familiar</th><td>Menor disponibilidade de recursos econômicos.</td>
+</tr>
+<tr><th scope="row">Necessidade de trabalhar precocemente</th><td>Dificuldade de conciliar trabalho e escolarização.</td>
+</tr>
+<tr><th scope="row">Interrupções na trajetória escolar</th><td>Restrições de acesso a determinadas qualificações.</td>
+</tr>
+<tr><th scope="row">Menores oportunidades profissionais</th><td>Obstáculos ao ingresso em ocupações mais valorizadas.</td>
+</tr>
+<tr><th scope="row">Reprodução das desigualdades</th><td>Dificuldades de mobilidade econômica e social.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="note">Trajetória possível, não destino inevitável. Políticas públicas, oportunidades educacionais e outras condições sociais podem modificar esse percurso.</p>
+</div>
+</details>
+</div>
+</details>
+</section>
+<!-- TÓPICO 08: 8. Povos indígenas e mundo do trabalho -->
+<!-- 06. Tópico t8 — editar conteúdo, fotografias e recursos nesta seção -->
+<section class="chapter" id="t8">
+<details class="topic">
+<summary class="topic-head"><span class="eyebrow">06 · Sociologia do Trabalho</span>
+<h2>6. Povos indígenas e mundo do trabalho</h2>
+</summary>
+<div class="topic-content">
+<p class="reading-box">A compreensão das condições de trabalho dos povos indígenas exige o reconhecimento de sua diversidade histórica, cultural, territorial e profissional. Durante muito tempo, representações coloniais associaram os povos indígenas exclusivamente às florestas, às áreas rurais e a determinadas atividades produtivas, construindo uma oposição equivocada entre identidade indígena e participação nas instituições da sociedade contemporânea.</p>
+<p class="reading-box">O pertencimento indígena não é determinado pela profissão exercida, pelo uso de tecnologias ou pelo local de residência. Uma pessoa indígena pode ser professora, engenheira, médica, programadora, agricultora ou pesquisadora sem que essas atividades anulem sua identidade étnica.</p>
+<div class="editorial-pair reverse" data-record="VIS-19"><figure class="document photo" data-visual="VIS-19" id="VIS-19"><a href="https://commons.wikimedia.org/wiki/File:2023-08-04_Joenia_Wapichana_%28cropped%29.jpg" rel="noopener noreferrer" target="_blank"><img alt="Joenia Wapichana na Cúpula Judicial Ambiental da Amazônia, 4 de agosto de 2023." data-backup="https://upload.wikimedia.org/wikipedia/commons/a/a0/2023-08-04_Joenia_Wapichana_%28cropped%29.jpg" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://commons.wikimedia.org/wiki/Special:FilePath/2023-08-04_Joenia_Wapichana_%28cropped%29.jpg?width=960"/></a><figcaption>Joenia Wapichana na Cúpula Judicial Ambiental da Amazônia, 4 de agosto de 2023. Ricardo Lima / Tribunal de Justiça do Pará; recorte identificado na ficha. CC0 1.0. <a href="https://commons.wikimedia.org/wiki/File:2023-08-04_Joenia_Wapichana_%28cropped%29.jpg" rel="noopener noreferrer" target="_blank">Acervo e licença</a></figcaption><p class="fallback" hidden="">Fotografia indisponível nesta conexão. Consulte o acervo na legenda.</p></figure><p class="reading-box photo-analysis">A atuação de Joenia Wapichana no Direito e na vida pública evidencia que pertencimento indígena não determina uma ocupação específica. Sua trajetória contraria a representação colonial de que identidades indígenas seriam incompatíveis com instituições contemporâneas.</p></div><div class="editorial-pair" data-record="VIS-20"><figure class="document photo" data-visual="VIS-20" id="VIS-20"><a href="https://commons.wikimedia.org/wiki/File:Atividade_Infantil_Ind%C3%ADgena_do_Povo_Boe_%28Linhas%29.jpg" rel="noopener noreferrer" target="_blank"><img alt="Atividade escolar do povo Boe, Escola Estadual Indígena em Meruri." data-backup="https://upload.wikimedia.org/wikipedia/commons/e/ea/Atividade_Infantil_Ind%C3%ADgena_do_Povo_Boe_%28Linhas%29.jpg" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://commons.wikimedia.org/wiki/Special:FilePath/Atividade_Infantil_Ind%C3%ADgena_do_Povo_Boe_%28Linhas%29.jpg?width=960"/></a><figcaption>Atividade escolar do povo Boe, Escola Estadual Indígena em Meruri. Fotografia de autoria indicada na ficha Wikimedia Commons. CC0 1.0. <a href="https://commons.wikimedia.org/wiki/File:Atividade_Infantil_Ind%C3%ADgena_do_Povo_Boe_%28Linhas%29.jpg" rel="noopener noreferrer" target="_blank">Acervo e licença</a></figcaption><p class="fallback" hidden="">Fotografia indisponível nesta conexão. Consulte o acervo na legenda.</p></figure><p class="reading-box photo-analysis">A atividade, relacionada à cosmologia Boe e ao trabalho pedagógico do professor Adriano Boro Makuda, mostra que a educação escolar indígena envolve produção e transmissão de conhecimentos próprios. A profissão docente não exige o abandono do pertencimento étnico.</p></div><div class="editorial-pair reverse" data-record="VIS-21"><figure class="document photo" data-supplemental="SUP-02" data-visual="VIS-21" id="VIS-21"><span hidden="" id="SUP-02"></span><a href="https://commons.wikimedia.org/wiki/File:Sa%C3%BAde_Ind%C3%ADgena.JPG" rel="noopener noreferrer" target="_blank"><img alt="Atendimento em saúde à comunidade da Terra Indígena Lalima, Pantanal, 2000." data-backup="https://upload.wikimedia.org/wikipedia/commons/7/7f/Sa%C3%BAde_Ind%C3%ADgena.JPG" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://commons.wikimedia.org/wiki/Special:FilePath/Sa%C3%BAde_Ind%C3%ADgena.JPG?width=960"/></a><figcaption>Atendimento em saúde à comunidade da Terra Indígena Lalima, Pantanal, 2000. Maria Guiomar de Melo. Domínio público por declaração da titular. <a href="https://commons.wikimedia.org/wiki/File:Sa%C3%BAde_Ind%C3%ADgena.JPG" rel="noopener noreferrer" target="_blank">Acervo e licença</a></figcaption><p class="fallback" hidden="">Fotografia indisponível nesta conexão. Consulte o acervo na legenda.</p></figure><p class="reading-box photo-analysis">O atendimento em saúde articula formação profissional, políticas públicas e condições territoriais. A fotografia não identifica a profissão ou o pertencimento de cada pessoa retratada; documenta uma situação de prestação de serviços à comunidade.</p></div>
+<details class="subtopic" id="t8-s1" open="">
+<summary>
+<h3>6.1. Povos indígenas em contextos urbanos e rurais</h3>
+</summary>
+<div class="subcontent">
+<p class="reading-box">O Censo Demográfico 2022 identificou aproximadamente 1,7 milhão de pessoas indígenas residentes no Brasil.</p>
+<figure class="chart">
+<h3>População indígena por localização</h3>
+<div aria-hidden="true" class="bars">
+<div class="barrow"><span>Urbana</span><b>53,97%</b>
+<div class="track">
+<div style="width:53.970%;background:var(--green)">
+</div>
+</div>
+</div>
+<div class="barrow"><span>Rural</span><b>46,03%</b>
+<div class="track">
+<div style="width:46.030%;background:var(--sagebar)">
+</div>
+</div>
+</div>
+</div>
+<figcaption>IBGE, Censo 2022. Indicador demográfico, não de emprego. Escala linear iniciada em zero. Valores completos na tabela.</figcaption>
+</figure>
+<div aria-label="Tabela de consulta" class="tablewrap" role="region" tabindex="0">
+<table>
+<thead>
+<tr><th scope="col">Localização</th><th scope="col">Pessoas</th><th scope="col">Percentual</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Urbana</th><td>914.746</td><td>53,97%</td>
+</tr>
+<tr><th scope="row">Rural</th><td>780.090</td><td>46,03%</td>
+</tr>
+<tr><th scope="row">Total</th><td>1.694.836</td><td>100%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="note">Fonte: IBGE, Censo Demográfico 2022. Estes indicadores demográficos não correspondem a taxas de emprego.</p>
+<p class="reading-box">A distribuição territorial evidencia a necessidade de superar representações homogeneizadoras sobre as experiências indígenas.</p>
+<!-- V04 | ampliação estatística: dados, fonte e interação --><details class="stat-panel" id="stats-ind-territory"><summary>Diversidade territorial indígena: situação urbana e rural <span class="stat-tag">Explorar os dados</span></summary><div class="stat-inner"><p class="reading-box">A composição urbano-rural varia entre as regiões. Essas diferenças são relevantes para investigar o acesso à formação, aos deslocamentos e às atividades produtivas, mas o local de residência não define a identidade indígena nem informa automaticamente o tipo de trabalho exercido.</p><div class="stat-controls"><label>Região<select id="ind-region"><option selected="" value="0">Brasil</option><option value="1">Norte</option><option value="2">Nordeste</option><option value="3">Sudeste</option><option value="4">Sul</option><option value="5">Centro-Oeste</option></select></label></div><output aria-live="polite" class="stat-result" id="ind-result"></output><div id="ind-chart"></div><details class="stat-table"><summary>Consultar tabela regional</summary><div class="tablewrap"><table><thead><tr><th scope="col">Região</th><th scope="col">Urbana (pessoas)</th><th scope="col">Rural (pessoas)</th><th scope="col">Urbana (%)</th></tr></thead><tbody><tr><td>Brasil</td><td>914.746</td><td>780.090</td><td>54,0%</td></tr><tr><td>Norte</td><td>376.875</td><td>376.905</td><td>50,0%</td></tr><tr><td>Nordeste</td><td>329.639</td><td>199.489</td><td>62,3%</td></tr><tr><td>Sudeste</td><td>95.348</td><td>28.086</td><td>77,2%</td></tr><tr><td>Sul</td><td>36.926</td><td>51.415</td><td>41,8%</td></tr><tr><td>Centro-Oeste</td><td>75.958</td><td>124.195</td><td>37,9%</td></tr></tbody></table></div></details><p class="note">Fonte: IBGE, Censo 2022, resultados do universo, SIDRA 3452 e 9970. <a href="https://agenciadenoticias.ibge.gov.br/media/com_mediaibge/arquivos/57d5f679ecbbc86ac95a37aad2e86bf5.pdf#page=7" rel="noopener noreferrer" target="_blank">Apresentação oficial, p. 7</a>. Percentuais calculados a partir dos totais da fonte. São dados demográficos, não taxas de ocupação.</p></div></details></div>
+</details>
+<details class="subtopic" id="t8-s2" open="">
+<summary>
+<h3>6.2. Desigualdades de inserção ocupacional</h3>
+</summary>
+<div class="subcontent">
+<p class="reading-box">Os resultados sobre trabalho e rendimento do Censo 2022, divulgados em outubro de 2025, permitem examinar as desigualdades de inserção ocupacional segundo sexo e cor ou raça.</p>
+<figure class="chart">
+<h3>Nível de ocupação</h3>
+<div aria-hidden="true" class="bars">
+<div class="barrow"><span>Homens, população geral</span><b>62,9%</b>
+<div class="track">
+<div style="width:62.900%;background:var(--green)">
+</div>
+</div>
+</div>
+<div class="barrow"><span>Mulheres, população geral</span><b>44,9%</b>
+<div class="track">
+<div style="width:44.900%;background:var(--sagebar)">
+</div>
+</div>
+</div>
+<div class="barrow"><span>Homens, cor ou raça indígena</span><b>48,1%</b>
+<div class="track">
+<div style="width:48.100%;background:var(--ochre)">
+</div>
+</div>
+</div>
+<div class="barrow"><span>Mulheres, cor ou raça indígena</span><b>30,8%</b>
+<div class="track">
+<div style="width:30.800%;background:var(--wine)">
+</div>
+</div>
+</div>
+</div>
+<figcaption>IBGE, Censo 2022, população de 14 anos ou mais. Escala linear iniciada em zero. Valores completos na tabela.</figcaption>
+</figure>
+<div aria-label="Tabela de consulta" class="tablewrap" role="region" tabindex="0">
+<table>
+<thead>
+<tr><th scope="col">Grupo (14 anos ou mais)</th><th scope="col">Nível de ocupação</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Homens, população geral</th><td>62,9%</td>
+</tr>
+<tr><th scope="row">Mulheres, população geral</th><td>44,9%</td>
+</tr>
+<tr><th scope="row">Homens, cor ou raça indígena</th><td>48,1%</td>
+</tr>
+<tr><th scope="row">Mulheres, cor ou raça indígena</th><td>30,8%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="note">Fonte: IBGE, Censo Demográfico 2022, resultados preliminares da amostra sobre trabalho e rendimento.</p>
+<p class="reading-box">O <strong class="concept-emphasis">nível de ocupação</strong> representa a proporção de pessoas ocupadas em relação à população da faixa etária considerada. Não corresponde à taxa de desemprego. As diferenças podem ser investigadas considerando as condições territoriais, educacionais, econômicas e as relações de gênero e pertencimento racial. A categoria censitária cor ou raça indígena não é idêntica ao conjunto mais amplo das pessoas identificadas como indígenas pelo Censo.</p>
+<!-- V04 | ampliação estatística: dados, fonte e interação --><details class="stat-panel" id="stats-ind-work"><summary>Comparar níveis de ocupação por sexo <span class="stat-tag">Explorar os dados</span></summary><div class="stat-inner"><p class="caption">Brasil, 2022 · valores do gráfico acima · pessoas de 14 anos ou mais</p><div class="stat-controls"><label>Sexo<select id="ind-sex"><option value="0">Homens</option><option value="1">Mulheres</option></select></label></div><div id="ind-work-chart"></div><output aria-live="polite" class="stat-result" id="ind-work-result"></output><p class="note">Fonte: IBGE, Censo Demográfico 2022, trabalho e rendimento. <a href="https://www.ibge.gov.br/estatisticas/Sociais/populacao/22827-censo-demografico-2022.html?edicao=44663" rel="noopener noreferrer" target="_blank">Publicação e tabelas territoriais</a>. Comparação por categoria censitária de cor ou raça, não pelo conjunto ampliado de pertencimento indígena. Os cruzamentos territoriais de ocupação e renda não foram reproduzidos aqui.</p></div></details></div>
+</details>
+<details class="subtopic" id="t8-s3" open="">
+<summary>
+<h3>6.3. Discriminação étnica no trabalho</h3>
+</summary>
+<div class="subcontent">
+<p class="reading-box">As desigualdades enfrentadas por profissionais indígenas podem envolver estereótipos sobre suas capacidades, questionamentos de suas identidades e desvalorização de seus conhecimentos.</p>
+<div class="editorial-pair" data-record="VIS-22"><figure class="document photo" data-visual="VIS-22" id="VIS-22"><a href="https://commons.wikimedia.org/wiki/File:2024_DPGF_Leonardo_Magalh%C3%A3es_com_a_Ministra_dos_Povos_Ind%C3%ADgenas_Sonia_Guajajara%2C_Bras%C3%ADlia-DF_02.jpg" rel="noopener noreferrer" target="_blank"><img alt="Sônia Guajajara em reunião institucional com a Defensoria Pública da União, Brasília, 17 de janeiro de 2024." data-backup="https://upload.wikimedia.org/wikipedia/commons/1/17/2024_DPGF_Leonardo_Magalh%C3%A3es_com_a_Ministra_dos_Povos_Ind%C3%ADgenas_Sonia_Guajajara%2C_Bras%C3%ADlia-DF_02.jpg" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://commons.wikimedia.org/wiki/Special:FilePath/2024_DPGF_Leonardo_Magalh%C3%A3es_com_a_Ministra_dos_Povos_Ind%C3%ADgenas_Sonia_Guajajara%2C_Bras%C3%ADlia-DF_02.jpg?width=960"/></a><figcaption>Sônia Guajajara em reunião institucional com a Defensoria Pública da União, Brasília, 17 de janeiro de 2024. Comunicação Social / DPU. CC0 1.0. <a href="https://commons.wikimedia.org/wiki/File:2024_DPGF_Leonardo_Magalh%C3%A3es_com_a_Ministra_dos_Povos_Ind%C3%ADgenas_Sonia_Guajajara%2C_Bras%C3%ADlia-DF_02.jpg" rel="noopener noreferrer" target="_blank">Acervo e licença</a></figcaption><p class="fallback" hidden="">Fotografia indisponível nesta conexão. Consulte o acervo na legenda.</p></figure><p class="reading-box photo-analysis">A participação de profissionais indígenas em instituições públicas mostra uma dimensão da diversidade de suas atuações. Não há oposição necessária entre identidade indígena, exercício de funções administrativas e participação nas decisões do Estado.</p></div><div class="editorial-pair reverse" data-record="VIS-23"><figure class="document photo" data-visual="VIS-23" id="VIS-23"><a href="https://commons.wikimedia.org/wiki/File:Tiriy%C3%B3-Kaxuyana_beadwork_-_Memorial_dos_Povos_Ind%C3%ADgenas_-_Brasilia_-_DSC00534.JPG" rel="noopener noreferrer" target="_blank"><img alt="Trabalho em miçangas Tiriyó-Kaxuyana, Memorial dos Povos Indígenas, Brasília." data-backup="https://upload.wikimedia.org/wikipedia/commons/4/4e/Tiriy%C3%B3-Kaxuyana_beadwork_-_Memorial_dos_Povos_Ind%C3%ADgenas_-_Brasilia_-_DSC00534.JPG" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://commons.wikimedia.org/wiki/Special:FilePath/Tiriy%C3%B3-Kaxuyana_beadwork_-_Memorial_dos_Povos_Ind%C3%ADgenas_-_Brasilia_-_DSC00534.JPG?width=960"/></a><figcaption>Trabalho em miçangas Tiriyó-Kaxuyana, Memorial dos Povos Indígenas, Brasília. Daderot. CC0 1.0. <a href="https://commons.wikimedia.org/wiki/File:Tiriy%C3%B3-Kaxuyana_beadwork_-_Memorial_dos_Povos_Ind%C3%ADgenas_-_Brasilia_-_DSC00534.JPG" rel="noopener noreferrer" target="_blank">Acervo e licença</a></figcaption><p class="fallback" hidden="">Fotografia indisponível nesta conexão. Consulte o acervo na legenda.</p></figure><p class="reading-box photo-analysis">Os conhecimentos técnicos também se manifestam em processos de criação material e produção artística. Reconhecer essas práticas como trabalho qualificado evita reduzir tecnologia às ferramentas digitais e evita hierarquizar conhecimentos indígenas e não indígenas.</p></div>
+<p class="reading-box">Uma situação hipotética seria a de uma profissional indígena cuja identidade fosse questionada por colegas simplesmente porque trabalha com tecnologias digitais ou reside em uma cidade. Outra seria a de um candidato indígena discriminado por falar uma língua originária ou por apresentar características culturais diferentes daquelas valorizadas pelos responsáveis por sua contratação.</p>
+<p class="reading-box">Esses exemplos mostram como expectativas culturais podem transformar diferenças em desigualdades. O trabalho indígena não se limita ao emprego assalariado: as formas comunitárias e autônomas de produção serão examinadas em outra unidade da disciplina.</p>
+</div>
+</details>
+</div>
+</details>
+</section>
+<!-- TÓPICO 09: 9. Meritocracia e desigualdade de oportunidades -->
+<!-- 07. Tópico t9 — editar conteúdo, fotografias e recursos nesta seção -->
+<section class="chapter" id="t9">
+<details class="topic">
+<summary class="topic-head"><span class="eyebrow">07 · Sociologia do Trabalho</span>
+<h2>7. Meritocracia e desigualdade de oportunidades</h2>
+</summary>
+<div class="topic-content">
+<p class="reading-box">A <strong class="concept-emphasis">meritocracia</strong> corresponde ao princípio segundo o qual as recompensas e posições sociais deveriam ser distribuídas conforme os méritos, capacidades e realizações individuais. O problema sociológico não consiste em negar a importância do esforço pessoal ou da formação educacional, mas investigar as condições desiguais nas quais os indivíduos desenvolvem suas capacidades e disputam oportunidades.</p>
+<div class="flashgrid">
+<details class="flash" id="fc-12" style="--cover:#315950">
+<summary><span class="card-discipline">Sociologia do Trabalho</span><span class="card-concept">Meritocracia</span><small>Consultar conceito e exemplos</small>
+</summary>
+<div class="flashbody">
+<h4>O que é?</h4>
+<p>Princípio segundo o qual recompensas e posições deveriam ser distribuídas de acordo com capacidades, esforços e realizações individuais.</p>
+<h4>Como funciona?</h4>
+<p>A crítica sociológica não nega o esforço pessoal; investiga as condições desiguais de desenvolvimento das capacidades e de competição por oportunidades. Igualdade de regras não significa igualdade efetiva de condições.</p>
+<h4>Exemplos</h4>
+<p class="example-note">As situações abaixo são hipotéticas.</p>
+<div class="examples">
+<div>
+<h5>Exemplo</h5>
+<p>Dois candidatos com o mesmo diploma disputam uma vaga, mas apenas um teve acesso a redes profissionais que facilitam a contratação.</p>
+</div>
+<div>
+<h5>Exemplo</h5>
+<p>Duas estudantes se preparam para um exame; uma pode dedicar todo o tempo livre ao estudo, enquanto a outra precisa conciliar estudo e trabalho remunerado.</p>
+</div>
+</div>
+</div>
+</details>
+</div>
+<div class="editorial-pair" data-record="VIS-24"><figure class="document photo" data-visual="VIS-24" id="VIS-24"><a href="https://commons.wikimedia.org/wiki/File:IMGSala_de_Aula.jpg" rel="noopener noreferrer" target="_blank"><img alt="Sala de aula em Santana da Vargem, Minas Gerais." data-backup="https://upload.wikimedia.org/wikipedia/commons/f/f6/IMGSala_de_Aula.jpg" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://commons.wikimedia.org/wiki/Special:FilePath/IMGSala_de_Aula.jpg?width=960"/></a><figcaption>Sala de aula em Santana da Vargem, Minas Gerais. JúlioJpc. CC0 1.0. <a href="https://commons.wikimedia.org/wiki/File:IMGSala_de_Aula.jpg" rel="noopener noreferrer" target="_blank">Acervo e licença</a></figcaption><p class="fallback" hidden="">Fotografia indisponível nesta conexão. Consulte o acervo na legenda.</p></figure><p class="reading-box photo-analysis">As condições materiais de escolarização participam da formação das capacidades e oportunidades que mais tarde são avaliadas no mercado de trabalho. O mérito individual não explica, isoladamente, a desigualdade de recursos escolares.</p></div><div class="editorial-pair reverse" data-record="VIS-25"><figure class="document photo" data-visual="VIS-25" id="VIS-25"><a href="https://commons.wikimedia.org/wiki/File:Giovanne_at_his_Pharmacy_graduation%2C_at_Aterro_do_Flamengo%2C_in_2024.jpg" rel="noopener noreferrer" target="_blank"><img alt="Formatura de Giovanne em Farmácia, Aterro do Flamengo, Rio de Janeiro, 2024." data-backup="https://upload.wikimedia.org/wikipedia/commons/9/93/Giovanne_at_his_Pharmacy_graduation%2C_at_Aterro_do_Flamengo%2C_in_2024.jpg" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://commons.wikimedia.org/wiki/Special:FilePath/Giovanne_at_his_Pharmacy_graduation%2C_at_Aterro_do_Flamengo%2C_in_2024.jpg?width=960"/></a><figcaption>Formatura de Giovanne em Farmácia, Aterro do Flamengo, Rio de Janeiro, 2024. Autoria indicada na ficha Wikimedia Commons. CC0 1.0. <a href="https://commons.wikimedia.org/wiki/File:Giovanne_at_his_Pharmacy_graduation%2C_at_Aterro_do_Flamengo%2C_in_2024.jpg" rel="noopener noreferrer" target="_blank">Acervo e licença</a></figcaption><p class="fallback" hidden="">Fotografia indisponível nesta conexão. Consulte o acervo na legenda.</p></figure><p class="reading-box photo-analysis">Concluir uma graduação representa uma realização educacional, mas não assegura os mesmos rendimentos a todas as pessoas diplomadas. O gráfico a seguir permite examinar diferenças entre grupos com nível superior completo.</p></div>
+<details class="subtopic" id="t9-s1" open="">
+<summary>
+<h3>7.1. A escolarização elimina as desigualdades de rendimento?</h3>
+</summary>
+<div class="subcontent">
+<p class="reading-box">Os resultados do Censo Demográfico 2022 demonstram que trabalhadores com ensino superior completo apresentam diferenças de rendimento médio segundo sua classificação de cor ou raça.</p>
+<figure class="chart">
+<h3>Rendimento mensal de trabalhadores com ensino superior completo</h3>
+<div aria-hidden="true" class="bars">
+<div class="barrow"><span>Amarela</span><b>R$ 8.411</b>
+<div class="track">
+<div style="width:100.000%;background:var(--green)">
+</div>
+</div>
+</div>
+<div class="barrow"><span>Branca</span><b>R$ 6.547</b>
+<div class="track">
+<div style="width:77.839%;background:var(--sagebar)">
+</div>
+</div>
+</div>
+<div class="barrow"><span>Parda</span><b>R$ 4.559</b>
+<div class="track">
+<div style="width:54.203%;background:var(--ochre)">
+</div>
+</div>
+</div>
+<div class="barrow"><span>Preta</span><b>R$ 4.175</b>
+<div class="track">
+<div style="width:49.637%;background:var(--wine)">
+</div>
+</div>
+</div>
+<div class="barrow"><span>Indígena</span><b>R$ 3.799</b>
+<div class="track">
+<div style="width:45.167%;background:var(--blue)">
+</div>
+</div>
+</div>
+</div>
+<figcaption>IBGE, Censo 2022. Valores nominais em reais. Escala linear iniciada em zero. Valores completos na tabela.</figcaption>
+</figure>
+<div aria-label="Tabela de consulta" class="tablewrap" role="region" tabindex="0">
+<table>
+<thead>
+<tr><th scope="col">Cor ou raça</th><th scope="col">Rendimento médio mensal</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Amarela</th><td>R$ 8.411</td>
+</tr>
+<tr><th scope="row">Branca</th><td>R$ 6.547</td>
+</tr>
+<tr><th scope="row">Parda</th><td>R$ 4.559</td>
+</tr>
+<tr><th scope="row">Preta</th><td>R$ 4.175</td>
+</tr>
+<tr><th scope="row">Indígena</th><td>R$ 3.799</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="note">Fonte: IBGE, Censo Demográfico 2022. Valores nominais de rendimento médio mensal, trabalhadores com ensino superior completo.</p>
+<p class="reading-box">A obtenção de um diploma universitário não elimina automaticamente as desigualdades de rendimento entre os grupos analisados. Entretanto, pessoas com o mesmo nível de escolaridade não necessariamente exercem a mesma profissão, possuem a mesma experiência ou trabalham durante o mesmo número de horas. O indicador não constitui, isoladamente, prova de discriminação salarial entre indivíduos que exercem funções idênticas.</p>
+<p class="reading-box">A interpretação sociológica exige investigar os mecanismos que produzem essas diferenças, considerando a distribuição das profissões, o acesso a oportunidades, as relações de poder e as formas de discriminação.</p>
+<!-- V04 | ampliação estatística: dados, fonte e interação --><details class="stat-panel" id="stats-edu" open=""><summary>O diploma garante uma ocupação compatível com a escolaridade? <span class="stat-tag">Explorar os dados</span></summary><div class="stat-inner"><p class="reading-box">A <strong>sobreeducação</strong>, na classificação utilizada pelo IBGE, ocorre quando trabalhadores com ensino superior completo exercem ocupações que normalmente requerem um nível de instrução inferior. O termo não significa que estudar seja excessivo ou inútil, nem mede se a pessoa trabalha na mesma área de sua formação.</p><h4>Sobreeducação entre ocupados com ensino superior completo</h4><p class="caption">Brasil · Censos 2010 e 2022 · %</p><div class="stat-bars"><div class="stat-row"><span>2010</span><div aria-hidden="true" class="stat-track"><i style="width:54.167%"></i></div><strong>32,5%</strong></div><div class="stat-row"><span>2022</span><div aria-hidden="true" class="stat-track"><i style="width:65.667%"></i></div><strong>39,4%</strong></div></div><h4>Por cor ou raça, 2022</h4><div class="stat-bars"><div class="stat-row"><span>Preta</span><div aria-hidden="true" class="stat-track"><i style="width:76.833%"></i></div><strong>46,1%</strong></div><div class="stat-row"><span>Parda</span><div aria-hidden="true" class="stat-track"><i style="width:75.167%"></i></div><strong>45,1%</strong></div><div class="stat-row"><span>Branca</span><div aria-hidden="true" class="stat-track"><i style="width:60.000%"></i></div><strong>36,0%</strong></div></div><p class="note">Fonte: IBGE, Síntese de Indicadores Sociais 2026, Censos 2010 e 2022, divulgada em 4 dez. 2026. <a href="https://agenciagov.ebc.com.br/noticias/202612/quase-4-em-cada-10-trabalhadores-com-ensino-superior-exercem-ocupacoes-que-nao-exigem-essa-formacao" rel="noopener noreferrer" target="_blank">Consultar fonte</a>.</p><p class="reading-box">Entre 2010 e 2022, a proporção aumentou 6,9 pontos percentuais. As diferenças entre grupos raciais indicam que a obtenção do diploma não encerra o debate sobre desigualdades de oportunidades. A distribuição de ocupações, a estrutura produtiva e as barreiras de acesso precisam ser consideradas.</p></div></details></div>
+</details>
+<details class="subtopic" id="t9-s2" open="">
+<summary>
+<h3>7.2. Igualdade formal e igualdade de oportunidades</h3>
+</summary>
+<div class="subcontent">
+<p class="reading-box">A <strong class="concept-emphasis">igualdade formal</strong> estabelece que os indivíduos devem possuir os mesmos direitos. A igualdade de oportunidades exige considerar os obstáculos que podem impedir o exercício efetivo desses direitos. Tratar todos segundo a mesma regra não significa assegurar condições equivalentes de participação. A perspectiva interseccional contribui para compreender por que políticas aparentemente universais podem não alcançar todos os grupos sociais da mesma maneira.</p>
+<div class="editorial-pair" data-record="VIS-26"><figure class="document photo" data-visual="VIS-26" id="VIS-26"><a href="https://commons.wikimedia.org/wiki/File:Industrial_training_for_war_work_offered_to_women_by_New_York_University_8d13263v.jpg" rel="noopener noreferrer" target="_blank"><img alt="Formação industrial oferecida a mulheres pela Universidade de Nova York, Estados Unidos, durante a Segunda Guerra Mundial." data-backup="https://upload.wikimedia.org/wikipedia/commons/3/3e/Industrial_training_for_war_work_offered_to_women_by_New_York_University_8d13263v.jpg" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://commons.wikimedia.org/wiki/Special:FilePath/Industrial_training_for_war_work_offered_to_women_by_New_York_University_8d13263v.jpg?width=960"/></a><figcaption>Formação industrial oferecida a mulheres pela Universidade de Nova York, Estados Unidos, durante a Segunda Guerra Mundial. Acervo Library of Congress / governo dos EUA. Domínio público nos EUA. <a href="https://commons.wikimedia.org/wiki/File:Industrial_training_for_war_work_offered_to_women_by_New_York_University_8d13263v.jpg" rel="noopener noreferrer" target="_blank">Acervo e licença</a></figcaption><p class="fallback" hidden="">Fotografia indisponível nesta conexão. Consulte o acervo na legenda.</p></figure><p class="reading-box photo-analysis">A ampliação de oportunidades pode depender de políticas de acesso à formação e de mudanças nas instituições. O exemplo histórico estadunidense evidencia que as fronteiras ocupacionais de gênero não são naturais nem imutáveis.</p></div>
+<figure class="diagram">
+<h3>Igualdade formal e igualdade de oportunidades</h3>
+<div class="diagram-grid">
+<div>Mesmos direitos e regras</div>
+<div>Obstáculos desigualmente distribuídos</div>
+<div>Condições efetivas de participação</div>
+</div>
+<figcaption>Esquema conceitual: igualdade jurídica não garante oportunidades equivalentes.</figcaption>
+</figure>
+</div>
+</details>
+</div>
+</details>
+</section>
+<!-- TÓPICO 10: 10. Síntese da aula -->
+<!-- 08. Tópico t10 — editar conteúdo, fotografias e recursos nesta seção -->
+<section class="chapter" id="t10">
+<details class="topic">
+<summary class="topic-head"><span class="eyebrow">08 · Sociologia do Trabalho</span>
+<h2>8. Síntese da aula</h2>
+</summary>
+<div class="topic-content">
+<p class="reading-box">As desigualdades no mundo do trabalho não resultam exclusivamente de diferenças individuais de capacidade, esforço ou qualificação. São produzidas historicamente e reproduzidas mediante relações econômicas, instituições, práticas discriminatórias e hierarquias sociais. A <strong class="concept-emphasis">interseccionalidade</strong> permite compreender como raça, gênero, classe, geração e pertencimento étnico interagem na constituição das trajetórias profissionais. As experiências dos jovens, das mulheres, das pessoas negras e dos povos indígenas não são homogêneas: compreendê-las exige reconhecer obstáculos estruturais e a diversidade de conhecimentos, capacidades e possibilidades de atuação.</p>
+<div class="editorial-pair reverse" data-record="VIS-27"><figure class="document photo" data-visual="VIS-27" id="VIS-27"><a href="https://commons.wikimedia.org/wiki/File:Katherine_Johnson_at_NASA%2C_in_1966.jpg" rel="noopener noreferrer" target="_blank"><img alt="Katherine Johnson em atividade na NASA, Estados Unidos, 1966." data-backup="https://upload.wikimedia.org/wikipedia/commons/6/62/Katherine_Johnson_at_NASA%2C_in_1966.jpg" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://commons.wikimedia.org/wiki/Special:FilePath/Katherine_Johnson_at_NASA%2C_in_1966.jpg?width=960"/></a><figcaption>Katherine Johnson em atividade na NASA, Estados Unidos, 1966. NASA. Domínio público nos EUA. <a href="https://commons.wikimedia.org/wiki/File:Katherine_Johnson_at_NASA%2C_in_1966.jpg" rel="noopener noreferrer" target="_blank">Acervo e licença</a></figcaption><p class="fallback" hidden="">Fotografia indisponível nesta conexão. Consulte o acervo na legenda.</p></figure><p class="reading-box photo-analysis">A produção científica é constituída por sujeitos com trajetórias diversas. O reconhecimento de profissionais historicamente invisibilizados é compatível com a análise das barreiras que persistem no acesso às ocupações valorizadas.</p></div><div class="editorial-pair" data-record="VIS-28"><figure class="document photo" data-visual="VIS-28" id="VIS-28"><a href="https://commons.wikimedia.org/wiki/File:Oficina_de_fotografia.jpg" rel="noopener noreferrer" target="_blank"><img alt="Oficina de fotografia na Escola Estadual Ferreira Mendes, Cuiabá, 2026." data-backup="https://upload.wikimedia.org/wikipedia/commons/f/fa/Oficina_de_fotografia.jpg" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://commons.wikimedia.org/wiki/Special:FilePath/Oficina_de_fotografia.jpg?width=960"/></a><figcaption>Oficina de fotografia na Escola Estadual Ferreira Mendes, Cuiabá, 2026. Sofia Galante. CC0 1.0. <a href="https://commons.wikimedia.org/wiki/File:Oficina_de_fotografia.jpg" rel="noopener noreferrer" target="_blank">Acervo e licença</a></figcaption><p class="fallback" hidden="">Fotografia indisponível nesta conexão. Consulte o acervo na legenda.</p></figure><p class="reading-box photo-analysis">A produção de imagens em atividades escolares mobiliza conhecimentos técnicos e culturais. A diversidade das trajetórias juvenis exige considerar a disponibilidade de equipamentos, tempo e condições de aprendizagem, não apenas as capacidades individuais.</p></div><div class="editorial-pair reverse" data-record="VIS-29"><figure class="document photo" data-visual="VIS-29" id="VIS-29"><a href="https://commons.wikimedia.org/wiki/File:P1060377b.jpg" rel="noopener noreferrer" target="_blank"><img alt="Festival Nacional da Cultura Indígena, Bertioga, São Paulo." data-backup="https://upload.wikimedia.org/wikipedia/commons/a/ab/P1060377b.jpg" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://commons.wikimedia.org/wiki/Special:FilePath/P1060377b.jpg?width=960"/></a><figcaption>Festival Nacional da Cultura Indígena, Bertioga, São Paulo. Autoria indicada na ficha Wikimedia Commons. CC0 1.0. <a href="https://commons.wikimedia.org/wiki/File:P1060377b.jpg" rel="noopener noreferrer" target="_blank">Acervo e licença</a></figcaption><p class="fallback" hidden="">Fotografia indisponível nesta conexão. Consulte o acervo na legenda.</p></figure><p class="reading-box photo-analysis">A participação indígena em atividades culturais públicas evidencia a diversidade de conhecimentos e formas de atuação social. A fotografia não informa remuneração ou vínculo ocupacional dos participantes; é um documento de produção e circulação cultural.</p></div>
+</div>
+</details>
+</section>
+<!-- TÓPICO 12: 12. Referências bibliográficas -->
+<!-- 09. Tópico mapa — editar conteúdo, fotografias e recursos nesta seção -->
+<section class="chapter" id="mapa">
+<details class="topic">
+<summary class="topic-head"><span class="eyebrow">09 · Sociologia do Trabalho</span>
+<h2>9. Mapa conceitual</h2>
+</summary>
+<div class="topic-content">
+<p class="reading-box">As relações abaixo sintetizam a organização dos argumentos da aula. Não representam uma sequência causal inevitável.</p>
+<figure class="concept-map"><svg aria-labelledby="map-title map-desc" role="img" viewbox="0 0 760 520" xmlns="http://www.w3.org/2000/svg"><title id="map-title">Mapa conceitual das condições de trabalho em perspectiva interseccional</title><desc id="map-desc">Marcadores sociais articulam relações de poder; estas interferem na divisão racial, segregação, discriminação, trajetórias juvenis e experiências indígenas, condicionando oportunidades e rendimentos.</desc><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M380 69V115M380 175V215M380 215H130V245M380 215V245M380 215H630V245M130 322V372H380M380 322V372M630 322V372H380M380 372V408"></path></g><g fill="var(--ink)" font-size="13" text-anchor="middle"><text x="454" y="97">analisados pela</text><text x="380" y="205">examina efeitos em</text><text x="380" y="395">condicionam</text></g><g stroke="var(--line)" stroke-width="1"><rect fill="#234b3c" height="57" rx="5" width="520" x="120" y="12"></rect><rect fill="#823c35" height="60" rx="5" width="380" x="190" y="115"></rect><rect fill="var(--sage)" height="77" rx="5" width="230" x="15" y="245"></rect><rect fill="var(--rose)" height="77" rx="5" width="230" x="265" y="245"></rect><rect fill="var(--soft)" height="77" rx="5" width="230" x="515" y="245"></rect><rect fill="#315950" height="72" rx="5" width="550" x="105" y="408"></rect></g><g fill="#fff9ed" font-size="17" text-anchor="middle"><text x="380" y="34">Marcadores sociais da diferença</text><text font-size="13" x="380" y="55">Raça · gênero · classe · geração · pertencimento étnico</text><text x="380" y="140">Interseccionalidade</text><text font-size="13" x="380" y="159">Relações de poder combinadas</text><text x="380" y="437">Condições e oportunidades de trabalho</text><text font-size="13" x="380" y="459">Acesso · remuneração · permanência · ascensão</text></g><g fill="var(--ink)" font-size="14" text-anchor="middle"><text x="130" y="269">Divisão racial do trabalho</text><text x="130" y="289">Discriminação e</text><text x="130" y="307">hierarquias ocupacionais</text><text x="380" y="269">Trajetórias juvenis</text><text x="380" y="289">Transição escola-trabalho</text><text x="380" y="307">Desvantagens cumulativas</text><text x="630" y="269">Experiências indígenas</text><text x="630" y="289">Diversidade profissional</text><text x="630" y="307">Barreiras étnicas</text></g><text fill="var(--ink)" font-size="14" text-anchor="middle" x="380" y="507">Problematização: mérito individual e desigualdade de oportunidades</text></svg>
+<figcaption>Elaboração didática com base no conteúdo da aula.</figcaption>
+</figure>
+</div>
+</details>
+</section>
+<!-- 10. Tópico revisao — editar conteúdo, fotografias e recursos nesta seção -->
+<section class="chapter" id="revisao">
+<details class="topic" open="">
+<summary class="topic-head"><span class="eyebrow">10 · Sociologia do Trabalho</span>
+<h2>10. Revisão da aprendizagem</h2>
+</summary>
+<div class="topic-content">
+<p>Leia atentamente cada questão e selecione uma alternativa. Após responder às dez questões, confira suas respostas e consulte o gabarito comentado.</p>
+<div class="quiz-tools">
+<p aria-live="polite" id="quiz-progress">0 de 10 questões respondidas | 0% concluído.</p><progress aria-label="Progresso da revisão" id="completion" max="10" value="0"></progress>
+<div class="actions"><button id="expand-quiz" type="button">Expandir todas</button><button id="collapse-quiz" type="button">Recolher todas</button>
+</div>
+</div>
+<form id="quiz-form">
+<details class="question" data-correct="1" id="q1" open="">
+<summary><span>01. O que distingue a análise interseccional de uma explicação centrada em apenas um marcador?</span><span aria-live="polite" class="q-status"></span>
+</summary>
+<fieldset><legend class="sr-only">Questão 01</legend>
+<div class="alternatives"><label><input name="q1" type="radio" value="0"/><span>A. Ela atribui todas as desigualdades à renda familiar.</span></label><label><input name="q1" type="radio" value="1"/><span>B. Ela investiga como relações de poder se articulam em situações concretas.</span></label><label><input name="q1" type="radio" value="2"/><span>C. Ela pressupõe que todos os grupos vivenciam a mesma discriminação.</span></label><label><input name="q1" type="radio" value="3"/><span>D. Ela trata raça e gênero como relações independentes.</span></label>
+</div>
+</fieldset>
+<div class="explanation" hidden=""><strong>Justificativa:</strong> Interseccionalidade investiga a interação entre relações de poder, sem reduzir a experiência a um único marcador. <a href="#t4">Retomar conteúdo</a>
+</div>
+</details>
+<details class="question" data-correct="3" id="q2">
+<summary><span>02. Qual problema é central na interpretação de Florestan Fernandes?</span><span aria-live="polite" class="q-status"></span>
+</summary>
+<fieldset><legend class="sr-only">Questão 02</legend>
+<div class="alternatives"><label><input name="q2" type="radio" value="0"/><span>A. A distribuição de pessoas por faixas etárias no Censo.</span></label><label><input name="q2" type="radio" value="1"/><span>B. A substituição de tarefas humanas por tecnologias digitais.</span></label><label><input name="q2" type="radio" value="2"/><span>C. A origem das diferenças salariais entre países.</span></label><label><input name="q2" type="radio" value="3"/><span>D. Os obstáculos à integração da população negra na ordem competitiva após a abolição.</span></label>
+</div>
+</fieldset>
+<div class="explanation" hidden=""><strong>Justificativa:</strong> Fernandes analisa os limites da integração na sociedade de classes e a distância entre igualdade formal e oportunidades concretas. <a href="#t5">Retomar conteúdo</a>
+</div>
+</details>
+<details class="question" data-correct="0" id="q3">
+<summary><span>03. Como se distinguem as contribuições de Hasenbalg e Gonzalez?</span><span aria-live="polite" class="q-status"></span>
+</summary>
+<fieldset><legend class="sr-only">Questão 03</legend>
+<div class="alternatives"><label><input name="q3" type="radio" value="0"/><span>A. Hasenbalg enfatiza a reprodução contemporânea das hierarquias raciais; Gonzalez articula racismo, sexismo e exploração econômica.</span></label><label><input name="q3" type="radio" value="1"/><span>B. Hasenbalg explica as desigualdades apenas pela escravização; Gonzalez, exclusivamente pela escolaridade.</span></label><label><input name="q3" type="radio" value="2"/><span>C. Hasenbalg analisa somente desigualdades geracionais; Gonzalez, exclusivamente a renda.</span></label><label><input name="q3" type="radio" value="3"/><span>D. Ambos explicam a distribuição das ocupações apenas pela qualificação individual.</span></label>
+</div>
+</fieldset>
+<div class="explanation" hidden=""><strong>Justificativa:</strong> Hasenbalg investiga mecanismos contemporâneos de reprodução racial; Gonzalez evidencia a articulação entre racismo, gênero e exploração econômica. <a href="#t5">Retomar conteúdo</a>
+</div>
+</details>
+<details class="question" data-correct="2" id="q4">
+<summary><span>04. Uma empresa possui equipes diversificadas, mas concentra cargos de direção em um só grupo. Qual conceito descreve esse padrão?</span><span aria-live="polite" class="q-status"></span>
+</summary>
+<fieldset><legend class="sr-only">Questão 04</legend>
+<div class="alternatives"><label><input name="q4" type="radio" value="0"/><span>A. Transição escola-trabalho.</span></label><label><input name="q4" type="radio" value="1"/><span>B. Segregação ocupacional horizontal.</span></label><label><input name="q4" type="radio" value="2"/><span>C. Segregação ocupacional vertical.</span></label><label><input name="q4" type="radio" value="3"/><span>D. Pertencimento étnico.</span></label>
+</div>
+</fieldset>
+<div class="explanation" hidden=""><strong>Justificativa:</strong> A segregação vertical diz respeito à distribuição desigual entre níveis da hierarquia profissional. <a href="#t6">Retomar conteúdo</a>
+</div>
+</details>
+<details class="question" data-correct="1" id="q5">
+<summary><span>05. Uma profissional qualificada encontra barreiras informais recorrentes à promoção. Que conceito se aplica mais diretamente?</span><span aria-live="polite" class="q-status"></span>
+</summary>
+<fieldset><legend class="sr-only">Questão 05</legend>
+<div class="alternatives"><label><input name="q5" type="radio" value="0"/><span>A. Igualdade formal.</span></label><label><input name="q5" type="radio" value="1"/><span>B. Teto de vidro.</span></label><label><input name="q5" type="radio" value="2"/><span>C. Divisão territorial do trabalho.</span></label><label><input name="q5" type="radio" value="3"/><span>D. Transição escola-trabalho.</span></label>
+</div>
+</fieldset>
+<div class="explanation" hidden=""><strong>Justificativa:</strong> O teto de vidro identifica barreiras pouco visíveis que dificultam o acesso a posições superiores apesar da qualificação. <a href="#t6">Retomar conteúdo</a>
+</div>
+</details>
+<details class="question" data-correct="0" id="q6">
+<summary><span>06. Por que a transição escola-trabalho não deve ser entendida como um percurso único?</span><span aria-live="polite" class="q-status"></span>
+</summary>
+<fieldset><legend class="sr-only">Questão 06</legend>
+<div class="alternatives"><label><input name="q6" type="radio" value="0"/><span>A. Ela pode envolver estudo e trabalho simultâneos, interrupções e retornos à escola.</span></label><label><input name="q6" type="radio" value="1"/><span>B. Ela ocorre sempre imediatamente após a conclusão do ensino médio.</span></label><label><input name="q6" type="radio" value="2"/><span>C. Ela depende exclusivamente da idade cronológica dos estudantes.</span></label><label><input name="q6" type="radio" value="3"/><span>D. Ela se encerra quando o jovem consegue seu primeiro estágio.</span></label>
+</div>
+</fieldset>
+<div class="explanation" hidden=""><strong>Justificativa:</strong> A transição admite trajetórias diversas, condicionadas por recursos e oportunidades sociais. <a href="#t7">Retomar conteúdo</a>
+</div>
+</details>
+<details class="question" data-correct="3" id="q7">
+<summary><span>07. Qual interpretação é adequada para a categoria “fora da força de trabalho”?</span><span aria-live="polite" class="q-status"></span>
+</summary>
+<fieldset><legend class="sr-only">Questão 07</legend>
+<div class="alternatives"><label><input name="q7" type="radio" value="0"/><span>A. Todas as pessoas nessa condição estão procurando emprego.</span></label><label><input name="q7" type="radio" value="1"/><span>B. Ela é idêntica à taxa de desocupação.</span></label><label><input name="q7" type="radio" value="2"/><span>C. Ela demonstra que a pessoa não realiza nenhuma atividade de trabalho.</span></label><label><input name="q7" type="radio" value="3"/><span>D. Pode incluir pessoas que realizam cuidados familiares e não estão classificadas como ocupadas nem desocupadas.</span></label>
+</div>
+</fieldset>
+<div class="explanation" hidden=""><strong>Justificativa:</strong> A classificação estatística não implica ausência de atividades domésticas ou de cuidado e não equivale à desocupação. <a href="#t7">Retomar conteúdo</a>
+</div>
+</details>
+<details class="question" data-correct="2" id="q8">
+<summary><span>08. Qual afirmação sobre identidade indígena e trabalho está de acordo com a aula?</span><span aria-live="polite" class="q-status"></span>
+</summary>
+<fieldset><legend class="sr-only">Questão 08</legend>
+<div class="alternatives"><label><input name="q8" type="radio" value="0"/><span>A. A identidade indígena depende de residir em território rural.</span></label><label><input name="q8" type="radio" value="1"/><span>B. A formação universitária substitui o pertencimento étnico.</span></label><label><input name="q8" type="radio" value="2"/><span>C. A profissão e o uso de tecnologias não anulam a identidade indígena.</span></label><label><input name="q8" type="radio" value="3"/><span>D. O emprego assalariado é a única forma de trabalho indígena.</span></label>
+</div>
+</fieldset>
+<div class="explanation" hidden=""><strong>Justificativa:</strong> O pertencimento indígena não se reduz ao local de residência, à profissão ou à tecnologia utilizada. <a href="#t8">Retomar conteúdo</a>
+</div>
+</details>
+<details class="question" data-correct="0" id="q9">
+<summary><span>09. Qual conclusão pode ser extraída de rendimentos médios diferentes entre grupos com ensino superior completo?</span><span aria-live="polite" class="q-status"></span>
+</summary>
+<fieldset><legend class="sr-only">Questão 09</legend>
+<div class="alternatives"><label><input name="q9" type="radio" value="0"/><span>A. A escolaridade não elimina automaticamente as desigualdades de rendimento.</span></label><label><input name="q9" type="radio" value="1"/><span>B. Os valores provam que todos exercem funções idênticas.</span></label><label><input name="q9" type="radio" value="2"/><span>C. A diferença demonstra que todos possuem a mesma experiência profissional.</span></label><label><input name="q9" type="radio" value="3"/><span>D. Os dados dispensam a análise de ocupação e jornada de trabalho.</span></label>
+</div>
+</fieldset>
+<div class="explanation" hidden=""><strong>Justificativa:</strong> Os dados permitem identificar desigualdades agregadas, mas não demonstram isoladamente discriminação salarial em funções idênticas. <a href="#t9">Retomar conteúdo</a>
+</div>
+</details>
+<details class="question" data-correct="1" id="q10">
+<summary><span>10. Qual é o principal limite da meritocracia como explicação das trajetórias profissionais?</span><span aria-live="polite" class="q-status"></span>
+</summary>
+<fieldset><legend class="sr-only">Questão 10</legend>
+<div class="alternatives"><label><input name="q10" type="radio" value="0"/><span>A. Ela considera que os diplomas não influenciam o trabalho.</span></label><label><input name="q10" type="radio" value="1"/><span>B. Ela pode desconsiderar as condições desiguais em que capacidades e oportunidades se desenvolvem.</span></label><label><input name="q10" type="radio" value="2"/><span>C. Ela estabelece que todas as diferenças de rendimento decorrem de gênero.</span></label><label><input name="q10" type="radio" value="3"/><span>D. Ela explica as oportunidades sem recorrer a capacidades ou esforço.</span></label>
+</div>
+</fieldset>
+<div class="explanation" hidden=""><strong>Justificativa:</strong> A crítica sociológica distingue mérito individual das condições sociais que tornam as oportunidades desiguais. <a href="#t9">Retomar conteúdo</a>
+</div>
+</details>
+<div class="actions"><button class="primary" id="check-quiz" type="button">Conferir respostas</button><button disabled="" id="show-key" type="button">Gerar gabarito</button><button id="reset-quiz" type="button">Refazer atividade</button>
+</div>
+<p id="quiz-message" role="status">
+</p>
+<div aria-live="polite" hidden="" id="quiz-result">
+<h3>Resultado geral</h3>
+<p id="result-text">
+</p><progress aria-label="Aproveitamento" id="performance" max="10" value="0"></progress>
+<p id="result-advice">
+</p>
+</div>
+<details hidden="" id="answer-key">
+<summary>Gabarito comentado</summary>
+<ol>
+<li><strong>B. Ela investiga como relações de poder se articulam em situações concretas.</strong>
+<p>Interseccionalidade investiga a interação entre relações de poder, sem reduzir a experiência a um único marcador. <a href="#t4">Tópico correspondente</a>
+</p>
+</li>
+<li><strong>D. Os obstáculos à integração da população negra na ordem competitiva após a abolição.</strong>
+<p>Fernandes analisa os limites da integração na sociedade de classes e a distância entre igualdade formal e oportunidades concretas. <a href="#t5">Tópico correspondente</a>
+</p>
+</li>
+<li><strong>A. Hasenbalg enfatiza a reprodução contemporânea das hierarquias raciais; Gonzalez articula racismo, sexismo e exploração econômica.</strong>
+<p>Hasenbalg investiga mecanismos contemporâneos de reprodução racial; Gonzalez evidencia a articulação entre racismo, gênero e exploração econômica. <a href="#t5">Tópico correspondente</a>
+</p>
+</li>
+<li><strong>C. Segregação ocupacional vertical.</strong>
+<p>A segregação vertical diz respeito à distribuição desigual entre níveis da hierarquia profissional. <a href="#t6">Tópico correspondente</a>
+</p>
+</li>
+<li><strong>B. Teto de vidro.</strong>
+<p>O teto de vidro identifica barreiras pouco visíveis que dificultam o acesso a posições superiores apesar da qualificação. <a href="#t6">Tópico correspondente</a>
+</p>
+</li>
+<li><strong>A. Ela pode envolver estudo e trabalho simultâneos, interrupções e retornos à escola.</strong>
+<p>A transição admite trajetórias diversas, condicionadas por recursos e oportunidades sociais. <a href="#t7">Tópico correspondente</a>
+</p>
+</li>
+<li><strong>D. Pode incluir pessoas que realizam cuidados familiares e não estão classificadas como ocupadas nem desocupadas.</strong>
+<p>A classificação estatística não implica ausência de atividades domésticas ou de cuidado e não equivale à desocupação. <a href="#t7">Tópico correspondente</a>
+</p>
+</li>
+<li><strong>C. A profissão e o uso de tecnologias não anulam a identidade indígena.</strong>
+<p>O pertencimento indígena não se reduz ao local de residência, à profissão ou à tecnologia utilizada. <a href="#t8">Tópico correspondente</a>
+</p>
+</li>
+<li><strong>A. A escolaridade não elimina automaticamente as desigualdades de rendimento.</strong>
+<p>Os dados permitem identificar desigualdades agregadas, mas não demonstram isoladamente discriminação salarial em funções idênticas. <a href="#t9">Tópico correspondente</a>
+</p>
+</li>
+<li><strong>B. Ela pode desconsiderar as condições desiguais em que capacidades e oportunidades se desenvolvem.</strong>
+<p>A crítica sociológica distingue mérito individual das condições sociais que tornam as oportunidades desiguais. <a href="#t9">Tópico correspondente</a>
+</p>
+</li>
+</ol>
+</details>
+</form>
+</div>
+</details>
+</section>
+<aside class="continue" id="continue">
+<h3>Continue a investigação</h3>
+<p>Revise os conceitos, suas explicações e exemplos.</p><a aria-label="Acessar flashcards (abre em outra aba)" class="action-link" href="S-T-3-2-jovens-mulheres-negros-indigenas-flashcards.html" rel="noopener noreferrer" target="_blank">Acessar flashcards</a>
+</aside>
+<!-- 11. Tópico t12 — editar conteúdo, fotografias e recursos nesta seção -->
+<section class="chapter" id="t12">
+<details class="topic">
+<summary class="topic-head"><span class="eyebrow">11 · Sociologia do Trabalho</span>
+<h2>11. Referências bibliográficas</h2>
+</summary>
+<div class="topic-content">
+<p class="">CRENSHAW, Kimberlé. Documento para o encontro de especialistas em aspectos da discriminação racial relativos ao gênero. Revista Estudos Feministas, Florianópolis, v. 10, n. 1, p. 171-188, 2002.</p>
+<p class="note"><a href="https://doi.org/10.1590/S0104-026X2002000100011" rel="noopener noreferrer" target="_blank">Artigo (DOI)</a>
+</p>
+<p class="">FERNANDES, Florestan. A integração do negro na sociedade de classes. São Paulo: Dominus; Editora da Universidade de São Paulo, 1965. 2 v.</p>
+<p class="note"><a href="https://www.scielo.br/j/soc/a/q8V5PLRTcS5xWQYmyTvZ9Pn/?lang=pt" rel="noopener noreferrer" target="_blank">Estudo complementar: Florestan Fernandes e os aspectos socio-históricos de uma integração híbrida no Brasil</a>
+</p>
+<p class="">GONZALEZ, Lélia. Por um feminismo afro-latino-americano: ensaios, intervenções e diálogos. Rio de Janeiro: Zahar, 2020.</p>
+<p class="">HASENBALG, Carlos. Discriminação e desigualdades raciais no Brasil. Rio de Janeiro: Graal, 1979.</p>
+<p class="">HIRATA, Helena. Gênero, classe e raça: interseccionalidade e consubstancialidade das relações sociais. Tempo Social, São Paulo, v. 26, n. 1, p. 61-73, 2014.</p>
+<p class="note"><a href="https://www.scielo.br/j/ts/a/LhNLNH6YJB5HVJ6vnGpLgHz/" rel="noopener noreferrer" target="_blank">Artigo na SciELO</a>
+</p>
+<p class="">PIRES, Ana Tereza; SENKEVICS, Adriano Souza; SPOSITO, Marília Pontes. Jovens, educação e trabalho no Brasil: desigualdades combinadas de gênero, raça e classe. Cadernos CEDES, Campinas, v. 46, 2026.</p>
+<p class="note"><a href="https://doi.org/10.1590/CC297617" rel="noopener noreferrer" target="_blank">Artigo (DOI)</a>
+</p>
+<details class="subtopic" id="t12-s1" open="">
+<summary>
+<h3>Fontes documentais e estatísticas</h3>
+</summary>
+<div class="subcontent">
+<p class="">DIEESE. Brasil: a inserção da população negra no mercado de trabalho. 2021. Infográfico reproduzido na prova da FUVEST 2023.</p>
+<p class="">FUVEST. Vestibular USP 2023: prova de conhecimentos gerais. São Paulo: FUVEST, 2022.</p>
+<p class="note"><a href="https://www.fuvest.br/acervo-vestibular-2023/" rel="noopener noreferrer" target="_blank">Acervo oficial</a>
+</p>
+<p class="">IBGE. Censo Demográfico 2022: trabalho e rendimento: resultados preliminares da amostra. Rio de Janeiro: IBGE, 2025.</p>
+<p class="note"><a href="https://www.ibge.gov.br/estatisticas/Sociais/populacao/22827-censo-demografico-2022.html?edicao=44663" rel="noopener noreferrer" target="_blank">Publicação e tabelas</a>
+</p>
+<p class="">IBGE. O Brasil indígena.</p>
+<p class="note"><a href="https://www.ibge.gov.br/brasil-indigena/" rel="noopener noreferrer" target="_blank">Portal do IBGE</a>
+</p>
+<p>IBGE. Desigualdades sociais por cor ou raça no Brasil. 3. ed., 2026. Divulgação de 18 nov. 2026. <a href="https://agenciagov.ebc.com.br/noticias/202611/ibge-desigualdade-racial-ainda-marca-acesso-a-emprego-educacao-e-seguranca" rel="noopener noreferrer" target="_blank">Acessar fonte</a></p><p>IBGE. Síntese de indicadores sociais: uma análise das condições de vida da população brasileira 2025. Tabela 5, p. 33. <a href="https://www2.ufjf.br/nutricaogv/wp-content/uploads/sites/363/2026/10/S%C3%ADntese-de-Indicadores-Sociais-IBGE-2025-Pop.-brasileira.pdf#page=35" rel="noopener noreferrer" target="_blank">Acessar fonte</a></p><p>IBGE. Síntese de indicadores sociais 2026. Divulgação sobre juventudes, 4 dez. 2026. <a href="https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/48858-taxa-de-jovens-que-nao-estudam-nem-trabalham-e-a-menor-desde-2012-desigualdade-de-genero-persiste" rel="noopener noreferrer" target="_blank">Acessar fonte</a></p><p>Rádio Rural. Divulgação dos resultados da SIS 2026 para o Rio Grande do Norte. 4 dez. 2026. <a href="https://www.radiorural.com/fm-1027/rn-se-torna-o-estado-proporcionalmente-mais-idoso-do-nordeste/" rel="noopener noreferrer" target="_blank">Acessar fonte</a></p><p>PUCRS. Observatório das Juventudes. Boletim de agosto de 2024. p. 11. <a href="https://www.pucrs.br/datasocial/wp-content/uploads/sites/300/2024/08/2024-08-22-datasocial-Observatorio-Juventudes_boletim-agosto_PPT-1.pdf#page=11" rel="noopener noreferrer" target="_blank">Acessar fonte</a></p><p>IBGE. Censo 2022: indígenas, características das pessoas e dos domicílios por situação urbana ou rural. Apresentação, p. 7. <a href="https://agenciadenoticias.ibge.gov.br/media/com_mediaibge/arquivos/57d5f679ecbbc86ac95a37aad2e86bf5.pdf#page=7" rel="noopener noreferrer" target="_blank">Acessar fonte</a></p><p>IBGE. Síntese de indicadores sociais 2026. Divulgação sobre sobreeducação, 4 dez. 2026. <a href="https://agenciagov.ebc.com.br/noticias/202612/quase-4-em-cada-10-trabalhadores-com-ensino-superior-exercem-ocupacoes-que-nao-exigem-essa-formacao" rel="noopener noreferrer" target="_blank">Acessar fonte</a></p></div>
+</details>
+</div>
+</details>
+</section>
+</main>
+<footer>Sociologia do Trabalho · Aula 3.2 · Fontes bibliográficas e documentais vinculadas ao conteúdo.</footer><a class="top" href="#topo">Voltar ao topo ↑</a>
+<script>
+// 01. Tema compartilhado com o caderno de flashcards.
+const root = document.documentElement;
+const themeButton = document.getElementById('theme');
+function setTheme(value) {
+  root.dataset.theme = value;
+  themeButton.textContent = value === 'dark' ? 'Modo claro' : 'Modo escuro';
+  themeButton.setAttribute('aria-pressed', String(value === 'dark'));
+  try { localStorage.setItem('st32-theme', value); } catch (_) { }
+}
+let saved = 'light'; try { saved = localStorage.getItem('st32-theme') || 'light'; } catch (_) { }
+setTheme(saved === 'dark' ? 'dark' : 'light');
+themeButton.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+// 02. Navegação: abrir a seção de destino antes de deslocar a página.
+function openTarget(hash) {
+  if (!hash || hash.length < 2) return;
+  const target = document.getElementById(hash.slice(1)); if (!target) return;
+  for (let n = target; n; n = n.parentElement) { if (n.tagName === 'DETAILS') n.open = true; }
+  const inner = target.querySelector(':scope > details.topic'); if (inner) inner.open = true;
+}
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', () => openTarget(a.hash)));
+window.addEventListener('hashchange', () => openTarget(location.hash)); openTarget(location.hash);
+// 03. Fotografias remotas: miniatura e alternativa direta; sem falsa confirmação.
+document.querySelectorAll('.photo img').forEach(img => {
+  const fallback = img.closest('figure').querySelector('.fallback');
+  function fail() {
+    if (img.dataset.backup && img.dataset.retried !== 'true') { img.dataset.retried = 'true'; img.src = img.dataset.backup; return; }
+    img.hidden = true; if (fallback) fallback.hidden = false;
+  }
+  img.addEventListener('error', fail); img.addEventListener('load', () => { img.hidden = false; if (fallback) fallback.hidden = true; });
+  if (img.complete && !img.naturalWidth) fail();
+});
+// 04. Revisão da aprendizagem — estado, progresso, correção e reinício.
+const form = document.getElementById('quiz-form'); const questions = [...form.querySelectorAll('.question')];
+const getAnswer = q => q.querySelector('input:checked'); const status = q => q.querySelector('.q-status');
+let graded = false;
+function updateProgress() {
+  const count = questions.filter(getAnswer).length;
+  document.getElementById('completion').value = count;
+  document.getElementById('quiz-progress').textContent = `${count} de 10 questões respondidas | ${count * 10}% concluído.`;
+  if (!graded) questions.forEach(q => { status(q).textContent = getAnswer(q) ? 'Respondida' : ''; if (getAnswer(q)) q.classList.remove('pending'); });
+}
+form.addEventListener('change', updateProgress);
+document.getElementById('expand-quiz').onclick = () => questions.forEach(q => q.open = true);
+document.getElementById('collapse-quiz').onclick = () => questions.forEach(q => q.open = false);
+document.getElementById('check-quiz').onclick = () => {
+  if (graded) return;
+  const pending = questions.filter(q => !getAnswer(q));
+  if (pending.length) { pending.forEach(q => q.classList.add('pending')); document.getElementById('quiz-message').textContent = `Faltam ${pending.length} questões: ${pending.map(q => q.id.slice(1)).join(', ')}.`; pending[0].open = true; pending[0].querySelector('summary').focus(); pending[0].scrollIntoView({ block: 'center' }); return; }
+  graded = true; let score = 0;
+  questions.forEach(q => { const answer = getAnswer(q); const correct = Number(q.dataset.correct); const ok = Number(answer.value) === correct; if (ok) score++; q.open = true; status(q).textContent = ok ? 'Resposta correta' : 'Resposta incorreta'; q.querySelectorAll('input').forEach((input, i) => { input.disabled = true; const label = input.closest('label'); if (i === correct) { label.classList.add('correct'); label.append(Object.assign(document.createElement('span'), { className: 'answer-marker', textContent: ' — Correta' })); } else if (input.checked) { label.classList.add('wrong'); label.append(Object.assign(document.createElement('span'), { className: 'answer-marker', textContent: ' — Incorreta' })); } }); q.querySelector('.explanation').hidden = false; });
+  document.getElementById('quiz-message').textContent = ''; document.getElementById('quiz-result').hidden = false;
+  document.getElementById('result-text').textContent = `10 questões | ${score} acertos | ${10 - score} erros | ${score * 10}% de aproveitamento.`;
+  document.getElementById('performance').value = score;
+  document.getElementById('result-advice').textContent = score <= 3 ? 'Retome os conceitos fundamentais e refaça a atividade.' : score <= 6 ? 'Revise os tópicos relacionados às questões incorretas.' : score <= 8 ? 'Boa compreensão geral. Retome os conteúdos que ainda apresentam dificuldades.' : 'Excelente compreensão do conteúdo. Utilize o gabarito para consolidar a aprendizagem.';
+  document.getElementById('show-key').disabled = false; document.getElementById('check-quiz').disabled = true;
+};
+document.getElementById('show-key').onclick = () => { const key = document.getElementById('answer-key'); key.hidden = false; key.open = true; key.scrollIntoView({ block: 'start' }); };
+document.getElementById('reset-quiz').onclick = () => { graded = false; form.reset(); questions.forEach((q, i) => { q.open = i === 0; q.classList.remove('pending'); q.querySelectorAll('input').forEach(x => x.disabled = false); q.querySelectorAll('label').forEach(x => x.classList.remove('correct', 'wrong')); q.querySelectorAll('.answer-marker').forEach(x => x.remove()); q.querySelector('.explanation').hidden = true; }); document.getElementById('answer-key').hidden = true; document.getElementById('answer-key').open = false; document.getElementById('quiz-result').hidden = true; document.getElementById('quiz-message').textContent = ''; document.getElementById('show-key').disabled = true; document.getElementById('check-quiz').disabled = false; updateProgress(); };
+updateProgress();
+
+
+/* 12 | V04 - Laboratórios estatísticos: dados e interações locais */
+(() => {
+  const DATA = {
+    "income": [
+      [
+        "Homens não negros",
+        3471
+      ],
+      [
+        "Mulheres não negras",
+        2674
+      ],
+      [
+        "Homens negros",
+        1968
+      ],
+      [
+        "Mulheres negras",
+        1617
+      ]
+    ],
+    "occupations": [
+      {
+        "n": "Diretores e gerentes",
+        "sex": [
+          3.6,
+          3.3
+        ],
+        "race": [
+          5.3,
+          2.1
+        ]
+      },
+      {
+        "n": "Profissionais das ciências e intelectuais",
+        "sex": [
+          9.1,
+          17.4
+        ],
+        "race": [
+          17.7,
+          8.6
+        ]
+      },
+      {
+        "n": "Técnicos e profissionais de nível médio",
+        "sex": [
+          8.2,
+          9.1
+        ],
+        "race": [
+          10.3,
+          7.2
+        ]
+      },
+      {
+        "n": "Apoio administrativo",
+        "sex": [
+          5.8,
+          11.8
+        ],
+        "race": [
+          9.1,
+          7.8
+        ]
+      },
+      {
+        "n": "Serviços, comércio e mercados",
+        "sex": [
+          16.6,
+          29.8
+        ],
+        "race": [
+          20.9,
+          23.4
+        ]
+      },
+      {
+        "n": "Agropecuária, florestas, caça e pesca",
+        "sex": [
+          7.0,
+          2.1
+        ],
+        "race": [
+          4.8,
+          5.0
+        ]
+      },
+      {
+        "n": "Construção, artes mecânicas e outros ofícios",
+        "sex": [
+          19.9,
+          5.0
+        ],
+        "race": [
+          11.6,
+          14.8
+        ]
+      },
+      {
+        "n": "Operadores de instalações e máquinas",
+        "sex": [
+          14.4,
+          2.9
+        ],
+        "race": [
+          8.8,
+          9.9
+        ]
+      },
+      {
+        "n": "Ocupações elementares",
+        "sex": [
+          14.3,
+          18.5
+        ],
+        "race": [
+          10.9,
+          20.3
+        ]
+      },
+      {
+        "n": "Forças armadas, policiais e bombeiros militares",
+        "sex": [
+          1.2,
+          0.2
+        ],
+        "race": [
+          0.7,
+          0.8
+        ]
+      }
+    ],
+    "uf": [
+      {
+        "code": "RO",
+        "n": "Rondônia",
+        "v": [
+          14.2,
+          10.2,
+          51.4,
+          24.1
+        ]
+      },
+      {
+        "code": "AC",
+        "n": "Acre",
+        "v": [
+          21.5,
+          9.2,
+          37.3,
+          32.0
+        ]
+      },
+      {
+        "code": "AM",
+        "n": "Amazonas",
+        "v": [
+          15.4,
+          14,
+          45.2,
+          25.4
+        ]
+      },
+      {
+        "code": "RR",
+        "n": "Roraima",
+        "v": [
+          16.1,
+          15.5,
+          45.4,
+          22.9
+        ]
+      },
+      {
+        "code": "PA",
+        "n": "Pará",
+        "v": [
+          17,
+          16.8,
+          43,
+          23.2
+        ]
+      },
+      {
+        "code": "AP",
+        "n": "Amapá",
+        "v": [
+          20.7,
+          14.7,
+          42.1,
+          22.4
+        ]
+      },
+      {
+        "code": "TO",
+        "n": "Tocantins",
+        "v": [
+          12.7,
+          19.6,
+          48.7,
+          18.9
+        ]
+      },
+      {
+        "code": "MA",
+        "n": "Maranhão",
+        "v": [
+          16.3,
+          10.9,
+          37,
+          35.8
+        ]
+      },
+      {
+        "code": "PI",
+        "n": "Piauí",
+        "v": [
+          17.5,
+          12.5,
+          42.4,
+          27.7
+        ]
+      },
+      {
+        "code": "CE",
+        "n": "Ceará",
+        "v": [
+          12.6,
+          11.5,
+          48,
+          27.9
+        ]
+      },
+      {
+        "code": "RN",
+        "n": "Rio Grande do Norte",
+        "v": [
+          19.9,
+          10.6,
+          45.5,
+          24
+        ]
+      },
+      {
+        "code": "PB",
+        "n": "Paraíba",
+        "v": [
+          18.1,
+          12.6,
+          42.8,
+          26.4
+        ]
+      },
+      {
+        "code": "PE",
+        "n": "Pernambuco",
+        "v": [
+          15.5,
+          10.2,
+          49.1,
+          25.3
+        ]
+      },
+      {
+        "code": "AL",
+        "n": "Alagoas",
+        "v": [
+          15,
+          12.2,
+          42.5,
+          30.3
+        ]
+      },
+      {
+        "code": "SE",
+        "n": "Sergipe",
+        "v": [
+          15.5,
+          14.7,
+          49.9,
+          19.9
+        ]
+      },
+      {
+        "code": "BA",
+        "n": "Bahia",
+        "v": [
+          13.4,
+          15.5,
+          49.3,
+          21.8
+        ]
+      },
+      {
+        "code": "MG",
+        "n": "Minas Gerais",
+        "v": [
+          9,
+          16,
+          58.8,
+          16.1
+        ]
+      },
+      {
+        "code": "ES",
+        "n": "Espírito Santo",
+        "v": [
+          12.6,
+          17.3,
+          52.8,
+          17.3
+        ]
+      },
+      {
+        "code": "RJ",
+        "n": "Rio de Janeiro",
+        "v": [
+          18.8,
+          16.9,
+          47.2,
+          17.1
+        ]
+      },
+      {
+        "code": "SP",
+        "n": "São Paulo",
+        "v": [
+          8.5,
+          20.5,
+          58.8,
+          12.2
+        ]
+      },
+      {
+        "code": "PR",
+        "n": "Paraná",
+        "v": [
+          10.5,
+          21.2,
+          54.3,
+          14
+        ]
+      },
+      {
+        "code": "SC",
+        "n": "Santa Catarina",
+        "v": [
+          7.3,
+          22.4,
+          59.6,
+          10.7
+        ]
+      },
+      {
+        "code": "RS",
+        "n": "Rio Grande do Sul",
+        "v": [
+          10.6,
+          22.6,
+          55.6,
+          11.1
+        ]
+      },
+      {
+        "code": "MS",
+        "n": "Mato Grosso do Sul",
+        "v": [
+          12.2,
+          19.1,
+          54.5,
+          14.2
+        ]
+      },
+      {
+        "code": "MT",
+        "n": "Mato Grosso",
+        "v": [
+          7.8,
+          16.8,
+          56.3,
+          19.1
+        ]
+      },
+      {
+        "code": "GO",
+        "n": "Goiás",
+        "v": [
+          8.4,
+          20.5,
+          60.3,
+          10.8
+        ]
+      },
+      {
+        "code": "DF",
+        "n": "Distrito Federal",
+        "v": [
+          19.2,
+          25.3,
+          45,
+          10.5
+        ]
+      }
+    ],
+    "regions": [
+      [
+        "Brasil",
+        914746,
+        780090
+      ],
+      [
+        "Norte",
+        376875,
+        376905
+      ],
+      [
+        "Nordeste",
+        329639,
+        199489
+      ],
+      [
+        "Sudeste",
+        95348,
+        28086
+      ],
+      [
+        "Sul",
+        36926,
+        51415
+      ],
+      [
+        "Centro-Oeste",
+        75958,
+        124195
+      ]
+    ]
+  };
+  const $ = id => document.getElementById(id);
+  const fmt = (n, d = 1) => Number(n).toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const brl = n => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function draw(el, rows, max = 100, currency = false) { el.innerHTML = '<div class="stat-bars">' + rows.map(([n, v]) => `<div class="stat-row"><span>${esc(n)}</span><div class="stat-track" aria-hidden="true"><i style="width:${Math.min(100, v / max * 100)}%"></i></div><strong>${currency ? brl(v) : fmt(v) + '%'}</strong></div>`).join('') + '</div>'; }
+  function income() { const a = DATA.income[+$('inc-a').value], b = DATA.income[+$('inc-b').value]; draw($('inc-chart'), [a, b], 3471, true); $('inc-result').textContent = `Diferença absoluta: ${brl(Math.abs(a[1] - b[1]))}. O grupo comparado recebe ${fmt(b[1] / a[1] * 100)}% do rendimento médio do grupo de referência${a[1] === b[1] ? ' (valores iguais)' : ''}.`; }
+  $('inc-a').addEventListener('change', income); $('inc-b').addEventListener('change', income); income();
+  function occupations() { const key = $('occ-filter').value, labels = key === 'race' ? ['Branca', 'Preta ou parda'] : ['Homens', 'Mulheres']; const selected = [1, 2, 4, 6, 7, 8]; const list = DATA.occupations.filter((_, i) => $('occ-scope').value === 'all' || selected.includes(i)); $('occ-chart').replaceChildren(); for (const d of list) { const g = document.createElement('div'); g.className = 'stat-group'; const h = document.createElement('strong'); h.textContent = d.n; g.append(h); const b = document.createElement('div'); g.append(b); draw(b, labels.map((l, i) => [l, d[key][i]]), 35); $('occ-chart').append(g); } }
+  $('occ-filter').addEventListener('change', occupations); $('occ-scope').addEventListener('change', occupations); occupations();
+  const tiles = [...document.querySelectorAll('.stat-tile')]; for (const t of tiles) { const v = DATA.uf.find(d => d.code === t.dataset.uf).v[3]; t.dataset.band = v < 15 ? 0 : v < 20 ? 1 : v < 25 ? 2 : v < 30 ? 3 : 4; t.addEventListener('click', () => { $('uf-select').value = t.dataset.uf; state(); }); }
+  function state() { const d = DATA.uf.find(x => x.code === $('uf-select').value); for (const t of tiles) t.setAttribute('aria-pressed', String(t.dataset.uf === d.code)); const delta = d.v[3] - 18.3; $('uf-result').textContent = `${d.n}: ${fmt(d.v[3])}% sem estudo e trabalho; Brasil: 18,3%. Diferença: ${fmt(Math.abs(delta))} p.p. ${delta < 0 ? 'abaixo' : delta > 0 ? 'acima' : 'em relação'} à média nacional.`; draw($('uf-chart'), ['Só estuda', 'Estuda e trabalha', 'Só trabalha', 'Não estuda nem trabalha'].map((n, i) => [n, d.v[i]])); }
+  $('uf-select').addEventListener('change', state); state();
+  function region() { const [n, u, r] = DATA.regions[+$('ind-region').value], total = u + r; $('ind-result').textContent = `${n}: ${total.toLocaleString('pt-BR')} pessoas indígenas; ${fmt(u / total * 100)}% em situação urbana.`; draw($('ind-chart'), [['Urbana', u / total * 100], ['Rural', r / total * 100]]); }
+  $('ind-region').addEventListener('change', region); region();
+  function indWork() { const i = +$('ind-sex').value, all = [62.9, 44.9][i], ind = [48.1, 30.8][i]; draw($('ind-work-chart'), [['População geral', all], ['Cor ou raça indígena', ind]]); $('ind-work-result').textContent = `Diferença de ${fmt(all - ind)} pontos percentuais. Nível de ocupação não equivale à taxa de desocupação.`; }
+  $('ind-sex').addEventListener('change', indWork); indWork();
+})();
+</script>
+</body>
+</html>

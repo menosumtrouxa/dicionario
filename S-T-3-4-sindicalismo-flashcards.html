@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html data-theme="light" lang="pt-BR">
+  <head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width,initial-scale=1" name="viewport"/>
+    <title>Caderno de conceitos | Sociologia do Trabalho 3.4</title>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+    <!-- CSS interno: variáveis em :root; ajustes escuros em html[data-theme=dark]. Ordem original da cascata preservada. Edite cores, fontes e espaçamentos comuns aqui. -->
+    <style>
+      /* 01. Identidade editorial: Atlas das conquistas */
+
+      :root {
+        color-scheme: light;
+        --bg: #EDEFEA;
+        --paper: #FCFCF6;
+        --ink: #26343A;
+        --muted: #52605C;
+        --accent: #24566A;
+        --rust: #A45B3E;
+        --line: #B5BDA9;
+        --soft: #e3e9df;
+        --serif: "Source Serif 4",Georgia,"Times New Roman",serif;
+        --sans: "Source Sans 3",system-ui,sans-serif;
+        --shadow: 0 5px 22px #26343a0b;
+        --space-24: 24px;
+        --space-12: 12px;
+        --space-16: 16px;
+        --atlas-petrol: #24566A;
+        --atlas-terracotta: #A45B3E;
+      }
+
+      html[data-theme=dark] {
+        color-scheme: dark;
+        --bg: #17242B;
+        --paper: #23353D;
+        --ink: #E9EFEB;
+        --muted: #BCCBC4;
+        --accent: #93C5D4;
+        --rust: #E7A88B;
+        --line: #78897D;
+        --soft: #30434A;
+        --shadow: none;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 80px;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 18px/1.65 var(--serif);
+      }
+
+      a {
+        color: var(--accent);
+        text-underline-offset: 3px;
+        overflow-wrap: anywhere;
+      }
+
+      button,summary,a {
+        touch-action: manipulation;
+      }
+
+      button {
+        font: 600 .87rem var(--sans);
+        cursor: pointer;
+        padding: .65rem .85rem;
+        background: var(--paper);
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+      }
+
+      button:hover {
+        background: var(--soft);
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--rust);
+        outline-offset: 4px;
+      }
+
+      h1,h2,h3,h4 {
+        line-height: 1.23;
+        margin: 0 0 .65em;
+      }
+
+      h1 {
+        font-size: clamp(2rem,5vw,3.5rem);
+        font-weight: 650;
+        letter-spacing: -.035em;
+      }
+
+      h2 {
+        font-size: clamp(1.5rem,3vw,2.15rem);
+      }
+
+      h3 {
+        font-size: 1.35rem;
+        color: var(--accent);
+        margin-top: 1.35rem;
+      }
+
+      h4 {
+        font-size: 1.04rem;
+        margin-top: .45rem;
+      }
+
+      p {
+        margin: 0 0 .9em;
+      }
+
+      strong {
+        color: var(--accent);
+        font-weight: 750;
+      }
+
+      small,.mini,.source,figcaption,.meta,.label,.eyebrow {
+        font-family: var(--sans);
+        font-size: .81rem;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+
+      .skip {
+        position: absolute;
+        left: -999px;
+      }
+
+      .skip:focus {
+        left: 1rem;
+        top: 1rem;
+        z-index: 99;
+        background: var(--paper);
+        padding: 1rem;
+      }
+
+      /* 02. Cabeçalho, navegação e controles */
+
+      .masthead {
+        background: var(--atlas-petrol);
+        color: #fff;
+        border-bottom: 4px solid #A45B3E;
+      }
+
+      .mast-inner {
+        max-width: 1180px;
+        margin: auto;
+        padding: 14px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        font: 600 .88rem var(--sans);
+      }
+
+      .masthead a,.masthead button {
+        color: white;
+      }
+
+      .masthead button {
+        background: transparent;
+        border-color: #c9d8d7;
+      }
+
+      .nav {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      main {
+        max-width: 1180px;
+        margin: auto;
+        padding: 36px 24px 56px;
+      }
+
+      .hero {
+        max-width: 900px;
+      }
+
+      .eyebrow {
+        text-transform: uppercase;
+        letter-spacing: .12em;
+        color: var(--rust);
+        font-weight: 700;
+      }
+
+      .subtitle {
+        font-size: 1.2rem;
+        color: var(--accent);
+      }
+
+      .filter-panel {
+        margin: 30px 0;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 20px;
+        display: grid;
+        grid-template-columns: 1.2fr 1fr auto;
+        gap: var(--space-12);
+        align-items: end;
+        font: .94rem var(--sans);
+      }
+
+      label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 5px;
+      }
+
+      input,select {
+        width: 100%;
+        min-width: 0;
+        color: var(--ink);
+        background: var(--bg);
+        font: inherit;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: .65rem;
+      }
+
+      button {
+        min-height: 42px;
+      }
+
+      [hidden] {
+        display: none!important;
+      }
+
+      .instruction {
+        font: .95rem/1.6 var(--sans);
+        color: var(--muted);
+      }
+
+      /* 03. Grade temática e capas dos cartões */
+
+      .concept-section {
+        margin: 36px 0;
+      }
+
+      .concept-section h2 {
+        font-size: clamp(1.25rem,2.6vw,1.85rem);
+        color: var(--accent);
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 12px;
+      }
+
+      .flash-grid {
+        display: grid;
+        grid-template-columns: repeat(4,minmax(0,1fr));
+        gap: var(--space-16);
+        align-items: start;
+      }
+
+      .flash {
+        min-width: 0;
+        border-radius: 5px;
+        box-shadow: var(--shadow);
+        background: var(--paper);
+        border: 1px solid var(--line);
+        overflow: hidden;
+      }
+
+      .flash>summary {
+        list-style: none;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        gap: 15px;
+        background: var(--fc,#24566A);
+        color: white;
+        min-height: 205px;
+        padding: 24px 17px;
+        position: relative;
+        font: 700 1.32rem/1.25 var(--serif);
+        overflow-wrap: anywhere;
+      }
+
+      .flash>summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .flash>summary::before {
+        content: '';
+        position: absolute;
+        inset: 9px;
+        border: 1px solid #ffffff75;
+        pointer-events: none;
+      }
+
+      .flash>summary::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 4px;
+        background: #ffffff44;
+      }
+
+      .flash>summary:hover {
+        filter: brightness(.93);
+      }
+
+      .flash>summary:focus-visible {
+        outline-offset: -5px;
+        outline-color: white;
+      }
+
+      .flash small,.card-kicker {
+        color: #fff;
+        font: 600 .72rem/1.4 var(--sans);
+      }
+
+      .card-kicker {
+        letter-spacing: .085em;
+      }
+
+      .flash-body {
+        padding: 20px;
+      }
+
+      .flash-body h4 {
+        color: var(--accent);
+        font-size: 1.15rem;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 5px;
+      }
+
+      .flash-body p {
+        margin-bottom: 1em;
+      }
+
+      .flash-body ul {
+        padding: 0;
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: var(--space-12);
+      }
+
+      .flash-body li {
+        padding: 14px;
+        background: var(--soft);
+        border-left: 3px solid var(--rust);
+        border-radius: 3px;
+        overflow-wrap: anywhere;
+      }
+
+      .flash-body .mini {
+        color: var(--muted);
+      }
+
+      /* 04. Janela de leitura: conteúdo clonado do cartão original */
+
+      dialog {
+        width: min(760px,calc(100% - 28px));
+        max-height: 90vh;
+        overflow: auto;
+        background: var(--paper);
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        padding: clamp(16px,4vw,32px);
+        box-shadow: 0 18px 80px #0004;
+      }
+
+      dialog::backdrop {
+        background: #10191dcc;
+      }
+
+      .dialog-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        gap: var(--space-16);
+        border-bottom: 4px solid var(--dialog-accent,var(--accent));
+        padding-bottom: 14px;
+      }
+
+      .dialog-head h2 {
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .dialog-head button {
+        flex: none;
+      }
+
+      dialog .flash-body {
+        padding: 20px 0 0;
+      }
+
+      footer {
+        border-top: 1px solid var(--line);
+        padding: var(--space-24);
+        text-align: center;
+        color: var(--muted);
+        font: .9rem/1.6 var(--sans);
+      }
+
+      /* 05. Responsividade, movimento e impressão */
+
+      @media(max-width:1000px) {
+        .flash-grid {
+          grid-template-columns: repeat(3,minmax(0,1fr));
+        }
+      }
+
+      @media(max-width:760px) {
+        .flash-grid {
+          grid-template-columns: repeat(2,minmax(0,1fr));
+        }
+        .filter-panel {
+          grid-template-columns: 1fr 1fr;
+        }
+        .filter-panel button {
+          grid-column: 1/-1;
+        }
+      }
+
+      @media(max-width:480px) {
+        main {
+          padding: 24px 15px 40px;
+        }
+        .mast-inner {
+          padding: 12px 15px;
+        }
+        .flash-grid,.filter-panel,.flash-body ul {
+          grid-template-columns: minmax(0,1fr);
+        }
+        .flash>summary {
+          min-height: 160px;
+        }
+        .dialog-head h2 {
+          font-size: 1.35rem;
+        }
+        .filter-panel {
+          padding: 14px;
+        }
+      }
+
+      @media(prefers-reduced-motion:reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+
+      @media print {
+        body {
+          background: white;
+          color: black;
+          font-size: 11pt;
+        }
+        main {
+          max-width: none;
+          padding: 0;
+        }
+        .masthead,.filter-panel,.instruction,footer,dialog,.skip,.flash small,.card-kicker {
+          display: none!important;
+        }
+        .concept-section {
+          margin: 18pt 0;
+        }
+        .flash-grid {
+          display: block;
+        }
+        .flash {
+          break-inside: avoid;
+          margin: 0 0 12pt;
+          border: 1px solid #888;
+          box-shadow: none;
+        }
+        .flash>summary {
+          min-height: 0;
+          padding: 10pt;
+          background: white;
+          color: black;
+          align-items: start;
+          text-align: left;
+          font-size: 13pt;
+        }
+        .flash>summary::before,.flash>summary::after {
+          display: none;
+        }
+        .flash-body {
+          display: block!important;
+          padding: 0 10pt 5pt;
+          color: black;
+        }
+        .flash-body h4 {
+          color: black;
+        }
+        .flash-body li {
+          background: white;
+          border-color: #777;
+        }
+        .concept-section[hidden],.flash[hidden] {
+          display: block!important;
+        }
+      }
+    
+/* Navegação entre sumário, aula e caderno de conceitos */
+.st-course-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem 1rem;
+  padding: .65rem 1rem;
+  background: var(--paper, var(--bg));
+  border-bottom: 1px solid var(--line);
+  font: 600 .85rem/1.5 var(--sans, system-ui, sans-serif);
+}
+.st-course-nav a {
+  color: var(--accent, var(--green, var(--ink)));
+  text-decoration: underline;
+  text-underline-offset: .16em;
+  padding: .2rem .4rem;
+}
+@media print { .st-course-nav { display: none; } }
+</style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Ir para os conceitos</a>
+    <!-- 01. Cabeçalho e apresentação -->
+    <header class="masthead">
+      <div class="mast-inner">
+        <span>Dicionário para não ser trouxa | prof. Eliaquim Timóteo</span>
+        <nav aria-label="Navegação" class="nav"><a href="S-T-3-4-sindicalismo-aula.html">Voltar à aula</a><button aria-pressed="false" id="theme" type="button">Modo escuro</button></nav>
+      </div>
+    </header>
+<!-- Navegação entre páginas da disciplina: editar os destinos relativos aqui. -->
+<nav class="st-course-nav" aria-label="Navegação da disciplina">
+  <a href="sociologia-do-trabalho.html">Sumário da disciplina</a>
+  <a href="S-T-3-4-sindicalismo-aula.html">Voltar à aula</a>
+</nav>
+
+    <main id="main">
+      <div class="hero">
+        <p class="eyebrow">Sociologia do Trabalho · Unidade III · Aula 3.4</p>
+        <h1>Caderno de conceitos</h1>
+        <p class="subtitle">Trabalho, sindicalismo e suas relações com outros movimentos sociais</p>
+        <p>Revise os conceitos, suas explicações e exemplos, seguindo a organização temática da aula.</p>
+      </div>
+      <!-- 02. Busca e filtro -->
+      <div class="filter-panel" id="tools">
+        <div><label for="search">Pesquisar conceitos</label><input id="search" placeholder="Nome, definição ou exemplo" type="search"/></div>
+        <div><label for="filter">Tópico da aula</label><select id="filter"><option value="all">Todas as seções</option><option value="t1">1. Da condição de classe à organização coletiva</option><option value="t2">2. Sindicalismo: organizações, instituições e estratégias</option><option value="t4">4. Sindicalismo e outros movimentos sociais</option><option value="t5">5. Direitos trabalhistas: conquistas, disputas e retrocessos</option><option value="t6">6. Crise ou transformação do sindicalismo?</option></select></div>
+        <button id="reset" type="button">Limpar filtros</button>
+      </div>
+      <noscript>
+        <style>
+          #tools,#theme {
+            display: none;
+          }
+        </style>
+        <p>Selecione um cartão para expandir seu conteúdo.</p>
+      </noscript>
+      <p class="instruction">Selecione um cartão para consultar o conceito e os exemplos. Use Esc ou o botão Fechar para retornar à grade.</p>
+      <!-- 03. Cartões originais agrupados por tópico; fonte única de conteúdo -->
+      <!-- 03.01. Grupo temático t1: editar títulos, definições, funcionamento e exemplos nos cartões abaixo -->
+      <section aria-labelledby="heading-t1" class="concept-section" data-section="t1">
+        <h2 id="heading-t1">1. Da condição de classe à organização coletiva</h2>
+        <div class="flash-grid">
+          <!-- Cartão 01 | fc-t1-1: conteúdo e cor local (--fc) -->
+          <details class="flash" id="fc-t1-1" style="--fc:#24566A">
+            <summary><span class="card-kicker">SOCIOLOGIA DO TRABALHO</span>Formação de classe<small>Consultar conceito e exemplos</small></summary>
+            <div class="flash-body">
+              <h4>O que é?</h4>
+              <p>Na perspectiva de Thompson, é o processo histórico pelo qual trabalhadores, a partir de experiências sociais e conflitos compartilhados, reconhecem interesses comuns e se constituem como sujeitos coletivos.</p>
+              <h4>Como funciona?</h4>
+              <p>A existência de condições econômicas semelhantes não produz automaticamente uma identidade de classe. As experiências de exploração, as tradições culturais, as relações de solidariedade e a participação em conflitos contribuem para a construção dessa identidade.</p>
+              <h4>Exemplos</h4>
+              <ul>
+                <li>As mobilizações operárias de 1917, em São Paulo, aproximaram trabalhadores de diferentes fábricas em torno de reivindicações relacionadas aos salários e às condições de trabalho.</li>
+                <li>Trabalhadores de uma empresa podem superar a competição entre diferentes setores ao reconhecerem problemas comuns relacionados às jornadas e à remuneração.</li>
+              </ul>
+            </div>
+          </details>
+          <!-- Cartão 02 | fc-t1-2: conteúdo e cor local (--fc) -->
+          <details class="flash" id="fc-t1-2" style="--fc:#677653">
+            <summary><span class="card-kicker">SOCIOLOGIA DO TRABALHO</span>Solidariedade de classe<small>Consultar conceito e exemplos</small></summary>
+            <div class="flash-body">
+              <h4>O que é?</h4>
+              <p>Relação de cooperação e compromisso mútuo entre trabalhadores, construída mediante o reconhecimento de interesses compartilhados.</p>
+              <h4>Como funciona?</h4>
+              <p>A solidariedade permite enfrentar coletivamente problemas que seriam mais difíceis de resolver individualmente. Sua construção exige lidar com diferenças profissionais, econômicas, raciais e de gênero, sem necessariamente eliminá-las.</p>
+              <h4>Exemplos</h4>
+              <ul>
+                <li>Trabalhadores de uma categoria podem contribuir financeiramente para manter uma mobilização grevista de outra categoria.</li>
+                <li>Trabalhadores efetivos podem apoiar reivindicações de trabalhadores terceirizados por melhores condições de segurança e proteção laboral.</li>
+              </ul>
+            </div>
+          </details>
+          <!-- Cartão 03 | fc-t1-3: conteúdo e cor local (--fc) -->
+          <details class="flash" id="fc-t1-3" style="--fc:#A45B3E">
+            <summary><span class="card-kicker">SOCIOLOGIA DO TRABALHO</span>Ação coletiva<small>Consultar conceito e exemplos</small></summary>
+            <div class="flash-body">
+              <h4>O que é?</h4>
+              <p>Atuação coordenada de indivíduos ou grupos que procuram alcançar objetivos compartilhados ou transformar determinada situação social.</p>
+              <h4>Como funciona?</h4>
+              <p>Depende da comunicação, da organização, da disponibilidade de recursos e da construção de objetivos comuns. Pode ocorrer por meio de sindicatos, associações, movimentos sociais ou redes informais de organização.</p>
+              <h4>Exemplos</h4>
+              <ul>
+                <li>Em 1857, trabalhadores negros que atuavam como ganhadores em Salvador interromperam coletivamente suas atividades em resistência às imposições das autoridades municipais.</li>
+                <li>Em 2020, entregadores por aplicativos organizaram paralisações em diferentes cidades brasileiras durante o Breque dos Apps.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </section>
+      <!-- 03.02. Grupo temático t2: editar títulos, definições, funcionamento e exemplos nos cartões abaixo -->
+      <section aria-labelledby="heading-t2" class="concept-section" data-section="t2">
+        <h2 id="heading-t2">2. Sindicalismo: organizações, instituições e estratégias</h2>
+        <div class="flash-grid">
+          <!-- Cartão 04 | fc-t2-1: conteúdo e cor local (--fc) -->
+          <details class="flash" id="fc-t2-1" style="--fc:#526D70">
+            <summary><span class="card-kicker">SOCIOLOGIA DO TRABALHO</span>Sindicato<small>Consultar conceito e exemplos</small></summary>
+            <div class="flash-body">
+              <h4>O que é?</h4>
+              <p>Organização constituída para representar e defender os interesses coletivos de determinada categoria profissional ou econômica.</p>
+              <h4>Como funciona?</h4>
+              <p>No caso dos sindicatos de trabalhadores, sua atuação envolve a organização de assembleias, a defesa de direitos, a representação institucional e a negociação de condições de trabalho com os empregadores.</p>
+              <h4>Exemplos</h4>
+              <ul>
+                <li>Um sindicato de professores pode representar a categoria em negociações sobre remuneração, carreira e condições de trabalho.</li>
+                <li>Um sindicato de trabalhadores rurais pode orientar seus representados sobre direitos trabalhistas e previdenciários.</li>
+              </ul>
+            </div>
+          </details>
+          <!-- Cartão 05 | fc-t2-2: conteúdo e cor local (--fc) -->
+          <details class="flash" id="fc-t2-2" style="--fc:#78627A">
+            <summary><span class="card-kicker">SOCIOLOGIA DO TRABALHO</span>Sindicalismo<small>Consultar conceito e exemplos</small></summary>
+            <div class="flash-body">
+              <h4>O que é?</h4>
+              <p>Conjunto de práticas, instituições, movimentos e projetos políticos relacionados à organização sindical e à representação coletiva dos interesses dos trabalhadores.</p>
+              <h4>Como funciona?</h4>
+              <p>Abrange diferentes estratégias de atuação, como negociação coletiva, greves, formação política e participação em debates públicos. Suas orientações variam conforme os contextos históricos e as relações entre trabalhadores, empregadores e Estado.</p>
+              <h4>Exemplos</h4>
+              <ul>
+                <li>O novo sindicalismo brasileiro, fortalecido pelas mobilizações do ABC paulista entre 1978 e 1980, articulou reivindicações trabalhistas e lutas pela democratização.</li>
+                <li>Sindicatos de diferentes categorias podem atuar conjuntamente em campanhas nacionais pela ampliação dos direitos trabalhistas.</li>
+              </ul>
+            </div>
+          </details>
+          <!-- Cartão 06 | fc-t2-3: conteúdo e cor local (--fc) -->
+          <details class="flash" id="fc-t2-3" style="--fc:#92713D">
+            <summary><span class="card-kicker">SOCIOLOGIA DO TRABALHO</span>Repertório de ação coletiva<small>Consultar conceito e exemplos</small></summary>
+            <div class="flash-body">
+              <h4>O que é?</h4>
+              <p>Conceito desenvolvido por Charles Tilly para compreender o conjunto de formas de mobilização e reivindicação historicamente conhecidas e disponíveis aos grupos sociais.</p>
+              <h4>Como funciona?</h4>
+              <p>Os grupos aprendem, reproduzem e transformam estratégias de mobilização a partir de experiências anteriores. A escolha dessas estratégias depende dos recursos disponíveis, das relações de poder e das circunstâncias políticas de cada conflito.</p>
+              <h4>Exemplos</h4>
+              <ul>
+                <li>As mobilizações dos metalúrgicos do ABC paulista combinaram assembleias, greves e organização nos locais de trabalho.</li>
+                <li>Trabalhadores vinculados a plataformas digitais podem combinar paralisações, campanhas nas redes sociais e mobilizações em espaços públicos.</li>
+              </ul>
+            </div>
+          </details>
+          <!-- Cartão 07 | fc-t2-4: conteúdo e cor local (--fc) -->
+          <details class="flash" id="fc-t2-4" style="--fc:#805044">
+            <summary><span class="card-kicker">SOCIOLOGIA DO TRABALHO</span>Greve<small>Consultar conceito e exemplos</small></summary>
+            <div class="flash-body">
+              <h4>O que é?</h4>
+              <p>Suspensão coletiva e temporária das atividades de trabalho, utilizada como instrumento de pressão para defender interesses, reivindicar direitos ou contestar determinadas condições laborais.</p>
+              <h4>Como funciona?</h4>
+              <p>Ao interromper suas atividades, os trabalhadores tornam visível a dependência das organizações em relação ao seu trabalho. A greve pode favorecer negociações, mas seus resultados dependem das relações de força e das condições políticas e econômicas.</p>
+              <h4>Exemplos</h4>
+              <ul>
+                <li>A greve geral de 1917, em São Paulo, mobilizou trabalhadores em torno de reivindicações relacionadas à remuneração, à jornada e às condições de vida.</li>
+                <li>Uma categoria profissional pode interromper suas atividades para reivindicar o pagamento de salários atrasados ou o cumprimento de direitos existentes.</li>
+              </ul>
+            </div>
+          </details>
+          <!-- Cartão 08 | fc-t2-5: conteúdo e cor local (--fc) -->
+          <details class="flash" id="fc-t2-5" style="--fc:#24566A">
+            <summary><span class="card-kicker">SOCIOLOGIA DO TRABALHO</span>Negociação coletiva<small>Consultar conceito e exemplos</small></summary>
+            <div class="flash-body">
+              <h4>O que é?</h4>
+              <p>Processo de discussão entre representantes dos trabalhadores e dos empregadores destinado à definição de condições coletivas de trabalho e à composição de interesses divergentes.</p>
+              <h4>Como funciona?</h4>
+              <p>As partes apresentam reivindicações, propostas e contrapropostas. No Brasil, as negociações podem resultar em acordos ou convenções coletivas de trabalho. Seus resultados dependem da capacidade de representação, mobilização e negociação das partes.</p>
+              <h4>Exemplos</h4>
+              <ul>
+                <li>Um sindicato de trabalhadores e uma empresa podem negociar um acordo coletivo sobre horários de trabalho e períodos de descanso.</li>
+                <li>Sindicatos de trabalhadores e de empregadores podem estabelecer uma convenção coletiva que defina reajustes salariais para determinada categoria.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </section>
+      <!-- 03.03. Grupo temático t4: editar títulos, definições, funcionamento e exemplos nos cartões abaixo -->
+      <section aria-labelledby="heading-t4" class="concept-section" data-section="t4">
+        <h2 id="heading-t4">4. Sindicalismo e outros movimentos sociais</h2>
+        <div class="flash-grid">
+          <!-- Cartão 09 | fc-t4-1: conteúdo e cor local (--fc) -->
+          <details class="flash" id="fc-t4-1" style="--fc:#677653">
+            <summary><span class="card-kicker">SOCIOLOGIA DO TRABALHO</span>Sindicalismo de movimento social<small>Consultar conceito e exemplos</small></summary>
+            <div class="flash-body">
+              <h4>O que é?</h4>
+              <p>Orientação sindical caracterizada pela articulação entre organizações de trabalhadores e outros movimentos sociais, ampliando as reivindicações para além das relações imediatas de trabalho.</p>
+              <h4>Como funciona?</h4>
+              <p>Relaciona demandas trabalhistas a problemas como acesso à moradia, alimentação, transporte, igualdade racial e direitos das mulheres. Essas alianças podem ampliar a capacidade de mobilização política sem exigir a subordinação dos movimentos aos sindicatos.</p>
+              <h4>Exemplos</h4>
+              <ul>
+                <li>A Marcha das Margaridas articula sindicatos rurais, organizações feministas e movimentos de mulheres do campo, da floresta e das águas em torno de diferentes reivindicações sociais.</li>
+                <li>Sindicatos podem atuar conjuntamente com movimentos de moradia e associações comunitárias em campanhas pela redução do custo de vida.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </section>
+      <!-- 03.04. Grupo temático t5: editar títulos, definições, funcionamento e exemplos nos cartões abaixo -->
+      <section aria-labelledby="heading-t5" class="concept-section" data-section="t5">
+        <h2 id="heading-t5">5. Direitos trabalhistas: conquistas, disputas e retrocessos</h2>
+        <div class="flash-grid">
+          <!-- Cartão 10 | fc-t5-1: conteúdo e cor local (--fc) -->
+          <details class="flash" id="fc-t5-1" style="--fc:#526D70">
+            <summary><span class="card-kicker">SOCIOLOGIA DO TRABALHO</span>Corporativismo sindical<small>Consultar conceito e exemplos</small></summary>
+            <div class="flash-body">
+              <h4>O que é?</h4>
+              <p>Modelo de organização sindical no qual o Estado enquadra e regula a representação dos interesses profissionais e econômicos mediante estruturas institucionalmente reconhecidas.</p>
+              <h4>Como funciona?</h4>
+              <p>O Estado estabelece regras de organização, reconhecimento e representação das categorias. Esse modelo pode combinar a institucionalização de direitos trabalhistas com mecanismos de controle sobre a autonomia e a atuação política dos sindicatos.</p>
+              <h4>Exemplos</h4>
+              <ul>
+                <li>Durante o governo Vargas, a organização sindical brasileira foi estruturada mediante mecanismos de reconhecimento e controle estatal.</li>
+                <li>A unicidade sindical, mantida pela Constituição de 1988, constitui uma permanência institucional da tradição corporativista, embora inserida em um contexto de maior liberdade sindical.</li>
+              </ul>
+            </div>
+          </details>
+          <!-- Cartão 11 | fc-t5-2: conteúdo e cor local (--fc) -->
+          <details class="flash" id="fc-t5-2" style="--fc:#A45B3E">
+            <summary><span class="card-kicker">SOCIOLOGIA DO TRABALHO</span>Autonomia sindical<small>Consultar conceito e exemplos</small></summary>
+            <div class="flash-body">
+              <h4>O que é?</h4>
+              <p>Capacidade das organizações sindicais de definir suas estruturas, representantes, reivindicações e estratégias sem interferência indevida do Estado ou dos empregadores.</p>
+              <h4>Como funciona?</h4>
+              <p>Pressupõe liberdade de deliberação, organização interna e atuação política. Sua efetivação depende tanto das garantias jurídicas quanto das condições materiais e institucionais que permitem aos trabalhadores exercer essa liberdade.</p>
+              <h4>Exemplos</h4>
+              <ul>
+                <li>O artigo 8º da Constituição Federal de 1988 estabelece a liberdade de associação sindical e proíbe a interferência e a intervenção do poder público na organização sindical.</li>
+                <li>Trabalhadores exercem sua autonomia sindical quando elegem representantes e definem suas reivindicações sem imposições dos empregadores.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </section>
+      <!-- 03.05. Grupo temático t6: editar títulos, definições, funcionamento e exemplos nos cartões abaixo -->
+      <section aria-labelledby="heading-t6" class="concept-section" data-section="t6">
+        <h2 id="heading-t6">6. Crise ou transformação do sindicalismo?</h2>
+        <div class="flash-grid">
+          <!-- Cartão 12 | fc-t6-1: conteúdo e cor local (--fc) -->
+          <details class="flash" id="fc-t6-1" style="--fc:#78627A">
+            <summary><span class="card-kicker">SOCIOLOGIA DO TRABALHO</span>Sindicalização<small>Consultar conceito e exemplos</small></summary>
+            <div class="flash-body">
+              <h4>O que é?</h4>
+              <p>Processo de associação dos trabalhadores a organizações sindicais. A taxa de sindicalização expressa a proporção de trabalhadores associados a sindicatos em determinada população.</p>
+              <h4>Como funciona?</h4>
+              <p>A taxa é calculada dividindo-se o número de trabalhadores associados pelo total de trabalhadores da população considerada e multiplicando-se o resultado por 100. A filiação sindical não equivale necessariamente à participação ativa nas mobilizações coletivas.</p>
+              <p class="mini" aria-label="Taxa de sindicalização: trabalhadores associados divididos pelo total da população considerada, multiplicado por cem">TS = (Trabalhadores associados ÷ Total da população considerada) × 100</p>
+              <h4>Exemplos</h4>
+              <ul>
+                <li>Segundo o IBGE, a taxa de sindicalização da população ocupada brasileira passou de 16,1%, em 2012, para 8,8%, em 2025.</li>
+                <li>Se uma categoria possui 2.000 trabalhadores e 500 deles são associados a sindicatos, sua taxa de sindicalização corresponde a 25%.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </section>
+      <p hidden="" id="empty" role="status">Nenhum conceito encontrado. Experimente outros termos ou limpe os filtros.</p>
+    </main>
+    <!-- 04. Janela de leitura -->
+    <dialog aria-labelledby="reader-title" id="reader">
+      <div class="dialog-head">
+        <h2 id="reader-title"></h2>
+        <button id="close" type="button">Fechar</button>
+      </div>
+      <div id="reader-content"></div>
+    </dialog>
+    <!-- 05. Rodapé -->
+    <footer>Sociologia do Trabalho · Aula 3.4 · Atlas das conquistas<br/><a href="S-T-3-4-sindicalismo-aula.html">Voltar à aula</a></footer>
+    <!-- 06. Interações -->
+    <script>
+/* 01. Tema compartilhado com a aula */
+const root = document.documentElement, theme = document.querySelector('#theme');
+function setTheme(t) {
+  root.dataset.theme = t; theme.textContent = t === 'dark' ? 'Modo claro' : 'Modo escuro'; theme.setAttribute('aria-pressed', String(t === 'dark')); try {
+    localStorage.setItem('atlas34-theme', t);
+  }
+    catch (e) { }
+}
+let initial = 'light';
+try {
+  initial = localStorage.getItem('atlas34-theme') || 'light';
+}
+catch (e) { }
+setTheme(initial === 'dark' ? 'dark' : 'light');
+theme.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+/* 02. Pesquisa sem distinção de acentos e filtro combinado */
+const cards = [...document.querySelectorAll('details.flash')], sections = [...document.querySelectorAll('.concept-section')], search = document.querySelector('#search'), filter = document.querySelector('#filter'), empty = document.querySelector('#empty');
+const normalize = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR');
+function applyFilter() {
+  const words = normalize(search.value.trim()).split(/\s+/).filter(Boolean); let any = false; for (const section of sections) {
+    let visible = false;
+    for (const card of section.querySelectorAll('.flash')) {
+      const match = (filter.value === 'all' || filter.value === section.dataset.section) && words.every(w => normalize(card.textContent).includes(w));
+      card.hidden = !match;
+      visible ||= match;
+    }
+    section.hidden = !visible;
+    any ||= visible;
+  } empty.hidden = any;
+}
+search.addEventListener('input', applyFilter);
+filter.addEventListener('change', applyFilter);
+document.querySelector('#reset').addEventListener('click', () => { search.value = ''; filter.value = 'all'; applyFilter(); search.focus(); });
+/* 03. Leitura modal progressiva; details funciona sem JavaScript */
+const dialog = document.querySelector('#reader'), title = document.querySelector('#reader-title'), content = document.querySelector('#reader-content'), close = document.querySelector('#close');
+let origin = null;
+if (typeof dialog.showModal === 'function') {
+  for (const card of cards) {
+    const summary = card.querySelector('summary');
+    summary.setAttribute('aria-haspopup', 'dialog');
+    summary.addEventListener('click', e => { e.preventDefault(); origin = summary; const copy = summary.cloneNode(true); copy.querySelectorAll('small,.card-kicker').forEach(n => n.remove()); title.textContent = copy.textContent.trim(); dialog.style.setProperty('--dialog-accent', card.style.getPropertyValue('--fc')); content.replaceChildren(card.querySelector('.flash-body').cloneNode(true)); dialog.showModal(); dialog.scrollTop = 0; close.focus(); });
+  }
+  close.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', e => {
+    if (e.target !== dialog)
+      return; const r = dialog.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+      dialog.close();
+  });
+  dialog.addEventListener('close', () => { content.replaceChildren(); origin?.focus(); });
+}
+/* 04. Impressão integral, sem afetar o estado de leitura */
+let printState = [];
+window.addEventListener('beforeprint', () => { printState = cards.map(c => c.open); cards.forEach(c => c.open = true); });
+window.addEventListener('afterprint', () => cards.forEach((c, i) => c.open = printState[i] || false));
+</script>
+  </body>
+</html>

@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<!-- SOCIOLOGIA DO TRABALHO | 3.2 | FLASHCARDS
+  01. CSS: identidade, cores, tipografia e componentes no bloco style.
+  02. HTML: cabeçalho, navegação, tópicos e cartões em main; imagens e fontes junto às figuras.
+  03. JavaScript: tema, filtros e interações no bloco script ao final.
+  Manter IDs, classes e caminhos relativos; preservar a ordem das regras CSS.
+-->
+
+<html data-theme="light" lang="pt-BR">
+<head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Flashcards | Sociologia do Trabalho 3.2</title>
+<style>
+/* 01 Identidade editorial C */
+:root {
+  color-scheme: light;
+  --bg: #f3efe5;
+  --paper: #fffcf4;
+  --ink: #292922;
+  --muted: #5e5b51;
+  --green: #234b3c;
+  --wine: #823c35;
+  --ochre: #856239;
+  --line: #d8cdbb;
+  --soft: #eee8da;
+  --sage: #e6ece3;
+  --rose: #f1e3dc;
+  --sagebar: #78917c;
+  --blue: #557a8b;
+  --serif: Georgia,"Times New Roman",serif;
+  --sans: system-ui,Arial,sans-serif;
+}
+html[data-theme=dark] {
+  color-scheme: dark;
+  --bg: #171d1b;
+  --paper: #202a25;
+  --ink: #ede9dd;
+  --muted: #c3c5b9;
+  --green: #a8cfb9;
+  --wine: #edb4a5;
+  --ochre: #dfc18c;
+  --line: #45534a;
+  --soft: #27332b;
+  --sage: #233c32;
+  --rose: #392c2c;
+  --sagebar: #91ad9c;
+  --blue: #9bc0d0;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 18px/1.72 var(--serif);
+}
+a {
+  color: var(--green);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+button,summary {
+  cursor: pointer;
+}
+button {
+  font: 600 .85rem var(--sans);
+  padding: .75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--green);
+}
+:focus-visible {
+  outline: 3px solid var(--ochre);
+  outline-offset: 3px;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 16px;
+}
+h1,h2,h3,h4 {
+  line-height: 1.22;
+  color: var(--green);
+  margin: 0 0 .7rem;
+}
+h1 {
+  font-size: clamp(2.15rem,5vw,3.8rem);
+  letter-spacing: -.035em;
+  max-width: 1000px;
+}
+h2 {
+  font-size: clamp(1.65rem,3.2vw,2.35rem);
+  letter-spacing: -.025em;
+}
+h3 {
+  font-size: 1.36rem;
+  color: var(--wine);
+  margin-top: 1.7rem;
+}
+h4 {
+  font-size: 1.1rem;
+}
+p {
+  margin: 0 0 1rem;
+}
+p:last-child {
+  margin-bottom: 0;
+}
+.eyebrow,.caption,figcaption,.note,.meta {
+  font: .82rem/1.5 var(--sans);
+  color: var(--muted);
+}
+.eyebrow {
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--wine);
+}
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+.skip:focus {
+  left: 10px;
+  top: 10px;
+  z-index: 100;
+  background: var(--paper);
+  padding: 1rem;
+}
+/* 02 Cabeçalho e sumário */
+.brand {
+  background: #233d32;
+  color: #fff9ea;
+  border-bottom: 4px solid #a56d4a;
+}
+.brand-inner,.hero-inner,main,.nav-inner,footer {
+  max-width: 1160px;
+  margin: auto;
+  padding: 0 1.5rem;
+}
+.brand-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: .7rem;
+  padding-bottom: .7rem;
+  font: 600 .85rem var(--sans);
+}
+.brand button {
+  background: transparent;
+  color: #fff9ea;
+  border-color: #b6c5bc;
+}
+.hero {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.hero-inner {
+  padding-top: 3rem;
+  padding-bottom: 2.4rem;
+}
+.hero .eyebrow {
+  margin-bottom: 1rem;
+}
+.hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0,2fr) minmax(0,1fr);
+  gap: 2rem;
+  align-items: end;
+}
+.hero-ask {
+  border-left: 4px solid var(--ochre);
+  padding: 1rem 1.1rem;
+  background: var(--sage);
+  font-size: 1.18rem;
+}
+.meta {
+  margin-top: 1.4rem;
+}
+.nav-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding-top: 1.1rem;
+  padding-bottom: 1.1rem;
+}
+.nav-inner a {
+  font: 600 .79rem var(--sans);
+  padding: .5rem .7rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  text-decoration: none;
+  border-radius: 3px;
+}
+main {
+  padding-bottom: 2rem;
+}
+.chapter {
+  padding: clamp(1.1rem,3vw,2.5rem);
+  margin: 0 0 1.5rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--green);
+  box-shadow: 0 5px 22px #453b2510;
+}
+.chapter:nth-child(3n/**/+2) {
+  border-top-color: var(--wine);
+}
+.chapter:nth-child(3n) {
+  border-top-color: var(--ochre);
+}
+.chapter h2 {
+  padding-bottom: .8rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 1.2rem;
+}
+.chapter>p:not(.note):not(.caption) {
+  text-align: justify;
+  hyphens: auto;
+  max-width: 86ch;
+  margin-inline: auto;
+}
+.chapter>h3,.chapter>h2 {
+  max-width: 100%;
+}
+.chapter .lead {
+  font-size: 1.1em;
+}
+.chapter ul {
+  padding-left: 1.3em;
+}
+.note {
+  margin: .7rem 0 1.1rem;
+}
+.objective {
+  background: var(--sage);
+  padding: 1rem 1.3rem;
+  border-left: 4px solid var(--green);
+}
+/* 03 Documentação integrada */
+.document-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 1rem;
+  margin: 1.2rem 0 1.6rem;
+  align-items: start;
+}
+.document-grid.single {
+  grid-template-columns: 1fr;
+  max-width: 86ch;
+  margin-inline: auto;
+}
+.document-grid.n3 {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+}
+.document {
+  margin: 0;
+  min-width: 0;
+  padding: 1rem;
+  border-top: 2px solid var(--ochre);
+  background: var(--soft);
+  font-size: .95rem;
+}
+.document h4 {
+  margin: .4rem 0;
+}
+.document p {
+  margin: .45rem 0;
+}
+.document a {
+  font: 600 .82rem var(--sans);
+}
+.document img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+  object-fit: contain;
+  background: var(--soft);
+}
+.photo figcaption {
+  margin-top: .7rem;
+}
+.photo .interpret,.source .interpret {
+  border-top: 1px solid var(--line);
+  padding-top: .5rem;
+  color: var(--ink);
+  font-size: .95rem;
+}
+.document-grid.single .photo {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap: 1rem;
+}
+.document-grid.single .photo img {
+  max-height: 360px;
+}
+.document-grid.single .photo .interpret {
+  grid-column: 1/-1;
+}
+.fallback {
+  font: .8rem var(--sans);
+  color: var(--muted);
+}
+/* 04 Dados, diagramas e tabelas */
+.tablewrap {
+  overflow-x: auto;
+  margin: 1rem 0 1.3rem;
+  border: 1px solid var(--line);
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font: .91rem/1.5 var(--sans);
+}
+th,td {
+  padding: .75rem .8rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+thead th {
+  background: #234b3c;
+  color: #fffaf1;
+}
+tbody th {
+  font-weight: 600;
+}
+tbody tr:nth-child(odd) {
+  background: var(--soft);
+}
+.chart,.diagram {
+  margin: 1.3rem 0;
+  padding: 1.2rem;
+  background: var(--soft);
+  border: 1px solid var(--line);
+}
+.chart h3,.diagram h3 {
+  margin: 0 0 1rem;
+}
+.barrow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .3rem 1rem;
+  margin: .7rem 0;
+  font: .9rem var(--sans);
+}
+.track {
+  grid-column: 1/-1;
+  height: 19px;
+  background: var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.track>div {
+  height: 100%;
+  border-radius: 2px;
+}
+.chart figcaption,.diagram figcaption {
+  margin-top: 1rem;
+}
+.diagram-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(135px,1fr));
+  gap: .6rem;
+}
+.diagram-grid div {
+  padding: .9rem .8rem;
+  background: var(--sage);
+  border: 1px solid var(--line);
+  color: var(--green);
+  font: 600 .88rem/1.4 var(--sans);
+  text-align: center;
+  display: grid;
+  place-items: center;
+}
+.diagram-grid.flow {
+  grid-template-columns: 1fr;
+  max-width: 600px;
+  margin: auto;
+}
+.diagram-grid.flow div+div:before {
+  content: "↓";
+  display: block;
+  margin-top: -.6rem;
+  color: var(--ochre);
+  font-size: 1.2rem;
+}
+/* 05 Cartões conceituais */
+.flashgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: .8rem;
+  margin: 1.4rem 0;
+}
+.flash {
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--green);
+  background: var(--sage);
+  border-radius: 4px;
+  min-width: 0;
+}
+.flash:nth-child(even) {
+  border-top-color: var(--wine);
+  background: var(--rose);
+}
+.flash summary {
+  padding: 1rem;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .4rem;
+  color: var(--green);
+  font-size: 1.18rem;
+}
+.flash summary:after {
+  content: "+";
+  font: 600 1.15rem var(--sans);
+  align-self: end;
+}
+.flash[open] summary:after {
+  content: "−";
+}
+.flash summary small {
+  font: .8rem var(--sans);
+}
+.flashbody {
+  padding: 1rem;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 1rem;
+}
+.flashbody h4 {
+  margin-top: .7rem;
+}
+.flashbody ul {
+  margin: 0;
+}
+.top {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: .55rem .8rem;
+  border-radius: 4px;
+  font: .8rem var(--sans);
+  text-decoration: none;
+}
+footer {
+  font: .82rem var(--sans);
+  padding: 1rem 1.5rem 2rem;
+  color: var(--muted);
+}
+/* 06 Responsividade e impressão */
+@media (max-width:720px) {
+  body {
+    font-size: 17px;
+  }
+  .hero-layout,.document-grid,.document-grid.n3,.document-grid.single .photo {
+    grid-template-columns: 1fr;
+  }
+  .hero-inner,main,.nav-inner {
+    padding-left: .75rem;
+    padding-right: .75rem;
+  }
+  .hero-inner {
+    padding-top: 2rem;
+    padding-bottom: 1.6rem;
+  }
+  .chapter>p:not(.note):not(.caption) {
+    text-align: left;
+  }
+  .top {
+    position: static;
+    display: inline-block;
+    margin: 0 1rem 1rem;
+  }
+  .tablewrap table {
+    min-width: 390px;
+  }
+  .flashgrid {
+    grid-template-columns: 1fr;
+  }
+  .brand-inner {
+    padding-left: .75rem;
+    padding-right: .75rem;
+  }
+  .chapter {
+    padding: 1rem;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+@media print {
+  body {
+    font-size: 11pt;
+    background: white;
+    color: #111;
+  }
+  .brand,nav,.top,.skip {
+    display: none;
+  }
+  .chapter {
+    box-shadow: none;
+    border: 0;
+    padding: 0;
+    break-inside: auto;
+  }
+  .document,.chart,.diagram,.flash {
+    break-inside: avoid;
+  }
+  .hero-inner,main {
+    padding: 0;
+  }
+  .flashbody {
+    display: block !important;
+  }
+  a {
+    color: #222;
+  }
+}
+/* 07. Navegação e seções retráteis */
+[hidden] {
+  display: none !important;
+}
+.brand-inner {
+  flex-wrap: wrap;
+}
+.toc {
+  max-width: 1160px;
+  margin: 1.2rem auto;
+  text-align: center;
+}
+.toc>summary {
+  display: inline-block;
+  padding: .7rem 1.4rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--green);
+  font: 700 .95rem var(--sans);
+  border-radius: 4px;
+}
+.toc>summary:after,.topic-head:after,.subtopic>summary:after {
+  content: " +";
+  font-family: var(--sans);
+}
+.toc[open]>summary:after,.topic[open]>.topic-head:after,.subtopic[open]>summary:after {
+  content: " −";
+}
+.nav-inner {
+  justify-content: center;
+}
+.topic-head {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  gap: .45rem;
+  list-style: none;
+  cursor: pointer;
+}
+.topic-head .eyebrow {
+  grid-column: 1;
+}
+.topic-head h2 {
+  grid-column: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.topic-head:after {
+  grid-column: 2;
+  grid-row: 1/3;
+  font-size: 1.6rem;
+  color: var(--green);
+}
+.topic-content {
+  padding-top: 1.25rem;
+}
+.topic[open]>.topic-head {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1rem;
+}
+.subtopic {
+  margin-top: 1.3rem;
+  border-top: 1px solid var(--line);
+  padding-top: .75rem;
+}
+.subtopic>summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  list-style: none;
+}
+.subtopic>summary h3 {
+  margin: 0;
+  color: var(--wine);
+}
+.subtopic>summary:after {
+  font-size: 1.25rem;
+  color: var(--wine);
+}
+.subcontent {
+  padding-top: .85rem;
+}
+.topic-head::-webkit-details-marker,.subtopic>summary::-webkit-details-marker,.toc>summary::-webkit-details-marker {
+  display: none;
+}
+.topic-head:focus-visible,.subtopic>summary:focus-visible {
+  outline: 3px solid var(--ochre);
+}
+/* 08. Revisão tipográfica e composição documental */
+.reading-box {
+  background: var(--sage);
+  padding: 1rem 1.25rem;
+  border-radius: 3px;
+  margin: 0 0 1rem;
+  line-height: 1.75;
+  text-align: justify;
+  hyphens: auto;
+}
+.reading-box:nth-of-type(even) {
+  background: var(--soft);
+}
+.concept-emphasis {
+  color: var(--green);
+  font-weight: 700;
+}
+.document-grid {
+  align-items: stretch;
+}
+.document-grid.single .photo {
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  align-items: center;
+}
+.document-grid.single .photo .interpret {
+  grid-column: 1/-1;
+  text-align: justify;
+}
+.document p {
+  text-align: justify;
+  hyphens: auto;
+}
+.document img[hidden] {
+  display: none;
+}
+.fallback {
+  padding: .5rem;
+  background: var(--paper);
+}
+.pending-source {
+  border-top: 1px solid var(--line);
+  border-left: 3px solid var(--ochre);
+  background: var(--soft);
+}
+.pending-source h4 {
+  font-size: 1rem;
+}
+.pending-source .eyebrow {
+  font-size: .69rem;
+}
+.concept-map {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.concept-map svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.concept-map figcaption {
+  margin-top: .5rem;
+}
+/* 09. Flashcards — mesmo componente nos dois arquivos */
+.flash {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  overflow: hidden;
+}
+.flash summary,.flash:nth-child(even) summary {
+  background: var(--cover,#234b3c);
+  color: #fff9ed;
+  padding: 1.1rem 1.25rem;
+  min-height: 124px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .4rem;
+  list-style: none;
+  border: 0;
+}
+.flash summary::-webkit-details-marker {
+  display: none;
+}
+.flash summary small,.card-discipline {
+  color: #f3e9d9;
+  font: .78rem/1.45 var(--sans);
+}
+.card-discipline {
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  font-size: .66rem;
+}
+.card-concept {
+  font-size: 1.22rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.flash summary:after {
+  color: #fff9ed;
+}
+.flashbody {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 1.2rem;
+  font-size: 1rem;
+}
+.flashbody h4 {
+  margin: .85rem 0 .4rem;
+  color: var(--green);
+}
+.flashbody p {
+  text-align: justify;
+  hyphens: auto;
+}
+.example-note {
+  font: .8rem/1.5 var(--sans);
+  color: var(--muted);
+}
+.examples {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: .8rem;
+}
+.examples>div {
+  padding: .9rem;
+  background: var(--sage);
+  border-radius: 3px;
+}
+.examples>div:nth-child(even) {
+  background: var(--rose);
+}
+.examples h5 {
+  font: 700 .88rem var(--sans);
+  margin: 0 0 .45rem;
+  color: var(--green);
+}
+.flashgrid:has(>.flash:only-child) {
+  grid-template-columns: 1fr;
+}
+.flashgrid:has(>.flash:only-child)>.flash:not([open]) {
+  max-width: 440px;
+  width: 100%;
+}
+.flashgrid:has(>.flash[open]) {
+  grid-template-columns: 1fr;
+}
+/* 10. Avaliação formativa — Modelo C */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.quiz-tools {
+  padding: 1rem;
+  background: var(--sage);
+  margin: 1rem 0;
+}
+.quiz-tools p {
+  font: 600 .9rem var(--sans);
+}
+progress {
+  width: 100%;
+  height: 16px;
+  accent-color: #527866;
+}
+.actions {
+  display: flex;
+  gap: .6rem;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+}
+.primary,.action-link {
+  background: #234b3c;
+  color: #fff9ed;
+  border: 1px solid #234b3c;
+}
+.action-link {
+  display: inline-block;
+  padding: .7rem 1.1rem;
+  border-radius: 4px;
+  font: 600 .9rem var(--sans);
+  text-decoration: none;
+}
+.question {
+  margin: .7rem 0;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+}
+.question>summary {
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: start;
+  font-weight: 600;
+  list-style: none;
+  background: var(--soft);
+  border-radius: 3px;
+}
+.question>summary:after {
+  content: "+";
+  color: var(--wine);
+}
+.question[open]>summary:after {
+  content: "−";
+}
+.q-status {
+  font: 600 .72rem var(--sans);
+  margin-left: auto;
+  white-space: nowrap;
+}
+.question fieldset {
+  border: 0;
+  margin: 0;
+  padding: 1rem;
+  min-width: 0;
+}
+.alternatives {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: .55rem;
+}
+.alternatives label {
+  display: flex;
+  align-items: start;
+  gap: .5rem;
+  padding: .75rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: .95rem;
+}
+.alternatives input {
+  accent-color: #234b3c;
+  margin-top: .35rem;
+  flex: none;
+}
+.alternatives label:has(input:checked) {
+  outline: 2px solid var(--ochre);
+}
+.alternatives label.correct {
+  background: var(--sage);
+  border: 2px solid var(--green);
+}
+.alternatives label.wrong {
+  background: var(--rose);
+  border: 2px solid var(--wine);
+}
+.explanation {
+  margin: 0 1rem 1rem;
+  padding: .8rem;
+  background: var(--soft);
+  font-size: .94rem;
+}
+.question.pending>summary {
+  outline: 2px solid var(--wine);
+}
+#quiz-result,#answer-key {
+  padding: 1rem;
+  background: var(--sage);
+  margin: 1rem 0;
+  border: 1px solid var(--line);
+}
+#answer-key li {
+  margin: .7rem 0;
+}
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+.continue {
+  margin: 1rem 0 1.5rem;
+  padding: 1.3rem;
+  background: var(--sage);
+  border-left: 4px solid var(--green);
+}
+.continue h3 {
+  margin: 0 0 .5rem;
+}
+/* 11. Ajustes responsivos e impressão */
+@media (max-width:720px) {
+  .reading-box {
+    padding: .85rem;
+    line-height: 1.65;
+    text-align: justify;
+  }
+  .examples,.alternatives,.document-grid.single .photo {
+    grid-template-columns: 1fr;
+  }
+  .topic-head h2 {
+    font-size: 1.42rem;
+  }
+  .q-status {
+    white-space: normal;
+  }
+  .concept-map {
+    padding: .3rem;
+  }
+  .flashgrid:has(>.flash:only-child)>.flash:not([open]) {
+    max-width: none;
+  }
+  .brand-inner {
+    justify-content: center;
+    text-align: center;
+  }
+  .question>summary {
+    font-size: .95rem;
+  }
+  .nav-inner a {
+    max-width: 100%;
+  }
+}
+@media print {
+  details:not([open])>*:not(summary) {
+    display: block !important;
+  }
+  .topic-head:after,.subtopic>summary:after,.flash summary:after,.question>summary:after,.actions,.toc {
+    display: none !important;
+  }
+  .reading-box {
+    background: white !important;
+    padding: 0;
+  }
+  .flash summary {
+    background: white !important;
+    color: #111 !important;
+    min-height: 0;
+  }
+  .flash summary small,.card-discipline {
+    color: #333 !important;
+  }
+  .continue {
+    display: none;
+  }
+}
+/* 12. Caderno independente: busca, grade, janela de leitura */
+.study-tools {
+  padding: 1.2rem;
+  background: var(--sage);
+  margin: 1rem 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.study-tools label {
+  font: 600 .85rem var(--sans);
+  display: grid;
+  gap: .35rem;
+}
+.study-tools input,.study-tools select {
+  font: 1rem var(--sans);
+  padding: .65rem;
+  width: 100%;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.study-group {
+  margin: 1.5rem 0;
+  background: var(--paper);
+  padding: 1.2rem;
+  border: 1px solid var(--line);
+}
+.study-group h2 {
+  font-size: 1.5rem;
+}
+.study-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: .8rem;
+}
+.study-grid .flash summary {
+  min-height: 168px;
+}
+.study-grid .flash {
+  height: fit-content;
+}
+.study-grid .flash[open] {
+  grid-column: 1/-1;
+}
+.study-grid .flashbody {
+  padding: 1rem;
+}
+.study-count {
+  font: .9rem var(--sans);
+  color: var(--muted);
+}
+dialog {
+  width: min(820px,calc(100% - 2rem));
+  max-height: 85vh;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 1.4rem;
+  overflow: auto;
+}
+dialog::backdrop {
+  background: #18221cbb;
+}
+dialog h2 {
+  padding-right: 1rem;
+}
+.dialog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 1rem;
+}
+.dialog-head button {
+  flex: none;
+}
+.study-nav {
+  max-width: 1160px;
+  margin: auto;
+  padding: 1rem 1.5rem;
+  font: 600 .9rem var(--sans);
+}
+@media (max-width:1000px) {
+  .study-grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+}
+@media (max-width:720px) {
+  .study-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .study-tools {
+    grid-template-columns: 1fr;
+  }
+  .study-grid .flash summary {
+    min-height: 140px;
+  }
+}
+@media (max-width:440px) {
+  .study-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media print {
+  dialog,.study-tools,.study-nav {
+    display: none !important;
+  }
+  .study-grid {
+    display: block;
+  }
+  .study-grid .flash {
+    margin: .7rem 0;
+  }
+  .study-grid .flashbody {
+    display: block !important;
+  }
+}
+
+/* Navegação entre sumário, aula e caderno de conceitos */
+.st-course-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem 1rem;
+  padding: .65rem 1rem;
+  background: var(--paper, var(--bg));
+  border-bottom: 1px solid var(--line);
+  font: 600 .85rem/1.5 var(--sans, system-ui, sans-serif);
+}
+.st-course-nav a {
+  color: var(--accent, var(--green, var(--ink)));
+  text-decoration: underline;
+  text-underline-offset: .16em;
+  padding: .2rem .4rem;
+}
+@media print { .st-course-nav { display: none; } }
+</style>
+</head>
+<body id="topo">
+<!-- 01. Identidade e navegação -->
+<header class="brand">
+<div class="brand-inner"><span>Dicionário para não ser trouxa | prof. Eliaquim Timóteo</span><button aria-pressed="false" id="theme" type="button">Modo escuro</button>
+</div>
+</header>
+<!-- Navegação entre páginas da disciplina: editar os destinos relativos aqui. -->
+<nav class="st-course-nav" aria-label="Navegação da disciplina">
+  <a href="sociologia-do-trabalho.html">Sumário da disciplina</a>
+  <a href="S-T-3-2-jovens-mulheres-negros-indigenas-aula.html">Voltar à aula</a>
+</nav>
+
+<nav class="study-nav"><a href="S-T-3-2-jovens-mulheres-negros-indigenas-aula.html">Voltar à aula</a>
+</nav>
+<section class="hero">
+<div class="hero-inner"><span class="eyebrow">Sociologia do Trabalho · Aula 3.2</span>
+<h1>Flashcards: condições de trabalho em perspectiva interseccional</h1>
+<p>Revise os conceitos, suas explicações e exemplos. Selecione um cartão para abrir a leitura completa.</p>
+<p class="meta" id="total-count">12 conceitos</p>
+</div>
+</section>
+<main id="main">
+<!-- 02. Busca e filtros -->
+<div class="study-tools"><label>Pesquisar conceito ou exemplo<input id="search" placeholder="Pesquisar..." type="search"/></label><label>Filtrar por seção<select id="group"><option value="all">Todas as seções</option><option value="fundamentos">Interseccionalidade e relações sociais</option><option value="racial">Divisão racial do trabalho e desigualdades</option><option value="hierarquias">Hierarquias profissionais</option><option value="juventudes">Juventudes</option><option value="merito">Meritocracia e oportunidades</option></select></label>
+</div>
+<p aria-live="polite" class="study-count" id="found">
+</p>
+<p hidden="" id="empty">Nenhum conceito encontrado.</p>
+<!-- 03. Cartões por seção -->
+<section class="study-group" data-group="fundamentos">
+<h2>Interseccionalidade e relações sociais</h2>
+<div class="study-grid">
+<details class="flash" id="fc-01" style="--cover:#234b3c">
+<summary><span class="card-discipline">Sociologia do Trabalho</span><span class="card-concept">Interseccionalidade</span><small>Consultar conceito e exemplos</small>
+</summary>
+<div class="flashbody">
+<h4>O que é?</h4>
+<p>Perspectiva analítica formulada por Kimberlé Crenshaw para compreender como relações de poder, como racismo e sexismo, interagem na produção de desigualdades.</p>
+<h4>Como funciona?</h4>
+<p>As relações sociais não operam isoladamente. A análise de uma situação exige observar como classe, raça, gênero, geração e outros marcadores se articulam em seu contexto, sem presumir que produzam sempre os mesmos efeitos.</p>
+<h4>Exemplos</h4>
+<p class="example-note">As situações abaixo são hipotéticas.</p>
+<div class="examples">
+<div>
+<h5>Exemplo</h5>
+<p>Uma jovem negra de baixa renda enfrenta tanto o custo do transporte quanto critérios racialmente discriminatórios numa seleção de emprego.</p>
+</div>
+<div>
+<h5>Exemplo</h5>
+<p>Uma profissional indígena pode ter sua liderança questionada por expectativas de gênero articuladas a preconceitos sobre seu pertencimento étnico.</p>
+</div>
+</div>
+</div>
+</details>
+<details class="flash" id="fc-02" style="--cover:#823c35">
+<summary><span class="card-discipline">Sociologia do Trabalho</span><span class="card-concept">Marcadores sociais da diferença</span><small>Consultar conceito e exemplos</small>
+</summary>
+<div class="flashbody">
+<h4>O que é?</h4>
+<p>Categorias historicamente construídas pelas quais indivíduos e grupos são classificados e reconhecidos na sociedade.</p>
+<h4>Como funciona?</h4>
+<p>Raça, gênero, geração, classe e pertencimento étnico adquirem sentidos em contextos específicos. Quando vinculadas a relações de poder, diferenças podem tornar-se hierarquias e desigualdades de oportunidades.</p>
+<h4>Exemplos</h4>
+<p class="example-note">As situações abaixo são hipotéticas.</p>
+<div class="examples">
+<div>
+<h5>Exemplo</h5>
+<p>Uma vaga de primeiro emprego exige experiência prévia, criando um obstáculo associado à idade e à trajetória profissional de jovens.</p>
+</div>
+<div>
+<h5>Exemplo</h5>
+<p>Uma estudante de área rural dispõe de menos opções de transporte até a instituição de formação, revelando como o território interfere no acesso.</p>
+</div>
+</div>
+</div>
+</details>
+<details class="flash" id="fc-03" style="--cover:#856239">
+<summary><span class="card-discipline">Sociologia do Trabalho</span><span class="card-concept">Consubstancialidade</span><small>Consultar conceito e exemplos</small>
+</summary>
+<div class="flashbody">
+<h4>O que é?</h4>
+<p>Na abordagem de Danièle Kergoat, as relações sociais de classe, gênero e raça constituem-se e reproduzem-se mutuamente.</p>
+<h4>Como funciona?</h4>
+<p>Não se trata de somar relações independentes. A organização do trabalho e as hierarquias de gênero e raça podem constituir umas às outras, assumindo formas específicas em cada contexto. Hirata examina a relação entre essa abordagem e a interseccionalidade.</p>
+<h4>Exemplos</h4>
+<p class="example-note">As situações abaixo são hipotéticas.</p>
+<div class="examples">
+<div>
+<h5>Exemplo</h5>
+<p>Numa empresa, a atribuição de tarefas de cuidado a mulheres de grupos racializados combina hierarquias de gênero, raça e classe na própria organização das ocupações.</p>
+</div>
+<div>
+<h5>Exemplo</h5>
+<p>Uma organização distribui postos operacionais e de chefia por critérios informais que articulam expectativas de masculinidade, racialização e posição econômica.</p>
+</div>
+</div>
+</div>
+</details>
+</div>
+</section>
+<section class="study-group" data-group="racial">
+<h2>Divisão racial do trabalho e desigualdades</h2>
+<div class="study-grid">
+<details class="flash" id="fc-05" style="--cover:#234b3c">
+<summary><span class="card-discipline">Sociologia do Trabalho</span><span class="card-concept">Racismo estrutural</span><small>Consultar conceito e exemplos</small>
+</summary>
+<div class="flashbody">
+<h4>O que é?</h4>
+<p>Reprodução de hierarquias raciais pelo funcionamento das relações sociais e das instituições, e não somente por atitudes individuais.</p>
+<h4>Como funciona?</h4>
+<p>A desigualdade pode persistir mesmo sem normas explicitamente racistas. Regras, práticas de recrutamento e trajetórias educacionais podem se articular e produzir oportunidades desiguais de forma recorrente.</p>
+<h4>Exemplos</h4>
+<p class="example-note">As situações abaixo são hipotéticas.</p>
+<div class="examples">
+<div>
+<h5>Exemplo</h5>
+<p>Empresas contratam sobretudo por indicações de redes profissionais racialmente pouco diversas, mantendo desigualdades de acesso.</p>
+</div>
+<div>
+<h5>Exemplo</h5>
+<p>Uma seleção exige certificações caras, sem considerar oportunidades educacionais racialmente desiguais; a regra pode reforçar hierarquias preexistentes.</p>
+</div>
+</div>
+</div>
+</details>
+<details class="flash" id="fc-04" style="--cover:#315950">
+<summary><span class="card-discipline">Sociologia do Trabalho</span><span class="card-concept">Divisão racial do trabalho</span><small>Consultar conceito e exemplos</small>
+</summary>
+<div class="flashbody">
+<h4>O que é?</h4>
+<p>Distribuição racialmente desigual de ocupações, oportunidades e posições profissionais, produzida por hierarquias historicamente constituídas.</p>
+<h4>Como funciona?</h4>
+<p>A análise de Gonzalez relaciona a organização do trabalho ao racismo, ao sexismo e à exploração econômica. Critérios de seleção, formação e promoção podem reproduzir essas diferenças sem que elas decorram de capacidades naturais.</p>
+<h4>Exemplos</h4>
+<p class="example-note">As situações abaixo são hipotéticas.</p>
+<div class="examples">
+<div>
+<h5>Exemplo</h5>
+<p>Uma empresa admite pessoas negras em funções operacionais, mas elas permanecem sub-representadas nos postos de gestão.</p>
+</div>
+<div>
+<h5>Exemplo</h5>
+<p>Em um setor econômico, redes de recrutamento e oportunidades educacionais desiguais restringem o ingresso de profissionais negros em ocupações valorizadas.</p>
+</div>
+</div>
+</div>
+</details>
+<details class="flash" id="fc-06" style="--cover:#823c35">
+<summary><span class="card-discipline">Sociologia do Trabalho</span><span class="card-concept">Discriminação ocupacional</span><small>Consultar conceito e exemplos</small>
+</summary>
+<div class="flashbody">
+<h4>O que é?</h4>
+<p>Tratamento desigual que restringe acesso, permanência ou progressão no trabalho em razão de características socialmente atribuídas, como raça, gênero ou pertencimento étnico.</p>
+<h4>Como funciona?</h4>
+<p>Pode ocorrer diretamente, quando uma decisão se baseia em preconceito explícito, ou indiretamente, quando um critério aparentemente neutro produz efeitos excludentes injustificados. É necessário examinar as práticas e seu contexto.</p>
+<h4>Exemplos</h4>
+<p class="example-note">As situações abaixo são hipotéticas.</p>
+<div class="examples">
+<div>
+<h5>Exemplo</h5>
+<p>Um recrutador rejeita uma candidata indígena por estereótipos sobre sua capacidade de atuar com tecnologia.</p>
+</div>
+<div>
+<h5>Exemplo</h5>
+<p>Uma empresa usa um requisito de aparência sem relação com a função, que acaba excluindo candidatos negros.</p>
+</div>
+</div>
+</div>
+</details>
+<details class="flash" id="fc-11" style="--cover:#856239">
+<summary><span class="card-discipline">Sociologia do Trabalho</span><span class="card-concept">Desvantagens cumulativas</span><small>Consultar conceito e exemplos</small>
+</summary>
+<div class="flashbody">
+<h4>O que é?</h4>
+<p>Processo pelo qual obstáculos vividos em etapas anteriores de uma trajetória podem restringir oportunidades posteriores.</p>
+<h4>Como funciona?</h4>
+<p>Uma desigualdade inicial pode reduzir o acesso a recursos, formação e experiências que seriam úteis em outras etapas. A acumulação não é inevitável: condições sociais e políticas públicas podem alterar a trajetória.</p>
+<h4>Exemplos</h4>
+<p class="example-note">As situações abaixo são hipotéticas.</p>
+<div class="examples">
+<div>
+<h5>Exemplo</h5>
+<p>A necessidade de trabalhar cedo dificulta a conclusão de um curso, o que pode limitar o acesso futuro a determinadas ocupações.</p>
+</div>
+<div>
+<h5>Exemplo</h5>
+<p>A ausência de transporte regular impede uma estudante de frequentar estágios e adquirir experiência exigida em futuras seleções.</p>
+</div>
+</div>
+</div>
+</details>
+</div>
+</section>
+<section class="study-group" data-group="hierarquias">
+<h2>Hierarquias profissionais</h2>
+<div class="study-grid">
+<details class="flash" id="fc-07" style="--cover:#856239">
+<summary><span class="card-discipline">Sociologia do Trabalho</span><span class="card-concept">Segregação ocupacional horizontal</span><small>Consultar conceito e exemplos</small>
+</summary>
+<div class="flashbody">
+<h4>O que é?</h4>
+<p>Distribuição desigual de grupos sociais entre profissões, atividades e setores econômicos.</p>
+<h4>Como funciona?</h4>
+<p>Barreiras de formação, recrutamento e expectativas sociais podem concentrar grupos em determinados campos profissionais. O conceito compara tipos de ocupação, não níveis de autoridade.</p>
+<h4>Exemplos</h4>
+<p class="example-note">As situações abaixo são hipotéticas.</p>
+<div class="examples">
+<div>
+<h5>Exemplo</h5>
+<p>Em uma região, mulheres encontram barreiras de ingresso nas atividades de manutenção industrial, embora tenham formação técnica.</p>
+</div>
+<div>
+<h5>Exemplo</h5>
+<p>Um setor de tecnologia recruta por redes pouco diversas, deixando determinados grupos sub-representados em suas ocupações.</p>
+</div>
+</div>
+</div>
+</details>
+<details class="flash" id="fc-08" style="--cover:#315950">
+<summary><span class="card-discipline">Sociologia do Trabalho</span><span class="card-concept">Segregação ocupacional vertical</span><small>Consultar conceito e exemplos</small>
+</summary>
+<div class="flashbody">
+<h4>O que é?</h4>
+<p>Distribuição desigual de grupos sociais entre níveis hierárquicos e posições de autoridade no trabalho.</p>
+<h4>Como funciona?</h4>
+<p>Mesmo quando há diversidade na base de uma organização, as oportunidades de promoção podem ser distribuídas de forma desigual. O conceito compara posições na hierarquia, diferentemente da segregação horizontal.</p>
+<h4>Exemplos</h4>
+<p class="example-note">As situações abaixo são hipotéticas.</p>
+<div class="examples">
+<div>
+<h5>Exemplo</h5>
+<p>Um hospital possui equipes diversas, mas as funções de direção são ocupadas predominantemente por um único grupo social.</p>
+</div>
+<div>
+<h5>Exemplo</h5>
+<p>Em uma indústria, trabalhadores de um grupo concentram-se nas funções operacionais e raramente chegam à supervisão.</p>
+</div>
+</div>
+</div>
+</details>
+<details class="flash" id="fc-09" style="--cover:#234b3c">
+<summary><span class="card-discipline">Sociologia do Trabalho</span><span class="card-concept">Teto de vidro</span><small>Consultar conceito e exemplos</small>
+</summary>
+<div class="flashbody">
+<h4>O que é?</h4>
+<p>Conjunto de barreiras frequentemente pouco visíveis que dificultam a ascensão de grupos socialmente desfavorecidos a cargos superiores.</p>
+<h4>Como funciona?</h4>
+<p>Não é necessária uma proibição formal. Critérios informais de promoção, redes de confiança e estereótipos de liderança podem limitar o acesso de pessoas qualificadas às posições de comando.</p>
+<h4>Exemplos</h4>
+<p class="example-note">As situações abaixo são hipotéticas.</p>
+<div class="examples">
+<div>
+<h5>Exemplo</h5>
+<p>Uma profissional com experiência de gestão é sistematicamente excluída de processos de promoção por expectativas de que a liderança seja masculina.</p>
+</div>
+<div>
+<h5>Exemplo</h5>
+<p>Uma organização divulga vagas de direção, mas as indicações informais favorecem repetidamente uma rede profissional pouco diversa.</p>
+</div>
+</div>
+</div>
+</details>
+</div>
+</section>
+<section class="study-group" data-group="juventudes">
+<h2>Juventudes</h2>
+<div class="study-grid">
+<details class="flash" id="fc-10" style="--cover:#823c35">
+<summary><span class="card-discipline">Sociologia do Trabalho</span><span class="card-concept">Transição escola-trabalho</span><small>Consultar conceito e exemplos</small>
+</summary>
+<div class="flashbody">
+<h4>O que é?</h4>
+<p>Processos pelos quais os jovens passam da formação escolar para experiências de inserção profissional.</p>
+<h4>Como funciona?</h4>
+<p>Esses percursos não são lineares: estudo e trabalho podem ocorrer ao mesmo tempo, e a trajetória pode incluir desemprego, interrupções e retorno à escola. Recursos econômicos e oportunidades condicionam os caminhos disponíveis.</p>
+<h4>Exemplos</h4>
+<p class="example-note">As situações abaixo são hipotéticas.</p>
+<div class="examples">
+<div>
+<h5>Exemplo</h5>
+<p>Uma estudante de curso técnico realiza estágio durante o período de formação, adquirindo experiência profissional antes de concluir os estudos.</p>
+</div>
+<div>
+<h5>Exemplo</h5>
+<p>Um jovem interrompe o ensino médio para trabalhar e, posteriormente, retorna à escola buscando ampliar suas possibilidades profissionais.</p>
+</div>
+</div>
+</div>
+</details>
+</div>
+</section>
+<section class="study-group" data-group="merito">
+<h2>Meritocracia e oportunidades</h2>
+<div class="study-grid">
+<details class="flash" id="fc-12" style="--cover:#315950">
+<summary><span class="card-discipline">Sociologia do Trabalho</span><span class="card-concept">Meritocracia</span><small>Consultar conceito e exemplos</small>
+</summary>
+<div class="flashbody">
+<h4>O que é?</h4>
+<p>Princípio segundo o qual recompensas e posições deveriam ser distribuídas de acordo com capacidades, esforços e realizações individuais.</p>
+<h4>Como funciona?</h4>
+<p>A crítica sociológica não nega o esforço pessoal; investiga as condições desiguais de desenvolvimento das capacidades e de competição por oportunidades. Igualdade de regras não significa igualdade efetiva de condições.</p>
+<h4>Exemplos</h4>
+<p class="example-note">As situações abaixo são hipotéticas.</p>
+<div class="examples">
+<div>
+<h5>Exemplo</h5>
+<p>Dois candidatos com o mesmo diploma disputam uma vaga, mas apenas um teve acesso a redes profissionais que facilitam a contratação.</p>
+</div>
+<div>
+<h5>Exemplo</h5>
+<p>Duas estudantes se preparam para um exame; uma pode dedicar todo o tempo livre ao estudo, enquanto a outra precisa conciliar estudo e trabalho remunerado.</p>
+</div>
+</div>
+</div>
+</details>
+</div>
+</section>
+</main>
+<footer><a href="S-T-3-2-jovens-mulheres-negros-indigenas-aula.html">Voltar à aula</a>
+</footer>
+<!-- 04. Janela de leitura progressiva; o conteúdo é clonado do cartão -->
+<dialog aria-labelledby="reader-title" id="reader">
+<div class="dialog-head">
+<h2 id="reader-title">
+</h2><button id="close-reader" type="button">Fechar</button>
+</div>
+<div id="reader-content">
+</div>
+</dialog>
+<script>
+// 01. Tema compartilhado com o caderno de flashcards.
+const root = document.documentElement;
+const themeButton = document.getElementById('theme');
+function setTheme(value) {
+  root.dataset.theme = value;
+  themeButton.textContent = value === 'dark' ? 'Modo claro' : 'Modo escuro';
+  themeButton.setAttribute('aria-pressed', String(value === 'dark'));
+  try { localStorage.setItem('st32-theme', value); } catch (_) { }
+}
+let saved = 'light'; try { saved = localStorage.getItem('st32-theme') || 'light'; } catch (_) { }
+setTheme(saved === 'dark' ? 'dark' : 'light');
+themeButton.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+// 02. Pesquisa textual normalizada e filtros combinados.
+const cards = [...document.querySelectorAll('.study-grid .flash')]; const search = document.getElementById('search'); const group = document.getElementById('group');
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+function filter() { const term = norm(search.value.trim()); let count = 0; cards.forEach(c => { const show = (group.value === 'all' || c.closest('.study-group').dataset.group === group.value) && norm(c.textContent).includes(term); c.hidden = !show; if (show) count++; }); document.querySelectorAll('.study-group').forEach(g => g.hidden = ![...g.querySelectorAll('.flash')].some(c => !c.hidden)); document.getElementById('found').textContent = `${count} de ${cards.length} conceitos encontrados`; document.getElementById('empty').hidden = count > 0; }
+document.getElementById('total-count').textContent = `${cards.length} conceitos`; search.addEventListener('input', filter); group.addEventListener('change', filter); filter();
+// 03. Janela modal acessível, com fallback nativo em details e retorno do foco.
+const dialog = document.getElementById('reader'); let origin = null;
+if (typeof dialog.showModal === 'function') cards.forEach(c => c.querySelector('summary').addEventListener('click', e => { e.preventDefault(); origin = e.currentTarget; document.getElementById('reader-title').textContent = c.querySelector('.card-concept').textContent; document.getElementById('reader-content').replaceChildren(c.querySelector('.flashbody').cloneNode(true)); dialog.showModal(); document.getElementById('close-reader').focus(); }));
+document.getElementById('close-reader').onclick = () => dialog.close(); dialog.addEventListener('close', () => { if (origin) origin.focus(); }); dialog.addEventListener('click', e => { if (e.target === dialog) { const r = dialog.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close(); } });
+</script>
+</body>
+</html>

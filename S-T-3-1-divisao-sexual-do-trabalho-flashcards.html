@@ -1,0 +1,1200 @@
+<!doctype html>
+<!-- SOCIOLOGIA DO TRABALHO | 3.1 | FLASHCARDS
+  01. CSS: identidade, cores, tipografia e componentes no bloco style.
+  02. HTML: cabeçalho, navegação, tópicos e cartões em main; imagens e fontes junto às figuras.
+  03. JavaScript: tema, filtros e interações no bloco script ao final.
+  Manter IDs, classes e caminhos relativos; preservar a ordem das regras CSS.
+-->
+
+<html lang="pt-BR" data-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Caderno de conceitos | Aula 3.1</title><meta name="description" content="Divisão sexual do trabalho, desigualdades e invisibilidade social"><style>
+/* 01. Identidade e tipografia */
+:root {
+  color-scheme: light;
+  --bg: #f8f7f4;
+  --paper: #fffefa;
+  --ink: #303039;
+  --muted: #625e69;
+  --line: #d9d5df;
+  --accent: #414b83;
+  --strong: #414b83;
+  --em: #705093;
+  --under: #88436a;
+  --serif: "Crimson Pro",Georgia,"Times New Roman",serif;
+  --sans: "IBM Plex Sans",system-ui,sans-serif;
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --bg: #181a23;
+  --paper: #222530;
+  --ink: #eeeaf3;
+  --muted: #c8c2d0;
+  --line: #454658;
+  --accent: #b8c4ff;
+  --strong: #c1caff;
+  --em: #dec4ff;
+  --under: #f1b7d7;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1rem;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 19px/1.65 var(--serif);
+}
+a {
+  color: var(--accent);
+  text-underline-offset: .16em;
+  overflow-wrap: anywhere;
+}
+button,input,select {
+  font: 600 .9rem/1.5 var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: .65rem;
+  min-height: 44px;
+}
+button,summary {
+  cursor: pointer;
+}
+button:hover {
+  border-color: var(--accent);
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+h1,h2,h3,h4 {
+  line-height: 1.2;
+  margin: 0 0 .65rem;
+}
+h1 {
+  font-size: clamp(2.1rem,5vw,3.9rem);
+  max-width: 1000px;
+}
+h2 {
+  font-size: clamp(1.4rem,3vw,2.05rem);
+}
+h3 {
+  font-size: 1.4rem;
+}
+h4 {
+  font-size: 1.15rem;
+}
+p {
+  margin: .1rem 0 .95rem;
+}
+p:last-child {
+  margin-bottom: 0;
+}
+figcaption,.caption,.eyebrow,.card-kicker,.card-invite {
+  font: .82rem/1.55 var(--sans);
+  color: var(--muted);
+}
+.eyebrow,.card-kicker {
+  letter-spacing: .10em;
+  text-transform: uppercase;
+  font-weight: 650;
+}
+/* 02. Header, navigation */
+.brand {
+  background: #343956;
+  color: white;
+  padding: .7rem 1.2rem;
+  font: 600 .88rem/1.5 var(--sans);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.brand button {
+  background: transparent;
+  color: white;
+  border-color: #a9adc9;
+}
+.hero {
+  max-width: 1180px;
+  margin: auto;
+  padding: 3.1rem 1.4rem 1.7rem;
+}
+.hero p {
+  font-size: 1.3rem;
+  color: var(--muted);
+}
+.spectrum {
+  height: 7px;
+  display: flex;
+  margin: 1.2rem 0 0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.spectrum span {
+  flex: 1;
+}
+.toc {
+  max-width: 720px;
+  margin: 0 auto 1.3rem;
+  text-align: center;
+  padding: 0 1rem;
+}
+.toc summary {
+  display: inline-block;
+  font: 650 1rem var(--sans);
+  padding: .7rem 1.3rem;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+}
+.toc nav {
+  display: grid;
+  gap: .5rem;
+  padding: 1rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  margin-top: .5rem;
+  text-align: left;
+  font: .95rem var(--sans);
+}
+main {
+  max-width: 1180px;
+  margin: auto;
+  padding: 0 1.4rem 2rem;
+}
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  background: var(--paper);
+  z-index: 9;
+  padding: 1rem;
+}
+/* 03. Chapters & editorial composition */
+.chapter {
+  --ch: #414b83;
+  --tint: #ebedf7;
+  margin: 0 0 1.5rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--ch);
+  border-radius: 5px;
+  min-width: 0;
+}
+.chapter>summary {
+  padding: 1.2rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--ch);
+  background: var(--tint);
+}
+.chapter>summary h2 {
+  margin: 0;
+  flex: 1;
+}
+.chapter>summary:after,.sub>summary:after {
+  content: '+';
+  font: 500 1.4rem var(--sans);
+}
+.chapter[open]>summary:after,.sub[open]>summary:after {
+  content: '−';
+}
+.chapter>summary::-webkit-details-marker,.sub>summary::-webkit-details-marker,.flash>summary::-webkit-details-marker {
+  display: none;
+}
+.chapter-body {
+  padding: clamp(1rem,3vw,2rem);
+}
+.sub {
+  margin-top: 1.45rem;
+  border-top: 1px solid var(--line);
+}
+.sub>summary {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0 .6rem;
+  color: var(--ch);
+}
+.sub>summary h3 {
+  margin: 0;
+}
+.subbody {
+  padding: .4rem 0;
+}
+.prose,.analysis {
+  background: var(--tint);
+  padding: 1.1rem 1.3rem;
+  border-radius: 4px;
+  margin: .8rem 0;
+  text-align: justify;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0,1.22fr) minmax(0,1fr);
+  gap: 1.3rem;
+  align-items: center;
+  margin: 1.65rem 0;
+}
+.pair.reverse {
+  grid-template-columns: minmax(0,1fr) minmax(0,1.22fr);
+}
+.pair.reverse figure {
+  order: 2;
+}
+.pair.reverse .analysis {
+  order: 1;
+}
+.analysis {
+  margin: 0;
+}
+.diptych {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1rem 0;
+  align-items: start;
+}
+figure {
+  margin: 0;
+  min-width: 0;
+}
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  background: var(--bg);
+}
+.photo-link {
+  display: block;
+}
+.photo-link:hover {
+  outline: 2px solid var(--accent);
+}
+figcaption {
+  padding: .6rem 0;
+}
+.unavailable {
+  padding: 1rem;
+  border: 1px dashed var(--line);
+  font: .9rem var(--sans);
+  background: var(--bg);
+}
+[hidden] {
+  display: none!important;
+}
+aside {
+  border-left: 4px solid var(--ch);
+  padding: 1rem;
+  background: var(--tint);
+  margin: 1rem 0;
+}
+/* 04. Semantic emphasis: selective, theme-aware */
+.prose strong,.analysis strong {
+  color: var(--strong);
+  font-weight: 750;
+}
+.prose em,.analysis em {
+  color: var(--em);
+}
+.prose u,.analysis u {
+  color: var(--under);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+}
+.chapter .prose strong {
+  color: var(--ch);
+}
+:root[data-theme=dark] .chapter {
+  --tint: #292c3b!important;
+  --ch: #bdc5f9!important;
+}
+/* 05. Infographics */
+.diagram,.chart {
+  margin: 1.3rem 0;
+  padding: 1.3rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 5px;
+}
+.diagram h4,.chart h4 {
+  color: var(--ch);
+  font-size: 1.3rem;
+}
+.diagram-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+  gap: .8rem;
+  margin: .9rem 0;
+}
+.diagram-grid>div {
+  background: var(--tint);
+  border-top: 4px solid var(--ch);
+  padding: 1rem;
+  border-radius: 3px;
+}
+.diagram-grid b {
+  font: 700 1.08rem var(--sans);
+  color: var(--ch);
+}
+.diagram-grid p {
+  font-size: 1rem;
+  margin: .5rem 0 0;
+}
+.barlabel {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font: .9rem var(--sans);
+  margin: .9rem 0 .35rem;
+}
+.track {
+  height: 27px;
+  background: var(--tint);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.track>div {
+  height: 100%;
+  border-radius: 3px;
+}
+.chart figcaption {
+  margin-top: 1rem;
+}
+/* 06. Flashcards */
+.cards-inline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: .8rem;
+  margin: 1rem 0;
+}
+.flash {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  overflow: hidden;
+  min-width: 0;
+}
+.flash>summary {
+  display: flex;
+  flex-direction: column;
+  min-height: 128px;
+  justify-content: center;
+  gap: .5rem;
+  background: var(--card,#414b83);
+  color: #fff;
+  padding: 1.1rem;
+  text-align: center;
+  list-style: none;
+}
+.card-kicker,.card-invite {
+  color: #fff;
+}
+.card-title {
+  font: 650 1.3rem/1.2 var(--serif);
+}
+.flash[data-sec="1"] {
+  --card: #414b83;
+}
+.flash[data-sec="2"] {
+  --card: #705093;
+}
+.flash[data-sec="3"] {
+  --card: #984e75;
+}
+.flash[data-sec="4"] {
+  --card: #944d3b;
+}
+.flash[data-sec="5"] {
+  --card: #806525;
+}
+.flash[data-sec="6"] {
+  --card: #28656d;
+}
+.answer {
+  padding: 1rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+.answer h4 {
+  color: var(--accent);
+  margin: 1rem 0 .3rem;
+}
+.answer h4:first-child {
+  margin-top: 0;
+}
+.examples {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .7rem;
+}
+.examples p {
+  padding: .7rem;
+  background: var(--bg);
+  margin: 0;
+  border: 1px solid var(--line);
+}
+.deck-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 1rem;
+}
+.deck-section {
+  margin: 1.6rem 0;
+}
+.deck-section h2 {
+  color: var(--accent);
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7rem;
+  align-items: end;
+  margin: 1rem 0;
+}
+.controls label {
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  font: .9rem var(--sans);
+}
+.controls input {
+  width: min(100%,360px);
+}
+dialog {
+  max-width: min(760px,94vw);
+  max-height: 88vh;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1.4rem;
+  overflow: auto;
+}
+dialog::backdrop {
+  background: #111422b8;
+}
+.close {
+  float: right;
+}
+/* 07. Revision */
+.question {
+  margin: .8rem 0;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+}
+.question summary {
+  padding: 1rem;
+  font: 600 1rem/1.5 var(--sans);
+}
+.q-body {
+  padding: 0 1rem 1rem;
+}
+.q-body label {
+  display: flex;
+  gap: .6rem;
+  align-items: start;
+  padding: .6rem;
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+}
+.q-body input {
+  min-height: 0;
+  margin: .45rem .2rem 0;
+  accent-color: #705093;
+}
+.question.answered {
+  border-left: 5px solid #705093;
+}
+.feedback {
+  padding: .7rem;
+  background: var(--bg);
+  margin-top: .6rem;
+}
+.feedback.correct {
+  border-left: 4px solid #367c64;
+}
+.feedback.wrong {
+  border-left: 4px solid #ad534b;
+}
+.progress {
+  height: 9px;
+  background: var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.progress div {
+  background: #705093;
+  height: 100%;
+  width: 0;
+}
+.references p {
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+.top {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: .55rem .8rem;
+  border-radius: 5px;
+  font: .8rem var(--sans);
+}
+footer {
+  padding: 1.4rem;
+  max-width: 1180px;
+  margin: auto;
+  color: var(--muted);
+  font: .85rem var(--sans);
+}
+/* 08. Responsive and print */
+@media(max-width:900px) {
+  .deck-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+@media(max-width:650px) {
+  body {
+    font-size: 18px;
+  }
+  main,.hero {
+    padding-left: .75rem;
+    padding-right: .75rem;
+  }
+  .pair,.pair.reverse,.diptych,.examples {
+    grid-template-columns: 1fr;
+  }
+  .pair.reverse figure,.pair.reverse .analysis {
+    order: initial;
+  }
+  .deck-grid {
+    grid-template-columns: 1fr;
+  }
+  .prose,.analysis {
+    padding: .9rem;
+  }
+  .chapter>summary {
+    padding: .9rem;
+  }
+  .chapter-body {
+    padding: 1rem;
+  }
+  .top {
+    position: static;
+    display: inline-block;
+    margin: 1rem;
+  }
+  .controls label {
+    width: 100%;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+@media print {
+  body {
+    font-size: 11pt;
+    background: white;
+    color: #111;
+  }
+  .brand,.toc,.top,.controls,button,dialog {
+    display: none!important;
+  }
+  .chapter {
+    break-inside: auto;
+  }
+  .chapter>summary {
+    background: white!important;
+  }
+  .prose,.analysis {
+    background: white!important;
+  }
+  .flash>summary {
+    color: #111!important;
+    background: white!important;
+    min-height: 0;
+  }
+  .card-kicker,.card-invite {
+    color: #333;
+  }
+  .deck-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  figure,.flash {
+    break-inside: avoid;
+  }
+}
+/* 09. Biblioteca conceitual e comparação territorial */
+.concept-library {
+  --library-bg: #f1eaf7;
+  --library-ink: #403052;
+  --library-muted: #59476b;
+  background: var(--library-bg);
+  color: var(--library-ink);
+  border: 1px solid #cfc2de;
+  border-radius: 10px;
+  padding: clamp(1rem,3vw,2rem);
+  margin: 1rem 0;
+}
+:root[data-theme=dark] .concept-library {
+  --library-bg: #30283e;
+  --library-ink: #f3eaf9;
+  --library-muted: #e1cfee;
+  border-color: #695a7f;
+}
+.library-intro {
+  display: grid;
+  grid-template-columns: clamp(65px,16%,125px) minmax(0,1fr);
+  align-items: center;
+  gap: clamp(1rem,3vw,2rem);
+  margin-bottom: 1.3rem;
+}
+.library-art {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.library-kicker {
+  font: 650 .75rem/1.4 var(--sans);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--library-muted);
+  margin: 0 0 .5rem;
+}
+.library-intro h3 {
+  font-size: clamp(1.5rem,4vw,2.3rem);
+  color: var(--library-ink);
+}
+.library-intro p:last-child {
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+.library-access {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  background: #705093;
+  color: #fff!important;
+  font: 650 1rem/1.4 var(--sans);
+  text-decoration: none;
+  padding: .95rem 1.2rem;
+  border-radius: 6px;
+  min-height: 48px;
+}
+.library-access:hover {
+  background: #594080;
+}
+.library-access:focus-visible {
+  outline-offset: 4px;
+}
+.card-invite {
+  font: 400 1.4rem/1 var(--sans);
+  color: white;
+}
+.flash>summary {
+  min-height: 122px;
+}
+.flash[open]>summary .card-invite {
+  font-size: 0;
+}
+.flash[open]>summary .card-invite:after {
+  content: '−';
+  font-size: 1.4rem;
+}
+.deck-grid .flash>summary {
+  min-height: 145px;
+}
+.deck-grid .flash:nth-child(even) {
+  --card: #414b83;
+}
+.deck-grid .flash[data-sec="1"]:nth-child(even) {
+  --card: #705093;
+}
+.cards-inline .flash:nth-child(even) {
+  --card: #414b83;
+}
+.income {
+  --male: #414B83;
+  --female: #984E75;
+}
+.income-legend {
+  display: flex;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  align-items: center;
+  font: .88rem var(--sans);
+  margin: .9rem 0;
+}
+.income-legend span {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+.swatch {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  border-radius: 3px;
+}
+.female {
+  background: var(--female,#984E75);
+}
+.male {
+  background: var(--male,#414B83);
+}
+.income-scale {
+  margin: 1.2rem 100px .25rem 90px;
+  display: flex;
+  justify-content: space-between;
+  font: .75rem var(--sans);
+  color: var(--muted);
+}
+.income-group {
+  margin: .7rem 0;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+}
+.income-group h5 {
+  font: 700 1rem/1.4 var(--sans);
+  color: var(--ch);
+  margin: 0 0 1rem;
+}
+.income-area {
+  margin: .8rem 0 1.2rem;
+}
+.income-area>b {
+  display: block;
+  font: 650 .95rem var(--sans);
+  margin-bottom: .55rem;
+}
+.income-row {
+  display: grid;
+  grid-template-columns: 80px minmax(0,1fr) 90px;
+  gap: 10px;
+  align-items: center;
+  font: .82rem var(--sans);
+  margin: .35rem 0;
+}
+.income-row strong {
+  text-align: right;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.income-row .track {
+  height: 25px;
+}
+.income-area>.caption {
+  margin-top: .5rem;
+}
+.income-group:last-of-type {
+  margin-bottom: 0;
+}
+@media(max-width:650px) {
+  .income-scale {
+    margin-left: 68px;
+    margin-right: 77px;
+  }
+  .income-row {
+    grid-template-columns: 60px minmax(0,1fr) 69px;
+    gap: 7px;
+    font-size: .7rem;
+  }
+  .income-row .track {
+    height: 23px;
+  }
+  .income {
+    padding: .8rem;
+  }
+  .library-intro {
+    gap: .8rem;
+  }
+  .library-intro p:last-child {
+    font-size: 1rem;
+  }
+  .deck-grid .flash>summary {
+    min-height: 115px;
+  }
+}
+@media(max-width:370px) {
+  .income-scale {
+    display: none;
+  }
+  .income-row {
+    grid-template-columns: 1fr auto;
+    gap: .3rem;
+  }
+  .income-row .track {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .income-row strong {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .library-intro {
+    grid-template-columns: 60px minmax(0,1fr);
+  }
+}
+/* Navegação entre sumário, aula e caderno de conceitos */
+.st-course-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem 1rem;
+  padding: .65rem 1rem;
+  background: var(--paper, var(--bg));
+  border-bottom: 1px solid var(--line);
+  font: 600 .85rem/1.5 var(--sans, system-ui, sans-serif);
+}
+.st-course-nav a {
+  color: var(--accent, var(--green, var(--ink)));
+  text-decoration: underline;
+  text-underline-offset: .16em;
+  padding: .2rem .4rem;
+}
+@media print {
+  .st-course-nav {
+    display: none;
+  }
+}
+</style></head>
+<body id="topo"><a class="skip" href="#main">Ir ao conteúdo</a>
+<header class="brand"><span>Dicionário para não ser trouxa | prof. Eliaquim Timóteo</span><button id="theme" aria-pressed="false">Modo escuro</button>
+</header>
+<!-- Navegação entre páginas da disciplina: editar os destinos relativos aqui. -->
+<nav class="st-course-nav" aria-label="Navegação da disciplina">
+  <a href="sociologia-do-trabalho.html">Sumário da disciplina</a>
+  <a href="S-T-3-1-divisao-sexual-do-trabalho-aula.html">Voltar à aula</a>
+</nav>
+<section class="hero">
+<div class="eyebrow">Sociologia do Trabalho · Unidade III</div>
+<h1>Caderno de conceitos | Aula 3.1</h1>
+<p>Divisão sexual do trabalho, desigualdades e invisibilidade social</p>
+<div class="spectrum" aria-hidden="true"><span style="background:#414B83"></span><span style="background:#705093"></span><span style="background:#984E75"></span><span style="background:#AC604B"></span><span style="background:#806525"></span><span style="background:#397C83"></span>
+</div>
+</section>
+<main id="main">
+<p><a href="S-T-3-1-divisao-sexual-do-trabalho-aula.html">Voltar à aula</a>
+</p>
+<p>Selecione um conceito para consultar sua definição, explicação e exemplos.</p>
+<div class="controls"><label>Pesquisar conceitos<input id="search" type="search" placeholder="Ex.: cuidado"></label><label>Filtrar por tópico<select id="filter"><option value="">Todas as seções</option><option value="1">Quem trabalha para que os outros possam trabalhar?</option><option value="2">A construção social da divisão sexual do trabalho</option><option value="3">O trabalho que sustenta a vida</option><option value="4">As desigualdades na distribuição do tempo</option><option value="5">As desigualdades no mercado de trabalho</option><option value="6">Quem deve cuidar?</option></select></label>
+</div>
+<p id="empty" hidden>Nenhum conceito encontrado.</p>
+<section class="deck-section">
+<h2>Quem trabalha para que os outros possam trabalhar?</h2>
+<div class="deck-grid">
+<details class="flash" data-sec="1" id="card-1">
+<summary><span class="card-title">Trabalho e emprego</span><span class="card-invite" aria-hidden="true">＋</span>
+</summary>
+<div class="answer">
+<h4>O que é?</h4>
+<p>Trabalho é a atividade humana socialmente organizada que produz bens, serviços ou condições de vida. Emprego é uma forma de trabalho remunerado em uma relação com empregador.</p>
+<h4>Como funciona?</h4>
+<p>A categoria trabalho é mais ampla que ocupação e emprego. Uma pessoa pode trabalhar por conta própria ou realizar tarefas não remuneradas sem possuir vínculo de emprego; as estatísticas de ocupação seguem critérios específicos.</p>
+<h4>Exemplos</h4>
+<div class="examples">
+<p>Quem prepara as refeições da própria família realiza trabalho doméstico sem emprego.</p>
+<p>Uma cozinheira contratada por uma escola trabalha em uma relação de emprego.</p>
+</div>
+</div>
+</details>
+<details class="flash" data-sec="1" id="card-2">
+<summary><span class="card-title">Invisibilidade social do trabalho</span><span class="card-invite" aria-hidden="true">＋</span>
+</summary>
+<div class="answer">
+<h4>O que é?</h4>
+<p>Processo pelo qual atividades necessárias à vida coletiva recebem reconhecimento social, econômico ou institucional insuficiente.</p>
+<h4>Como funciona?</h4>
+<p>Quando o cuidado é tratado como obrigação familiar, o esforço, o tempo e as competências de quem o realiza podem deixar de ser reconhecidos. Serviços domésticos não remunerados também ficam fora da mensuração convencional do PIB, embora pesquisas específicas os registrem.</p>
+<h4>Exemplos</h4>
+<div class="examples">
+<p>Uma família pode dizer que uma pessoa dedicada aos cuidados das crianças não trabalha.</p>
+<p>Quem organiza a alimentação e os medicamentos de familiares todos os dias pode ter seu esforço ignorado ao se avaliar a contribuição de cada morador.</p>
+</div>
+</div>
+</details>
+</div>
+</section>
+<section class="deck-section">
+<h2>A construção social da divisão sexual do trabalho</h2>
+<div class="deck-grid">
+<details class="flash" data-sec="2" id="card-3">
+<summary><span class="card-title">Divisão sexual do trabalho</span><span class="card-invite" aria-hidden="true">＋</span>
+</summary>
+<div class="answer">
+<h4>O que é?</h4>
+<p>Forma histórica de divisão social do trabalho, estruturada por relações de gênero e pelos princípios de separação e hierarquização, conforme Hirata e Kergoat.</p>
+<h4>Como funciona?</h4>
+<p>Expectativas familiares, práticas escolares, contratação e promoção influenciam quem assume determinadas tarefas e quem obtém renda, prestígio e autoridade. Essa divisão se transforma historicamente e não deriva de aptidões biológicas.</p>
+<h4>Exemplos</h4>
+<div class="examples">
+<p>Uma família pode atribuir às filhas o cuidado de irmãos enquanto reserva aos filhos outras atividades.</p>
+<p>Uma empresa pode concentrar mulheres em funções de atendimento e homens nas atividades técnicas e de direção.</p>
+</div>
+</div>
+</details>
+<details class="flash" data-sec="2" id="card-4">
+<summary><span class="card-title">Princípio da separação</span><span class="card-invite" aria-hidden="true">＋</span>
+</summary>
+<div class="answer">
+<h4>O que é?</h4>
+<p>Princípio da divisão sexual do trabalho que distingue socialmente trabalhos considerados masculinos e femininos.</p>
+<h4>Como funciona?</h4>
+<p>A socialização e as práticas institucionais orientam pessoas para diferentes responsabilidades e profissões. A concentração de um gênero em uma ocupação não comprova aptidão natural.</p>
+<h4>Exemplos</h4>
+<div class="examples">
+<p>Uma oficina pode recrutar apenas homens por considerar a mecânica uma atividade masculina.</p>
+<p>Uma escola pode incentivar meninas a participar de atividades de cuidado e meninos a operar equipamentos.</p>
+</div>
+</div>
+</details>
+<details class="flash" data-sec="2" id="card-5">
+<summary><span class="card-title">Princípio da hierarquização</span><span class="card-invite" aria-hidden="true">＋</span>
+</summary>
+<div class="answer">
+<h4>O que é?</h4>
+<p>Princípio da divisão sexual do trabalho pelo qual as atividades associadas aos homens tendem a receber maior valorização econômica e social que as atribuídas às mulheres.</p>
+<h4>Como funciona?</h4>
+<p>As instituições distribuem prestígio, remuneração e autoridade de modo desigual. A complexidade e a necessidade social de uma atividade nem sempre se traduzem em reconhecimento equivalente.</p>
+<h4>Exemplos</h4>
+<div class="examples">
+<p>Uma organização pode remunerar pouco profissionais de cuidado apesar da qualificação e responsabilidade exigidas.</p>
+<p>Uma família pode considerar prioritário o emprego do homem e desvalorizar o trabalho doméstico realizado pela mulher.</p>
+</div>
+</div>
+</details>
+<details class="flash" data-sec="2" id="card-6">
+<summary><span class="card-title">Naturalização</span><span class="card-invite" aria-hidden="true">＋</span>
+</summary>
+<div class="answer">
+<h4>O que é?</h4>
+<p>Processo pelo qual relações historicamente construídas passam a ser percebidas como inatas ou inevitáveis.</p>
+<h4>Como funciona?</h4>
+<p>Expectativas repetidas na família, na escola e no trabalho transformam convenções em supostas evidências naturais. Isso dificulta perceber que normas de gênero podem mudar.</p>
+<h4>Exemplos</h4>
+<div class="examples">
+<p>Afirmar que meninas nascem sabendo cuidar de bebês ignora o aprendizado dessas habilidades.</p>
+<p>Presumir que homens são naturalmente melhores líderes transforma uma expectativa social em suposta capacidade biológica.</p>
+</div>
+</div>
+</details>
+</div>
+</section>
+<section class="deck-section">
+<h2>O trabalho que sustenta a vida</h2>
+<div class="deck-grid">
+<details class="flash" data-sec="3" id="card-7">
+<summary><span class="card-title">Reprodução social</span><span class="card-invite" aria-hidden="true">＋</span>
+</summary>
+<div class="answer">
+<h4>O que é?</h4>
+<p>Conjunto de atividades, relações e instituições que sustentam a vida cotidiana e entre gerações, incluindo a manutenção e formação da força de trabalho.</p>
+<h4>Como funciona?</h4>
+<p>Alimentação, saúde, educação, descanso e cuidado garantem condições para a participação na vida social e econômica. Essas atividades ocorrem nas famílias, no Estado, no mercado e nas comunidades, com ou sem remuneração.</p>
+<h4>Exemplos</h4>
+<div class="examples">
+<p>Uma família prepara refeições e organiza o descanso de seus membros, inclusive daqueles que trabalham fora.</p>
+<p>Uma escola pública oferece educação e alimentação, contribuindo para a formação das novas gerações.</p>
+</div>
+</div>
+</details>
+<details class="flash" data-sec="3" id="card-8">
+<summary><span class="card-title">Trabalho doméstico não remunerado</span><span class="card-invite" aria-hidden="true">＋</span>
+</summary>
+<div class="answer">
+<h4>O que é?</h4>
+<p>Atividades realizadas sem pagamento para manter as condições materiais do domicílio e atender necessidades de seus moradores.</p>
+<h4>Como funciona?</h4>
+<p>Essas tarefas exigem tempo, conhecimentos e recursos, mesmo quando não envolvem uma relação salarial. Sua distribuição desigual pode limitar o acesso de quem as executa a outras atividades.</p>
+<h4>Exemplos</h4>
+<div class="examples">
+<p>Preparar diariamente as refeições da família sem receber pagamento.</p>
+<p>Lavar roupas e higienizar a residência para uso dos moradores.</p>
+</div>
+</div>
+</details>
+<details class="flash" data-sec="3" id="card-9">
+<summary><span class="card-title">Trabalho de cuidado</span><span class="card-invite" aria-hidden="true">＋</span>
+</summary>
+<div class="answer">
+<h4>O que é?</h4>
+<p>Atividades que atendem necessidades físicas, sociais e emocionais das pessoas, diretamente ou por meio da criação de condições para seu bem-estar.</p>
+<h4>Como funciona?</h4>
+<p>O cuidado direto envolve interação com quem necessita de assistência; o indireto envolve tarefas materiais que sustentam essa assistência. Ambos podem ocorrer de forma remunerada ou não.</p>
+<h4>Exemplos</h4>
+<div class="examples">
+<p>Auxiliar uma pessoa idosa a se alimentar é cuidado direto.</p>
+<p>Preparar alimentos adequados às necessidades de um familiar é cuidado indireto.</p>
+</div>
+</div>
+</details>
+<details class="flash" data-sec="3" id="card-10">
+<summary><span class="card-title">Economia do cuidado</span><span class="card-invite" aria-hidden="true">＋</span>
+</summary>
+<div class="answer">
+<h4>O que é?</h4>
+<p>Conjunto de atividades, recursos, serviços e instituições mobilizados para atender necessidades de cuidado, mediante trabalho remunerado ou não.</p>
+<h4>Como funciona?</h4>
+<p>A provisão de cuidado exige pessoas, tempo, infraestrutura e financiamento. As formas de organizar esses recursos influenciam o acesso aos serviços e a autonomia econômica de quem cuida.</p>
+<h4>Exemplos</h4>
+<div class="examples">
+<p>Uma prefeitura mantém creches, contrata profissionais e financia alimentação infantil.</p>
+<p>Uma família distribui turnos não remunerados para acompanhar uma pessoa que precisa de assistência.</p>
+</div>
+</div>
+</details>
+</div>
+</section>
+<section class="deck-section">
+<h2>As desigualdades na distribuição do tempo</h2>
+<div class="deck-grid">
+<details class="flash" data-sec="4" id="card-11">
+<summary><span class="card-title">Dupla jornada</span><span class="card-invite" aria-hidden="true">＋</span>
+</summary>
+<div class="answer">
+<h4>O que é?</h4>
+<p>Acumulação de trabalho remunerado com responsabilidades domésticas e de cuidado não remuneradas.</p>
+<h4>Como funciona?</h4>
+<p>Quando a participação no emprego não é acompanhada da redistribuição das tarefas familiares, a carga total de trabalho pode aumentar. Isso reduz o tempo disponível para outras atividades, mesmo entre pessoas com jornadas profissionais iguais.</p>
+<h4>Exemplos</h4>
+<div class="examples">
+<p>Uma atendente pode cumprir o expediente no comércio e preparar sozinha as refeições da família.</p>
+<p>Uma professora pode trabalhar na escola e assumir diariamente o acompanhamento de um familiar que necessita de cuidado.</p>
+</div>
+</div>
+</details>
+<details class="flash" data-sec="4" id="card-12">
+<summary><span class="card-title">Pobreza de tempo</span><span class="card-invite" aria-hidden="true">＋</span>
+</summary>
+<div class="answer">
+<h4>O que é?</h4>
+<p>Insuficiência de tempo disponível para descanso, lazer, formação e outras necessidades diante das atividades obrigatórias.</p>
+<h4>Como funciona?</h4>
+<p>A combinação de emprego, deslocamentos e responsabilidades domésticas pode restringir escolhas. Duas pessoas com rendas semelhantes podem dispor de oportunidades diferentes por causa da distribuição de seu tempo.</p>
+<h4>Exemplos</h4>
+<div class="examples">
+<p>Uma trabalhadora pode deixar de frequentar um curso porque precisa cuidar dos filhos à noite.</p>
+<p>Um cuidador familiar pode não conseguir participar de atividades comunitárias por falta de alguém com quem dividir a assistência.</p>
+</div>
+</div>
+</details>
+<details class="flash" data-sec="4" id="card-13">
+<summary><span class="card-title">Delegação do trabalho doméstico</span><span class="card-invite" aria-hidden="true">＋</span>
+</summary>
+<div class="answer">
+<h4>O que é?</h4>
+<p>Transferência de parte das responsabilidades domésticas ou de cuidado para outras pessoas.</p>
+<h4>Como funciona?</h4>
+<p>A contratação permite que famílias com recursos liberem tempo para outras atividades. Quando as tarefas são transferidas principalmente a outras mulheres, a desigualdade entre gêneros pode persistir e articular-se às desigualdades de classe.</p>
+<h4>Exemplos</h4>
+<div class="examples">
+<p>Um casal pode contratar uma diarista para realizar a limpeza durante o expediente.</p>
+<p>Uma família pode pagar uma cuidadora para acompanhar uma pessoa idosa enquanto seus membros trabalham.</p>
+</div>
+</div>
+</details>
+</div>
+</section>
+<section class="deck-section">
+<h2>As desigualdades no mercado de trabalho</h2>
+<div class="deck-grid">
+<details class="flash" data-sec="5" id="card-14">
+<summary><span class="card-title">Segregação ocupacional</span><span class="card-invite" aria-hidden="true">＋</span>
+</summary>
+<div class="answer">
+<h4>O que é?</h4>
+<p>Distribuição desigual de grupos sociais entre profissões, setores e posições hierárquicas no mercado de trabalho.</p>
+<h4>Como funciona?</h4>
+<p>A segregação horizontal diz respeito à concentração em diferentes ocupações; a vertical, ao acesso desigual às posições de autoridade e progressão. Ambas podem ser reproduzidas por práticas de recrutamento, promoção e socialização.</p>
+<h4>Exemplos</h4>
+<div class="examples">
+<p>Uma empresa pode concentrar mulheres no atendimento e homens na manutenção, configurando segregação horizontal.</p>
+<p>Uma instituição pode ter maioria feminina na equipe e poucas mulheres na direção, configurando segregação vertical.</p>
+</div>
+</div>
+</details>
+<details class="flash" data-sec="5" id="card-15">
+<summary><span class="card-title">Teto de vidro</span><span class="card-invite" aria-hidden="true">＋</span>
+</summary>
+<div class="answer">
+<h4>O que é?</h4>
+<p>Barreiras institucionais e culturais pouco explícitas que dificultam a ascensão profissional de determinados grupos, apesar de sua qualificação.</p>
+<h4>Como funciona?</h4>
+<p>Mesmo sem proibição formal de acesso a cargos superiores, critérios informais de promoção, redes de contato e expectativas de disponibilidade podem restringir oportunidades. O conceito focaliza obstáculos à progressão hierárquica.</p>
+<h4>Exemplos</h4>
+<div class="examples">
+<p>Uma profissional qualificada pode ser sistematicamente excluída dos projetos que antecedem promoções.</p>
+<p>Uma empresa pode presumir que mães não têm disponibilidade para dirigir equipes sem avaliar seu desempenho individual.</p>
+</div>
+</div>
+</details>
+</div>
+</section>
+<section class="deck-section">
+<h2>Quem deve cuidar?</h2>
+<div class="deck-grid">
+<details class="flash" data-sec="6" id="card-16">
+<summary><span class="card-title">Organização social do cuidado</span><span class="card-invite" aria-hidden="true">＋</span>
+</summary>
+<div class="answer">
+<h4>O que é?</h4>
+<p>Forma de distribuição das responsabilidades e recursos de cuidado entre famílias, Estado, mercado e comunidades.</p>
+<h4>Como funciona?</h4>
+<p>Políticas públicas, contratação de serviços e redes de apoio modificam quem realiza o cuidado, quem arca com seus custos e quem tem acesso a ele. A responsabilidade não se limita às famílias nem às mulheres.</p>
+<h4>Exemplos</h4>
+<div class="examples">
+<p>Uma creche pública atende crianças durante o expediente de seus responsáveis, compartilhando responsabilidades com o Estado.</p>
+<p>Moradores podem organizar uma rede comunitária de apoio a pessoas idosas, dividindo tarefas entre diferentes famílias.</p>
+</div>
+</div>
+</details>
+</div>
+</section>
+<dialog id="card-dialog" aria-labelledby="modal-title"><button class="close" type="button">Fechar</button>
+<h2 id="modal-title">
+</h2>
+<div class="modal-body">
+</div>
+</dialog>
+</main>
+<footer>Sociologia do Trabalho · Aula 3.1 · Sistema 03 | Espectro humanista</footer><a href="#topo" class="top">Voltar ao topo ↑</a><script>
+/* 01. Theme */
+const root = document.documentElement; const theme = document.querySelector('#theme');
+function applyTheme(v) { root.dataset.theme = v; theme.textContent = v === 'dark' ? 'Modo claro' : 'Modo escuro'; theme.setAttribute('aria-pressed', String(v === 'dark')); try { localStorage.setItem('st31-theme', v) } catch (e) { } }
+let saved = 'light'; try { saved = localStorage.getItem('st31-theme') || 'light' } catch (e) { } applyTheme(saved === 'dark' ? 'dark' : 'light'); theme.addEventListener('click', () => applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+/* 02. Remote image fallback and anchor reveal */
+for (const img of document.images) { function failed() { img.closest('.photo-link').hidden = true; const p = img.closest('figure').querySelector('.unavailable'); if (p) p.hidden = false; } img.addEventListener('error', failed); if (img.complete && !img.naturalWidth) failed(); }
+function reveal() { let el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) { for (let p = el; p; p = p.parentElement)if (p.tagName === 'DETAILS') p.open = true; el.scrollIntoView({ block: 'start' }); } } window.addEventListener('hashchange', reveal); if (location.hash) reveal();
+/* 03. Accessible flashcard modal (deck only) */
+const modal = document.querySelector('#card-dialog'); let origin;
+if (modal && typeof modal.showModal === 'function') { for (const d of document.querySelectorAll('.flash')) { const s = d.querySelector('summary'); s.addEventListener('click', e => { e.preventDefault(); origin = s; modal.querySelector('h2').textContent = d.querySelector('.card-title').textContent; modal.querySelector('.modal-body').innerHTML = d.querySelector('.answer').innerHTML; modal.showModal(); modal.querySelector('button').focus(); }); } modal.querySelector('button').addEventListener('click', () => modal.close()); modal.addEventListener('close', () => origin?.focus()); }
+/* 04. Search and filtering */
+const search = document.querySelector('#search'), filter = document.querySelector('#filter');
+if (search && filter) { const normalize = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); const all = [...document.querySelectorAll('.flash')]; function refresh() { let n = 0; for (const c of all) { let yes = (!filter.value || c.dataset.sec === filter.value) && normalize(c.textContent).includes(normalize(search.value)); c.hidden = !yes; if (yes) n++; } for (const section of document.querySelectorAll('.deck-section')) section.hidden = ![...section.querySelectorAll('.flash')].some(c => !c.hidden); document.querySelector('#empty').hidden = n !== 0; } search.addEventListener('input', refresh); filter.addEventListener('change', refresh); refresh(); }
+/* 05. Review */
+const quiz = document.querySelector('#review-form'); if (quiz) { const qs = [...quiz.querySelectorAll('.question')], grade = document.querySelector('#grade'), result = document.querySelector('#result'); let graded = false; function progress() { let n = 0; for (const q of qs) { const selected = !!q.querySelector('input:checked'); q.classList.toggle('answered', selected); if (selected) n++; } document.querySelector('#q-count').textContent = n + ' de ' + qs.length + ' respondidas'; document.querySelector('#q-bar').style.width = (n / qs.length * 100) + '%'; document.querySelector('#q-progress').setAttribute('aria-valuenow', n); grade.disabled = n !== qs.length || graded; } quiz.addEventListener('change', progress); document.querySelector('#expand').addEventListener('click', () => qs.forEach(q => q.open = true)); document.querySelector('#collapse').addEventListener('click', () => qs.forEach(q => q.open = false)); grade.addEventListener('click', () => { if (graded || qs.some(q => !q.querySelector('input:checked'))) return; graded = true; let score = 0; for (const q of qs) { const ok = q.querySelector('input:checked').value === q.dataset.correct; if (ok) score++; const f = q.querySelector('.feedback'); f.hidden = false; f.classList.add(ok ? 'correct' : 'wrong'); f.querySelector('strong').textContent = ok ? 'Correta. ' : 'Incorreta. '; q.querySelectorAll('input').forEach(i => i.disabled = true); } result.hidden = false; result.textContent = 'Resultado: ' + score + ' de ' + qs.length + ' (' + (score * 10) + '%). Consulte as justificativas nas questões.'; document.querySelector('#key').hidden = false; progress(); result.focus(); }); document.querySelector('#retry').addEventListener('click', () => { graded = false; quiz.reset(); qs.forEach((q, i) => { q.open = i === 0; q.querySelectorAll('input').forEach(j => j.disabled = false); let f = q.querySelector('.feedback'); f.hidden = true; f.classList.remove('correct', 'wrong'); }); result.hidden = true; document.querySelector('#key').hidden = true; progress(); qs[0].querySelector('summary').focus(); }); progress(); }
+/* 06. Print: temporarily reveal all cards and sections */
+let printState = []; window.addEventListener('beforeprint', () => { printState = [...document.querySelectorAll('details')].map(d => [d, d.open]); printState.forEach(([d]) => d.open = true) }); window.addEventListener('afterprint', () => printState.forEach(([d, v]) => d.open = v));
+</script></body>
+</html>
