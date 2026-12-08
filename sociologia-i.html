@@ -55,6 +55,7 @@
       sumario: {
         // APRESENTAÇÃO
         "apresentacao": "ementa-sociologia-i.html",
+        "laboratorio": "S-I-laboratorio-de-sociologia.html",
 
         // UNIDADE I
         "1.1": "S-i-1-1-ciencia-senso-comum-aula.html",
@@ -1808,7 +1809,7 @@
  04. UNIDADES CURRICULARES (TÍTULOS EDITÁVEIS AQUI)
  ================================================================== -->
       <div class="unit-list curriculum-list">
-       <details class="unit curriculum-unit" data-search="AP Apresentação Material da aula" id="apresentacao">
+       <details class="unit curriculum-unit" data-search="AP Apresentação Ementa de Sociologia I Laboratório de sociologia" id="apresentacao">
         <summary>
          <span class="unit-number">AP</span>
          <span class="unit-heading">
@@ -1824,14 +1825,30 @@
         <div class="unit-body">
          <div class="curriculum-links">
           <!-- LINK DO TÓPICO apresentacao: edite em ARQUIVOS_DO_SITE.sumario["apresentacao"] -->
-          <a class="curriculum-topic curriculum-link" data-link-id="apresentacao" title="Abrir material da aula">
+          <a class="curriculum-topic curriculum-link" data-link-id="apresentacao" title="Abrir Ementa de Sociologia I">
            <span class="curriculum-topic-index curriculum-topic-icon">
             <svg aria-hidden="true" class="ico">
              <use href="#ic-file">
              </use>
             </svg>
            </span>
-           <span class="curriculum-topic-title">Material da aula</span>
+           <span class="curriculum-topic-title">Ementa de Sociologia I</span>
+           <span aria-hidden="true" class="curriculum-topic-arrow">
+            <svg aria-hidden="true" class="ico">
+             <use href="#ic-arrow">
+             </use>
+            </svg>
+           </span>
+          </a>
+          <!-- LINK DO TÓPICO laboratorio: edite em ARQUIVOS_DO_SITE.sumario["laboratorio"] -->
+          <a class="curriculum-topic curriculum-link" data-link-id="laboratorio" title="Abrir Laboratório de sociologia">
+           <span class="curriculum-topic-index curriculum-topic-icon">
+            <svg aria-hidden="true" class="ico">
+             <use href="#ic-grid">
+             </use>
+            </svg>
+           </span>
+           <span class="curriculum-topic-title">Laboratório de sociologia</span>
            <span aria-hidden="true" class="curriculum-topic-arrow">
             <svg aria-hidden="true" class="ico">
              <use href="#ic-arrow">
@@ -3171,7 +3188,9 @@
           link.rel = "noopener noreferrer";
           link.classList.remove("is-pending");
           link.removeAttribute("aria-disabled");
-          link.title = "Abrir material da aula";
+          link.title = id === "apresentacao" || id === "laboratorio"
+            ? `Abrir ${link.querySelector(".curriculum-topic-title").textContent.trim()}`
+            : "Abrir material da aula";
         } else {
           link.removeAttribute("href");
           link.removeAttribute("target");

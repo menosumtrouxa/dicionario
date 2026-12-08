@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Sociologia II | Laboratório de sociologia</title>
+<!-- Tipografia: Rockwell local; Arvo como alternativa web de serifa quadrada. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arvo:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap">
+<style>
+/* 01. Identidade visual e tokens */
+:root {
+  --bg: #f0eee7;
+  --paper: #fffdf8;
+  --ink: #233538;
+  --muted: #536368;
+  --line: #d1d9d6;
+  --green: #28565d;
+  --soft: #e5efed;
+  --ochre: #997346;
+  --wine: #8c4e46;
+  --blue: #315d86;
+  /* Família única para textos, títulos, navegação e controles. */
+  --font-page: "Rockwell", "Rockwell Nova", "Arvo", "Roboto Slab", "DejaVu Serif", Georgia, serif;
+  --serif: var(--font-page);
+  --sans: var(--font-page);
+  --radius: 10px;
+  --shadow: 0 10px 36px #283d3010;
+  --nav-bg: #28474f;
+  --nav-ink: #fffdf8;
+  --nav-accent: #855047;
+  --primary-bg: #28565d;
+  --primary-ink: #fff;
+  --timeline-1: #41696d;
+  --timeline-2: #866438;
+  --timeline-3: #456773;
+  --timeline-4: #8c4e46;
+}
+html[data-theme=dark] {
+  color-scheme: dark;
+  --bg: #161f23;
+  --paper: #222e33;
+  --ink: #f3efe5;
+  --muted: #b6c5c9;
+  --line: #47575e;
+  --green: #a8d2cf;
+  --soft: #2e4145;
+  --ochre: #d3b482;
+  --wine: #e3a69e;
+  --blue: #a8cae8;
+  --shadow: none;
+  --nav-bg: #30464e;
+  --nav-ink: #fffdf8;
+  --nav-accent: #855047;
+  --primary-bg: #a8d2cf;
+  --primary-ink: #16282b;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.65 var(--serif);
+}
+h1,h2,h3,p {
+  margin-top: 0;
+}
+h1,h2,h3 {
+  line-height: 1.24;
+  font-weight: normal;
+}
+h1 {
+  font-size: clamp(2.3rem,5vw,4.1rem);
+  letter-spacing: -.045em;
+  margin: 0 0 18px;
+}
+h2 {
+  font-size: clamp(1.65rem,3vw,2.15rem);
+  margin-bottom: 12px;
+}
+h3 {
+  font-size: 1.22rem;
+  margin-bottom: 8px;
+}
+p {
+  margin-bottom: 14px;
+}
+a {
+  color: var(--green);
+}
+button,input,select,textarea {
+  font: inherit;
+  color: inherit;
+}
+button,a,input,textarea,select {
+  outline-offset: 4px;
+}
+button {
+  cursor: pointer;
+}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible {
+  outline: 2px solid var(--blue);
+}
+.eyebrow,.small,nav,button,label,.tag,.time,.unit-no,.field-hint,.stats,.table-head {
+  font-family: var(--sans);
+}
+.eyebrow {
+  font-size: .71rem;
+  text-transform: uppercase;
+  letter-spacing: .15em;
+  font-weight: 650;
+  color: var(--green);
+}
+.small {
+  font-size: .82rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.wrap {
+  max-width: 1050px;
+  margin: auto;
+  padding: 0 24px;
+}
+.panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(20px,4vw,36px);
+  box-shadow: var(--shadow);
+}
+section {
+  margin: 34px 0;
+}
+.section-heading {
+  margin-bottom: 20px;
+}
+.section-heading p {
+  max-width: 740px;
+  color: var(--muted);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 16px;
+}
+.btn {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  padding: 9px 14px;
+  font-size: .82rem;
+  font-weight: 550;
+  line-height: 1.4;
+}
+.btn.primary {
+  background: var(--primary-bg);
+  border-color: var(--primary-bg);
+  color: var(--primary-ink);
+}
+.btn:hover {
+  filter: brightness(.94);
+}
+/* 02. Cabeçalho institucional e navegação: editar aqui o padrão das páginas */
+.top,.nav {
+  width: min(1050px,calc(100% - 24px));
+  margin-inline: auto;
+}
+.top {
+  margin-top: 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--wine);
+  border-radius: 9px 9px 0 0;
+}
+.top .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  font-family: var(--sans);
+  color: var(--ink);
+}
+.brand-icon {
+  flex: none;
+  color: var(--wine);
+}
+.brand-title {
+  font-size: 1.02rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.brand-author {
+  color: var(--wine);
+  font-weight: 600;
+}
+.brand-subtitle {
+  font-size: .77rem;
+  letter-spacing: .035em;
+  margin-top: 5px;
+  color: var(--muted);
+}
+.header-actions {
+  margin: 0;
+  flex-shrink: 0;
+}
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--nav-bg);
+  border-radius: 0 0 9px 9px;
+}
+.nav .wrap {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding: 7px 12px;
+  scrollbar-width: thin;
+}
+.nav a {
+  font-family: var(--sans);
+  font-size: .82rem;
+  text-decoration: none;
+  padding: 7px 2px;
+  color: var(--nav-ink);
+}
+.nav a:hover {
+  text-decoration: underline;
+}
+.nav a:focus-visible {
+  outline: 2px solid var(--nav-ink);
+  outline-offset: 1px;
+}
+.nav .nav-label {
+  background: var(--nav-accent);
+  padding: 7px 9px;
+  border-radius: 5px;
+  font-weight: 650;
+}
+.hero {
+  padding: 42px 0 26px;
+}
+.hero p {
+  max-width: 720px;
+  font-size: 1.13rem;
+  color: var(--muted);
+}
+@media(max-width:640px) {
+  .top .wrap {
+    padding: 12px;
+    gap: 10px;
+  }
+  .brand-title {
+    font-size: .92rem;
+  }
+  .brand-author {
+    display: block;
+  }
+  .brand-icon {
+    width: 26px;
+    height: 26px;
+  }
+  .header-actions {
+    flex-shrink: 1;
+  }
+  .nav .wrap {
+    gap: 12px;
+  }
+  .nav a {
+    font-size: .78rem;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+/* 03. Metodologia e organização do tempo */
+.timeline {
+  display: flex;
+  gap: 3px;
+  height: 32px;
+  margin: 20px 0 16px;
+}
+.timeline span {
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 3px;
+  color: white;
+  font: 600 .73rem var(--sans);
+}
+.step {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  gap: 12px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+.step:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.time {
+  font-size: .8rem;
+  font-weight: 650;
+  color: var(--green);
+  padding-top: 3px;
+}
+.step p {
+  margin: 0;
+  color: var(--muted);
+}
+.step h3 {
+  margin-bottom: 4px;
+}
+.callout {
+  padding: 15px 18px;
+  background: var(--soft);
+  border-left: 3px solid var(--green);
+  margin-top: 18px;
+}
+.callout p:last-child {
+  margin: 0;
+}
+.activity {
+  border-top: 3px solid var(--green);
+  padding: 20px;
+  border-radius: 7px;
+  background: var(--paper);
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.activity:nth-child(2) {
+  border-top-color: var(--ochre);
+}
+.activity p:last-child {
+  margin: 0;
+}
+/* 04. Cronograma */
+.unit {
+  margin-top: 24px;
+}
+.unit-title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  border-bottom: 2px solid var(--green);
+  padding-bottom: 8px;
+}
+.unit-no {
+  color: var(--green);
+  font-size: .73rem;
+  font-weight: 650;
+  letter-spacing: .1em;
+  white-space: nowrap;
+}
+.unit-title h3 {
+  margin: 0;
+}
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: .96rem;
+}
+.schedule-table th {
+  text-align: left;
+  font: 600 .72rem var(--sans);
+  letter-spacing: .04em;
+  color: var(--muted);
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+}
+.schedule-table td {
+  padding: 13px 8px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.schedule-table th:first-child {
+  width: 8%;
+}
+.schedule-table th:nth-child(2) {
+  width: 65%;
+}
+.schedule-table td:first-child {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: .85rem;
+  color: var(--green);
+}
+.tag {
+  display: inline-block;
+  font-size: .72rem;
+  line-height: 1.4;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 5px 8px;
+  background: var(--soft);
+  color: var(--green);
+}
+.tag.exam {
+  background: transparent;
+  color: var(--wine);
+  border-color: var(--wine);
+}
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: .85rem;
+  color: var(--muted);
+  margin: 12px 0 0;
+}
+.stats strong {
+  color: var(--ink);
+}
+/* 05. Ficha editável */
+label {
+  display: block;
+  font-size: .82rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+input,select,textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  padding: 10px 11px;
+  font-size: .94rem;
+}
+textarea {
+  resize: vertical;
+  min-height: 100px;
+  line-height: 1.55;
+}
+.field {
+  margin: 0 0 16px;
+}
+.field-hint {
+  font-size: .82rem;
+  color: var(--muted);
+  margin: 0 0 9px;
+}
+.question {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin-top: 12px;
+}
+.question label {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: normal;
+}
+.question label span {
+  color: var(--green);
+  font-size: .84rem;
+  font-family: var(--sans);
+  margin-right: 8px;
+}
+.actions {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.print-only {
+  display: none;
+}
+.footer {
+  margin: 40px 0 22px;
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+}
+.footer a {
+  font-family: var(--sans);
+  font-size: .8rem;
+}
+@media(max-width:640px) {
+  .wrap {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  .hero {
+    padding-top: 34px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .schedule-table th:first-child {
+    width: 12%;
+  }
+  .schedule-table th:nth-child(2) {
+    width: 56%;
+  }
+  .schedule-table td {
+    padding: 11px 4px;
+    font-size: .86rem;
+  }
+  .tag {
+    font-size: .65rem;
+    padding: 4px;
+  }
+  .unit-title {
+    gap: 7px;
+  }
+  .unit-title h3 {
+    font-size: 1.08rem;
+  }
+  .nav .wrap {
+    gap: 17px;
+  }
+  .step {
+    grid-template-columns: 51px 1fr;
+  }
+  .top .wrap {
+    flex-wrap: wrap;
+  }
+  .footer {
+    align-items: flex-start;
+  }
+}
+/* 06. Impressão integral ou apenas ficha, em A4 */
+@page { size:A4;margin:13mm }
+@media print {
+  html {
+    color-scheme: light !important;
+  }
+  body {
+    background: #fff;
+    color: #111;
+    font: 11pt/1.4 var(--font-page);
+  }
+  .wrap {
+    max-width: none;
+    padding: 0;
+  }
+  .no-print,.top,.nav,.footer,button {
+    display: none !important;
+  }
+  .hero {
+    padding: 0;
+  }
+  .hero h1 {
+    font-size: 26pt;
+  }
+  .hero p {
+    font-size: 11pt;
+  }
+  .panel {
+    box-shadow: none;
+    border: 0;
+    padding: 0;
+    background: white;
+  }
+  .section-heading {
+    margin-bottom: 8px;
+  }
+  section {
+    margin: 16px 0;
+  }
+  .activity,.callout,.tag {
+    background: white;
+    color: #111;
+    border-color: #777;
+  }
+  .step {
+    padding: 8px 0;
+  }
+  .timeline {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .unit-title {
+    break-after: avoid;
+  }
+  .schedule-table tr {
+    break-inside: avoid;
+  }
+  .question {
+    break-inside: avoid;
+    margin-top: 8px;
+    padding-top: 7px;
+  }
+  .question label {
+    font-size: 12pt;
+  }
+  .field {
+    margin-bottom: 8px;
+  }
+  .field-hint {
+    font-size: 9pt;
+    color: #333;
+  }
+  .small {
+    color: #333;
+  }
+  .print-only {
+    display: block;
+  }
+  .screen-only {
+    display: none !important;
+  }
+  #ficha input,#ficha select,#ficha textarea {
+    display: none;
+  }
+  .print-value {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    min-height: 23px;
+    border-bottom: 1px solid #999;
+    font: 11pt/1.4 var(--font-page);
+    padding: 3px 0;
+  }
+  .question .print-value:empty {
+    min-height: 58px;
+    background: repeating-linear-gradient(to bottom,transparent 0,transparent 18px,#bbb 18px,#bbb 19px);
+    border: 0;
+  }
+  .question .print-value:not(:empty) {
+    min-height: 30px;
+  }
+  body.print-ficha .hero,body.print-ficha main>section:not(#ficha) {
+    display: none !important;
+  }
+  body.print-ficha #ficha {
+    margin: 0;
+  }
+  body.print-ficha #ficha .section-heading h2 {
+    font-size: 18pt;
+  }
+  body.print-ficha .ficha-title {
+    display: block;
+    text-align: center;
+    font-size: 11pt;
+    font-weight: bold;
+    margin-bottom: 12px;
+  }
+  body:not(.print-ficha) #ficha {
+    break-before: page;
+  }
+  .grid {
+    gap: 8px;
+  }
+  .field label {
+    font-size: 10pt;
+  }
+  .eyebrow {
+    color: #333;
+  }
+  h2 {
+    font-size: 18pt;
+  }
+  h3 {
+    font-size: 13pt;
+  }
+}
+/* 02B. Prancha de título: faixa editorial, com acento terracota */
+@media screen {
+  .hero { padding: 25px 24px 0; }
+  .title-plate {
+    background: var(--nav-bg); color: var(--nav-ink);
+    border-left: 6px solid var(--nav-accent);
+    border-radius: var(--radius); padding: 23px 28px;
+  }
+  .title-plate .eyebrow { color: var(--nav-ink); font-size: .71rem; margin: 0 0 8px; }
+  .title-plate h1 { font-size: clamp(2rem, 4.5vw, 3.45rem); margin: 0; overflow-wrap: anywhere; }
+  @media (max-width: 640px) {
+    .hero { padding: 20px 15px 0; }
+    .title-plate { padding: 18px 16px; }
+  }
+}
+</style>
+</head>
+<body>
+<!-- 01. Identidade e navegação -->
+<header class="top no-print" id="topo">
+  <div class="wrap">
+    <div class="brand">
+      <svg class="brand-icon" viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 11 10 6h15l4 5-4 5H10zM5 11h20M5 21h22M8 26h16"/>
+      </svg>
+      <div class="brand-text">
+        <div class="brand-title">Dicionário para não ser trouxa <span class="brand-author">| Prof. Dr. Eliaquim Timóteo</span>
+</div>
+        <div class="brand-subtitle">SOCIOLOGIA II</div>
+      </div>
+    </div>
+    <div class="actions header-actions">
+      <button class="btn" id="theme" type="button" aria-pressed="false">Modo escuro</button>
+      <button class="btn" id="print-all" type="button">Imprimir página</button>
+    </div>
+  </div>
+</header>
+<nav class="nav no-print" aria-label="Navegação principal">
+  <div class="wrap">
+    <a class="nav-label" href="#topo">Planejamento</a>
+    <a href="#primeira">Primeira aula</a>
+    <a href="#segunda">Segunda aula</a>
+    <a href="#cronograma">Cronograma</a>
+    <a href="#ficha">Ficha dos grupos</a>
+  </div>
+</nav>
+<!-- 02. Prancha de abertura: editar o título aqui -->
+<div class="wrap hero">
+  <div class="title-plate">
+    <p class="eyebrow">Sociologia II</p>
+    <h1>Laboratório de sociologia</h1>
+  </div>
+</div>
+<main class="wrap">
+<!-- 03. Primeira aula -->
+<section id="primeira" class="panel">
+<div class="section-heading">
+<p class="eyebrow">Encontro 01 · Construção do conhecimento</p>
+<h2>Primeira aula</h2>
+<p>Investigação em grupo, socialização das descobertas e elaboração coletiva de um mapa conceitual no quadro.</p>
+</div>
+<div class="timeline" aria-label="5 minutos de organização, 25 de investigação, 25 de socialização, 5 de síntese"><span style="flex:5;background:var(--timeline-1)">5</span><span style="flex:25;background:var(--timeline-2)">25 min</span><span style="flex:25;background:var(--timeline-3)">25 min</span><span style="flex:5;background:var(--timeline-4)">5</span>
+</div>
+<div class="step"><span class="time">5 min</span>
+<div>
+<h3>1. Apresentação e divisão da turma</h3>
+<p>O professor apresenta o tema e organiza um grupo para cada tópico de desenvolvimento da aula. Não entram na divisão a síntese, as referências, os flashcards, os recursos complementares e as dez questões de revisão.</p>
+</div>
+</div>
+<div class="step"><span class="time">25 min</span>
+<div>
+<h3>2. Investigação dos tópicos</h3>
+<p>Cada grupo lê e discute seu tópico, identifica os conceitos, seleciona informações interessantes e evidências disponíveis, formula uma dúvida e prepara uma explicação com suas próprias palavras. Utilize a <a href="#ficha">ficha de investigação</a>.</p>
+</div>
+</div>
+<div class="step"><span class="time">25 min</span>
+<div>
+<h3>3. Socialização e mapa conceitual</h3>
+<p>Os grupos apresentam suas contribuições. Enquanto isso, o professor constrói no quadro um mapa conceitual, articulando as ideias, esclarecendo dúvidas e corrigindo imprecisões. Todos acompanham as apresentações.</p>
+</div>
+</div>
+<div class="step"><span class="time">5 min</span>
+<div>
+<h3>4. Síntese coletiva</h3>
+<p>Retomada da questão orientadora e dos principais argumentos da aula. A síntese visual da página pode ser consultada depois, para comparar com o mapa construído pela turma.</p>
+</div>
+</div>
+</section>
+<!-- 04. Segunda aula -->
+<section id="segunda" class="panel">
+<div class="section-heading">
+<p class="eyebrow">Encontro 02 · Aplicação do conhecimento</p>
+<h2>Segunda aula</h2>
+<p>A aula é dedicada à realização de uma das atividades abaixo, conforme a natureza do conteúdo estudado.</p>
+</div>
+<div class="grid">
+<article class="activity">
+<p class="eyebrow">Modalidade A</p>
+<h3>Palavras cruzadas</h3>
+<p>Consolidar o vocabulário sociológico, reconhecer conceitos e distinguir seus significados.</p>
+<p class="small">Referência: 10 a 15 conceitos por atividade.</p>
+</article>
+<article class="activity">
+<p class="eyebrow">Modalidade B</p>
+<h3>Três questões de vestibular</h3>
+<p>Interpretar fontes, aplicar conceitos e comparar perspectivas sociológicas em situações-problema.</p>
+<p class="small">Indicar e justificar as respostas selecionadas.</p>
+</article>
+</div>
+</section>
+<!-- 05. Cronograma: editar os títulos e as modalidades diretamente na tabela -->
+<section id="cronograma" class="panel">
+<div class="section-heading">
+<p class="eyebrow">Planejamento temático</p>
+<h2>Cronograma das atividades</h2>
+<p>Em todos os temas, a primeira aula segue o protocolo de investigação coletiva. Na segunda aula, as atividades alternam entre palavras cruzadas e três questões de vestibular, sem atribuição de datas.</p>
+<div class="stats"><span><strong>6</strong> palavras cruzadas</span><span><strong>5</strong> atividades de vestibular</span>
+</div>
+</div>
+<div class="unit">
+  <div class="unit-title"><span class="unit-no">UNIDADE I</span>
+<h3>Culturas pelo olhar antropológico</h3>
+</div>
+  <table class="schedule-table">
+    <thead>
+<tr><th scope="col">Aula</th><th scope="col">Tema</th><th scope="col">2ª aula</th>
+</tr>
+</thead>
+    <tbody>
+      <tr><td>1.1</td><td>Perspectivas antropológicas clássicas: o conceito de cultura e a experiência da alteridade</td><td><span class="tag">Palavras cruzadas</span></td>
+</tr>
+      <tr><td>1.2</td><td>A experiência antropológica: o etnocentrismo, o relativismo cultural e os métodos etnográficos</td><td><span class="tag exam">3 questões de vestibular</span></td>
+</tr>
+      <tr><td>1.3</td><td>Perspectivas antropológicas contemporâneas</td><td><span class="tag">Palavras cruzadas</span></td>
+</tr>
+    </tbody>
+  </table>
+</div>
+<div class="unit">
+  <div class="unit-title"><span class="unit-no">UNIDADE II</span>
+<h3>Pluralidade cultural na sociedade brasileira</h3>
+</div>
+  <table class="schedule-table">
+    <thead>
+<tr><th scope="col">Aula</th><th scope="col">Tema</th><th scope="col">2ª aula</th>
+</tr>
+</thead>
+    <tbody>
+      <tr><td>2.1</td><td>Culturas, práticas e saberes afro-brasileiros e indígenas</td><td><span class="tag exam">3 questões de vestibular</span></td>
+</tr>
+      <tr><td>2.2</td><td>Relações étnico-raciais na sociedade brasileira</td><td><span class="tag">Palavras cruzadas</span></td>
+</tr>
+      <tr><td>2.3</td><td>Identidades, manifestações culturais no Brasil contemporâneo, religiosidades, sincretismo e fundamentalismo</td><td><span class="tag exam">3 questões de vestibular</span></td>
+</tr>
+      <tr><td>2.4</td><td>Relações de gênero e sexualidade na sociedade brasileira</td><td><span class="tag">Palavras cruzadas</span></td>
+</tr>
+    </tbody>
+  </table>
+</div>
+<div class="unit">
+  <div class="unit-title"><span class="unit-no">UNIDADE III</span>
+<h3>Culturas e meio ambiente</h3>
+</div>
+  <table class="schedule-table">
+    <thead>
+<tr><th scope="col">Aula</th><th scope="col">Tema</th><th scope="col">2ª aula</th>
+</tr>
+</thead>
+    <tbody>
+      <tr><td>3.1</td><td>Biodiversidade, uso sustentável de recursos, cultura tecnocientífica e culturas tradicionais no capitalismo contemporâneo</td><td><span class="tag exam">3 questões de vestibular</span></td>
+</tr>
+      <tr><td>3.2</td><td>Potencialidades, conflitos socioambientais e desenvolvimento sustentável entre os povos e comunidades tradicionais</td><td><span class="tag">Palavras cruzadas</span></td>
+</tr>
+    </tbody>
+  </table>
+</div>
+<div class="unit">
+  <div class="unit-title"><span class="unit-no">UNIDADE IV</span>
+<h3>Cultura do consumo e tecnologias de informação e comunicação</h3>
+</div>
+  <table class="schedule-table">
+    <thead>
+<tr><th scope="col">Aula</th><th scope="col">Tema</th><th scope="col">2ª aula</th>
+</tr>
+</thead>
+    <tbody>
+      <tr><td>4.1</td><td>Indústria cultural, meios de comunicação de massa e sociedade de consumo</td><td><span class="tag exam">3 questões de vestibular</span></td>
+</tr>
+      <tr><td>4.2</td><td>Consumo e mídias digitais: linguagens, comunicação, sociabilidades e identidades</td><td><span class="tag">Palavras cruzadas</span></td>
+</tr>
+    </tbody>
+  </table>
+</div>
+</section>
+<!-- 06. Ficha de investigação: campos, instruções e impressão -->
+<section id="ficha" class="panel">
+<p class="print-only ficha-title">SOCIOLOGIA II</p>
+<div class="section-heading">
+<p class="eyebrow screen-only">Instrumento de trabalho coletivo</p>
+<h2>Ficha de investigação dos grupos</h2>
+<p>Em 25 minutos, leiam e discutam o tópico. Registrem o resultado da investigação para orientar a apresentação oral. Não reproduzam simplesmente os parágrafos da aula: selecionem, interpretem e expliquem.</p>
+</div>
+<form id="group-form">
+<div class="grid">
+<div class="field"><label for="lesson">Aula</label><select id="lesson" name="lesson"><option value="">Selecione o tema</option></select>
+<div class="print-only print-value" data-print="lesson">
+</div>
+</div>
+<div class="field"><label for="date">Data</label><input id="date" name="date" type="date">
+<div class="print-only print-value" data-print="date">
+</div>
+</div>
+<div class="field"><label for="class">Turma</label><input id="class" name="class" type="text">
+<div class="print-only print-value" data-print="class">
+</div>
+</div>
+<div class="field"><label for="topic">Grupo e tópico investigado</label><input id="topic" name="topic" type="text">
+<div class="print-only print-value" data-print="topic">
+</div>
+</div>
+</div>
+<div class="field"><label for="members">Integrantes</label><input id="members" name="members" type="text">
+<div class="print-only print-value" data-print="members">
+</div>
+</div>
+<div class="question"><label for="discoveries"><span>01</span>Descobertas</label>
+<p class="field-hint" id="hint-discoveries">Quais informações, argumentos ou acontecimentos o grupo considerou mais interessantes? Por quê?</p><textarea id="discoveries" name="discoveries" aria-describedby="hint-discoveries" rows="4"></textarea>
+<div class="print-only print-value" data-print="discoveries">
+</div>
+</div>
+<div class="question"><label for="concepts"><span>02</span>Conceitos fundamentais</label>
+<p class="field-hint" id="hint-concepts">Quais conceitos são necessários para compreender o tópico? Como se relacionam?</p><textarea id="concepts" name="concepts" aria-describedby="hint-concepts" rows="4"></textarea>
+<div class="print-only print-value" data-print="concepts">
+</div>
+</div>
+<div class="question"><label for="evidence"><span>03</span>Evidências</label>
+<p class="field-hint" id="hint-evidence">Selecionem fotografias, gráficos, tabelas, documentos ou dados disponíveis. O que essas fontes permitem compreender? Se não houver fontes desse tipo, indiquem isso.</p><textarea id="evidence" name="evidence" aria-describedby="hint-evidence" rows="4"></textarea>
+<div class="print-only print-value" data-print="evidence">
+</div>
+</div>
+<div class="question"><label for="question"><span>04</span>Dúvida</label>
+<p class="field-hint" id="hint-question">Formulem pelo menos uma dúvida ou problema que tenha surgido durante a investigação.</p><textarea id="question" name="question" aria-describedby="hint-question" rows="3"></textarea>
+<div class="print-only print-value" data-print="question">
+</div>
+</div>
+<div class="question"><label for="explanation"><span>05</span>Explicação do tópico</label>
+<p class="field-hint" id="hint-explanation">Expliquem o tópico com as próprias palavras, mobilizando os conceitos e relacionando-o ao tema geral da aula.</p><textarea id="explanation" name="explanation" aria-describedby="hint-explanation" rows="5"></textarea>
+<div class="print-only print-value" data-print="explanation">
+</div>
+</div>
+<div class="actions no-print"><button type="button" class="btn primary" id="print-sheet">Imprimir ficha / salvar PDF</button><button type="button" class="btn" id="print-blank">Imprimir ficha em branco</button><button type="button" class="btn" id="download-text">Baixar respostas (.txt)</button><button type="button" class="btn" id="clear-sheet">Limpar ficha</button>
+</div>
+<p class="small no-print" style="margin-top:12px" id="form-status" role="status">As respostas ficam nesta página até que ela seja fechada ou recarregada. Baixe o texto ou imprima antes de sair. Nenhum dado é enviado a um servidor.</p>
+</form>
+</section>
+<!-- 07. Rodapé -->
+<footer class="footer"><span class="small">Sociologia II</span><a href="#topo">Voltar ao topo ↑</a>
+</footer>
+</main>
+<script>
+/* 01. Tema visual, sem dependências externas */
+'use strict';
+const $ = id => document.getElementById(id);
+$('theme').addEventListener('click',()=>{
+  const dark=document.documentElement.dataset.theme!=='dark';
+  document.documentElement.dataset.theme=dark?'dark':'light';
+  $('theme').textContent=dark?'Modo claro':'Modo escuro';
+  $('theme').setAttribute('aria-pressed',String(dark));
+});
+/* 02. Lista de temas derivada do cronograma */
+for(const row of document.querySelectorAll('.schedule-table tbody tr')){
+  const option=document.createElement('option');option.value=option.textContent=`${row.cells[0].textContent} — ${row.cells[1].textContent}`;$('lesson').append(option);
+}
+/* 03. Impressão: a ficha pode ser impressa preenchida ou em branco, sem apagar respostas */
+const form = $('group-form');
+let blankPrint = false;
+function valueFor(field){if(field.type==='date'&&field.value){const [y,m,d]=field.value.split('-');return `${d}/${m}/${y}`;}return field.value;}
+function syncPrint(){for(const el of document.querySelectorAll('[data-print]')){el.textContent=blankPrint?'':valueFor($(el.dataset.print));}}
+function printPage(sheet,blank=false){blankPrint=blank;document.body.classList.toggle('print-ficha',sheet);syncPrint();window.print();}
+window.addEventListener('beforeprint',syncPrint);
+window.addEventListener('afterprint',()=>{document.body.classList.remove('print-ficha');blankPrint=false;syncPrint();});
+$('print-all').addEventListener('click', () => printPage(false));
+$('print-sheet').addEventListener('click', () => printPage(true));
+$('print-blank').addEventListener('click', () => printPage(true, true));
+/* 04. Exportação local e limpeza de campos */
+$('download-text').addEventListener('click',()=>{
+  const names=['lesson','date','class','topic','members','discoveries','concepts','evidence','question','explanation'];
+  const labels=['Aula','Data','Turma','Grupo e tópico','Integrantes','1. Descobertas','2. Conceitos fundamentais','3. Evidências','4. Dúvida','5. Explicação do tópico'];
+  const content='SOCIOLOGIA II — FICHA DE INVESTIGAÇÃO\n\n'+names.map((id,i)=>`${labels[i]}:\n${valueFor($(id))}`).join('\n\n');
+  const url=URL.createObjectURL(new Blob(['\ufeff',content],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='ficha-investigacao-sociologia-ii.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);$('form-status').textContent='Exportação solicitada. Confira o arquivo na pasta de downloads do navegador.';
+});
+$('clear-sheet').addEventListener('click',()=>{if(window.confirm('Apagar todas as respostas desta ficha?')){form.reset();$('form-status').textContent='Ficha limpa. Nenhuma resposta foi armazenada.';$('lesson').focus();}});
+form.addEventListener('submit',e=>e.preventDefault());
+</script>
+</body>
+</html>
