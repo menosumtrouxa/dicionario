@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+
+<html data-theme="light" lang="pt-BR">
+<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>4.4 | Trabalho, tempo livre e desigualdade do lazer</title><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&amp;family=Playfair+Display:wght@400;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/><style>/* 01. Identidade visual e acessibilidade */
+:root{--paper:#F0EDE5;--ink:#292929;--accent:#893E37;--sand:#B29B78;--slate:#54636A;--panel:#e8e2d7;--card:#fbf8f1;--line:#c5b9a5;--muted:#526067;--link:#893E37;--heading:'Playfair Display',Georgia,serif;--body:'Source Serif 4',Georgia,serif;--sans:'IBM Plex Sans',Arial,sans-serif;color-scheme:light}
+:root[data-theme=dark]{--paper:#242424;--ink:#f0ede5;--accent:#e3a59b;--sand:#c7ad86;--slate:#bacbd2;--panel:#343333;--card:#302e2c;--line:#69615a;--muted:#bfc8cd;--link:#f1b5aa;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:1rem}body{margin:0;background:var(--paper);color:var(--ink);font:1.08rem/1.75 var(--body)}a{color:var(--link);text-underline-offset:.2em;overflow-wrap:anywhere}button,input,summary{font:inherit}button,summary{cursor:pointer}button{padding:.55rem .85rem;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:4px;font:600 .85rem var(--sans)}button:hover{border-color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:4px}h1,h2,h3,h4{font-family:var(--heading);line-height:1.25;margin:1.3rem 0 .8rem}h1{font-size:clamp(2.2rem,5vw,4.2rem);max-width:24ch;letter-spacing:-.035em}h2{font-size:clamp(1.5rem,3vw,2.25rem)}h3{font-size:1.35rem;color:var(--accent)}h4{font-size:1.15rem}p{margin:.55rem 0 1rem}strong{color:var(--accent)}small,figcaption,.caption,.eyebrow,.metadata{font: .84rem/1.55 var(--sans);color:var(--muted)}.skip{position:absolute;left:-10000px}.skip:focus{left:1rem;top:1rem;background:var(--card);z-index:100}
+/* 02. Cabeçalho, navegação, capítulos */
+header{background:#292929;color:#f0ede5;border-bottom:5px solid #893E37;font: .9rem/1.5 var(--sans);padding:1rem max(1rem,calc((100% - 1080px)/2))}main{max-width:1080px;margin:auto;padding:clamp(1rem,4vw,3rem)}.hero{border-left:7px solid var(--accent);padding-left:clamp(1rem,3vw,2rem);margin-bottom:2rem}.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--accent)}.hero-grid{display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:center;border-top:1px solid var(--line);padding-top:1rem}.day{font:700 clamp(3rem,9vw,6rem)/1 var(--heading);color:var(--accent);white-space:nowrap}.day span{font-size:.38em}.question{font:1.5rem/1.3 var(--heading);max-width:29ch}.tools{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}.toc{border-block:1px solid var(--line);padding:1rem;margin:1.5rem 0;font-family:var(--sans)}.toc a{display:block;margin:.4rem 0}.chapter{border:1px solid var(--line);border-left:5px solid var(--accent);background:var(--card);margin:1.5rem 0;border-radius:5px}.chapter>summary{padding:1.1rem 1.2rem;font:700 clamp(1.2rem,3vw,1.75rem)/1.35 var(--heading);color:var(--ink)}.chapter[open]>summary{border-bottom:1px solid var(--line)}.chapter-body{padding:clamp(.9rem,3vw,2rem)}.prose{background:var(--panel);padding:1rem 1.25rem;border-radius:3px;margin:1rem 0;text-align:justify;hyphens:auto}.prose p:last-child{margin-bottom:0}.prose p{max-width:85ch;margin-left:auto;margin-right:auto}.caption{margin:.5rem 0 1rem}.back{display:block;text-align:right;font: .85rem var(--sans);margin-top:1.5rem}.panel{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:clamp(.85rem,2.5vw,1.5rem);margin:1.3rem 0}.panel h3,.panel h4{margin-top:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.wide{grid-column:1/-1}.montage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}.opening{grid-template-columns: minmax(0,1fr) minmax(0,1.35fr)}
+/* 03. Acervos e tabelas */
+figure{margin:0;background:var(--panel);border:1px solid var(--line);padding:.75rem;border-radius:3px;min-width:0}figure img{display:block;width:100%;height:auto;max-height:440px;object-fit:contain;background:#e3ded3}figure figcaption{padding-top:.7rem}figure figcaption b{display:block;color:var(--ink);font-size:.94rem}.image-fallback{display:none;padding:1rem;border:1px dashed var(--line);text-align:center;font: .85rem var(--sans)}figure.failed .image-fallback{display:block}figure.failed img{display:none}.table-wrap{overflow-x:auto;max-width:100%;margin:1rem 0}table{border-collapse:collapse;width:100%;font-size:.96rem}th,td{padding:.65rem .8rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:var(--panel);font-family:var(--sans);font-size:.85rem}td:first-child{font-weight:600}tr:nth-child(even) td{background:var(--panel)}
+/* 04. Cartões conceituais */
+.flashcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:1rem 0}.flash{border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--card)}.flash>summary{background:var(--cover,#893E37);color:white;min-height:76px;padding:1.1rem;font:700 1.05rem/1.4 var(--heading)}.flash:nth-child(2n)>summary{background:#54636A}.flash-content{padding:1rem}.flash-content h4{font:700 .88rem var(--sans);color:var(--accent);margin:1rem 0 .3rem}.flash-content p,.flash-content li{font-size:1rem}.flash-content ul{margin:.5rem 0;padding-left:1.2rem}
+/* 05. Infografias, laboratório e cronologia */
+.eight{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}.eight div{text-align:center;background:#292929;color:white;padding:1.2rem .4rem;border-radius:3px;font-family:var(--sans)}.eight div:nth-child(2){background:#893E37}.eight div:nth-child(3){background:#54636A}.eight b{display:block;font:2.6rem var(--heading)}.bar-track{height:29px;background:var(--panel);border:1px solid var(--line);border-radius:2px;overflow:hidden}.bar-fill{height:100%;background:#893E37}.bar-fill.other{background:#54636A}.bar-label{display:flex;justify-content:space-between;font:600 .9rem var(--sans);margin:.6rem 0}.scale{display:flex;justify-content:space-between;font:.75rem var(--sans);color:var(--muted);margin:.4rem 0}.metric{font:700 clamp(2rem,5vw,3.1rem)/1.2 var(--heading);color:var(--accent)}.metric-group{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}.metric-group>div{padding:1rem;background:var(--panel)}.lab-row{display:flex;min-height:38px;overflow:hidden;border-radius:3px;outline:1px solid var(--line)}.lab-seg{display:flex;align-items:center;justify-content:center;min-width:0;color:#fff;font:700 .8rem var(--sans);white-space:nowrap;overflow:hidden}.lab-seg:nth-child(1){background:#292929}.lab-seg:nth-child(2){background:#806443}.lab-seg:nth-child(3){background:#893E37}.lab-seg:nth-child(4){background:#54636A}.lab-seg:nth-child(5){background:#3d5b4b}.legend{display:flex;flex-wrap:wrap;gap:.6rem;font:.79rem var(--sans);margin:.75rem 0}.legend span{display:flex;align-items:center;gap:.35rem}.swatch{width:.8rem;height:.8rem;display:inline-block;border-radius:2px}.control{display:grid;grid-template-columns:1fr auto;gap:.3rem;font:.9rem var(--sans);margin:1rem 0}.control input{grid-column:1/-1;width:100%;accent-color:var(--accent)}.lab-output{padding:1rem;background:var(--panel);border-left:4px solid var(--accent);font-weight:600}.timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin:1rem 0}.timeline div{border-top:4px solid var(--accent);padding:.8rem;background:var(--panel);font-size:.96rem}.timeline time{display:block;font:700 .95rem var(--sans);color:var(--accent)}
+/* 06. Mapa, referências, impressão */
+.map-scroll{overflow:auto;max-height:620px;border:1px solid var(--line);background:#f0ede5;touch-action:pan-x pan-y}.map-scroll svg{display:block;width:100%;height:auto;max-width:none}.map-scroll:focus-visible{outline-offset:2px}dialog{width:min(95vw,1050px);max-height:92vh;background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:1rem}dialog::backdrop{background:#0009}.refs li{margin-bottom:1rem;overflow-wrap:anywhere}.refs{font-size:.94rem;padding-left:1.3rem}footer{padding:1.5rem;text-align:center;border-top:1px solid var(--line);font:.85rem var(--sans)}[hidden]{display:none!important}
+@media(max-width:640px){body{font-size:1rem;line-height:1.65}.hero-grid,.grid,.grid.three,.montage,.opening,.flashcards,.timeline{grid-template-columns:1fr}.hero-grid{gap:.75rem}.prose{text-align:left;padding:.9rem}.chapter-body{padding:.85rem}.eight{gap:.3rem}.eight div{font-size:.8rem}.eight b{font-size:1.8rem}.day{font-size:4rem}.metric-group{gap:.5rem}.metric-group>div{padding:.65rem}.question{font-size:1.3rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{body{background:#fff;color:#000}.tools,.back,dialog,.skip{display:none!important}.chapter{break-inside:auto}.chapter-body{display:block}.panel,figure,.flash{break-inside:avoid}a{color:#000}}
+
+/* 07. Revisões R01 a R10: cabeçalho, cor, composição editorial e acesso ao caderno. */
+.site-header{padding:0;max-width:1150px;margin:8px auto 0;border:1px solid var(--line);border-top:5px solid #893E37;border-radius:9px;overflow:hidden;background:var(--paper);color:var(--ink)}.masthead{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.2rem}.brand{display:flex;align-items:center;gap:1rem;min-width:0}.brand svg{flex-shrink:0;color:var(--accent)}.brand-name{font:600 clamp(.95rem,1.9vw,1.15rem)/1.35 var(--sans)}.brand-name span{color:var(--accent)}.brand-sub{font:.8rem var(--sans);margin-top:.35rem}.topnav{display:flex;align-items:center;flex-wrap:wrap;gap:.3rem .95rem;background:#292929;padding:.65rem 1rem;font:500 .83rem var(--sans)}.topnav a{color:#f0ede5;text-decoration:none}.topnav .lesson-badge{background:#893E37;color:white;border-radius:5px;padding:.35rem .55rem}.topnav a:hover{text-decoration:underline}.masthead button{white-space:nowrap}.hero{margin-top:.7rem}#abertura{--topic:#893e37;--topic-bg:#eaded3}#t1{--topic:#893e37;--topic-bg:#efdfd8;--topic-head:#e4c7bf}#t2{--topic:#806443;--topic-bg:#eee4d4;--topic-head:#e1d1b6}#t3{--topic:#54636a;--topic-bg:#e1e8e9;--topic-head:#cddbdd}#t4{--topic:#684c59;--topic-bg:#e9dfe3;--topic-head:#d9c6cf}#sintese{--topic:#444944;--topic-bg:#e0e2d9}:root[data-theme=dark] #abertura,:root[data-theme=dark] #t1{--topic:#e8a69a;--topic-bg:#3e302e;--topic-head:#4c322f}:root[data-theme=dark] #t2{--topic:#e1c49a;--topic-bg:#383229;--topic-head:#493d2b}:root[data-theme=dark] #t3{--topic:#b9d1d9;--topic-bg:#29383c;--topic-head:#34494e}:root[data-theme=dark] #t4{--topic:#e0b8cc;--topic-bg:#3b3037;--topic-head:#4a3943}:root[data-theme=dark] #sintese{--topic:#cdd3c6;--topic-bg:#30362e}.chapter{border-left:5px solid var(--topic);border-radius:8px}.chapter>summary{color:var(--topic);background:var(--topic-head);border-radius:5px 5px 0 0}.chapter h3,.chapter h4:not(.flash-content h4){color:var(--topic)}.prose{background:transparent;padding:0;display:grid;gap:.7rem;text-align:justify}.prose p,p.prose{max-width:none;margin:0;background:var(--topic-bg,var(--panel));padding:1rem 1.25rem;border-radius:5px;text-align:justify;hyphens:auto}.prose strong{color:var(--topic,var(--accent));font-weight:700}.prose em{color:var(--slate);font-weight:600}.prose u{color:var(--topic,var(--accent));text-underline-offset:.23em;text-decoration-thickness:1px}.flash:nth-child(2n)>summary{background:var(--cover)}.flash-content p{text-align:justify;hyphens:auto}
+/* Pranchas: imagens em diferentes escalas, texto, dados e leitura no mesmo campo. */
+.plate{display:grid;gap:clamp(.8rem,2vw,1.5rem);align-items:start;padding:clamp(.8rem,2.5vw,1.6rem);margin:1.5rem 0;background:var(--topic-bg,var(--panel));border-block:1px solid var(--line);border-radius:3px}.plate figure,.feature-art{border:0;padding:0;background:transparent}.plate figure img,.feature-art img{max-height:none;width:100%;height:auto;object-fit:contain;background:transparent}.documento figcaption{font-size:.79rem;line-height:1.5}.documento figcaption b{font:700 1.05rem/1.25 var(--heading);margin:.4rem 0}.reading{font: .97rem/1.5 var(--body);color:var(--ink);margin:.5rem 0;text-align:left}.source-link{font-size:.76rem}.documento.failed .photo-link{display:none}.documento.failed{border-top:1px solid var(--line);padding-top:.5rem}.documento.failed figcaption{padding-top:0}.opening-plate{grid-template-columns:minmax(0,.75fr) minmax(0,1.3fr);align-items:center}.opening-plate>figure:first-child{grid-column:1;grid-row:1;z-index:1}.opening-plate>.prose{grid-column:2;grid-row:1/span 2;margin:0}.opening-plate>figure:last-child{grid-column:1;grid-row:2;max-width:78%;margin-left:18%;margin-top:-1rem;z-index:2;background:var(--paper);padding:.5rem;box-shadow:0 4px 13px #0002}.history-plate,.phone-plate,.public-plate{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center}.history-plate .prose,.phone-plate .prose,.public-plate .prose{margin:0}.movement-plate{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center}.plate .panel{border:none;background:transparent;padding:0;margin:0}.plate-question{grid-column:1/-1;border-top:1px solid var(--line);font:600 1.2rem/1.45 var(--heading);color:var(--topic,var(--accent));margin:0;padding-top:1rem}.feature-art{padding:0;margin:1.4rem 0;border-bottom:2px solid var(--topic);padding-bottom:1rem}.cultural-plate{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}.theory-compare{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;border-top:1px solid var(--line);padding-top:1rem}.theory-compare .panel+ .panel{border-left:1px solid var(--line);padding-left:1rem}.data-plate{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:center}.data-plate .metric{font-size:clamp(2.8rem,6vw,4.5rem)}.data-plate .bar-track{background:var(--card)}.territory-plate{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}.territory-plate>figure{grid-column:1/-1;max-width:75%;margin:auto}.territory-pair{display:grid;grid-template-columns:1fr;gap:1rem}.territory-plate>.panel{align-self:center}.market-plate{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center}.video-context{display:grid;grid-template-columns:70px 1fr;gap:1rem;background:var(--topic-bg,var(--panel));border-left:5px solid var(--topic,var(--accent));padding:1.2rem;margin:1.5rem 0}.video-mark{color:var(--topic,var(--accent))}.video-context h4{margin:0 0 .5rem}.video-context p{margin:.4rem 0}.video-context a{font:600 .9rem var(--sans)}.notebook-card{padding:1.15rem;border:1px solid var(--line);background:var(--panel);border-radius:12px}.notebook-intro{display:grid;grid-template-columns:130px 1fr;gap:1.5rem;align-items:center}.notebook-icon{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:.4rem}.notebooks{display:block;width:100%;height:auto}.notebook-card .eyebrow{margin:0 0 .4rem}.notebook-card h3{font:700 clamp(1.5rem,4vw,2.3rem)/1.2 var(--heading);color:var(--ink);margin:0 0 .35rem}.notebook-card p{margin:.35rem 0}.notebook-link{display:block;text-align:center;background:#893e37;color:#fff;padding:.9rem;margin-top:1.2rem;border-radius:7px;text-decoration:none;font:700 1rem var(--sans)}.notebook-link:hover{text-decoration:underline}.notebook-page .flashcards{margin:1.5rem 0}.filter{width:100%;padding:.75rem;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:5px;font:1rem var(--sans)}
+@media(max-width:640px){.site-header{margin:6px}.masthead{padding:.8rem;flex-wrap:wrap;gap:.65rem}.brand{gap:.6rem}.brand svg{width:28px}.masthead button{margin-left:auto}.topnav{gap:.5rem .7rem}.plate,.opening-plate,.history-plate,.movement-plate,.cultural-plate,.data-plate,.territory-plate,.market-plate,.phone-plate,.public-plate{grid-template-columns:1fr}.opening-plate>figure:first-child,.opening-plate>.prose,.opening-plate>figure:last-child{grid-column:auto;grid-row:auto;margin:0;max-width:100%;box-shadow:none}.opening-plate>figure:first-child img,.opening-plate>figure:last-child img{max-height:340px}.territory-plate>figure{max-width:none}.prose p,p.prose{padding:.9rem;text-align:justify}.theory-compare{grid-template-columns:1fr}.theory-compare .panel+ .panel{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:.8rem}.notebook-intro{grid-template-columns:75px 1fr;gap:.85rem}.video-context{grid-template-columns:1fr}.video-mark svg{width:38px;height:38px}.notebook-link{font-size:.9rem}}
+@media print{.site-header .topnav,.masthead button,.notebook-link{display:none}.plate{break-inside:avoid}.prose p{background:#fff}}
+
+/* 08. Auditoria tipográfica: funções semânticas, contraste e ritmo de leitura. */
+:root:not([data-theme=dark]) #t2{--topic:#6b502f}
+:root:not([data-theme=dark]) #t3{--topic:#48565d}
+:root{--emphasis-argument:#793b35;--emphasis-interpretation:#46575f;--emphasis-concept:#893e37}
+:root[data-theme=dark]{--emphasis-argument:#f1b7aa;--emphasis-interpretation:#c3d5dd;--emphasis-concept:#f0b3a8}
+.prose p strong,.prose p em,.prose p u{font-synthesis:weight style}
+.prose p strong{color:var(--topic,var(--emphasis-concept));font-weight:700}
+.prose p em{color:var(--emphasis-interpretation);font-style:italic;font-weight:400}
+.prose p u{color:var(--emphasis-argument);text-underline-offset:.19em;text-decoration-thickness:.065em;text-decoration-skip-ink:auto;font-weight:400}
+.prose p[data-source]{line-height:1.76;overflow-wrap:break-word;widows:3;orphans:3}
+.chapter-body>h3{margin:2rem 0 .85rem;line-height:1.3;max-width:65ch}
+.chapter-body>h3:first-child{margin-top:.25rem}
+.chapter-body>h4,.panel h4{line-height:1.35}
+.chapter>summary{line-height:1.35;text-wrap:pretty}
+.prose{gap:.85rem}
+.prose p,.prose p:last-child{margin-block:0}
+.prose p,.chapter-body p.prose{border:1px solid color-mix(in srgb,var(--topic,var(--accent)) 13%,transparent)}
+figcaption,.documento figcaption,.caption{font-size:.86rem;line-height:1.55;overflow-wrap:anywhere}
+.documento figcaption b{line-height:1.4}
+.plate .reading{line-height:1.55}
+.refs li{line-height:1.65}
+.flash-content h4{line-height:1.35;letter-spacing:.015em}
+.flash-content p,.flash-content li{line-height:1.65}
+/* Limita a extensão da linha sem estreitar as caixas ou modificar as pranchas. */
+@media(min-width:900px){.chapter-body>.prose,.chapter-body>.prose[data-source],#sintese>.prose,#objetivos>.prose{max-width:82ch;margin-inline:auto}}
+@media(max-width:640px){.plate{padding:.5rem}.chapter-body{padding:.75rem}.prose p[data-source]{line-height:1.7}.chapter-body>h3{margin:1.65rem 0 .8rem}.documento figcaption,.caption{font-size:.84rem}.prose p{padding:.75rem;hyphens:auto}.topnav a{padding:.4rem .1rem}.topnav .lesson-badge{padding:.4rem .55rem}}
+@media print{.prose p strong,.prose p em,.prose p u{color:#292929}.prose p{border:0}}
+
+/* Passos 09–10: capas intensas e cartões junto à primeira definição. */
+.flashcards{align-items:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:.9rem 0 1.2rem}
+.flashcards:has(> .flash:only-child){grid-template-columns:minmax(0,1fr)}
+.flash>summary,.flash:nth-child(2n)>summary{background:var(--cover);color:#fff;min-height:82px;padding:1.15rem 1.2rem}
+.flash[open]>summary{border-bottom:1px solid var(--line)}
+.flash-content{height:auto;max-height:none;overflow:visible;min-width:0}
+.prose .flash-content p{background:transparent;padding:0;margin:.35rem 0 .8rem;text-align:justify;color:var(--ink)}
+.prose .flash-content h4{color:var(--accent)}
+.notebook-page .flashcards{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:1100px){.notebook-page .flashcards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:900px){.notebook-page .flashcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.flashcards,.notebook-page .flashcards{grid-template-columns:minmax(0,1fr)}.prose .flash-content p{text-align:left}}
+@media print{.flash>summary{color:#000;background:#fff!important}.flash-content{display:block!important}.flashcards{display:block}.flash{margin-bottom:1rem;break-inside:avoid}.flash-content p{color:#000!important}}
+</style>
+</head>
+<body id="topo"><a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="site-header"><div class="masthead"><div class="brand"><svg aria-hidden="true" fill="none" height="35" stroke="currentColor" stroke-linejoin="round" stroke-width="2.4" viewbox="0 0 40 40" width="35"><path d="M5 16l6-7h18l6 7H5zM7 21h26M10 26h20M13 31h14"></path></svg><div><div class="brand-name">Dicionário para não ser trouxa | <span>Prof. Dr. Eliaquim Timóteo</span></div><div class="brand-sub">SOCIOLOGIA DO TRABALHO</div></div></div><button aria-pressed="false" id="theme">Modo escuro</button></div><nav aria-label="Navegação principal" class="topnav"><a class="lesson-badge" href="#topo">Aula 4.4</a><a href="#abertura">Abertura</a><a href="#t1">Tempo e trabalho</a><a href="#t2">Lazer</a><a href="#t3">Desigualdades</a><a href="#t4">Direitos</a><a href="#sintese">Síntese</a><a href="#caderno">Caderno</a><a href="#referencias">Referências</a></nav></header>
+<main id="conteudo">
+<!-- 01. Abertura e navegação -->
+<section class="hero">
+<div class="eyebrow">Sociologia do Trabalho · Unidade IV · Aula 4.4</div>
+<h1>Trabalho, tempo livre e desigualdade do lazer</h1>
+<div class="hero-grid">
+<div class="day">24 <span>horas</span>
+</div>
+<div class="question">Todos possuem as mesmas 24 horas, mas todos possuem o mesmo direito ao tempo livre?</div>
+</div>
+<p class="eyebrow">Disponibilidade · Autonomia · Acesso</p>
+</section>
+<div class="tools"><a href="#sumario">Sumário</a><button id="expand">Expandir tudo</button><button id="collapse">Recolher tudo</button>
+</div>
+<section id="abertura">
+<h2 data-source="P58">Abertura | O direito de não trabalhar o tempo todo</h2>
+<div class="plate opening-plate">
+<div class="prose">
+<p data-source="P59">Em <em>O direito à preguiça</em>, publicado em sua forma de panfleto em 1883, Paul Lafargue questiona a moral que apresenta o trabalho incessante como virtude. Sua provocação desloca a pergunta sobre o valor do trabalho: se a sociedade desenvolve meios de produzir mais em menos tempo, por que o tempo liberado pela produtividade não se converte necessariamente em liberdade para quem trabalha? O ensaio não é uma defesa da irresponsabilidade, mas uma crítica à <u>subordinação da vida à produção</u> (Lafargue, 1883).</p>
+<p data-source="P60">Imagine duas pessoas que terminam o expediente às 17 horas. Uma retorna para casa, descansa e encontra amigos. A outra enfrenta um longo deslocamento, prepara a refeição, cuida de familiares e precisa permanecer disponível para mensagens do trabalho. Embora o relógio marque o mesmo horário, <em>as possibilidades de escolher o que fazer com o restante do dia são distintas</em>. A diferença não se explica apenas por preferências pessoais.</p>
+<p data-source="P61">Todos possuem as mesmas 24 horas, mas todos possuem o mesmo direito ao tempo livre? Para responder, é preciso analisar como a sociedade distribui <u>obrigações, recursos e poder de decisão sobre o tempo</u>. O lazer será compreendido como prática cultural, condição de participação social e objeto de disputa política.</p>
+</div><figure class="documento" id="VIS-04"><a class="photo-link" href="https://commons.wikimedia.org/wiki/File:Paul_Lafargue_1869-1.1A_RGASPI._F.389._Op.1._D.99._L.15.jpg"><img alt="Paul Lafargue" data-local="assets/VIS-04.jpg" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/f/fd/Paul_Lafargue_1869-1.1A_RGASPI._F.389._Op.1._D.99._L.15.jpg"/></a><figcaption><b>Paul Lafargue</b><span>German Fehrenbach, c. 1869 (data aproximada). RGASPI / Wikimedia Commons. Domínio público indicado.</span><p class="reading">Retrato contextual do autor.</p><a class="source-link" href="https://commons.wikimedia.org/wiki/File:Paul_Lafargue_1869-1.1A_RGASPI._F.389._Op.1._D.99._L.15.jpg">Consultar acervo original</a></figcaption></figure>
+<figure class="documento" id="VIS-05"><a class="photo-link" href="https://commons.wikimedia.org/wiki/File:Lafargue_-_Le_Droit_%C3%A0_la_paresse.djvu"><img alt="Le Droit à la paresse, edição de 1883" data-local="assets/VIS-05.jpg" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Lafargue_-_Le_Droit_%C3%A0_la_paresse.djvu/page1-500px-Lafargue_-_Le_Droit_%C3%A0_la_paresse.djvu.jpg"/></a><figcaption><b>Le Droit à la paresse, edição de 1883</b><span>Paul Lafargue. Paris: Henry Oriol, 1883. BnF/Gallica, via Commons. Domínio público indicado.</span><p class="reading">Documento da crítica à moral produtivista.</p><a class="source-link" href="https://commons.wikimedia.org/wiki/File:Lafargue_-_Le_Droit_%C3%A0_la_paresse.djvu">Consultar acervo original</a></figcaption></figure>
+</div>
+<p class="caption" data-source="P62">Fonte da abertura: LAFARGUE, Paul. O direito à preguiça (1883), capítulo inicial. <a href="https://marxistsarchive.mirrors.informatics.coop/portugues/lafargue/1883/preg/cap01.htm">Texto de referência</a>
+</p>
+</section>
+<section>
+<h2 data-source="P56">Objetivos de aprendizagem</h2>
+<div class="prose">
+<p data-source="P57">Compreender a <strong>organização social do tempo</strong> na sociedade capitalista; distinguir jornada, tempo de não trabalho, descanso, ócio e lazer; interpretar evidências sobre desigualdades temporais; analisar a <strong>mercantilização da cultura</strong> e as condições sociais de efetivação do direito ao lazer.</p>
+</div>
+</section>
+<nav aria-label="Sumário" class="toc" id="sumario">
+<h2>Sumário</h2><a href="#t1">1. A disputa histórica pelo tempo</a><a href="#t2">2. Tempo livre, ócio, descanso e lazer</a><a href="#t3">3. A distribuição desigual do tempo e do lazer</a><a href="#t4">4. Mercantilização, autonomia e direito ao lazer</a><a href="#sintese">Síntese</a><a href="#mapa">Síntese visual</a><a href="#referencias">Referências</a>
+</nav>
+<!-- Capítulo 1: exposição e montagens -->
+<details class="chapter" id="t1" open="">
+<summary data-source="P63" id="t1-titulo">1. A disputa histórica pelo tempo</summary>
+<div aria-labelledby="t1-titulo" class="chapter-body" role="region">
+<h3 data-source="P64">1.1. Do ritmo das tarefas à disciplina do relógio</h3>
+<section class="plate history-plate"><div class="prose">
+<p data-source="P65">O relógio mede o tempo, mas não determina sozinho a maneira como as pessoas devem utilizá-lo. Thompson (1967), ao estudar a formação do capitalismo industrial inglês, mostra que <em>a expansão do trabalho assalariado e da fábrica reorganizou os ritmos cotidianos</em>. Atividades orientadas pela conclusão de tarefas passaram a conviver com <u>horários impostos, fiscalização da pontualidade e remuneração associada ao tempo de trabalho</u>. A mudança envolveu conflitos, resistências e aprendizagem de novas condutas.</p>
+<p data-source="P66">A <strong>disciplina temporal</strong> designa essa organização social dos ritmos por horários, metas e mecanismos de controle. Em uma fábrica, por exemplo, o início de um turno pode ser determinado pelo relógio, independentemente do ritmo individual de cada trabalhador. Na escola, a divisão em horários também organiza atividades coletivas, embora não corresponda à mesma relação econômica de uma fábrica. A comparação ajuda a distinguir <em>coordenação institucional e apropriação econômica do tempo</em>.</p><div class="flashcards"><details class="flash" style="--cover:#893E37"><summary>Disciplina temporal</summary><div class="flash-content"><h4>O que é?</h4><p>Na perspectiva de Thompson, é a organização social dos ritmos e condutas por horários, metas e formas de controle, historicamente associada à expansão do capitalismo industrial.</p><h4>Como funciona?</h4><p>O relógio e as normas de pontualidade sincronizam tarefas e tornam o tempo mensurável e fiscalizável. A coordenação por horários não é necessariamente exploração: é preciso examinar quem controla o tempo e com qual finalidade.</p><h4>Exemplos</h4><ul><li>Se uma fábrica exige registro de entrada e saída, o horário torna-se um instrumento de controle do expediente.</li><li>Quando uma escola organiza aulas por períodos, coordena atividades coletivas sem reproduzir necessariamente a relação salarial industrial.</li></ul></div></details></div>
+</div><figure class="documento" id="VIS-06"><a class="photo-link" href="https://www.loc.gov/item/2017850111/"><img alt="Trabalhadoras registrando o horário de trabalho" data-local="assets/VIS-06.jpg" decoding="async" loading="lazy" src="https://tile.loc.gov/storage-services/service/pnp/fsa/8d27000/8d27900/8d27970v.jpg"/></a><figcaption><b>Trabalhadoras registrando o horário de trabalho</b><span>Marjory Collins, Filadélfia, 1942 ou 1943. Library of Congress, Prints &amp; Photographs Division, FSA/OWI, fsa 8d27970. Domínio público.</span><p class="reading">O relógio de ponto materializa a fiscalização dos horários.</p><a class="source-link" href="https://www.loc.gov/item/2017850111/">Consultar acervo original</a></figcaption></figure></section>
+<div class="prose">
+<p data-source="P67">A experiência inglesa <u>não constitui uma sequência universal</u>. No Brasil, a história da organização do trabalho também passa pela <strong>escravização e pela coerção colonial</strong>, que negaram a pessoas escravizadas a autonomia sobre seus próprios corpos e tempos. Diferentes regimes de trabalho coexistiram, e as temporalidades de povos indígenas e comunidades tradicionais não podem ser avaliadas como etapas inferiores de uma história industrial.</p>
+</div>
+<h3 data-source="P68">1.2. A jornada de trabalho como relação de poder</h3>
+<div class="prose">
+<p data-source="P69">Marx (1867) analisa a jornada como duração do uso da força de trabalho comprada pelo capitalista. Na relação assalariada, uma parte da jornada corresponde ao <strong>tempo de trabalho necessário</strong> à reprodução do valor da força de trabalho; outra parte corresponde ao <strong>trabalho excedente</strong>, fundamento da produção de <strong>mais-valor</strong>. Essas partes são <u>categorias analíticas, e não necessariamente intervalos visíveis no relógio</u>. A extensão da jornada pode ampliar o mais-valor absoluto, mantidas as demais condições.</p><div class="flashcards"><details class="flash" style="--cover:#292929"><summary>Jornada de trabalho</summary><div class="flash-content"><h4>O que é?</h4><p>É a duração do trabalho realizado em um período, como o dia ou a semana. Na relação assalariada, seus limites envolvem o uso da força de trabalho e as normas que regulam esse uso.</p><h4>Como funciona?</h4><p>A duração não depende apenas da tecnologia: contratos, legislação, necessidades de descanso e organização coletiva influenciam sua delimitação. Uma mesma duração pode envolver intensidades diferentes.</p><h4>Exemplos</h4><ul><li>Uma pessoa contratada para oito horas diárias cumpre uma jornada definida, mesmo que o ritmo das tarefas varie.</li><li>Se trabalhadores negociam a diminuição do expediente sem redução salarial, disputam a distribuição do tempo de vida e de trabalho.</li></ul></div></details><details class="flash" style="--cover:#54636A"><summary>Trabalho necessário, trabalho excedente e mais-valor</summary><div class="flash-content"><h4>O que é?</h4><p>Em Marx, o trabalho necessário é a parte da jornada em que se produz valor equivalente ao valor da força de trabalho. O trabalho excedente produz valor além desse equivalente, do qual se origina o mais-valor apropriado pelo capital.</p><h4>Como funciona?</h4><p>Essas categorias analisam a distribuição do valor na relação capitalista. Não são necessariamente intervalos identificáveis no relógio. Se o tempo necessário permanece constante e a jornada se alonga, pode aumentar o mais-valor absoluto.</p><h4>Exemplos</h4><ul><li>Em uma fábrica assalariada, se a jornada se prolonga sem alteração do tempo necessário, cresce a parcela de trabalho excedente.</li><li>Se a produtividade reduz o valor dos bens necessários à reprodução da força de trabalho, o tempo necessário pode diminuir sem redução da jornada.</li></ul></div></details></div>
+<p data-source="P70">Os limites da jornada, portanto, não decorrem apenas da técnica. São resultado de <em>relações de força</em>, necessidades de reprodução da vida, legislação e <strong>organização coletiva</strong>. A reivindicação histórica das oito horas expressa a disputa pela repartição do dia entre trabalho, repouso e outras atividades. O problema não é somente quanto se recebe por trabalhar, mas <u>quanto da vida fica submetido ao trabalho</u>.</p>
+</div>
+<section class="plate movement-plate"><figure class="documento" id="VIS-07"><a class="photo-link" href="https://commons.wikimedia.org/wiki/File:Poster_promoting_the_iww_campaign_for_the_eight_hour_work_day_1912.png"><img alt="Cartaz da campanha pelas oito horas" data-local="assets/VIS-07.png" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/b/b7/Poster_promoting_the_iww_campaign_for_the_eight_hour_work_day_1912.png"/></a><figcaption><b>Cartaz da campanha pelas oito horas</b><span>Autoria desconhecida. Industrial Workers of the World, Estados Unidos, 1912. Wikimedia Commons. Domínio público nos EUA.</span><p class="reading">O relógio também expressa reivindicações coletivas.</p><a class="source-link" href="https://commons.wikimedia.org/wiki/File:Poster_promoting_the_iww_campaign_for_the_eight_hour_work_day_1912.png">Consultar acervo original</a></figcaption></figure><section class="panel" id="oito-horas">
+<h4>A reivindicação das oito horas</h4>
+<div class="eight">
+<div><b>8h</b>Trabalho</div>
+<div><b>8h</b>Recreação</div>
+<div><b>8h</b>Descanso</div>
+</div>
+<p class="caption">Movimento de Melbourne, 1856. <a href="https://digital-classroom.nma.gov.au/images/eight-hour-day-banner-melbourne-1856">Registro histórico no National Museum of Australia</a></p>
+</section><p class="plate-question">O relógio mede a jornada. A organização coletiva disputa seus limites.</p></section>
+<p class="prose">Como o relógio pode representar simultaneamente um mecanismo de controle patronal e um instrumento de reivindicação trabalhista?</p><a class="back" href="#topo">Voltar ao topo</a>
+</div>
+</details>
+<!-- Capítulo 2: exposição e montagens -->
+<details class="chapter" id="t2" open="">
+<summary data-source="P72" id="t2-titulo">2. Tempo livre, ócio, descanso e lazer</summary>
+<div aria-labelledby="t2-titulo" class="chapter-body" role="region">
+<div class="prose">
+<p data-source="P73">O encerramento do expediente não significa necessariamente o início do lazer. Fora do emprego existem necessidades biológicas, deslocamentos, estudo obrigatório, cuidado de pessoas e tarefas domésticas. O <strong>tempo de não trabalho remunerado</strong> pode, portanto, estar repleto de obrigações. O <strong>tempo disponível</strong> é aquele que resta segundo um critério explícito de desconto dessas obrigações e necessidades; <u>sua existência não garante autonomia para escolher as atividades realizadas</u>.</p><div class="flashcards"><details class="flash" style="--cover:#6B502F"><summary>Tempo de não trabalho remunerado</summary><div class="flash-content"><h4>O que é?</h4><p>É o período em que a pessoa não exerce trabalho remunerado. Não significa ausência de trabalho, de obrigações ou de necessidades pessoais.</p><h4>Como funciona?</h4><p>As atividades domésticas, de cuidado, estudo obrigatório e deslocamento podem ocupar parte desse período. Por isso, o fim do expediente não equivale ao início do lazer.</p><h4>Exemplos</h4><ul><li>Uma pessoa deixa o emprego e precisa preparar a refeição e cuidar de uma criança.</li><li>Um trabalhador passa parte do período fora do expediente no trajeto de volta para casa.</li></ul></div></details><details class="flash" style="--cover:#48565D"><summary>Tempo disponível</summary><div class="flash-content"><h4>O que é?</h4><p>É o tempo que resta depois de descontadas determinadas obrigações e necessidades, segundo um critério de cálculo explícito. Não equivale automaticamente ao tempo livre vivido.</p><h4>Como funciona?</h4><p>O volume restante varia conforme o trabalho remunerado, o cuidado, o deslocamento e as necessidades consideradas. Uma pessoa pode ter tempo disponível, mas não conseguir decidir como utilizá-lo.</p><h4>Exemplos</h4><ul><li>Após cumprir as tarefas e necessidades do dia, uma estudante tem uma hora sem compromisso previsto.</li><li>Se uma família consegue compartilhar os afazeres domésticos, pode aumentar o período restante de quem antes concentrava essas tarefas.</li></ul></div></details></div>
+</div>
+<div class="table-wrap">
+<table data-source="T74">
+<thead>
+<tr>
+<th scope="col">Categoria</th>
+<th scope="col">Distinção e exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Tempo de não trabalho remunerado</th>
+<td>Período fora do expediente; pode incluir lavar roupa, viajar até o trabalho ou dormir.</td>
+</tr>
+<tr>
+<th scope="row">Descanso</th>
+<td>Recuperação física ou mental; pode envolver dormir ou repousar após o expediente.</td>
+</tr>
+<tr>
+<th scope="row">Tempo disponível</th>
+<td>Período restante após obrigações e necessidades, conforme critério explícito; não garante autonomia temporal.</td>
+</tr>
+<tr><th scope="row">Tempo livre</th><td>Período em que há margem para atividades escolhidas, sem confundi-lo com todo o período fora do emprego. Pode incluir leitura, convivência ou simplesmente não realizar uma tarefa.</td></tr><tr><th scope="row">Autonomia temporal</th><td>Capacidade de decidir, planejar e usufruir do próprio tempo; uma folga previsível permite marcar um encontro sem a expectativa de convocação profissional.</td></tr>
+<tr>
+<th scope="row">Ócio</th>
+<td>Categoria histórica de afastamento da ocupação produtiva, com sentidos variáveis; contemplar, refletir ou simplesmente não fazer uma tarefa.</td>
+</tr>
+<tr>
+<th scope="row">Lazer</th>
+<td>Vivências culturais e lúdicas situadas socialmente; jogar, ler por interesse, criar música ou participar de uma festa.</td>
+</tr>
+</tbody>
+</table>
+</div><div class="flashcards"><details class="flash" style="--cover:#684C59"><summary>Descanso</summary><div class="flash-content"><h4>O que é?</h4><p>É o repouso físico ou mental que permite recuperar energias ou aliviar o desgaste das atividades. Pode coincidir com o lazer, mas não se confunde com ele.</p><h4>Como funciona?</h4><p>O descanso atende necessidades da vida humana, mesmo quando não envolve diversão ou participação cultural. Suas condições dependem dos horários, das obrigações e dos ambientes em que as pessoas vivem.</p><h4>Exemplos</h4><ul><li>Uma pessoa dorme após um turno noturno para recuperar-se do desgaste.</li><li>Um estudante faz uma pausa tranquila após uma atividade cansativa, sem precisar buscar entretenimento.</li></ul></div></details><details class="flash" style="--cover:#893E37"><summary>Autonomia temporal</summary><div class="flash-content"><h4>O que é?</h4><p>É a capacidade de planejar, decidir e usufruir do próprio tempo. Distingue-se da simples quantidade de horas disponíveis.</p><h4>Como funciona?</h4><p>A autonomia depende da previsibilidade das obrigações e da possibilidade real de decidir sobre elas. Uma folga sujeita a interrupções inesperadas pode oferecer menos liberdade que uma folga protegida.</p><h4>Exemplos</h4><ul><li>Uma trabalhadora consegue marcar um encontro porque conhece antecipadamente seus horários de folga.</li><li>Se alguém precisa permanecer disponível para chamadas profissionais a qualquer momento, tem menor liberdade para programar uma viagem, mesmo fora do expediente.</li></ul></div></details><details class="flash" style="--cover:#292929"><summary>Ócio</summary><div class="flash-content"><h4>O que é?</h4><p>Categoria histórica que designa formas de afastamento da ocupação produtiva, podendo envolver contemplação, reflexão ou inatividade voluntária. Seus sentidos variam conforme a sociedade e o período.</p><h4>Como funciona?</h4><p>O ócio questiona a exigência de que cada momento gere um resultado útil ou econômico. Não é sinônimo de desemprego, nem deve ser tratado como falha moral.</p><h4>Exemplos</h4><ul><li>Uma pessoa senta-se à sombra para contemplar a paisagem sem realizar uma tarefa.</li><li>Alguém escolhe passar uma tarde refletindo ou lendo sem transformar a atividade em obrigação de desempenho.</li></ul></div></details><details class="flash" style="--cover:#48565D"><summary>Lazer</summary><div class="flash-content"><h4>O que é?</h4><p>É uma dimensão da vida social e da cultura relacionada a vivências lúdicas, recreativas e de fruição. Gomes enfatiza seus sentidos culturais e sua relação com o tempo e o espaço social.</p><h4>Como funciona?</h4><p>Dumazedier destaca repouso, diversão e desenvolvimento pessoal; Gomes amplia a compreensão para além da oposição entre trabalho industrial e tempo livre. O significado das práticas deve considerar os sujeitos, sem classificar automaticamente toda atividade ritual como lazer.</p><h4>Exemplos</h4><ul><li>Um grupo de amigos joga futebol por prazer e convivência, sem obrigação profissional.</li><li>Uma pessoa participa de uma oficina comunitária de música por interesse artístico e convivência, não por exigência escolar ou profissional.</li></ul></div></details></div>
+<figure class="documento feature-art" id="VIS-08"><a class="photo-link" href="https://commons.wikimedia.org/wiki/File:Georges_Seurat_-_A_Sunday_on_La_Grande_Jatte_%E2%80%94_1884_-_1926.224_-_Art_Institute_of_Chicago.jpg"><img alt="Uma tarde de domingo na ilha da Grande Jatte" data-local="assets/VIS-08.jpg" decoding="async" loading="lazy" src="https://www.artic.edu/iiif/2/2d484387-2509-5e8e-2c43-22f9981972eb/full/1200,/0/default.jpg"/></a><figcaption><b>Uma tarde de domingo na ilha da Grande Jatte</b><span>Georges Seurat, 1884–1886. Art Institute of Chicago, via Commons. Domínio público.</span><p class="reading">Representação artística do lazer urbano; não é amostra da população parisiense.</p><a class="source-link" href="https://commons.wikimedia.org/wiki/File:Georges_Seurat_-_A_Sunday_on_La_Grande_Jatte_%E2%80%94_1884_-_1926.224_-_Art_Institute_of_Chicago.jpg">Consultar acervo original</a></figcaption></figure>
+<h3 data-source="P75">2.1. Duas perspectivas sociológicas do lazer</h3>
+<div class="prose">
+<p data-source="P76">Na tradição de Dumazedier, o lazer foi analisado em relação ao tempo liberado das obrigações, destacando funções de <strong>repouso, entretenimento e desenvolvimento pessoal</strong>. Essa leitura ajuda a reconhecer que <u>o lazer não se reduz à recuperação da força de trabalho</u>. Uma pessoa pode jogar futebol para conviver, aprender um instrumento por prazer ou descansar sem buscar um resultado produtivo (Dumazedier, 1973, conforme a literatura secundária indicada no dossiê).</p>
+<p data-source="P77">Gomes (2014) propõe compreender o lazer como <strong>necessidade humana e dimensão da cultura</strong>. Sua abordagem relaciona <em>ludicidade, manifestações culturais e tempo-espaço social</em>. Isso permite questionar a ideia de que o lazer só existe como oposto ao trabalho industrial. Uma festa comunitária pode envolver preparação coletiva, memória e participação cultural; seu sentido não se reduz à oposição entre trabalhar e divertir-se. Cabe <u>reconhecer os significados atribuídos pelos próprios sujeitos</u>, sem converter automaticamente práticas rituais ou coletivas em lazer.</p>
+</div>
+<div class="plate cultural-plate">
+<figure class="documento" id="VIS-09"><a class="photo-link" href="https://commons.wikimedia.org/wiki/File:Capoeira_de_Rua.jpg"><img alt="Capoeira de rua" data-local="assets/VIS-09.jpg" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/b/be/Capoeira_de_Rua.jpg"/></a><figcaption><b>Capoeira de rua</b><span>Omri Ferradura Breda, 17 fev. 2020. Flickr / Wikimedia Commons. CC0 1.0 indicada.</span><p class="reading">Vivências corporais, comunitárias e culturais afro-brasileiras, também históricas, políticas e identitárias.</p><a class="source-link" href="https://commons.wikimedia.org/wiki/File:Capoeira_de_Rua.jpg">Consultar acervo original</a></figcaption></figure>
+<figure class="documento" id="VIS-03"><a class="photo-link" href="https://www.loc.gov/item/2018678116/"><img alt="Recreação dominical de jovens trabalhadores" data-local="assets/VIS-03.jpg" decoding="async" loading="lazy" src="https://tile.loc.gov/storage-services/service/pnp/nclc/03000/03000v.jpg"/></a><figcaption><b>Recreação dominical de jovens trabalhadores</b><span>Lewis Wickes Hine (atribuição), Fall River, 18 jun. 1916. Library of Congress, National Child Labor Committee, nclc 03000. Sem restrições conhecidas de publicação.</span><p class="reading">Recreação e organização social do descanso.</p><a class="source-link" href="https://www.loc.gov/item/2018678116/">Consultar acervo original</a></figcaption></figure>
+<div class="theory-compare">
+<div class="panel">
+<h4>Dumazedier</h4>Repouso, entretenimento e desenvolvimento pessoal.</div>
+<div class="panel">
+<h4>Gomes</h4>Ludicidade, manifestações culturais e tempo-espaço social.</div>
+</div></div>
+<div class="prose">
+<p data-source="P78">Lafargue e Gomes contribuem, por caminhos distintos, para questionar a exigência de que todo tempo tenha uma finalidade econômica. <u>O lazer não precisa justificar sua existência pela melhoria posterior da produtividade.</u></p>
+</div><a class="back" href="#topo">Voltar ao topo</a>
+</div>
+</details>
+<!-- Capítulo 3: exposição e montagens -->
+<details class="chapter" id="t3" open="">
+<summary data-source="P79" id="t3-titulo">3. A distribuição desigual do tempo e do lazer</summary>
+<div aria-labelledby="t3-titulo" class="chapter-body" role="region">
+<h3 data-source="P80">3.1. Pobreza de tempo e trabalho de cuidados</h3>
+<div class="prose">
+<p data-source="P81">A <strong>pobreza de tempo</strong> ocorre quando as obrigações ocupam uma parcela tão extensa da vida que restam poucas possibilidades de repousar, cuidar de si e realizar atividades escolhidas. <em>Sua mensuração depende do método adotado.</em> Ribeiro e Marinho (2012), utilizando a PNAD de 2009, construíram uma medida de privação temporal associada às horas de trabalho, tarefas domésticas e deslocamentos. O estudo estimou pobreza temporal em 19,7% dos adultos e 16,1% das crianças segundo os critérios da pesquisa. Esses percentuais são resultados históricos, não estimativas para 2026.</p><div class="flashcards"><details class="flash" style="--cover:#6B502F"><summary>Pobreza de tempo</summary><div class="flash-content"><h4>O que é?</h4><p>É uma condição de privação temporal em que o conjunto de obrigações reduz excessivamente as possibilidades de descanso, autocuidado e atividades escolhidas.</p><h4>Como funciona?</h4><p>A mensuração depende das atividades consideradas e do limiar adotado pelo estudo. Jornadas extensas, cuidados concentrados e deslocamentos longos podem produzir a privação mesmo quando há renda.</p><h4>Exemplos</h4><ul><li>Se uma trabalhadora acumula emprego e cuidados sem possibilidade de pausa, suas obrigações podem produzir privação temporal.</li><li>Um trabalhador com deslocamentos longos e jornada extensa pode ter pouco tempo para dormir ou conviver com familiares, ainda que o emprego lhe assegure renda.</li></ul></div></details></div>
+</div>
+<section class="panel">
+<h4>Pobreza de tempo no Brasil</h4>
+<div class="metric-group">
+<div>
+<div class="metric">19,7%</div>dos adultos</div>
+<div>
+<div class="metric">16,1%</div>das crianças</div>
+</div>
+<p class="caption">PNAD 2009, critérios de <a href="https://doi.org/10.1590/S0101-41612012000200003">Ribeiro e Marinho (2012)</a>. Estimativas históricas, não atuais.</p>
+</section>
+<div class="prose">
+<p data-source="P82">A <strong>divisão social do cuidado</strong> ajuda a explicar a desigualdade. Cozinhar, limpar, acompanhar crianças e cuidar de pessoas dependentes são atividades indispensáveis à reprodução da vida. Quando sua distribuição é desigual, <em>a folga formal pode coexistir com a continuidade do trabalho não remunerado</em>. Não se trata de uma disposição natural de mulheres ou homens, mas de <u>responsabilidades historicamente organizadas</u>.</p>
+</div>
+<div class="plate data-plate"><figure class="documento" id="VIS-10"><a class="photo-link" href="https://acervos.ims.com.br/index.php/Detail/objects/172822"><img alt="Casario e lavadeira às margens do rio Tamanduateí" data-local="assets/VIS-10.jpg" decoding="async" loading="lazy" src="https://acervos.ims.com.br/service.php/File/4967_ca_object_representations_media_80333_medium.jpg"/></a><figcaption><b>Casario e lavadeira às margens do rio Tamanduateí</b><span>Vincenzo Pastore/Acervo Instituto Moreira Salles. São Paulo, c. 1910. Domínio público; uso cultural liberado.</span><p class="reading">Historicização do trabalho frequentemente invisibilizado; a imagem não permite inferir remuneração.</p><a class="source-link" href="https://acervos.ims.com.br/index.php/Detail/objects/172822">Consultar acervo original</a></figcaption></figure><section class="panel" id="graf01">
+<h4>O trabalho que continua depois do expediente</h4>
+<div class="bar-label"><span>Mulheres</span><span>21,3 h</span>
+</div>
+<div aria-label="Mulheres: 21,3 horas semanais de um eixo de zero a 25" class="bar-track" role="img">
+<div class="bar-fill" style="width:85.2%">
+</div>
+</div>
+<div class="bar-label"><span>Homens</span><span>11,7 h</span>
+</div>
+<div aria-label="Homens: 11,7 horas semanais de um eixo de zero a 25" class="bar-track" role="img">
+<div class="bar-fill other" style="width:46.8%">
+</div>
+</div>
+<div class="scale"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25 h</span>
+</div>
+<div class="metric">9,6 h</div>
+<p>Diferença média semanal.</p>
+<p class="caption">Fonte: <a href="https://www.ibge.gov.br/biblioteca/visualizacao/livros/liv102020_informativo.pdf">IBGE, PNAD Contínua 2022</a>. Pessoas de 14 anos ou mais que realizaram afazeres domésticos e/ou cuidados. Não mede diretamente o lazer.</p>
+</section></div>
+<h4 data-source="P83">Leitura de dados | Brasil, 2022</h4>
+<div class="table-wrap">
+<table data-source="T84">
+<thead>
+<tr>
+<th scope="col">Grupo</th>
+<th scope="col">Horas semanais médias</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Mulheres</th>
+<td>21,3 h</td>
+</tr>
+<tr>
+<th scope="row">Homens</th>
+<td>11,7 h</td>
+</tr>
+<tr>
+<th scope="row">Diferença entre as médias</th>
+<td>9,6 h</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="caption" data-source="P85">Tempo dedicado aos afazeres domésticos e/ou ao cuidado de pessoas. Fonte: IBGE, PNAD Contínua, Outras formas de trabalho 2022 (2023). Pessoas de 14 anos ou mais que realizaram essas atividades; média semanal.</p>
+<div class="prose">
+<p data-source="P86">As mulheres dedicaram, em média, 9,6 horas semanais a mais a essas atividades. O resultado evidencia a distribuição desigual de obrigações não remuneradas, mas <u>não permite afirmar que elas tiveram exatamente 9,6 horas a menos de lazer</u>. Para isso, seria necessário conhecer também jornada remunerada, deslocamentos, sono e outras atividades. A análise de uma média não descreve a experiência de todas as pessoas do grupo.</p>
+<p data-source="P87">Barbosa (2018) analisou as PNADs de 2001 a 2015 para pessoas de 24 a 64 anos e identificou maior <strong>tempo residual</strong> entre os homens, embora essa diferença tenha diminuído. A medida subtrai de 168 horas semanais as horas de trabalho no mercado, os afazeres domésticos e os deslocamentos entre casa e trabalho. O cálculo inclui no saldo necessidades pessoais, como o sono, e <u>não observa diretamente as práticas de lazer</u>. Para manter a comparabilidade histórica, a autora excluiu as áreas rurais da região Norte, que só passaram a integrar a amostra da PNAD em 2004. Esses limites evidenciam a diferença entre um indicador residual e o lazer efetivamente vivido.</p><div class="flashcards"><details class="flash" style="--cover:#48565D"><summary>Tempo residual</summary><div class="flash-content"><h4>O que é?</h4><p>É a parcela de tempo calculada pela subtração das atividades especificadas por uma pesquisa ou orçamento temporal. O resultado depende do que se desconta.</p><h4>Como funciona?</h4><p>Na investigação de Barbosa, o cálculo residual não permite observar diretamente cada prática de lazer. Se o cálculo não desconta necessidades pessoais, elas podem estar incluídas no saldo.</p><h4>Exemplos</h4><ul><li>Se uma pesquisa desconta apenas o emprego e o deslocamento, o tempo de sono ainda pode integrar o saldo.</li><li>Se outro cálculo também desconta o cuidado doméstico, pode obter um saldo menor para a mesma rotina, sem que a pessoa tenha mudado suas atividades.</li></ul></div></details></div>
+</div>
+<h3 data-source="P88">3.2. Raça, classe, território e condições de acesso</h3>
+<div class="prose">
+<p data-source="P89">A distribuição do tempo livre não pode ser explicada exclusivamente pela diferença entre homens e mulheres. A renda, a inserção ocupacional, o <strong>racismo estrutural</strong> e as condições territoriais influenciam a possibilidade de contratar serviços, compartilhar responsabilidades e acessar espaços culturais. Mayor et al. (2020), ao investigar barreiras ao lazer de mulheres no Nordeste e no Sudeste segundo raça/cor e classe, permitem examinar conjuntamente <em>restrições de tempo e de recursos financeiros</em>. A pesquisa <u>não autoriza tratar todas as mulheres negras, brancas ou de uma região como grupos homogêneos</u>.</p><p data-source="S03">Na pesquisa de Mayor et al. (2020), baseada em um levantamento nacional com 2.400 entrevistados, o recorte das mulheres do Nordeste e do Sudeste mostrou obstáculos associados principalmente à <strong>falta de tempo e de dinheiro</strong>. As restrições foram mais acentuadas entre nordestinas de baixa classe social e entre mulheres pretas nas duas regiões analisadas. Esses resultados indicam que a possibilidade de usufruir do lazer depende de <em>condições sociais combinadas</em>, e não apenas de preferências individuais.</p>
+<p data-source="P90">O território também interfere no lazer. <em>Uma atividade gratuita pode ser inacessível</em> quando exige transporte caro, longo deslocamento ou horários incompatíveis com a jornada. Em 2021, a estimativa do IBGE indicava que 14,9% dos municípios brasileiros estavam a mais de uma hora de deslocamento de um município com museu. Esse percentual era de 15,4% no Nordeste e de 1,3% no Sul. A comparação revela desigualdades na distribuição territorial de equipamentos culturais, não uma hierarquia de riqueza cultural entre regiões. Trata-se de <strong>acesso potencial territorial</strong>, não de uma medida da frequência de visitas ou de toda a oferta cultural. Bibliotecas, praças, festas, quadras e espaços comunitários também importam.</p><div class="flashcards"><details class="flash" style="--cover:#684C59"><summary>Acesso territorial ao lazer</summary><div class="flash-content"><h4>O que é?</h4><p>É a possibilidade de alcançar e utilizar espaços e práticas de lazer considerando as condições do território, como distância, transporte e horários.</p><h4>Como funciona?</h4><p>A existência de um equipamento cultural não garante que a população consiga frequentá-lo. Custos de deslocamento, acessibilidade e compatibilidade de horários influenciam o acesso efetivo.</p><h4>Exemplos</h4><ul><li>Uma biblioteca gratuita pode ser difícil de frequentar se o último ônibus sai antes de seu fechamento.</li><li>Uma quadra próxima da residência pode facilitar a convivência quando dispõe de acesso adequado e horários compatíveis com as rotinas locais.</li></ul></div></details></div>
+</div>
+<div class="prose">
+<p data-source="P91">Em municípios do interior, a investigação dessas condições pode partir de perguntas sobre a distribuição e os horários de equipamentos públicos, sem presumir que inexistem atividades culturais locais. <u>A cultura não está restrita a instituições formais</u>: práticas coletivas, arte popular e iniciativas comunitárias também constituem possibilidades de lazer.</p>
+</div>
+<section class="plate territory-plate"><figure class="documento" id="VIS-02"><a class="photo-link" href="https://www.loc.gov/resource/nclc.05074/"><img alt="Parque infantil vazio próximo à fábrica" data-local="assets/VIS-02.jpg" decoding="async" loading="lazy" src="https://tile.loc.gov/storage-services/service/pnp/nclc/05000/05074v.jpg"/></a><figcaption><b>Parque infantil vazio próximo à fábrica</b><span>Lewis Wickes Hine, Fall River, 22 jun. 1916. Library of Congress, NCLC, nclc 05074. Sem restrições conhecidas, conforme curadoria.</span><p class="reading">A existência de infraestrutura não prova disponibilidade temporal; não se conhece o motivo do vazio.</p><a class="source-link" href="https://www.loc.gov/resource/nclc.05074/">Consultar acervo original</a></figcaption></figure><div class="territory-pair">
+<figure class="documento" id="VIS-11"><a class="photo-link" href="https://commons.wikimedia.org/wiki/File:Terminal_Messejana_03.jpg"><img alt="Terminal de Messejana" data-local="assets/VIS-11.jpg" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/0/07/Terminal_Messejana_03.jpg"/></a><figcaption><b>Terminal de Messejana</b><span>Ruan Moreira, Fortaleza, 28 jun. 2024. Wikimedia Commons. CC0 1.0.</span><p class="reading">Infraestrutura de transporte, não medição da duração das viagens.</p><a class="source-link" href="https://commons.wikimedia.org/wiki/File:Terminal_Messejana_03.jpg">Consultar acervo original</a></figcaption></figure>
+<figure class="documento" id="VIS-12"><a class="photo-link" href="https://commons.wikimedia.org/wiki/File:Complexo_de_Lazer_Valdir_F%C3%A9lix_da_Silva,_Encanto_(RN).JPG"><img alt="Complexo de Lazer Valdir Félix da Silva" data-local="assets/VIS-12.jpg" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/b/b8/Complexo_de_Lazer_Valdir_F%C3%A9lix_da_Silva%2C_Encanto_%28RN%29.JPG"/></a><figcaption><b>Complexo de Lazer Valdir Félix da Silva</b><span>Marcos Elias de Oliveira Júnior, Encanto/RN, 14 fev. 2016. Wikimedia Commons. CC0 1.0.</span><p class="reading">Infraestrutura regional de esporte e convivência.</p><a class="source-link" href="https://commons.wikimedia.org/wiki/File:Complexo_de_Lazer_Valdir_F%C3%A9lix_da_Silva,_Encanto_(RN).JPG">Consultar acervo original</a></figcaption></figure>
+</div><section class="panel"><h4>Desigualdades territoriais no acesso aos museus</h4><p>Municípios com deslocamento estimado superior a uma hora até um município com museu, 2021.</p><div class="bar-label"><span>Brasil</span><span>14,9%</span></div><div aria-label="Brasil: 14,9% em escala de 0 a 100%" class="bar-track" role="img"><div class="bar-fill other" style="width:14.9%"></div></div><div class="bar-label"><span>Nordeste</span><span>15,4%</span></div><div aria-label="Nordeste: 15,4% em escala de 0 a 100%" class="bar-track" role="img"><div class="bar-fill" style="width:15.4%"></div></div><div class="bar-label"><span>Sul</span><span>1,3%</span></div><div aria-label="Sul: 1,3% em escala de 0 a 100%" class="bar-track" role="img"><div class="bar-fill" style="width:1.3%"></div></div><div class="scale"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><p class="caption">Fonte: <a href="https://agenciadenoticias.ibge.gov.br/media/com_mediaibge/arquivos/ecf9ac7b96205d8c5179a9727b77a055.pdf#page=34">IBGE, SIIC 2011–2022, apresentação, p. 34</a>. MUNIC 2021 e REGIC, base de distâncias de 2022. Acesso potencial territorial, não frequência de visitas.</p></section></section>
+<h4 data-source="P92">Atividade de interpretação | Dois dias com 24 horas</h4>
+<div class="table-wrap">
+<table data-source="T93">
+<thead>
+<tr>
+<th scope="col">Distribuição diária</th>
+<th scope="col">Pessoa A</th>
+<th scope="col">Pessoa B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Trabalho remunerado</th>
+<td>8 h</td>
+<td>8 h</td>
+</tr>
+<tr>
+<th scope="row">Deslocamentos</th>
+<td>1 h</td>
+<td>3 h</td>
+</tr>
+<tr>
+<th scope="row">Afazeres e cuidados</th>
+<td>2 h</td>
+<td>4 h</td>
+</tr>
+<tr>
+<th scope="row">Sono e necessidades pessoais</th>
+<td>9 h</td>
+<td>8 h</td>
+</tr>
+<tr>
+<th scope="row">Tempo restante</th>
+<td>4 h</td>
+<td>1 h</td>
+</tr>
+<tr>
+<th scope="row">Total</th>
+<td>24 h</td>
+<td>24 h</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="caption" data-source="P94">Comparação de dois orçamentos diários. Valores construídos, não estatísticas; categorias sem sobreposição.</p>
+<section class="panel" id="lab">
+<h4>Laboratório das 24 horas</h4>
+<p>Compare as duas situações e experimente diferentes condições sociais na pessoa B.</p>
+<p>Pessoa A</p>
+<div class="lab-row" id="bar-a" role="img">
+</div>
+<p>Pessoa B</p>
+<div class="lab-row" id="bar-b" role="img">
+</div>
+<div class="scale"><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>24h</span>
+</div>
+<div class="legend"><span><i class="swatch" style="background:#292929"></i>Trabalho remunerado</span><span><i class="swatch" style="background:#806443"></i>Deslocamento</span><span><i class="swatch" style="background:#893E37"></i>Afazeres e cuidados</span><span><i class="swatch" style="background:#54636A"></i>Sono e necessidades pessoais</span><span><i class="swatch" style="background:#3d5b4b"></i>Tempo restante</span>
+</div>
+<div class="control"><label for="work">Trabalho remunerado</label><output for="work" id="work-value">8 h</output><input id="work" max="12" min="0" step="1" type="range" value="8"/>
+</div>
+<div class="control"><label for="travel">Deslocamento</label><output for="travel" id="travel-value">3 h</output><input id="travel" max="5" min="0" step="1" type="range" value="3"/>
+</div>
+<div class="control"><label for="care">Afazeres e cuidados</label><output for="care" id="care-value">4 h</output><input id="care" max="8" min="0" step="1" type="range" value="4"/>
+</div>
+<div class="control"><label for="sleep">Sono e necessidades pessoais</label><output for="sleep" id="sleep-value">8 h</output><input id="sleep" max="12" min="7" step="1" type="range" value="8"/>
+</div>
+<p aria-live="polite" class="lab-output" id="lab-result">Pessoa A: 4 h. Pessoa B: 1 h.</p><button id="reset-lab" type="button">Restaurar situação inicial</button>
+<p class="caption">Tempo restante não equivale automaticamente ao lazer. A redução do sono não é solução individual para a desigualdade temporal; examine jornada, transporte, cuidados e políticas públicas. Situações construídas, não estatísticas.</p><noscript>O laboratório requer JavaScript; consulte a tabela anterior.</noscript>
+</section>
+<div class="prose">
+<p data-source="P95">Compare o tempo restante. A diferença de três horas demonstra como <em>jornadas remuneradas iguais podem coexistir com disponibilidades distintas</em>. Se a pessoa A tiver de atender chamadas a qualquer momento, <u>suas quatro horas também podem não representar quatro horas de autonomia</u>. Que condições coletivas poderiam ampliar a liberdade de ambas?</p>
+</div><a class="back" href="#topo">Voltar ao topo</a>
+</div>
+</details>
+<!-- Capítulo 4: exposição e montagens -->
+<details class="chapter" id="t4" open="">
+<summary data-source="P96" id="t4-titulo">4. Mercantilização, autonomia e direito ao lazer</summary>
+<div aria-labelledby="t4-titulo" class="chapter-body" role="region">
+<h3 data-source="P97">4.1. O tempo livre na sociedade de consumo</h3>
+<div class="prose">
+<p data-source="P98">O lazer pode envolver trocas comerciais: uma viagem, um espetáculo, uma assinatura de streaming ou um ingresso para um evento. A <strong>mercantilização do lazer</strong> ocorre quando experiências culturais e recreativas são organizadas como bens ou serviços vendidos no mercado. Essa organização amplia determinadas ofertas, mas também pode <em>condicionar seu acesso à capacidade de pagamento</em>.</p><div class="flashcards"><details class="flash" style="--cover:#893E37"><summary>Mercantilização do lazer</summary><div class="flash-content"><h4>O que é?</h4><p>É a transformação ou organização de experiências de lazer como bens e serviços oferecidos no mercado. Não significa que toda prática de lazer seja comercial.</p><h4>Como funciona?</h4><p>A oferta pode ampliar opções de entretenimento, mas o preço e as condições de compra podem limitar a participação. É necessário distinguir o prazer vivido da relação econômica em que ocorre.</p><h4>Exemplos</h4><ul><li>Uma pessoa compra um ingresso para assistir a um espetáculo, transformando o acesso à experiência em uma transação comercial.</li><li>Uma empresa oferece pacotes turísticos com transporte e hospedagem, organizando a viagem como um serviço vendido.</li></ul></div></details></div>
+</div>
+<div class="prose">
+<p data-source="P99">Adorno e Horkheimer (1947) elaboraram o conceito de <strong>indústria cultural</strong> para analisar a <em>produção mercantil e padronizada de bens culturais</em>. Em sua crítica, a diversão oferecida pela indústria pode prolongar formas de organização e adaptação presentes no trabalho: produtos repetitivos, expectativas previamente moldadas e entretenimento estruturado por interesses econômicos. Essa perspectiva não permite concluir que todo público seja passivo ou que toda cultura comercial seja inferior. O problema sociológico é <u>investigar as condições de produção, circulação e escolha cultural</u>.</p><div class="flashcards"><details class="flash" style="--cover:#292929"><summary>Indústria cultural</summary><div class="flash-content"><h4>O que é?</h4><p>Conceito de Adorno e Horkheimer para analisar a produção mercantil e padronizada de bens culturais orientada por interesses econômicos.</p><h4>Como funciona?</h4><p>A organização industrial e comercial do entretenimento pode favorecer fórmulas repetitivas e expectativas moldadas pelo mercado. Essa crítica não pressupõe que todo público seja passivo nem que toda cultura comercial seja inferior.</p><h4>Exemplos</h4><ul><li>Se um estúdio repete uma fórmula narrativa por considerá-la comercialmente segura, a lógica de mercado orienta a criação cultural.</li><li>Uma emissora pode organizar a programação de entretenimento segundo estratégias de audiência e venda de publicidade.</li></ul></div></details></div>
+</div>
+<div class="plate market-plate">
+<figure class="documento" id="VIS-13"><a class="photo-link" href="https://hdl.loc.gov/loc.pnp/fsa.8a06726"><img alt="Cinema e publicidade" data-local="assets/VIS-13.jpg" decoding="async" loading="lazy" src="https://tile.loc.gov/storage-services/service/pnp/fsa/8a06000/8a06700/8a06726v.jpg"/></a><figcaption><b>Cinema e publicidade</b><span>John Vachon, Chicago, jul. 1940. Library of Congress, FSA/OWI, fsa 8a06726. Domínio público indicado.</span><p class="reading">O conforto e o descanso podem integrar a oferta comercial de entretenimento.</p><a class="source-link" href="https://hdl.loc.gov/loc.pnp/fsa.8a06726">Consultar acervo original</a></figcaption></figure>
+<figure class="documento" id="VIS-14"><a class="photo-link" href="https://commons.wikimedia.org/wiki/File:Shopping_Villarte_Ponta_Negra,_Natal_(RN).jpg"><img alt="Shopping Villarte, Ponta Negra" data-local="assets/VIS-14.jpg" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Shopping_Villarte_Ponta_Negra%2C_Natal_%28RN%29.jpg"/></a><figcaption><b>Shopping Villarte, Ponta Negra</b><span>Marcos Elias de Oliveira Júnior, Natal/RN, 7 nov. 2026. Wikimedia Commons. CC0 1.0.</span><p class="reading">Lazer, comércio e consumo, sem pressupor que todo visitante realiza compras.</p><a class="source-link" href="https://commons.wikimedia.org/wiki/File:Shopping_Villarte_Ponta_Negra,_Natal_(RN).jpg">Consultar acervo original</a></figcaption></figure>
+<p class="plate-question">O lazer pode ter valor cultural e, simultaneamente, ser organizado pelo mercado.</p></div>
+<div class="prose">
+<p data-source="P100">Uma plataforma digital pode oferecer acesso a filmes e música, mas também organizar a experiência por recomendações, publicidade e <em>mecanismos destinados a prolongar o engajamento</em>. A atividade pode ser prazerosa e, ao mesmo tempo, integrar uma relação comercial. Cabe distinguir a mercantilização da experiência, o uso de dados e a autonomia dos usuários, <u>sem confundir toda prática digital com trabalho</u>.</p>
+</div>
+<h3 data-source="P101">4.2. Disponibilidade permanente e autonomia temporal</h3>
+<section class="plate phone-plate"><div class="prose">
+<p data-source="P102">Ter uma jornada flexível pode permitir organizar melhor as atividades pessoais. Contudo, quando a pessoa precisa responder continuamente a solicitações ou desconhece quando será convocada, <em>a flexibilidade pode transferir para ela a incerteza sobre o horário</em>. Um período de folga interrompido por mensagens profissionais não oferece as mesmas possibilidades que <u>um período previsível e protegido</u>.</p>
+<p data-source="P103">A <strong>autonomia temporal</strong> envolve poder planejar, organizar e usufruir do próprio tempo. Ela depende tanto da duração das obrigações quanto do <em>controle sobre sua distribuição</em>. A <strong>desconexão do trabalho</strong>, nesse sentido sociológico, diz respeito à possibilidade de preservar limites entre atividade profissional e vida pessoal. Não se trata de afirmar que toda pessoa dispõe de um direito legal autônomo à desconexão, independentemente de seu regime de trabalho.</p><div class="flashcards"><details class="flash" style="--cover:#48565D"><summary>Desconexão do trabalho</summary><div class="flash-content"><h4>O que é?</h4><p>É a possibilidade de preservar limites entre o trabalho e a vida pessoal, inclusive em relação a comunicações e demandas profissionais fora do horário.</p><h4>Como funciona?</h4><p>A previsibilidade do expediente e a organização das comunicações podem proteger períodos de repouso e convivência. Trata-se aqui de uma dimensão sociológica da autonomia, não de uma afirmação jurídica universal.</p><h4>Exemplos</h4><ul><li>Uma equipe combina que mensagens não urgentes sejam respondidas somente no próximo expediente.</li><li>Uma pessoa consegue participar de uma festa familiar sem precisar interromper a atividade para cumprir demandas profissionais.</li></ul></div></details></div>
+</div><figure class="documento" id="VIS-16"><a class="photo-link" href="https://commons.wikimedia.org/wiki/File:Smartphone_display_screen.jpg"><img alt="Tela de telefone celular" data-local="assets/VIS-16.jpg" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/8/89/Smartphone_display_screen.jpg"/></a><figcaption><b>Tela de telefone celular</b><span>Skitterphoto, 27 maio 2017. Pixabay / Wikimedia Commons. CC0 1.0.</span><p class="reading">A conectividade e os limites entre atividade profissional e vida pessoal.</p><a class="source-link" href="https://commons.wikimedia.org/wiki/File:Smartphone_display_screen.jpg">Consultar acervo original</a></figcaption></figure></section>
+<div class="prose">
+<p data-source="P104"><u>O lazer não é necessariamente consumo</u>, e a vida fora do trabalho não precisa funcionar como preparação para o próximo expediente. A leitura, a amizade, a produção artística e a participação cultural <em>têm valor em si mesmas</em>, inclusive quando não geram renda.</p>
+</div>
+<p class="caption" data-source="P105">Adorno e Horkheimer, Dialética do esclarecimento, no ENEM 2023 (questão 76, caderno amarelo). <a href="https://download.inep.gov.br/enem/provas_e_gabaritos/2023_PV_impresso_D1_CD2.pdf">Consultar prova oficial</a></p>
+<h3 data-source="P106">4.3. A luta pela democratização do tempo</h3>
+<section class="plate public-plate"><div class="prose">
+<p data-source="P107">O repouso e o lazer são reconhecidos como <strong>direitos humanos</strong> no art. 24 da Declaração Universal dos Direitos Humanos de 1948. No Brasil, o art. 6º da Constituição de 1988 inclui o lazer entre os <strong>direitos sociais</strong>. O art. 7º estabelece garantias trabalhistas relativas à jornada, repouso e férias. <u>A afirmação jurídica do direito, entretanto, não elimina as diferenças materiais de acesso</u>, sobretudo quando há informalidade, instabilidade de renda ou sobrecarga de cuidados.</p><div class="flashcards"><details class="flash" style="--cover:#684C59"><summary>Direito ao lazer</summary><div class="flash-content"><h4>O que é?</h4><p>É o reconhecimento do lazer como direito humano e social. No Brasil, integra os direitos sociais previstos no art. 6º da Constituição de 1988.</p><h4>Como funciona?</h4><p>Seu reconhecimento formal não garante acesso igualitário. A efetivação depende de condições de tempo, renda, infraestrutura e políticas públicas, em articulação com as garantias trabalhistas.</p><h4>Exemplos</h4><ul><li>O repouso remunerado pode proteger períodos de descanso de trabalhadores abrangidos por essa garantia.</li><li>Uma biblioteca pública acessível pode ampliar as possibilidades de leitura e participação cultural, sem exigir a compra de um livro.</li></ul></div></details></div>
+</div><figure class="documento" id="VIS-15"><a class="photo-link" href="https://commons.wikimedia.org/wiki/File:Biblioteca_Municipal_de_Ita%C3%BA_(RN).JPG"><img alt="Biblioteca Pública Municipal Isabel Régis de Melo" data-local="assets/VIS-15.jpg" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/1/14/Biblioteca_Municipal_de_Ita%C3%BA_%28RN%29.JPG"/></a><figcaption><b>Biblioteca Pública Municipal Isabel Régis de Melo</b><span>Marcos Elias de Oliveira Júnior, Itaú/RN, 24 jun. 2015. Wikimedia Commons. CC0 1.0.</span><p class="reading">Equipamento público de cultura; fotografia não comprova situação atual.</p><a class="source-link" href="https://commons.wikimedia.org/wiki/File:Biblioteca_Municipal_de_Ita%C3%BA_(RN).JPG">Consultar acervo original</a></figcaption></figure></section>
+<div class="prose">
+<p data-source="P108">A Emenda Constitucional nº 141, promulgada em 16 de outubro de 2026, modificou o art. 7º para reduzir progressivamente o limite semanal do trabalho normal e instituir dois dias de repouso remunerado. A emenda prevê <strong>preservação salarial</strong> na implementação dessas mudanças. Seu calendário demonstra que <em>a duração do trabalho é uma questão política e institucional</em>.</p>
+</div>
+<div class="table-wrap">
+<table data-source="T109">
+<thead>
+<tr>
+<th scope="col">Data</th>
+<th scope="col">Regra geral / etapa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">16/10/2026</th>
+<td>Promulgação da EC 141; inicia-se o período de transição.</td>
+</tr>
+<tr>
+<th scope="row">16/12/2026</th>
+<td>Limite de 42 horas semanais e dois dias de repouso remunerado, um preferencialmente aos domingos.</td>
+</tr>
+<tr>
+<th scope="row">16/12/2027</th>
+<td>Limite de 40 horas semanais, conforme o calendário constitucional.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="caption" data-source="P110">Fonte: Brasil, EC 141/2026, arts. 1º, 2º, 6º e 10. Situação consultada em 8 dez. 2026, antes do início da primeira etapa. Existem regras diferenciadas, compensação coletiva e questões judiciais em tramitação.</p>
+<section class="panel">
+<h4>A redução da jornada: calendário constitucional</h4>
+<div class="timeline">
+<div><time datetime="2026-10-16">16/10/2026</time>Promulgação da EC 141</div>
+<div><time datetime="2026-12-16">16/12/2026</time>42 horas semanais; dois dias de repouso remunerado</div>
+<div><time datetime="2027-12-16">16/12/2027</time>40 horas semanais</div>
+</div>
+<p class="caption">Regra geral, conforme calendário da emenda consultado em 8 dez. 2026. A primeira etapa ainda não entrou em vigor nessa data; observar regimes diferenciados e controvérsias judiciais.</p><a href="https://planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm">Texto constitucional</a> · <a href="https://noticias.stf.jus.br/postsnoticias/stf-mantem-regra-de-transicao-para-implementacao-da-jornada-5x2/">STF: transição</a> · <a href="https://noticias.stf.jus.br/postsnoticias/stf-requisita-informacoes-do-governo-federal-sobre-regulamentacao-da-escala-5x2">STF: regulamentação</a>
+</section><div class="prose"><p data-source="S05">Em 19 de novembro de 2026, o <strong>Decreto nº 13.173</strong> regulamentou aspectos da duração do trabalho e do repouso semanal remunerado, abrangendo empregados urbanos, rurais e domésticos e, no que couber, trabalhadores avulsos. O decreto prevê regras para regimes especiais, como turnos ininterruptos de revezamento e jornadas de doze horas de trabalho por trinta e seis de descanso. As normas de implementação também foram questionadas judicialmente. O reconhecimento de direitos não significa que todos os regimes de trabalho produzam os mesmos efeitos sobre a disponibilidade de tempo, especialmente quando não existe vínculo de emprego.</p><p data-source="S05-ATUAL">Em 12 de novembro de 2026, uma decisão provisória do STF manteve o início da transição em 16 de dezembro, com ajustes operacionais. Em 2 de dezembro, o tribunal requisitou informações ao governo sobre a regulamentação (ADI 8051). Até a consulta de 8 de dezembro de 2026, esses registros não permitem afirmar uma suspensão geral da mudança. <a href="https://noticias.stf.jus.br/postsnoticias/stf-requisita-informacoes-do-governo-federal-sobre-regulamentacao-da-escala-5x2">Fonte: STF.</a></p></div><aside class="video-context"><div aria-hidden="true" class="video-mark"><svg fill="none" height="54" viewbox="0 0 64 64" width="54"><rect height="44" rx="5" stroke="currentColor" stroke-width="2" width="54" x="5" y="10"></rect><path d="M26 22L44 32 26 42Z" fill="currentColor"></path></svg></div><div><h4>Quais trabalhadores serão impactados pelo fim da escala 6x1?</h4><p>TV Brasil, Repórter Brasil, 15 de outubro de 2026. A reportagem acompanha a aprovação no Senado e apresenta diferenças entre setores e regimes de trabalho, antes da promulgação da emenda.</p><p class="reading">Por que a redução da jornada pode produzir efeitos diferentes para trabalhadores formais e informais?</p><a href="https://tvbrasil.ebc.com.br/reporter-brasil/2026/10/quais-trabalhadores-serao-impactados-pelo-fim-da-escala-6x1?page=3">Assistir à reportagem no acervo da TV Brasil →</a></div></aside>
+<div class="prose">
+<p data-source="P111">A redução da jornada suscita diferentes argumentos. Trabalhadores e organizações sindicais reivindicam mais tempo de descanso, convívio e participação social; representantes empresariais discutem custos, organização dos turnos e prazos de adaptação. Esses argumentos <u>não constituem, por si mesmos, comprovação de efeitos sobre emprego ou produtividade</u>. É necessário examinar evidências e as particularidades dos setores econômicos.</p>
+<p data-source="P112">Democratizar o lazer também exige políticas de transporte, cultura e cuidado. A <strong>Política Nacional de Cuidados</strong> (Lei nº 15.069/2024) permite pensar a distribuição social das responsabilidades que ocupam o tempo cotidiano. Diminuir a jornada remunerada pode ampliar o tempo disponível, mas não substitui a <em>redistribuição dessas obrigações</em>, nem a oferta de espaços públicos acessíveis.</p><div class="flashcards"><details class="flash" style="--cover:#6B502F"><summary>Democratização do tempo e do lazer</summary><div class="flash-content"><h4>O que é?</h4><p>É a ampliação socialmente distribuída das condições para dispor de tempo, decidir sobre seu uso e participar de práticas culturais e recreativas.</p><h4>Como funciona?</h4><p>A redução da jornada pode ampliar a disponibilidade, mas precisa ser articulada à distribuição do cuidado e às condições de acesso. Não se limita à capacidade individual de organizar horários.</p><h4>Exemplos</h4><ul><li>Se uma política de cuidados amplia o atendimento público, famílias podem compartilhar responsabilidades antes concentradas em uma pessoa.</li><li>Se o transporte público e os horários de equipamentos culturais são ampliados, mais pessoas podem usufruir do tempo disponível.</li></ul></div></details></div><p data-source="S06">A regulamentação do Plano Nacional de Cuidados, pelo <strong>Decreto nº 12.562/2025</strong>, estabelece como objetivo distribuir socialmente as responsabilidades do cuidado e conciliá-las com o trabalho remunerado e a educação. A ampliação de serviços públicos de cuidado pode contribuir para que pessoas antes sobrecarregadas disponham de mais tempo para si. O efeito efetivo depende da implementação e do alcance dessas políticas, e <u>não pode ser presumido pela simples publicação da norma</u>.</p>
+</div><a class="back" href="#topo">Voltar ao topo</a>
+</div>
+</details>
+<section id="sintese">
+<h2 data-source="P113">Síntese | O tempo como dimensão da desigualdade</h2>
+<div class="prose">
+<p data-source="P114">O direito ao tempo livre envolve três dimensões articuladas: <strong>disponibilidade, autonomia e acesso</strong>. A primeira depende do volume das obrigações; a segunda, da capacidade de decidir sobre o próprio tempo; a terceira, das condições sociais e materiais para usufruí-lo. O desenvolvimento da sociedade não deve ser avaliado apenas pela capacidade de produzir, mas também <u>pelas possibilidades de viver para além do trabalho</u>.</p>
+</div>
+</section>
+<section class="panel" id="mapa">
+<h2>Síntese visual do conhecimento</h2>
+<div class="tools"><button data-map-action="minus">− Zoom</button><button data-map-action="plus">+ Zoom</button><button data-map-action="reset">Restaurar</button><button data-map-action="expand">Ampliar mapa</button><span class="metadata zoom-level">100%</span>
+</div>
+<div aria-label="Mapa conceitual, área rolável" class="map-scroll" id="map-scroll" tabindex="0"><svg aria-label="Mapa conceitual: organização social do trabalho, obrigações, controle, recursos, disponibilidade, autonomia, acesso, experiências de lazer e democratização." role="img" viewbox="0 0 800 620" xmlns="http://www.w3.org/2000/svg"><rect fill="#F0EDE5" height="620" width="800"></rect><g fill="none" stroke="#837968" stroke-width="2"><path d="M400 80 V105 H140 V130 M400 105 H660 V130 M400 105 V130 M140 202 V245 M400 202 V245 M660 202 V245 M140 312 V342 H400 V375 M660 312 V342 H400 M400 312 V342 M400 440 V485 M400 550 V570"></path></g><rect fill="#292929" height="60" rx="5" width="300" x="250" y="20"></rect><text fill="#fff" font-size="18" text-anchor="middle" x="400.0" y="55.0">Organização social do trabalho</text><rect fill="#893E37" height="72" rx="5" width="240" x="20" y="130"></rect><text fill="#fff" font-size="18" text-anchor="middle" x="140.0" y="159.0">Obrigações</text><text fill="#fff" font-size="18" text-anchor="middle" x="140.0" y="183.0">Jornada e cuidados</text><rect fill="#54636A" height="72" rx="5" width="240" x="280" y="130"></rect><text fill="#fff" font-size="18" text-anchor="middle" x="400.0" y="159.0">Controle</text><text fill="#fff" font-size="18" text-anchor="middle" x="400.0" y="183.0">Previsibilidade</text><rect fill="#806443" height="72" rx="5" width="240" x="540" y="130"></rect><text fill="#fff" font-size="18" text-anchor="middle" x="660.0" y="159.0">Recursos</text><text fill="#fff" font-size="18" text-anchor="middle" x="660.0" y="183.0">Renda e território</text><rect fill="#ded4c2" height="67" rx="5" width="240" x="20" y="245"></rect><text fill="#292929" font-size="18" text-anchor="middle" x="140.0" y="271.5">Disponibilidade</text><text fill="#292929" font-size="18" text-anchor="middle" x="140.0" y="295.5">Quanto tempo?</text><rect fill="#ded4c2" height="67" rx="5" width="240" x="280" y="245"></rect><text fill="#292929" font-size="18" text-anchor="middle" x="400.0" y="271.5">Autonomia</text><text fill="#292929" font-size="18" text-anchor="middle" x="400.0" y="295.5">Quem decide?</text><rect fill="#ded4c2" height="67" rx="5" width="240" x="540" y="245"></rect><text fill="#292929" font-size="18" text-anchor="middle" x="660.0" y="271.5">Acesso</text><text fill="#292929" font-size="18" text-anchor="middle" x="660.0" y="295.5">Quais condições?</text><rect fill="#893E37" height="65" rx="5" width="300" x="250" y="375"></rect><text fill="#fff" font-size="18" text-anchor="middle" x="400.0" y="412.5">Experiências de lazer</text><rect fill="#54636A" height="65" rx="5" width="420" x="190" y="485"></rect><text fill="#fff" font-size="18" text-anchor="middle" x="400.0" y="510.5">Ação coletiva e políticas públicas</text><text fill="#fff" font-size="18" text-anchor="middle" x="400.0" y="534.5">como mediações</text><rect fill="#292929" height="40" rx="5" width="520" x="140" y="570"></rect><text fill="#fff" font-size="18" text-anchor="middle" x="400.0" y="595.0">Democratização do tempo e do lazer</text></svg>
+</div>
+<p class="caption">Relações analíticas, não causalidades estatísticas demonstradas. Use os controles de zoom e a rolagem para deslocar a imagem.</p>
+<details>
+<summary>Descrição textual do mapa</summary>
+<p>A organização social do trabalho condiciona obrigações, controle do tempo e recursos. Essas dimensões correspondem à disponibilidade, autonomia e acesso, que articulam as experiências de lazer. A ação coletiva e as políticas públicas podem mediar a democratização do tempo e do lazer.</p>
+</details>
+</section>
+<dialog aria-label="Mapa conceitual ampliado" id="map-dialog">
+<div class="tools"><button data-map-action="minus">− Zoom</button><button data-map-action="plus">+ Zoom</button><button data-map-action="reset">Restaurar</button><button data-map-action="close">Fechar mapa</button><span class="metadata zoom-level">100%</span>
+</div>
+<div aria-label="Mapa ampliado, área rolável" class="map-scroll" id="dialog-map" tabindex="0">
+</div>
+</dialog>
+<!-- Caderno complementar: cartões em paridade com a aula. Revisão integrada em etapa posterior. -->
+<section id="caderno"><h2>Continue a investigação</h2><div class="notebook-card"><div class="notebook-intro"><div class="notebook-icon"><svg aria-hidden="true" class="notebooks" viewbox="0 0 120 120"><g transform="rotate(-17 49 57)"><rect fill="#806443" height="83" rx="4" width="57" x="21" y="15"></rect><path d="M28 17V95" stroke="#d6c7ac" stroke-width="1.8"></path></g><g transform="rotate(13 68 56)"><rect fill="#54636A" height="83" rx="4" width="57" x="43" y="15"></rect><path d="M50 17V95" stroke="#a9b8bf" stroke-width="1.8"></path></g><g transform="rotate(-4 58 70)"><rect fill="#893E37" height="81" rx="4" stroke="#c6afa4" width="65" x="25" y="33"></rect><path d="M36 35V111" stroke="#d1b9a7" stroke-width="1.5"></path><path d="M29 44h-8m8 12h-8m8 12h-8m8 12h-8m8 12h-8m8 12h-8" stroke="#b29b78" stroke-linecap="round" stroke-width="3"></path><rect fill="#F0EDE5" height="21" rx="2" width="32" x="46" y="47"></rect><path d="M51 54h22m-22 7h16" stroke="#893E37" stroke-width="2"></path></g></svg></div><div><p class="eyebrow">APROFUNDAMENTO CONCEITUAL</p><h3>Caderno de conceitos</h3><p>Revise os conceitos, suas explicações e exemplos sobre trabalho, tempo livre e desigualdade do lazer.</p></div></div><a class="notebook-link" href="S-T-4-4-trabalho-tempo-livre-lazer-flashcards.html">Acessar flashcards →</a></div></section><section id="referencias">
+<h2 data-source="P115">Referências utilizadas</h2>
+<ol class="refs">
+<li data-source="P117">ADORNO, Theodor W.; HORKHEIMER, Max. Dialética do esclarecimento. Rio de Janeiro: Zahar, 1997 [1947]. Excerto na prova ENEM 2023, questão 76. <a href="https://download.inep.gov.br/enem/provas_e_gabaritos/2023_PV_impresso_D1_CD2.pdf">Disponível em: fonte digital.</a>
+</li>
+<li data-source="P118">BARBOSA, Ana Luiza Neves de Holanda. Tendências na alocação do tempo no Brasil: trabalho e lazer. Revista Brasileira de Estudos de População, v. 35, n. 1, e0063, 2018. DOI: 10.20947/s102-3098a0063. <a href="https://www.scielo.br/j/rbepop/a/3RdGSCRGC33rm38XwTk49FR/?format=html&amp;ilang=pt_BR">Disponível em: fonte digital.</a>
+</li>
+<li data-source="P119">BRASIL. Constituição da República Federativa do Brasil de 1988. Arts. 6º e 7º. Brasília, DF: Presidência da República, 1988. <a href="https://planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm">Disponível em: fonte digital.</a>
+</li>
+<li data-source="P120">BRASIL. Emenda Constitucional nº 141, de 16 de outubro de 2026. Altera o art. 7º da Constituição Federal. Brasília, DF, 2026. <a href="https://planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm">Disponível em: fonte digital.</a>
+</li>
+<li data-source="P121">BRASIL. Lei nº 15.069, de 23 de dezembro de 2024. Institui a Política Nacional de Cuidados. Brasília, DF, 2024. <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l15069.htm">Disponível em: fonte digital.</a>
+</li><li data-source="S06-REF">BRASIL. Decreto nº 12.562, de 23 de julho de 2025. Regulamenta o Plano Nacional de Cuidados. Brasília, DF, 2025. <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12562.htm">Disponível em: fonte digital.</a></li><li data-source="S05-REF">BRASIL. Decreto nº 13.173, de 19 de novembro de 2026. Dispõe sobre a duração normal do trabalho e o repouso semanal remunerado. Brasília, DF, 2026. <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13173.htm">Disponível em: fonte digital.</a></li>
+<li data-source="P122">DUMAZEDIER, Joffre. Lazer e cultura popular. São Paulo: Perspectiva, 1973. Referência indireta, conforme discussão bibliográfica do dossiê; obra primária não examinada.</li>
+<li data-source="P123">GOMES, Christianne Luce. Lazer: necessidade humana e dimensão da cultura. Revista Brasileira de Estudos do Lazer, v. 1, n. 1, p. 3–20, 2014. <a href="https://periodicos.ufmg.br/index.php/rbel/article/view/430">Disponível em: fonte digital.</a>
+</li>
+<li data-source="P124">IBGE. Pesquisa Nacional por Amostra de Domicílios Contínua: outras formas de trabalho 2022. Rio de Janeiro: IBGE, 2023. <a href="https://www.ibge.gov.br/biblioteca/visualizacao/livros/liv102020_informativo.pdf">Disponível em: fonte digital.</a>
+</li>
+<li data-source="P125">IBGE. Sistema de Informações e Indicadores Culturais: 2011–2022. Rio de Janeiro: IBGE. <a href="https://www.ibge.gov.br/estatisticas/multidominio/cultura-recreacao-e-esporte/9388-indicadores-culturais.html">Disponível em: fonte digital.</a>
+<a href="https://agenciadenoticias.ibge.gov.br/media/com_mediaibge/arquivos/ecf9ac7b96205d8c5179a9727b77a055.pdf#page=34">Quadro de acesso territorial, p. 34.</a></li>
+<li data-source="P126">LAFARGUE, Paul. O direito à preguiça. 1883. Edição digital em português, capítulo inicial. <a href="https://marxistsarchive.mirrors.informatics.coop/portugues/lafargue/1883/preg/cap01.htm">Disponível em: fonte digital.</a>
+</li>
+<li data-source="P127">MARX, Karl. Capital: a critique of political economy. v. 1. 1867. Chapter 10: The working-day. Edição digital em inglês. <a href="https://www.marxists.org/archive/marx/works/1867-c1/ch10.htm">Disponível em: fonte digital.</a>
+</li>
+<li data-source="P128">MAYOR, Sarah Teixeira Soutto et al. Barreiras de acesso ao lazer das mulheres segundo raça/cor e classe social nas regiões Sudeste e Nordeste do Brasil. Revista Brasileira de Estudos do Lazer, v. 7, n. 2, p. 1–22, 2020. <a href="https://periodicos.ufmg.br/index.php/rbel/article/view/24235">Disponível em: fonte digital.</a>
+</li>
+<li data-source="P129">ORGANIZAÇÃO DAS NAÇÕES UNIDAS. Declaração Universal dos Direitos Humanos. 1948. Art. 24. <a href="https://www.esedh.pr.gov.br/Pagina/Declaracao-Universal-dos-Direitos-Humanos">Disponível em: fonte digital.</a>
+</li>
+<li data-source="P130">RIBEIRO, Lilian Lopes; MARINHO, Emerson. Time poverty in Brazil: measurement and analysis of its determinants. Estudos Econômicos, v. 42, n. 2, p. 285–306, 2012. DOI: 10.1590/S0101-41612012000200003. <a href="https://doi.org/10.1590/S0101-41612012000200003">Disponível em: fonte digital.</a>
+</li><li data-source="S05-REF-STF">SUPREMO TRIBUNAL FEDERAL. STF requisita informações do governo federal sobre regulamentação da escala 5x2. 2 dez. 2026. <a href="https://noticias.stf.jus.br/postsnoticias/stf-requisita-informacoes-do-governo-federal-sobre-regulamentacao-da-escala-5x2">Disponível em: fonte digital.</a></li>
+<li data-source="P131">THOMPSON, Edward P. Time, work-discipline, and industrial capitalism. Past &amp; Present, n. 38, p. 56–97, 1967. DOI: 10.1093/past/38.1.56. <a href="https://doi.org/10.1093/past/38.1.56">Disponível em: fonte digital.</a>
+</li>
+</ol><a class="back" href="#topo">Voltar ao topo</a>
+</section>
+</main>
+<footer>Sociologia do Trabalho · Aula 4.4</footer>
+<script>/* 01. Navegação e tema */
+const root=document.documentElement;
+try { const saved=localStorage.getItem('st44-theme'); if(saved==='dark')root.dataset.theme='dark'; } catch(e){}
+const theme=document.querySelector('#theme');
+function themeLabel(){theme.textContent=root.dataset.theme==='dark'?'Modo claro':'Modo escuro';theme.setAttribute('aria-pressed',String(root.dataset.theme==='dark'));}
+themeLabel();theme.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('st44-theme',root.dataset.theme)}catch(e){}themeLabel()});
+const chapters=[...document.querySelectorAll('details.chapter')];
+document.querySelector('#expand').addEventListener('click',()=>chapters.forEach(d=>d.open=true));
+document.querySelector('#collapse').addEventListener('click',()=>chapters.forEach(d=>d.open=false));
+function reveal(id){const target=document.getElementById(id);if(!target)return;for(let el=target;el;el=el.parentElement)if(el.tagName==='DETAILS')el.open=true;}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>reveal(a.hash.slice(1))));if(location.hash)reveal(location.hash.slice(1));
+/* 02. Falhas de rede: preservar ficha documental, nunca substituir por imagem aleatória. */
+document.querySelectorAll('figure img').forEach(img=>{const remote=img.getAttribute('src');let triedLocal=false;const figure=img.closest('figure');img.addEventListener('load',()=>figure.classList.remove('failed'));const recover=()=>{if(!triedLocal){triedLocal=true;img.src=img.dataset.local;}else{figure.classList.add('failed');}};img.addEventListener('error',recover);if(img.complete&&!img.naturalWidth)recover();});
+/* 03. Laboratório das 24 horas: escala fixa, sem normalizar dias inválidos. */
+const defaults=[8,3,4,8];const labels=['Trabalho remunerado','Deslocamento','Afazeres e cuidados','Sono e necessidades pessoais','Tempo restante'];
+const controls=[...document.querySelectorAll('#lab input[type=range]')];
+function drawBar(node,values){node.replaceChildren();node.setAttribute('aria-label',values.map((n,i)=>`${labels[i]}: ${n} horas`).join('; '));values.forEach((n,i)=>{const s=document.createElement('span');s.className='lab-seg';s.style.width=`${100*n/24}%`;s.textContent=n?`${n}h`:'';s.title=`${labels[i]}: ${n}h`;node.append(s)});}
+function updateLab(){const values=controls.map(c=>Number(c.value));controls.forEach((c,i)=>document.getElementById(c.id+'-value').textContent=values[i]+' h');const rem=24-values.reduce((a,b)=>a+b,0);const b=document.querySelector('#bar-b');b.hidden=rem<0;if(rem>=0){drawBar(b,[...values,rem]);document.querySelector('#lab-result').textContent=`Pessoa A: 4 h restantes. Pessoa B: ${rem} h restantes. Diferença (A − B): ${4-rem} h.`;}else{document.querySelector('#lab-result').textContent=`As obrigações da pessoa B ultrapassam 24 horas em ${-rem} h. Esse orçamento é inviável; o gráfico B foi ocultado.`;}}
+drawBar(document.querySelector('#bar-a'),[8,1,2,9,4]);controls.forEach(c=>c.addEventListener('input',updateLab));document.querySelector('#reset-lab').addEventListener('click',()=>{controls.forEach((c,i)=>c.value=defaults[i]);updateLab()});updateLab();
+/* 04. Mapa: zoom, rolagem e modo expandido nativo. */
+const map=document.querySelector('#map-scroll');const dlg=document.querySelector('#map-dialog');const dialogMap=document.querySelector('#dialog-map');let zoom=1;let active=map;
+function applyZoom(){active.querySelector('svg').style.width=(zoom*100)+'%';document.querySelectorAll('.zoom-level').forEach(e=>e.textContent=Math.round(zoom*100)+'%');}
+function resetMap(){zoom=1;active.scrollTo(0,0);applyZoom();}
+document.querySelectorAll('[data-map-action]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.mapAction;if(a==='plus'){zoom=Math.min(3,zoom+.25);applyZoom()}if(a==='minus'){zoom=Math.max(1,zoom-.25);applyZoom()}if(a==='reset')resetMap();if(a==='expand'){dialogMap.replaceChildren(map.querySelector('svg').cloneNode(true));active=dialogMap;dlg.showModal();resetMap()}if(a==='close')dlg.close();}));dlg.addEventListener('close',()=>{active=map;resetMap()});
+/* 05. Impressão: expandir capítulos temporariamente. */
+let printStates=[];window.addEventListener('beforeprint',()=>{printStates=chapters.map(d=>d.open);chapters.forEach(d=>d.open=true)});window.addEventListener('afterprint',()=>chapters.forEach((d,i)=>d.open=printStates[i]));
+</script>
+</body>
+</html>

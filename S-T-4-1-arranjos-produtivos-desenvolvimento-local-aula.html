@@ -1,0 +1,3039 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<!-- 00. METADADOS E TÍTULO: editar descrição, título e configurações do documento aqui. -->
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Aula 4.1 de Sociologia do Trabalho: arranjos produtivos e desenvolvimento local." name="description"/>
+<title>4.1 Arranjos produtivos e desenvolvimento local</title><!-- CSS: variáveis do tema, componentes e ajustes responsivos. A ordem das regras é intencional. -->
+<style>
+/* 01. Identidade editorial, tipografia e tema */
+:root {
+  color-scheme: light;
+  --paper: #F4F0E6;
+  --ink: #2f2f2f;
+  --muted: #555b55;
+  --line: #cfc5b5;
+  --surface: #fffcf5;
+  --green: #556b5d;
+  --petrol: #2f5d62;
+  --serif: "Source Serif 4",Georgia,"Times New Roman",serif;
+  --display: "Cormorant Garamond",Georgia,serif;
+  --sans: "Source Sans 3",Arial,sans-serif;
+  --shadow: 0 6px 20px #4033240b;
+  --gap-standard: 1rem;
+  --gap-wide: 1.2rem;
+  --gap-compact: .65rem;
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --paper: #202421;
+  --ink: #eee9de;
+  --muted: #c2c5b9;
+  --line: #515a50;
+  --surface: #2b312d;
+  --green: #b8cfb8;
+  --petrol: #b4d9d9;
+  --shadow: none;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 18px/1.65 var(--serif);
+}
+a {
+  color: var(--petrol);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+button,summary {
+  cursor: pointer;
+}
+button {
+  font: 600 .87rem var(--sans);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 4px;
+  padding: .65rem .9rem;
+}
+button:hover:not(:disabled) {
+  border-color: var(--petrol);
+}
+button:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+}
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible {
+  outline: 3px solid #b56a4c;
+  outline-offset: 4px;
+}
+h1,h2,h3,h4,h5 {
+  font-family: var(--display);
+  line-height: 1.18;
+  margin: 0;
+}
+h3 {
+  font-size: 1.65rem;
+  margin: 2rem 0 .8rem;
+}
+h4 {
+  font-size: 1.45rem;
+  margin: .35rem 0 .7rem;
+}
+h5 {
+  font-size: 1.15rem;
+}
+p {
+  margin: .55rem 0 1rem;
+}
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--sans);
+}
+.eyebrow,.source-note,figcaption,.brand,.topnav,.chapter-no,.legend,.metric+small {
+  font-family: var(--sans);
+}
+.eyebrow {
+  font-size: .72rem;
+  letter-spacing: .12em;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.source-note,figcaption {
+  font-size: .84rem;
+  color: var(--muted);
+  line-height: 1.48;
+}
+.skip {
+  position: absolute;
+  top: -100px;
+  left: 12px;
+  background: var(--surface);
+  z-index: 20;
+  padding: 8px;
+}
+.skip:focus {
+  top: 8px;
+}
+/* 02. Cabeçalho, capa, índice e controles */
+.brand {
+  background: #263e38;
+  color: #fff9e9;
+  padding: .85rem max(1.1rem,calc((100vw - 1100px)/2));
+  font-size: .86rem;
+  letter-spacing: .04em;
+}
+.hero {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3.4rem 2.3rem 2rem;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+}
+.hero:before {
+  content: "";
+  display: block;
+  width: 78px;
+  height: 5px;
+  background: #B56A4C;
+  margin-bottom: 1.1rem;
+}
+.hero h1 {
+  font-size: clamp(2.4rem,6vw,4.8rem);
+  letter-spacing: -.04em;
+  max-width: 900px;
+  margin: .6rem 0 1.2rem;
+}
+.hero .question {
+  font-size: clamp(1.15rem,2vw,1.55rem);
+  max-width: 840px;
+  color: var(--petrol);
+  font-style: italic;
+}
+.meta {
+  font: .83rem var(--sans);
+  color: var(--muted);
+  margin: 1rem 0;
+}
+.objectives {
+  max-width: 1100px;
+  margin: 1.2rem auto 0;
+  padding: 0 2.3rem;
+}
+.objectives details {
+  border-bottom: 1px solid var(--line);
+  padding: .8rem 0;
+}
+.objectives summary {
+  font-weight: bold;
+}
+.topnav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.toolbar {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .55rem 1.2rem;
+  flex-wrap: wrap;
+}
+.toolbar .spacer {
+  flex: 1;
+}
+.toc {
+  max-width: 1100px;
+  margin: 1.1rem auto;
+  padding: 0 2.3rem;
+}
+.toc details {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: .7rem 1rem;
+  border-radius: 5px;
+}
+.toc summary {
+  font: 700 1rem var(--sans);
+}
+.toc ol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .4rem 2rem;
+  font: .94rem/1.4 var(--sans);
+  padding-left: 1.5rem;
+}
+.toc a {
+  text-decoration: none;
+}
+.toc a:hover {
+  text-decoration: underline;
+}
+/* 03. Tópicos e sistema de leitura */
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 0 1.3rem 3rem;
+}
+.chapter {
+  margin: 1.15rem 0;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-top: 4px solid var(--section);
+  border-radius: 5px;
+  box-shadow: var(--shadow);
+  scroll-margin-top: 105px;
+}
+.chapter-toggle>summary {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-standard);
+  list-style: none;
+  padding: 1.15rem 1.6rem;
+}
+.chapter-toggle>summary::-webkit-details-marker,.concept>summary::-webkit-details-marker {
+  display: none;
+}
+.chapter-no {
+  font-size: 1rem;
+  color: #fff;
+  background: var(--section);
+  display: grid;
+  place-items: center;
+  flex: 0 0 42px;
+  height: 42px;
+  border-radius: 2px;
+  font-weight: 700;
+}
+.chapter h2 {
+  font-size: clamp(1.4rem,3vw,2.05rem);
+  flex: 1;
+}
+.chevron {
+  width: 11px;
+  height: 11px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg);
+  margin-right: .3rem;
+  flex: none;
+}
+.chapter-toggle[open]>summary .chevron {
+  transform: rotate(225deg);
+}
+.chapter-body {
+  padding: 0 1.6rem 1.7rem;
+}
+.prose {
+  background: var(--tint);
+  border-left: 3px solid var(--section);
+  padding: 1rem 1.15rem;
+  margin: .75rem 0;
+  text-align: justify;
+  hyphens: auto;
+  line-height: 1.65;
+}
+.term {
+  color: var(--section);
+  font-weight: 750;
+}
+.reflection {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--section);
+  padding: 1rem;
+  font-style: italic;
+  color: var(--ink);
+}
+[data-theme=dark] .prose {
+  background: color-mix(in srgb,var(--section) 18%,var(--surface));
+  border-color: color-mix(in srgb,var(--section) 60%,#fff);
+}
+[data-theme=dark] .term {
+  color: #e8ce9c;
+}
+/* 04. Montagens editoriais, fotografias e dados */
+figure {
+  margin: 1rem 0;
+}
+.opening {
+  display: grid;
+  grid-template-columns: 1.16fr .84fr;
+  gap: var(--gap-wide);
+  align-items: start;
+}
+.photo {
+  min-width: 0;
+  align-self: start;
+}
+.photo-link {
+  display: block;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  text-decoration: none;
+}
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 410px;
+  object-fit: contain;
+}
+.photo figcaption {
+  padding: .55rem 0;
+}
+.image-fallback {
+  padding: 1.7rem 1rem;
+  color: var(--petrol);
+  font: 600 .9rem var(--sans);
+  text-align: center;
+}
+.image-fallback:not([hidden]) {
+  display: block;
+}
+.portrait-spread {
+  display: grid;
+  grid-template-columns: minmax(130px,24%) 1fr;
+  gap: var(--gap-wide);
+  align-items: start;
+  margin: 1.1rem 0;
+}
+.portrait img {
+  max-height: 290px;
+}
+.documentary-duo,.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.15rem;
+}
+.plate {
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--section);
+  background: var(--paper);
+  padding: 1.15rem 1.4rem;
+  margin: 1.3rem 0;
+}
+.plate svg {
+  margin: .9rem 0;
+  max-height: 320px;
+}
+.plate figcaption {
+  border-top: 1px solid var(--line);
+  padding-top: .6rem;
+  margin-top: .7rem;
+}
+.mini {
+  border-top: 4px solid #556b5d;
+  padding: 1rem;
+  background: var(--surface);
+}
+.mini.alternate {
+  border-color: #7a3e3a;
+}
+.mini p {
+  margin: .4rem 0;
+  font-size: .95rem;
+}
+.result {
+  margin: 1rem 0 .3rem;
+  background: #2f5d62;
+  color: white;
+  padding: .8rem;
+  text-align: center;
+  font-size: 1.2rem;
+}
+.result small {
+  font-size: .9rem;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: var(--gap-standard);
+  padding: 1rem 0;
+}
+.metrics small {
+  display: block;
+  font: .9rem var(--sans);
+}
+.metric {
+  display: block;
+  font-size: clamp(1.5rem,4vw,2.7rem);
+  line-height: 1.15;
+  color: var(--green);
+  font-weight: bold;
+}
+.bar {
+  display: flex;
+  height: 34px;
+  border-radius: 3px;
+  overflow: hidden;
+  font: 700 .95rem var(--sans);
+}
+.bar span {
+  display: grid;
+  place-items: center;
+  background: #556b5d;
+  color: white;
+}
+.bar span+span {
+  background: #cfc5b5;
+  color: #2f2f2f;
+}
+.legend {
+  display: flex;
+  justify-content: space-between;
+  font-size: .85rem;
+  padding: .4rem 0;
+}
+.document {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--section);
+  padding: 1rem 1.2rem;
+  margin: 1rem 0;
+  min-width: 0;
+}
+.document p {
+  font-size: 1rem;
+}
+.document a {
+  font: 600 .9rem var(--sans);
+}
+.table-scroll {
+  overflow-x: auto;
+  margin: 1.2rem 0;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: .96rem;
+  line-height: 1.5;
+}
+thead {
+  background: var(--section);
+  color: white;
+}
+th,td {
+  padding: .7rem .85rem;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+tbody th {
+  font-weight: 600;
+  background: var(--paper);
+}
+/* 05. Conceitos, recursos e referências */
+.concept-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,205px),1fr));
+  gap: var(--gap-compact);
+  margin: .9rem 0 1.25rem;
+  align-items: start;
+}
+.concept {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+  overflow: hidden;
+}
+.concept summary {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  background: var(--section);
+  color: #fff;
+  padding: 1rem;
+  min-height: 95px;
+  justify-content: center;
+  font-weight: 700;
+}
+.concept:nth-child(2n) summary {
+  background: #745565;
+}
+.concept:nth-child(3n) summary {
+  background: #80663c;
+}
+.concept summary .eyebrow {
+  color: #fff;
+  font-size: .65rem;
+}
+.concept summary:after {
+  content: "Consultar conceito +";
+  font: .73rem var(--sans);
+  opacity: .9;
+}
+.concept[open] summary:after {
+  content: "Recolher conceito −";
+}
+.concept-body {
+  padding: .9rem;
+  font-size: .98rem;
+}
+.concept-body p:last-child {
+  margin-bottom: 0;
+}
+.resource {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--section);
+  padding: 1.3rem;
+  background: var(--paper);
+}
+.resource h3 {
+  margin: .4rem 0;
+}
+.refs,.credits {
+  padding-left: 1.4rem;
+  font-size: .97rem;
+}
+.refs li,.credits li {
+  margin: .7rem 0;
+}
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 1.5rem;
+  text-align: center;
+  font: .85rem var(--sans);
+  color: var(--muted);
+}
+.back-top {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 6;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: .5rem .8rem;
+  border-radius: 4px;
+  font: 600 .85rem var(--sans);
+}
+/* 06. Adaptação móvel, movimento reduzido e impressão */
+@media(max-width:700px) {
+  body {
+    font-size: 16.5px;
+  }
+  .hero {
+    padding: 2.1rem 1rem 1rem;
+  }
+  .objectives,.toc {
+    padding: 0 1rem;
+  }
+  main {
+    padding: 0 .65rem 2rem;
+  }
+  .chapter-toggle>summary {
+    padding: 1rem .85rem;
+    gap: var(--gap-compact);
+  }
+  .chapter-no {
+    height: 34px;
+    flex-basis: 34px;
+  }
+  .chapter-body {
+    padding: 0 .85rem 1rem;
+  }
+  .prose {
+    padding: .85rem;
+    text-align: justify;
+  }
+  .toc ol,.opening,.portrait-spread,.two-col,.documentary-duo {
+    grid-template-columns: 1fr;
+  }
+  .portrait {
+    max-width: 240px;
+    margin: auto;
+  }
+  .plate {
+    padding: .8rem;
+  }
+  .toolbar {
+    padding: .5rem .65rem;
+  }
+  .toolbar .spacer {
+    display: none;
+  }
+  .toolbar button {
+    padding: .5rem .65rem;
+  }
+  .photo img {
+    max-height: 350px;
+  }
+  .metrics {
+    gap: .5rem;
+  }
+  h3 {
+    font-size: 1.4rem;
+  }
+  .chapter {
+    scroll-margin-top: 130px;
+  }
+  .back-top {
+    bottom: .5rem;
+    right: .5rem;
+  }
+  .table-scroll table {
+    min-width: 420px;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+@media print {
+  .topnav,.toc,.back-top,.skip,button {
+    display: none!important;
+  }
+  body {
+    background: white;
+    color: black;
+    font-size: 11pt;
+  }
+  .hero,main,.objectives {
+    max-width: none;
+    padding: .5rem;
+  }
+  .chapter {
+    box-shadow: none;
+    border: 1px solid #aaa;
+    break-inside: auto;
+  }
+  .chapter-body,.concept-body {
+    display: block!important;
+  }
+  .chapter-toggle:not([open])> .chapter-body,.concept:not([open])>.concept-body {
+    display: block!important;
+  }
+  .prose,.plate,.resource {
+    background: white!important;
+    color: black!important;
+  }
+  .photo,table,.plate,.concept {
+    break-inside: avoid;
+  }
+  .chapter-no {
+    color: black;
+    background: white;
+  }
+  .term {
+    color: black!important;
+  }
+  .chapter-toggle>summary {
+    padding: .5rem;
+  }
+  .source-note,figcaption {
+    color: #333;
+  }
+  .footer {
+    display: none;
+  }
+}
+/* 07. Revisão localizada: cartões adjacentes às explicações e pranchas editoriais */
+.concept-inline {
+  display: block;
+  margin: .55rem 0 1.15rem;
+  max-width: 400px;
+}
+.concept-inline .concept summary {
+  background: var(--card-accent,var(--section));
+  min-height: 78px;
+  padding: .75rem 1rem;
+}
+.concept-inline .concept-body {
+  padding: 1rem;
+}
+.plate-redesign {
+  padding: clamp(1rem,3vw,2rem);
+  border-top: 4px solid var(--section);
+  box-shadow: var(--shadow);
+  background: var(--paper);
+  position: relative;
+}
+.plate-redesign>h4 {
+  font-size: clamp(1.65rem,3.4vw,2.35rem);
+  letter-spacing: -.025em;
+  margin: .45rem 0 1.3rem;
+  max-width: 100%;
+}
+.plate-redesign>figcaption {
+  margin-top: 1.2rem;
+  padding-top: .8rem;
+}
+.plate-redesign .engraving {
+  width: 74px;
+  height: 74px;
+  margin: .45rem auto;
+  color: var(--accent,var(--section));
+  max-height: none;
+}
+.editorial-flow {
+  display: grid;
+  grid-template-columns: repeat(var(--stages),minmax(0,1fr));
+  gap: 0;
+  background: var(--surface);
+  border-block: 1px solid var(--line);
+}
+.flow-stage {
+  position: relative;
+  padding: 1.2rem .8rem;
+  text-align: center;
+  border-top: 5px solid var(--accent);
+  min-width: 0;
+}
+.flow-stage+.flow-stage {
+  border-left: 1px solid var(--line);
+}
+.flow-stage:not(:last-child):after {
+  content: '›';
+  position: absolute;
+  right: -12px;
+  top: 47%;
+  z-index: 1;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  background: var(--surface);
+  font: 700 1.3rem var(--sans);
+  color: var(--ink);
+}
+.stage-index {
+  display: block;
+  font: 700 .7rem var(--sans);
+  letter-spacing: .1em;
+  color: var(--muted);
+}
+.flow-stage h5,.territory-panel h5,.agent-item h5,.equation-side h5,.development-side h5 {
+  font-size: 1.15rem;
+  overflow-wrap: anywhere;
+}
+.flow-stage p,.territory-panel p,.agent-item p,.equation-side p,.development-side p {
+  font-size: .94rem;
+  line-height: 1.48;
+  margin: .45rem 0 0;
+}
+.comparison-intro {
+  font-style: italic;
+  color: var(--muted);
+  margin: -.5rem 0 1rem;
+  font-size: 1rem;
+}
+.territory-comparison {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.territory-panel {
+  min-width: 0;
+  border-top: 6px solid var(--accent);
+  padding: 1rem;
+}
+.territory-panel+.territory-panel {
+  border-left: 1px solid var(--line);
+}
+.territory-top {
+  font: 700 .82rem/1.3 var(--sans);
+  color: var(--accent);
+  min-height: 2.6em;
+}
+.plate-redesign .territory-drawing {
+  color: var(--accent);
+  margin: .25rem 0 .9rem;
+  max-height: none;
+}
+.territory-panel h5 {
+  min-height: 2.4em;
+}
+.territory-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem 1.1rem;
+  margin-top: 1rem;
+  font: .82rem/1.4 var(--sans);
+  color: var(--muted);
+}
+.territory-key span,.share-legend span {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+}
+.territory-key i {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.key-node {
+  background: #556B5D;
+  border-radius: 50%;
+}
+.key-line {
+  height: 0!important;
+  border-top: 2px solid currentColor;
+}
+.key-boundary {
+  border: 1px dashed currentColor;
+}
+.agent-essay {
+  display: grid;
+  grid-template-columns: minmax(130px, .8fr) 2fr;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.agent-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background: #2F5D62;
+  color: white;
+  padding: 1rem;
+  text-align: center;
+}
+.agent-center .engraving {
+  color: white;
+  width: 110px;
+  height: 110px;
+}
+.agent-center h5 {
+  font-size: 2rem;
+}
+.agent-center p {
+  margin: 0;
+}
+.agent-orbit {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 0;
+}
+.agent-item {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  padding: .8rem;
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+.agent-item:nth-child(odd) {
+  border-right: 1px solid var(--line);
+}
+.agent-item .engraving {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  margin: 0;
+}
+.agent-item p {
+  font-size: .82rem;
+}
+.equation-spread,.development-spread {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 50px minmax(0,1fr);
+  align-items: stretch;
+  background: var(--surface);
+  border-block: 1px solid var(--line);
+}
+.equation-side,.development-side {
+  border-top: 5px solid var(--accent);
+  padding: 1rem;
+  text-align: center;
+}
+.equation-sign,.development-bridge {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  font-size: 2.1rem;
+  color: var(--muted);
+  text-align: center;
+}
+.development-bridge small {
+  font: .65rem/1.1 var(--sans);
+}
+.equation-result {
+  background: #2F5D62;
+  color: white;
+  padding: 1rem 1.3rem;
+  display: flex;
+  gap: var(--gap-standard);
+  align-items: center;
+  margin-top: .5rem;
+}
+.equation-result>span {
+  font-size: 2rem;
+}
+.equation-result h5 {
+  font-size: 1.45rem;
+}
+.equation-result p {
+  margin: .3rem 0 0;
+  font-size: .95rem;
+}
+.honey-spread {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.honey-metric {
+  padding: 1.2rem;
+  border-left: 5px solid #80663C;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+.honey-metric .engraving {
+  margin: 0 0 .6rem;
+  color: #80663C;
+}
+.honey-metric small {
+  font: .9rem var(--sans);
+  color: var(--muted);
+}
+.honey-change {
+  font: 700 1.85rem var(--display);
+  color: var(--green);
+  margin-top: .8rem;
+}
+.honey-share {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  border-left: 1px solid var(--line);
+}
+.honey-share svg {
+  max-width: 200px;
+  max-height: none;
+  margin: 0;
+}
+.share-legend {
+  font: .85rem/1.5 var(--sans);
+  color: var(--muted);
+}
+.share-legend i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  flex: none;
+  border: 1px solid var(--line);
+}
+[data-theme=dark] .plate-redesign .engraving:not(.agent-center .engraving),[data-theme=dark] .territory-top,[data-theme=dark] .territory-drawing {
+  color: #d7c5a8;
+}
+@media(max-width:700px) {
+  .editorial-flow,.territory-comparison,.honey-spread {
+    grid-template-columns: 1fr;
+  }
+  .flow-stage {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    grid-template-rows: auto auto auto;
+    text-align: left;
+    gap: .1rem .9rem;
+    padding: .85rem;
+  }
+  .flow-stage .engraving {
+    grid-row: 1/4;
+    width: 53px;
+    height: 53px;
+    margin: auto;
+  }
+  .stage-index,.flow-stage h5,.flow-stage p {
+    grid-column: 2;
+  }
+  .flow-stage+.flow-stage,.territory-panel+.territory-panel {
+    border-left: 0;
+    border-top: 5px solid var(--accent);
+  }
+  .flow-stage:not(:last-child):after {
+    right: calc(50% - 12px);
+    top: auto;
+    bottom: -12px;
+    transform: rotate(90deg);
+  }
+  .territory-panel {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    gap: .3rem;
+  }
+  .territory-panel h5,.territory-top {
+    min-height: 0;
+  }
+  .plate-redesign .territory-drawing {
+    max-width: 260px;
+    margin: .1rem auto;
+  }
+  .agent-essay {
+    grid-template-columns: 1fr;
+  }
+  .agent-center .engraving {
+    width: 65px;
+    height: 65px;
+  }
+  .agent-orbit {
+    grid-template-columns: 1fr;
+  }
+  .agent-item:nth-child(odd) {
+    border-right: 0;
+  }
+  .equation-spread,.development-spread {
+    grid-template-columns: 1fr;
+  }
+  .equation-sign,.development-bridge {
+    min-height: 36px;
+    padding: .35rem;
+  }
+  .development-bridge small br {
+    display: none;
+  }
+  .honey-share {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .honey-metric {
+    align-items: center;
+    text-align: center;
+  }
+  .honey-metric .engraving {
+    margin: 0 auto .6rem;
+  }
+}
+@media print {
+  .plate-redesign {
+    box-shadow: none;
+  }
+  .plate-redesign .engraving {
+    max-width: 55px;
+    max-height: 55px;
+  }
+  .territory-comparison {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+}
+/* 08. Auditoria tipográfica: destaques científicos seletivos (Passo 08) */
+:root {
+  --ed-concept: #244e53;
+  --ed-relation: #713d36;
+  --ed-thesis: #3e5746;
+}
+:root[data-theme=dark] {
+  --ed-concept: #b9e1df;
+  --ed-relation: #efc3ac;
+  --ed-thesis: #c9e0bb;
+}
+main .prose .term,main .reflection .term,main .ed-concept {
+  color: var(--ed-concept);
+  font-weight: 700;
+}
+main .ed-relation {
+  color: var(--ed-relation);
+  font-style: italic;
+  font-weight: 500;
+}
+main .ed-thesis {
+  color: var(--ed-thesis);
+  text-decoration-line: underline;
+  text-decoration-thickness: .075em;
+  text-underline-offset: .17em;
+  text-decoration-color: currentColor;
+  text-decoration-skip-ink: auto;
+}
+/* Legibilidade de subtítulos, legendas e parágrafos sem alterar a composição das pranchas. */
+.chapter-body h3,.chapter-body h4 {
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+.prose {
+  line-height: 1.7;
+  text-wrap: pretty;
+  widows: 3;
+  orphans: 3;
+}
+figcaption,.source-note {
+  line-height: 1.55;
+}
+.concept-body {
+  line-height: 1.6;
+}
+@media(max-width:700px) {
+  .prose {
+    line-height: 1.7;
+    hyphens: auto;
+  }
+  .chapter-body h3 {
+    font-size: 1.42rem;
+  }
+  .chapter-body h4 {
+    font-size: 1.27rem;
+  }
+}
+@media print {
+  main .ed-concept,main .prose .term,main .reflection .term,main .ed-relation,main .ed-thesis {
+    color: #252525;
+  }
+}
+/* PASSO 12 — Cartões conceituais aprovados e novos recursos empíricos */
+.concept-expanded {
+  max-width: none;
+  display: block;
+  margin: .65rem 0 1.2rem;
+}
+.concept-expanded .concept {
+  max-width: none;
+  width: 100%;
+  margin: 0 0 .55rem;
+}
+.concept-expanded .concept summary {
+  background: var(--card-accent,var(--section));
+  min-height: 76px;
+  max-width: none;
+}
+.concept-expanded .concept-body {
+  padding: 1rem 1.15rem;
+}
+.concept-examples-heading {
+  margin: 1rem 0 .4rem;
+}
+.concept-examples {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: .7rem;
+}
+.concept-examples>div {
+  padding: .8rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 4px;
+  min-width: 0;
+}
+.concept-examples h5 {
+  margin: 0 0 .45rem;
+  color: var(--ed-concept);
+}
+.concept-examples p {
+  margin: 0;
+}
+.concept-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,220px),1fr));
+  align-items: start;
+  gap: var(--gap-compact);
+}
+.concept-pair:has(.concept[open]) {
+  display: block;
+}
+.concept-pair:has(.concept[open]) .concept {
+  margin-bottom: .65rem;
+}
+.evidence-criteria {
+  list-style: none;
+  counter-reset: criteria;
+  padding: 0;
+  margin: 0;
+}
+.evidence-criteria li {
+  counter-increment: criteria;
+  padding: .65rem .7rem .65rem 3rem;
+  position: relative;
+  border-bottom: 1px solid var(--line);
+}
+.evidence-criteria li:before {
+  content: counter(criteria,decimal-leading-zero);
+  position: absolute;
+  left: .25rem;
+  top: .65rem;
+  background: #2F5D62;
+  color: white;
+  padding: .2rem .45rem;
+  font: 700 .85rem var(--sans);
+}
+.evidence-criteria p {
+  margin: .2rem 0;
+}
+.evidence-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap-standard);
+}
+.evidence-metrics>div {
+  padding: .8rem;
+  background: var(--surface);
+  border-top: 3px solid var(--section);
+}
+.evidence-metrics strong {
+  display: block;
+  font: 700 2.5rem var(--display);
+  color: var(--ed-concept);
+}
+.evidence-metrics span {
+  font: .9rem var(--sans);
+}
+.evidence-bar {
+  margin: .7rem 0;
+}
+.evidence-bar>div:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--gap-standard);
+  font: .9rem var(--sans);
+}
+.evidence-track {
+  height: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  margin-top: .35rem;
+}
+.evidence-track span {
+  height: 100%;
+  display: block;
+}
+.scale-outer,.scale-middle,.scale-inner {
+  padding: 1rem;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.scale-outer {
+  background: var(--surface);
+  border: 1px dashed var(--section);
+}
+.scale-middle {
+  margin: .65rem auto;
+  background: var(--paper);
+  border: 1px solid var(--section);
+  max-width: 90%;
+}
+.scale-inner {
+  background: #7A3E3A;
+  color: #fff;
+  max-width: 75%;
+  margin: auto;
+}
+.scale-outer p,.scale-middle p,.scale-inner p {
+  margin: .25rem 0;
+  font-size: .94rem;
+}
+.new-evidence {
+  min-width: 0;
+}
+.portrait-spread>div {
+  min-width: 0;
+}
+@media(max-width:700px) {
+  .concept-examples {
+    grid-template-columns: 1fr;
+  }
+  .concept-pair {
+    grid-template-columns: 1fr;
+  }
+  .scale-outer,.scale-middle,.scale-inner {
+    padding: .65rem;
+    max-width: 100%;
+  }
+  .concept-expanded .concept-body {
+    padding: .8rem;
+  }
+}
+/* PASSO 13: cartão editorial de acesso ao caderno de conceitos. */
+.concept-resource {
+  --notebook-accent: #2f5d62;
+  --notebook-button: #2f5d62;
+  --notebook-hover: #244e53;
+  margin: .65rem 0 0;
+  padding: clamp(1rem, 3vw, 1.7rem);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+[data-theme=dark] .concept-resource {
+  --notebook-accent: #b4d9d9;
+  --notebook-button: #365f63;
+  --notebook-hover: #294c50;
+}
+.concept-resource__intro {
+  display: grid;
+  grid-template-columns: clamp(76px, 17%, 130px) minmax(0, 1fr);
+  gap: clamp(.85rem, 3vw, 1.6rem);
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+.concept-resource__icon {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: .65rem;
+  background: #e1ebeb;
+  border: 1px solid #c4d5d3;
+  border-radius: 14px;
+}
+[data-theme=dark] .concept-resource__icon {
+  background: #293d3b;
+  border-color: #526d65;
+}
+.concept-resource__icon svg {
+  width: 100%;
+  max-width: 110px;
+  height: auto;
+}
+.concept-resource__label {
+  display: block;
+  font: 700 .72rem/1.4 var(--sans);
+  letter-spacing: .10em;
+  color: var(--notebook-accent);
+}
+.concept-resource .concept-resource__title {
+  margin: .3rem 0 .45rem;
+  font: 700 clamp(1.5rem, 3.4vw, 2.1rem)/1.12 var(--display);
+  color: var(--ink);
+}
+.concept-resource__description {
+  margin: 0;
+  font: 400 1rem/1.5 var(--serif);
+  color: var(--muted);
+}
+.concept-resource .concept-access {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .55rem;
+  width: 100%;
+  min-height: 48px;
+  padding: .85rem 1rem;
+  border: 1px solid var(--notebook-button);
+  border-radius: 10px;
+  background: var(--notebook-button);
+  color: #fff;
+  font: 700 1rem/1.4 var(--sans);
+  text-align: center;
+  text-decoration: none;
+}
+.concept-resource .concept-access:hover {
+  background: var(--notebook-hover);
+  border-color: var(--notebook-hover);
+  color: #fff;
+}
+@media (max-width: 480px) {
+  .concept-resource__intro {
+    grid-template-columns: 66px minmax(0, 1fr);
+    align-items: start;
+    gap: .75rem;
+  }
+  .concept-resource__icon { padding: .35rem; border-radius: 10px; }
+  .concept-resource__label { font-size: .65rem; letter-spacing: .065em; }
+  .concept-resource__description { font-size: .93rem; }
+}
+
+/* 10. Revisão da aprendizagem: Modelo C, estilos isolados */
+.rev24 { --rev-accent: #7a3e3a; --rev-good: #365a43; --rev-bad: #852e32; --rev-good-bg: #e5eee2; --rev-bad-bg: #f5e0df; font-size: 1rem; }
+[data-theme=dark] .rev24 { --rev-accent: #d9b0aa; --rev-good: #b8dfbc; --rev-bad: #ffbebd; --rev-good-bg: #293e30; --rev-bad-bg: #482d30; }
+.rev24 [hidden] { display: none !important; }
+.rev24-panel { padding: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; margin: 1rem 0; }
+.rev24-panel h3 { margin: 0 0 .7rem; }
+.rev24 progress { width: 100%; height: 14px; accent-color: var(--rev-accent); display: block; margin: .5rem 0 1rem; }
+.rev24-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin: .8rem 0; }
+.rev24 .rev24-primary { background: #7a3e3a; color: #fff; border-color: #7a3e3a; }
+.rev24-question { margin: .7rem 0; border: 1px solid var(--line); border-left: 4px solid var(--rev-accent); border-radius: 5px; background: var(--surface); min-width: 0; }
+.rev24-question > summary { display: flex; align-items: start; gap: .65rem; padding: .85rem; list-style: none; font: 600 1rem/1.5 var(--serif); }
+.rev24-question > summary::-webkit-details-marker { display: none; }
+.rev24-question > summary::after { content: '+'; font: 700 1.25rem var(--sans); color: var(--rev-accent); margin-left: auto; flex: 0 0 auto; }
+.rev24-question[open] > summary::after { content: '−'; }
+.rev24-num { font: 700 .85rem var(--sans); color: var(--rev-accent); padding-top: .24rem; }
+.rev24-heading { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.rev24-state { display: block; color: var(--muted); font: 600 .78rem/1.5 var(--sans); margin-top: .3rem; }
+.rev24-state[data-state="correct"] { color: var(--rev-good); }
+.rev24-state[data-state="wrong"] { color: var(--rev-bad); }
+.rev24-options { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; border: 0; margin: 0; padding: .15rem .85rem .85rem; min-width: 0; }
+.rev24-option { display: flex; gap: .55rem; align-items: flex-start; min-width: 0; border: 1px solid var(--line); border-radius: 4px; padding: .7rem; cursor: pointer; line-height: 1.45; }
+.rev24-option input { flex-shrink: 0; margin: .28rem 0 0; accent-color: var(--rev-accent); }
+.rev24-option span { min-width: 0; overflow-wrap: anywhere; }
+.rev24-option:has(input:checked) { border-color: var(--petrol); box-shadow: inset 0 0 0 1px var(--petrol); }
+.rev24-option:focus-within { outline: 2px solid var(--petrol); outline-offset: 2px; }
+.rev24-option[data-state="correct"] { background: var(--rev-good-bg); border-color: var(--rev-good); color: var(--rev-good); }
+.rev24-option[data-state="wrong"] { background: var(--rev-bad-bg); border-color: var(--rev-bad); color: var(--rev-bad); }
+.rev24-mark { display: block; font: 600 .8rem var(--sans); margin-top: .3rem; }
+.rev24-feedback { margin: 0 .85rem .85rem; padding: .65rem; background: var(--paper); border-left: 3px solid var(--rev-accent); }
+.rev24-key-item { border-bottom: 1px solid var(--line); padding: .7rem 0; }
+.rev24-key-item p { margin: .25rem 0; }
+.rev24-key-item a { font: .85rem var(--sans); }
+.rev24 #rev24-notice { color: var(--rev-bad); font-weight: 600; }
+.rev24 .rev24-pending { border-style: dashed; border-color: var(--rev-bad); }
+@media (max-width: 700px) { .rev24-options { grid-template-columns: 1fr; } .rev24-question > summary { padding: .65rem; gap: .5rem; } .rev24-options { padding: .1rem .65rem .65rem; } .rev24-actions button { min-height: 44px; } }
+
+
+/* 14. Curadoria complementar: composições fotográficas e documentos do INPI. */
+.visual-spread, .visual-archive, .visual-ig {
+  min-width: 0;
+  margin: 1.15rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--section);
+  border-radius: 3px;
+}
+.visual-spread {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: var(--gap-wide);
+}
+.visual-spread-text, .visual-doc-photo, .visual-ig-item { min-width: 0; }
+.visual-spread h4, .visual-archive h4, .visual-ig h4 { margin: .4rem 0 .65rem; }
+.visual-spread p, .visual-archive p, .visual-ig p { margin: .5rem 0; }
+.visual-doc-photo { margin: 0; }
+.visual-doc-photo img { max-height: 360px; object-fit: contain; }
+.visual-doc-photo figcaption, .visual-credit {
+  font: .83rem/1.5 var(--sans);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.visual-archive { border-left-width: 2px; }
+.visual-ig-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap-standard);
+  margin: .9rem 0;
+}
+.visual-ig-item {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--ig-accent);
+  background: var(--paper);
+}
+.visual-ig-year { font: 700 clamp(2rem,5vw,3.2rem)/1 var(--display); color: var(--ink); }
+.visual-ig-item h5 { margin: .5rem 0; }
+.visual-ig-item dl { margin: .8rem 0; }
+.visual-ig-item dt { font: 700 .78rem var(--sans); color: var(--muted); }
+.visual-ig-item dd { margin: .2rem 0 .7rem; }
+.visual-ig-item a { font: 600 .85rem/1.4 var(--sans); }
+@media (max-width: 680px) {
+  .visual-spread, .visual-ig-grid { grid-template-columns: minmax(0, 1fr); }
+  .visual-spread, .visual-archive, .visual-ig { padding: .8rem; }
+}
+@media print {
+  .visual-spread, .visual-archive, .visual-ig-item { break-inside: avoid; }
+}
+
+
+/* 12. Adequação estrutural | protocolo 1.0 (modelo 4.3).
+   Mantém a identidade Caderno Territorial Documental e os IDs de navegação. */
+.orienting-label { display:block; margin-top:1rem; color:var(--petrol); }
+.hero .question { margin-top:.45rem; padding:.8rem 1rem; border-left:3px solid #B56A4C; background:var(--surface); border-radius:0 6px 6px 0; }
+.toc { margin:1.2rem auto; }
+.toc details { padding:0; overflow:hidden; border-radius:8px; }
+.toc summary { position:relative; display:block; list-style:none; text-align:center; color:#fff9e9; background:#263e38; padding:.85rem 2.5rem; }
+.toc summary::-webkit-details-marker { display:none; }
+.toc summary::after { content:'+'; position:absolute; right:1rem; }
+.toc details[open]>summary::after { content:'−'; }
+.toc ol { grid-template-columns:repeat(3,minmax(0,1fr)); padding:0 1.4rem 0 2.3rem; margin:.9rem 0; }
+.toc-controls { display:flex; justify-content:center; flex-wrap:wrap; gap:.6rem; margin:.8rem 0; }
+.toc-controls button { min-height:44px; }
+.objectives { margin:1.15rem auto; }
+.objectives h2 { font-size:1.55rem; }
+.objectives ul { margin:.6rem 0 0; padding-left:1.4rem; }
+.objectives[role=region] { padding-block:1.1rem; border-block:1px solid var(--line); }
+.persistent-heading { display:flex; align-items:center; gap:var(--gap-standard); padding:1.15rem 1.6rem; }
+/* Mapa conceitual: elementos HTML legíveis, sem dependências externas. */
+.concept-map { border:1px solid var(--line); border-radius:8px; padding:clamp(.85rem,2.5vw,1.5rem); background:var(--paper); scroll-margin-top:105px; }
+.concept-map h3 { margin:0 0 1rem; text-align:center; }
+.map-node { display:flex; flex-direction:column; gap:.3rem; text-align:center; background:var(--surface); border:1px solid var(--line); border-top:3px solid #556B5D; border-radius:6px; padding:.85rem .65rem; min-width:0; font-size:.93rem; line-height:1.45; overflow-wrap:anywhere; }
+.map-node strong { font:700 1.05rem/1.3 var(--sans); color:var(--petrol); }
+.map-root { background:#2F5D62; color:#fff9e9; border-color:#2F5D62; }
+.map-root strong { color:#fff9e9; }
+.map-relation { display:flex; flex-direction:column; align-items:center; padding:.45rem .4rem; text-align:center; font:600 .86rem/1.35 var(--sans); color:var(--muted); }
+.map-relation span { color:var(--petrol); font-size:1.35rem; line-height:1.1; }
+.map-branches { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.65rem; }
+.map-outcomes { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.concept-map figcaption { margin-top:.9rem; }
+@media(max-width:850px) { .toc ol { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:600px) { .toc ol,.map-branches,.map-outcomes { grid-template-columns:1fr; } .persistent-heading { padding:1rem .8rem; gap:.6rem; } .toc-controls button { flex:1 1 120px; } }
+@media print { .map-root { background:#eee!important;color:#111!important; } .map-root strong { color:#111!important; } .concept-map { break-inside:avoid; } }
+
+/* 16. Sistema editorial V1.1 | assinatura, navegação e capa compartilhadas.
+   Cores da aula 4.1: petróleo, musgo, terracota, bordô e marfim. */
+:root {
+  --editorial-nav: #2F5D62;
+  --editorial-hero: #2F5D62;
+  --editorial-accent: #B56A4C;
+  --editorial-wine: #7A3E3A;
+  --editorial-on-dark: #FFFCF5;
+  --editorial-kicker: #E8DCC7;
+  --editorial-radius: 14px;
+}
+:root[data-theme=dark] {
+  --editorial-nav: #29484C;
+  --editorial-hero: #29484C;
+  --editorial-accent: #C98E72;
+  --editorial-wine: #7A3E3A;
+}
+.institutional-header {
+  background: var(--surface);
+  border-top: 4px solid var(--editorial-accent);
+  border-bottom: 1px solid var(--line);
+  border-radius: 12px 12px 0 0;
+}
+.institutional-inner {
+  max-width: 1100px;
+  margin: auto;
+  padding: 1rem clamp(1rem,3vw,2.3rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.institutional-signature {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  min-width: 0;
+}
+.institutional-mark { flex: 0 0 35px; color: var(--editorial-accent); }
+.institutional-mark svg { display: block; width: 35px; height: auto; }
+.institutional-name { font: 700 clamp(1.05rem,2vw,1.32rem)/1.35 var(--display); color: var(--ink); }
+.institutional-byline { color: #7A3E3A; }
+[data-theme=dark] .institutional-byline { color: #E6B7B2; }
+.institutional-discipline { display: block; font: 600 .72rem/1.5 var(--sans); letter-spacing: .13em; text-transform: uppercase; color: var(--muted); margin-top: .25rem; }
+.institutional-header #theme-toggle { flex: none; min-height: 44px; padding: .65rem .85rem; border-radius: 8px; }
+.editorial-nav {
+  background: var(--editorial-nav);
+  border-bottom: 0;
+  border-radius: 0 0 12px 12px;
+  box-shadow: var(--shadow);
+  position: static;
+}
+.editorial-nav .editorial-nav-inner {
+  max-width: 1100px;
+  margin: auto;
+  padding: .55rem clamp(.65rem,3vw,2.3rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem .45rem;
+}
+.editorial-nav .editorial-nav-inner a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .55rem .75rem;
+  border-radius: 7px;
+  color: var(--editorial-on-dark);
+  text-decoration: none;
+  font: 700 .95rem/1.3 var(--serif);
+}
+.editorial-nav .editorial-nav-inner a[aria-current=page] { background: var(--editorial-wine); }
+.editorial-nav .editorial-nav-inner a:hover { background: #ffffff20; text-decoration: underline; }
+.editorial-nav .editorial-nav-inner a[aria-current=page]:hover { background: #6B3431; }
+.hero { padding-top: clamp(1.15rem,3vw,2rem); padding-bottom: 1.5rem; }
+.hero:before { display: none; }
+.editorial-title {
+  background: var(--editorial-hero);
+  color: var(--editorial-on-dark);
+  border-left: 6px solid var(--editorial-accent);
+  border-radius: var(--editorial-radius);
+  padding: clamp(1.1rem,3.3vw,2.1rem);
+  box-shadow: var(--shadow);
+}
+.editorial-title :is(.eyebrow,.kicker,.meta) { color: var(--editorial-kicker); }
+.editorial-title .meta { margin: .55rem 0 0; line-height: 1.5; }
+.hero .editorial-title h1 { color: var(--editorial-on-dark); font: 700 clamp(1.95rem,4.8vw,3.65rem)/1.13 var(--display); letter-spacing: -.025em; margin: .65rem 0 0; max-width: 100%; overflow-wrap: break-word; }
+@media(max-width:540px) {
+  .institutional-inner { gap: .65rem; align-items: flex-start; }
+  .institutional-signature { gap: .5rem; }
+  .institutional-mark { display: none; }
+  .institutional-name { font-size: 1rem; }
+  .institutional-discipline { font-size: .65rem; letter-spacing: .07em; }
+  .institutional-header #theme-toggle { font-size: .77rem; padding: .55rem .65rem; }
+  .editorial-nav .editorial-nav-inner { gap: .15rem; }
+  .editorial-nav .editorial-nav-inner a { font-size: .83rem; padding: .5rem .55rem; }
+}
+@media print {
+  .editorial-nav, .institutional-header #theme-toggle { display: none!important; }
+  .institutional-header { border: 0; }
+  .editorial-title { color: #111!important; background: white!important; border: 0; box-shadow: none; padding: .4rem 0; }
+  .hero .editorial-title h1, .editorial-title :is(.eyebrow,.kicker,.meta) { color: #111!important; }
+  .institutional-name,.institutional-byline,.institutional-discipline { color: #111!important; }
+}
+
+/* 17. Cartão editorial permanente | três cadernos e acesso integral. */
+.concept-resource {
+  --notebook-accent: #7A3E3A;
+  --notebook-button: #7A3E3A;
+  --notebook-hover: #63312E;
+  background: #E9EDE5;
+  border-color: #C6CEC2;
+}
+[data-theme=dark] .concept-resource {
+  --notebook-accent: #E6B7B2;
+  --notebook-button: #7A3E3A;
+  --notebook-hover: #63312E;
+  background: #303B33;
+  border-color: var(--line);
+}
+.concept-resource__icon { background: #DCE2D7; border-color: #C6CEC2; }
+[data-theme=dark] .concept-resource__icon { background: #263E38; border-color: #526D65; }
+.concept-resource .concept-resource__title { font-size: clamp(1.65rem,3.8vw,2.35rem); }
+@media print { .concept-resource { background: white!important; } .concept-resource .concept-access { background: white!important; color: #111!important; } }
+
+</style>
+</head>
+<body id="topo"><a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<!-- 01. CABEÇALHO E CAPA: título, problema central e identificação. -->
+<header class="institutional-header">
+  <div class="institutional-inner">
+    <div class="institutional-signature">
+      <span class="institutional-mark" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M5 11L20 4L35 11L20 18Z M5 20L20 13L35 20L20 27Z M5 29L20 22L35 29L20 36Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+      <div><div class="institutional-name">Dicionário para não ser trouxa <span class="institutional-byline">| Prof. Dr. Eliaquim Timóteo</span></div><small class="institutional-discipline">Sociologia do Trabalho</small></div>
+    </div>
+    <button aria-pressed="false" id="theme-toggle" type="button">Modo escuro</button>
+  </div>
+</header>
+<!-- 02. OBJETIVOS DE APRENDIZAGEM. -->
+
+<!-- 03. NAVEGAÇÃO: controles de leitura e sumário; preservar os IDs de destino. -->
+<nav class="topnav editorial-nav" aria-label="Navegação principal"><div class="editorial-nav-inner">
+    <a href="#topo" aria-current="page">Aula 4.1</a><a href="#sumario">Sumário</a><a href="#topico-08">Caderno de conceitos</a><a href="#topico-09">Revisão</a><a href="#topico-11">Referências</a>
+  </div></nav><div class="hero">
+<div class="editorial-title"><span class="eyebrow">Sociologia do Trabalho · Unidade IV</span><p class="meta">Potencialidades produtivas locais e formação técnica e tecnológica</p>
+<h1>4.1 Arranjos produtivos e desenvolvimento local</h1></div>
+<span class="eyebrow orienting-label">Questão orientadora</span><p class="question">Por que determinadas atividades produtivas se concentram em certos territórios e em que condições essa organização pode contribuir para o desenvolvimento da população local?</p>
+</div>
+<nav aria-label="Sumário da aula" class="toc" id="sumario">
+<details>
+<summary>Sumário da aula</summary>
+<ol class="toc-list">
+<li><a href="#topico-01">Abertura: o que existe por trás de um pote de mel?</a></li>
+<li><a href="#topico-02">Economia, sociedade e território</a></li>
+<li><a href="#topico-03">O que são arranjos produtivos locais?</a></li>
+<li><a href="#topico-04">Como funcionam os APLs?</a></li>
+<li><a href="#topico-05">Arranjos produtivos brasileiros</a></li>
+<li><a href="#topico-06">Estado, políticas públicas e APLs</a></li>
+<li><a href="#topico-07">Crescimento econômico ou desenvolvimento local?</a></li>
+
+
+
+
+<li><a href="#topico-10">Síntese</a></li><li><a href="#mapa-conceitual-geral">Mapa conceitual geral</a></li><li><a href="#topico-08">Caderno de conceitos</a></li><li><a href="#topico-09">Revisão da aprendizagem</a></li><li><a href="#topico-11">Referências</a></li></ol>
+</details>
+<div aria-label="Controles dos tópicos" class="toc-controls"><button id="expand" type="button">Expandir tópicos</button><button id="collapse" type="button">Recolher tópicos</button></div></nav><div aria-labelledby="objetivos-titulo" class="objectives" role="region">
+
+<h2 id="objetivos-titulo">Objetivos de aprendizagem</h2>
+<ul>
+<li>Compreender os arranjos produtivos locais (APLs), distinguindo-os de aglomerações e cadeias produtivas.</li>
+<li>Explicar a formação territorial, as economias de aglomeração, a cooperação e a governança dos arranjos.</li>
+<li>Interpretar experiências brasileiras, com atenção ao Rio Grande do Norte e ao Alto Oeste Potiguar.</li>
+<li>Analisar o papel das políticas públicas e distinguir expansão produtiva de desenvolvimento social.</li>
+</ul>
+
+</div>
+<!-- 04. CONTEÚDO DA AULA: onze tópicos numerados; editar textos, títulos e citações no tópico correspondente. -->
+<main id="conteudo"><!-- TÓPICO 01: Abertura: o que existe por trás de um pote de mel? -->
+<section class="chapter" id="topico-01" style="--section:#80663C;--tint:#F0E6D1">
+<details class="chapter-toggle" open="">
+<summary><span class="chapter-no">01</span><h2>Abertura: o que existe por trás de um pote de mel?</h2><span aria-hidden="true" class="chevron"></span></summary>
+<div class="chapter-body">
+<div class="opening">
+<div>
+<p class="prose" data-plan="12">Quando encontramos um pote de mel no comércio, observamos o produto acabado, seu preço, sua embalagem e, eventualmente, sua origem. Por trás da mercadoria, porém, existem <em class="ed-relation">atividades, conhecimentos, relações de trabalho e instituições</em>. Apicultores, fornecedores de equipamentos, unidades de beneficiamento, transportadores e comerciantes participam de diferentes etapas da produção e da circulação.</p>
+<p class="prose" data-plan="13">Imagine dois municípios com condições semelhantes para produzir mel. No primeiro, os produtores trabalham isoladamente e dependem de intermediários para vender. No segundo, os produtores <strong class="ed-concept">organizam uma associação, compartilham equipamentos e negociam coletivamente</strong>. Trata-se de uma situação ilustrativa: <u class="ed-thesis">o segundo município não tem necessariamente maior renda, mas dispõe de uma forma diferente de organização.</u></p>
+</div>
+<!-- FOTOGRAFIA DOCUMENTAL: editar fonte, texto alternativo, legenda, crédito e licença em conjunto. -->
+<figure class="photo hero-photo" id="vis-01"><a class="photo-link" href="https://commons.wikimedia.org/wiki/File:Small_Honey_Jar_with_Honeycomb_-_51330849013.jpg" rel="noopener noreferrer" target="_blank"><img alt="Pote de mel com colher e favo" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/d/da/Small_Honey_Jar_with_Honeycomb_-_51330849013.jpg"/><span class="image-fallback" hidden="">Consultar fotografia no acervo original ↗</span></a><figcaption>Pote de mel com colher e favo. Alabama Extension / Devontae Lindsey, 22 jul. 2021. <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Small_Honey_Jar_with_Honeycomb_-_51330849013.jpg">Acervo e original</a>. Sem alterações nesta página.</figcaption>
+</figure>
+</div>
+<!-- PRANCHA EDITORIAL: editar título, composição, dados e fonte. -->
+<!-- VIS-15: ficha documental; reprodução visual pendente da conferência do arquivo. -->
+<aside class="visual-archive" id="vis-15">
+<span class="eyebrow">ACERVO DOCUMENTAL · CIRCULAÇÃO ECONÔMICA</span>
+<h4>Mercado Público de São Miguel (RN)</h4>
+<p>A fotografia documenta um espaço de circulação econômica. Não comprova a venda de mel nesse mercado.</p>
+<p class="visual-credit">Mercado Público de São Miguel (RN). Marcos Elias de Oliveira Júnior, 13 jul. 2015. <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Mercado_P%C3%BAblico_de_S%C3%A3o_Miguel_%28RN%29.JPG">Ficha original</a>. <span>Consulta à fotografia no acervo.</span></p>
+</aside>
+<figure class="plate plate-redesign"><span class="eyebrow">INFOGRAFIA NARRATIVA</span><h4>Da produção ao consumo</h4>
+<div class="editorial-flow" style="--stages:3">
+<div class="flow-stage" style="--accent:#556B5D"><span class="stage-index">01</span><svg aria-hidden="true" class="engraving" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 64 64"><ellipse cx="32" cy="35" rx="15" ry="10"></ellipse><path d="M23 27v16M33 25v20M43 29v12M17 35H9m36-6 6-6m-6 18 6 6"></path><ellipse cx="25" cy="19" rx="9" ry="7" transform="rotate(-30 25 19)"></ellipse><ellipse cx="39" cy="19" rx="9" ry="7" transform="rotate(30 39 19)"></ellipse></svg><h5>Produção</h5>
+<p>Apicultores</p>
+</div>
+<div class="flow-stage" style="--accent:#2F5D62"><span class="stage-index">02</span><svg aria-hidden="true" class="engraving" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 64 64"><path d="M21 11h22v8H21zM23 19c0 6-9 7-9 16v17h36V35c0-9-9-10-9-16M15 36h34M15 46h34"></path><path d="M28 40h8"></path></svg><h5>Beneficiamento</h5>
+<p>Unidades produtivas</p>
+</div>
+<div class="flow-stage" style="--accent:#A05A40"><span class="stage-index">03</span><svg aria-hidden="true" class="engraving" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 64 64"><path d="M9 25 16 11h32l7 14v7H9zM14 32v21h36V32M25 53V38h14v15M9 25h46M24 11l-4 14M40 11l4 14"></path></svg><h5>Comercialização</h5>
+<p>Comércio e consumo</p>
+</div>
+</div>
+<figcaption>Representação simplificada da cadeia produtiva.</figcaption>
+</figure>
+<div class="concept-grid concept-inline concept-expanded">
+<!-- FLASHCARD conceito-01: título, O que é?, Como funciona?, dois exemplos. Manter sincronizado com a outra página. -->
+<details class="concept" id="conceito-01" style="--card-accent:#80663C">
+<summary><span>Cadeia produtiva</span></summary>
+<div class="concept-body">
+<p><b>O que é?</b> Conjunto de atividades e relações econômicas que articulam as diferentes etapas de produção, transformação, distribuição e consumo de uma mercadoria ou serviço.</p>
+<p><b>Como funciona?</b> Cada etapa depende de atividades realizadas por diferentes agentes, como produtores, fornecedores, transportadores e comerciantes. Essas atividades podem ocorrer em territórios distintos, e os agentes não necessariamente recebem parcelas equivalentes da riqueza produzida.</p>
+<p class="concept-examples-heading"><b>Exemplos</b></p>
+<div class="concept-examples">
+<div>
+<h5>Produção de mel</h5>
+<p>Apicultores produzem o mel, unidades de beneficiamento realizam sua preparação e embalagem, transportadores fazem a distribuição e comerciantes vendem o produto.</p>
+</div>
+<div>
+<h5>Produção de roupas</h5>
+<p>A fabricação de uma camiseta envolve produção de fibras, fabricação de tecidos, corte, costura, transporte e comercialização.</p>
+</div>
+</div>
+</div>
+</details>
+</div>
+<p class="source-note">Os exemplos dos cartões apresentam situações ilustrativas, exceto quando identificados como casos documentados.</p>
+<p class="prose" data-plan="14">Por que essa diferença pode alterar os resultados da produção? <em class="ed-relation">Quem se beneficia das relações de cooperação?</em> O que seria necessário observar para saber se a riqueza produzida melhora a vida da população? Essas perguntas conduzem ao estudo dos <strong class="term">arranjos produtivos locais</strong>.</p>
+</div>
+</details>
+</section><!-- TÓPICO 02: Economia, sociedade e território -->
+<section class="chapter" id="topico-02" style="--section:#556B5D;--tint:#E6ECE4">
+<details class="chapter-toggle" open="">
+<summary><span class="chapter-no">02</span><h2>Economia, sociedade e território</h2><span aria-hidden="true" class="chevron"></span></summary>
+<div class="chapter-body">
+<p class="prose" data-plan="17"><u class="ed-thesis">As atividades econômicas não se distribuem aleatoriamente no espaço.</u> A existência de recursos naturais, vias de transporte e mercados consumidores influencia sua localização, mas não basta para explicar por que um território se especializa em determinada atividade. <em class="ed-relation">As capacidades produtivas são construídas historicamente</em> pela acumulação de conhecimentos, pela organização do trabalho, pelos investimentos e pelas relações entre empresas, instituições e trabalhadores.</p>
+<!-- VIS-16: ficha documental; reprodução visual pendente da conferência do arquivo. -->
+<aside class="visual-archive" id="vis-16">
+<span class="eyebrow">ACERVO DOCUMENTAL · INFRAESTRUTURA TERRITORIAL</span>
+<h4>Rodovia RN-177, próxima à divisa RN–CE</h4>
+<p>A localização de atividades produtivas também depende das condições de transporte. Quais informações seriam necessárias para avaliar o acesso aos mercados?</p>
+<p class="visual-credit">Rodovia RN-177, próxima à divisa RN–CE. Marcos Elias de Oliveira Júnior, 21 jul. 2015. <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. <a href="https://commons.wikimedia.org/wiki/File:RN-177%2C_S%C3%A3o_Miguel_%28RN%29.jpg">Ficha original</a>. <span>Consulta à fotografia no acervo.</span></p>
+</aside>
+<p class="prose" data-plan="18">Uma região pode desenvolver conhecimentos específicos sobre determinada produção. À medida que <em class="ed-relation">trabalhadores aprendem técnicas, fornecedores se especializam e equipamentos se tornam disponíveis</em>, novas unidades produtivas podem encontrar condições favoráveis para se instalar. <u class="ed-thesis">Esse processo não é inevitável</u>: depende da história econômica, dos mercados e das decisões de agentes públicos e privados.</p>
+<div class="portrait-spread">
+<!-- FOTOGRAFIA DOCUMENTAL: editar fonte, texto alternativo, legenda, crédito e licença em conjunto. -->
+<figure class="photo portrait" id="vis-06"><a class="photo-link" href="https://commons.wikimedia.org/wiki/File:Alfred_Marshall.jpg" rel="noopener noreferrer" target="_blank"><img alt="Retrato de Alfred Marshall" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/8/82/Alfred_Marshall.jpg"/><span class="image-fallback" hidden="">Consultar fotografia no acervo original ↗</span></a><figcaption>Retrato de Alfred Marshall. Emery Walker, 1921. <a href="https://creativecommons.org/publicdomain/mark/1.0/">Domínio público</a>. <a href="https://commons.wikimedia.org/wiki/File:Alfred_Marshall.jpg">Acervo e original</a>. Sem alterações nesta página.</figcaption>
+</figure>
+<div>
+<p class="prose" data-plan="19">Marshall (1890, discutido por Erber, 2008) identificou vantagens econômicas associadas à concentração espacial da produção. Um conjunto de empresas próximas pode encontrar fornecedores especializados, mão de obra com experiência e condições de circulação de conhecimentos. Essas vantagens, conhecidas como <strong class="term">economias externas de aglomeração</strong>, <em class="ed-relation">não se originam apenas do esforço de cada empresa, mas do ambiente produtivo que as envolve.</em></p>
+<div class="concept-grid concept-inline concept-expanded">
+<!-- FLASHCARD conceito-02: título, O que é?, Como funciona?, dois exemplos. Manter sincronizado com a outra página. -->
+<details class="concept" id="conceito-02" style="--card-accent:#556B5D">
+<summary><span>Economias de aglomeração</span></summary>
+<div class="concept-body">
+<p><b>O que é?</b> Vantagens econômicas que podem resultar da concentração espacial de atividades produtivas. Marshall identificou benefícios associados à presença de fornecedores, trabalhadores especializados e conhecimentos técnicos em uma mesma localidade.</p>
+<p><b>Como funciona?</b> A proximidade entre atividades econômicas pode reduzir custos de transporte e facilitar o acesso a serviços, equipamentos e mão de obra especializada. Parte dessas vantagens resulta do ambiente produtivo compartilhado, mesmo quando as empresas não organizam ações conjuntas.</p>
+<p class="concept-examples-heading"><b>Exemplos</b></p>
+<div class="concept-examples">
+<div>
+<h5>Oficinas de confecção</h5>
+<p>A concentração de confecções em um município pode favorecer a instalação de fornecedores de tecidos, máquinas de costura e serviços de manutenção.</p>
+</div>
+<div>
+<h5>Produção de frutas</h5>
+<p>Uma região especializada na fruticultura pode atrair serviços de transporte refrigerado, fornecedores de embalagens e profissionais com experiência agrícola.</p>
+</div>
+</div>
+</div>
+</details>
+</div>
+</div>
+</div>
+<p class="prose" data-plan="20">Granovetter (1985) oferece uma contribuição sociológica complementar: a ação econômica está inserida em <strong class="term">redes de relações sociais</strong>. A reputação de fornecedores, a confiança entre produtores e a circulação de informações podem interferir nas decisões econômicas. <u class="ed-thesis">A proximidade geográfica não produz automaticamente confiança</u>, nem toda relação de confiança resulta em cooperação aberta a todos. <em class="ed-relation">Redes econômicas também podem estabelecer barreiras à entrada e concentrar oportunidades.</em></p>
+<div class="concept-grid concept-inline concept-expanded">
+<!-- FLASHCARD conceito-03: título, O que é?, Como funciona?, dois exemplos. Manter sincronizado com a outra página. -->
+<details class="concept" id="conceito-03" style="--card-accent:#2F5D62">
+<summary><span>Enraizamento social da economia</span></summary>
+<div class="concept-body">
+<p><b>O que é?</b> Conceito associado a Granovetter que compreende as ações econômicas como inseridas em redes de relações sociais, e não como decisões de indivíduos completamente isolados.</p>
+<p><b>Como funciona?</b> Relações de confiança, reputação, parentesco, amizade e poder influenciam escolhas econômicas, negociações e acesso a oportunidades. Essas redes podem facilitar transações e cooperação, mas também favorecer determinados grupos e excluir outros.</p>
+<p class="concept-examples-heading"><b>Exemplos</b></p>
+<div class="concept-examples">
+<div>
+<h5>Escolha de fornecedores</h5>
+<p>Um pequeno comerciante prefere comprar de um fornecedor conhecido, considerando sua reputação e o histórico de cumprimento dos acordos, além do preço.</p>
+</div>
+<div>
+<h5>Acesso desigual às oportunidades</h5>
+<p>Uma rede de empresários pode compartilhar informações sobre novos compradores apenas entre seus integrantes, dificultando o acesso de produtores que não participam dessas relações.</p>
+</div>
+</div>
+</div>
+</details>
+</div>
+<h3>Especialização e divisão territorial do trabalho</h3>
+<p class="prose" data-plan="22">A <strong class="term">especialização produtiva</strong> ocorre quando uma atividade assume importância particular na estrutura econômica de um território. Territórios especializados não são economias isoladas: dependem de outros lugares para obter insumos, tecnologias, crédito ou vender produtos. A <strong class="term">divisão territorial do trabalho</strong> expressa justamente essa <em class="ed-relation">distribuição espacial e interdependente das atividades</em>. Um município pode produzir matéria-prima, outro concentrar o beneficiamento e um terceiro sediar empresas que controlam a comercialização.</p>
+<div class="concept-grid concept-inline concept-expanded concept-pair">
+<!-- FLASHCARD conceito-04: título, O que é?, Como funciona?, dois exemplos. Manter sincronizado com a outra página. -->
+<details class="concept" id="conceito-04" style="--card-accent:#A05A40">
+<summary><span>Especialização produtiva territorial</span></summary>
+<div class="concept-body">
+<p><b>O que é?</b> Processo pelo qual determinada atividade econômica assume importância particular na estrutura produtiva de um território.</p>
+<p><b>Como funciona?</b> A especialização pode resultar da combinação histórica de recursos naturais, conhecimentos técnicos, investimentos, infraestrutura e relações comerciais. Ela favorece a acumulação de experiências e capacidades produtivas, mas pode aumentar a dependência do território em relação a uma atividade ou mercado.</p>
+<p class="concept-examples-heading"><b>Exemplos</b></p>
+<div class="concept-examples">
+<div>
+<h5>Moda íntima em Nova Friburgo (RJ)</h5>
+<p>A concentração de empreendimentos de confecção de moda íntima constitui uma especialização territorial documentada nos estudos sobre a economia do município.</p>
+</div>
+<div>
+<h5>Especialização na produção de mel</h5>
+<p>Um município no qual a apicultura adquire importância econômica pode desenvolver conhecimentos, serviços e atividades comerciais relacionados à produção de mel.</p>
+</div>
+</div>
+</div>
+</details>
+<!-- FLASHCARD conceito-05: título, O que é?, Como funciona?, dois exemplos. Manter sincronizado com a outra página. -->
+<details class="concept" id="conceito-05" style="--card-accent:#7A3E3A">
+<summary><span>Divisão territorial do trabalho</span></summary>
+<div class="concept-body">
+<p><b>O que é?</b> Distribuição espacial das atividades econômicas, pela qual diferentes territórios desempenham funções distintas e interdependentes na organização da produção.</p>
+<p><b>Como funciona?</b> Alguns territórios concentram a produção de matérias-primas, enquanto outros realizam sua transformação, distribuição ou comercialização. Essa divisão estabelece relações de dependência econômica e pode produzir desigualdades na apropriação da riqueza.</p>
+<p class="concept-examples-heading"><b>Exemplos</b></p>
+<div class="concept-examples">
+<div>
+<h5>Produção e beneficiamento de mel</h5>
+<p>Um município concentra a produção apícola, outro possui as unidades de beneficiamento e um terceiro concentra as empresas responsáveis pela comercialização.</p>
+</div>
+<div>
+<h5>Indústria de vestuário</h5>
+<p>Uma região produz algodão, outra fabrica tecidos e uma terceira concentra a confecção e as sedes das empresas responsáveis pelas vendas.</p>
+</div>
+</div>
+</div>
+</details>
+</div>
+<p class="prose" data-plan="23">Essa distribuição ajuda a compreender por que <u class="ed-thesis">o lugar onde se produz uma mercadoria não é necessariamente o lugar onde se concentra a maior parcela de sua riqueza.</u> Por isso, a análise territorial da economia precisa considerar as <strong class="term">relações de poder</strong> e os fluxos de renda, além da localização das atividades.</p>
+<!-- PRANCHA EDITORIAL: editar título, composição, dados e fonte. -->
+<figure class="plate plate-redesign"><span class="eyebrow">ESQUEMA EXPLICATIVO</span><h4>Um território, várias relações</h4>
+<div class="editorial-flow" style="--stages:3">
+<div class="flow-stage" style="--accent:#556B5D"><span class="stage-index">01</span><svg aria-hidden="true" class="engraving" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 64 64"><path d="M7 53h50M8 45c14-15 31-15 48 0M15 53c7-13 25-13 34 0M32 31V8m0 14c-12 0-17-6-17-12 9 0 15 3 17 12Zm0-4c10 0 16-5 16-11-8 0-14 4-16 11Z"></path></svg><h5>Município A</h5>
+<p>Matéria-prima</p>
+</div>
+<div class="flow-stage" style="--accent:#2F5D62"><span class="stage-index">02</span><svg aria-hidden="true" class="engraving" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 64 64"><path d="m8 21 24-12 24 12-24 12Zm0 0v26l24 10 24-10V21M32 33v24M20 15l24 12"></path></svg><h5>Município B</h5>
+<p>Beneficiamento</p>
+</div>
+<div class="flow-stage" style="--accent:#A05A40"><span class="stage-index">03</span><svg aria-hidden="true" class="engraving" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 64 64"><path d="M5 16h33v29H5zM38 26h12l9 11v8H38M50 26v11h9M5 45h54"></path><circle cx="16" cy="47" r="6"></circle><circle cx="47" cy="47" r="6"></circle></svg><h5>Município C</h5>
+<p>Comercialização</p>
+</div>
+</div>
+<figcaption>Situação ilustrativa: o controle da comercialização pode se localizar fora do lugar de produção.</figcaption>
+</figure>
+</div>
+</details>
+</section><!-- TÓPICO 03: O que são arranjos produtivos locais? -->
+<section class="chapter" id="topico-03" style="--section:#2F5D62;--tint:#E1EBEB">
+<details class="chapter-toggle" open="">
+<summary><span class="chapter-no">03</span><h2>O que são arranjos produtivos locais?</h2><span aria-hidden="true" class="chevron"></span></summary>
+<div class="chapter-body">
+<p class="prose" data-plan="26">Na abordagem da RedeSist, desenvolvida por pesquisadores como Lastres e Cassiolato, os <strong class="term">arranjos produtivos locais</strong> são <em class="ed-relation">aglomerações territoriais de agentes econômicos, políticos e sociais articulados em torno de determinadas atividades produtivas</em>, com vínculos que podem ser ainda incipientes. Essa definição inclui empresas, trabalhadores, fornecedores, associações, instituições públicas, organizações de crédito, ensino e pesquisa, conforme a realidade de cada território (RedeSist, s.d.; Cassiolato; Szapiro; Lastres, 2004).</p>
+<div class="concept-grid concept-inline concept-expanded">
+<!-- FLASHCARD conceito-06: título, O que é?, Como funciona?, dois exemplos. Manter sincronizado com a outra página. -->
+<details class="concept" id="conceito-06" style="--card-accent:#2F5D62">
+<summary><span>Arranjo produtivo local (APL)</span></summary>
+<div class="concept-body">
+<p><b>O que é?</b> Concentração territorial de agentes econômicos, sociais e institucionais relacionados a determinada atividade produtiva, entre os quais existem vínculos de articulação, ainda que pouco desenvolvidos.</p>
+<p><b>Como funciona?</b> Segundo a abordagem da RedeSist, os APLs podem reunir produtores, trabalhadores, fornecedores, associações e instituições públicas. Esses agentes estabelecem relações comerciais, produtivas e institucionais que podem favorecer a circulação de conhecimentos, a cooperação e o acesso a mercados.</p>
+<p class="concept-examples-heading"><b>Exemplos</b></p>
+<div class="concept-examples">
+<div>
+<h5>Moda íntima de Nova Friburgo</h5>
+<p>A concentração de confecções e a existência de iniciativas de cooperação comercial, como os consórcios exportadores mencionados na questão da UERJ estudada na aula, exemplificam relações características de um APL.</p>
+</div>
+<div>
+<h5>Arranjo apícola</h5>
+<p>Apicultores de municípios próximos estabelecem vínculos com fornecedores, associações, unidades de beneficiamento e instituições de assistência técnica, organizando territorialmente a atividade.</p>
+</div>
+</div>
+</div>
+</details>
+</div>
+<p class="prose">No Brasil, a abordagem dos arranjos produtivos locais foi desenvolvida por pesquisadores da RedeSist, vinculada à Universidade Federal do Rio de Janeiro. Lastres e Cassiolato propõem compreender as atividades econômicas a partir das relações estabelecidas entre empresas, trabalhadores, instituições e territórios. Em vez de investigar apenas o desempenho individual das empresas, essa abordagem considera os conhecimentos compartilhados, as condições históricas, as instituições e as relações sociais que sustentam a produção.</p>
+<p class="prose" data-plan="27">O elemento decisivo não é simplesmente a quantidade de empresas existentes em um lugar, mas a relação entre <strong class="ed-concept">concentração territorial, especialização e vínculos</strong>. <u class="ed-thesis">Um município com muitas lojas de diferentes ramos não constitui automaticamente um APL.</u> Mesmo quando existe uma concentração setorial, é necessário investigar as relações de fornecimento, comercialização, aprendizagem ou articulação institucional.</p>
+<!-- PRANCHA EDITORIAL: editar título, composição, dados e fonte. -->
+<figure class="plate plate-redesign"><span class="eyebrow">PRANCHA ANALÍTICA COMPARATIVA</span><h4>A proximidade não é suficiente</h4>
+<div class="comparison-intro">Três formas de analisar a concentração territorial da produção</div>
+<div class="territory-comparison">
+<section class="territory-panel" style="--accent:#556B5D">
+<div class="territory-top">Proximidade espacial</div><svg aria-hidden="true" class="territory-drawing" viewbox="0 0 230 180"><path d="M18 24 80 12 124 21 176 12 216 56 219 127 173 163 88 170 19 143 10 83Z" fill="currentColor" fill-opacity=".055" stroke="currentColor" stroke-dasharray="4 4" stroke-opacity=".55"></path><path d="M14 75Q78 52 117 95T214 119M78 16Q97 79 85 163" fill="none" stroke="currentColor" stroke-opacity=".13" stroke-width="6"></path><g transform="translate(34 30)"><circle cx="12" cy="12" fill="#556B5D" r="18"></circle><path d="M3 19V8l9-5 9 5v11H3Zm6 0v-7h6v7M3 8h18" fill="none" stroke="#fff9ee" stroke-linejoin="round" stroke-width="1.3"></path></g><g transform="translate(136 22)"><circle cx="12" cy="12" fill="#556B5D" r="18"></circle><path d="M3 19V8l9-5 9 5v11H3Zm6 0v-7h6v7M3 8h18" fill="none" stroke="#fff9ee" stroke-linejoin="round" stroke-width="1.3"></path></g><g transform="translate(178 88)"><circle cx="12" cy="12" fill="#556B5D" r="18"></circle><path d="M3 19V8l9-5 9 5v11H3Zm6 0v-7h6v7M3 8h18" fill="none" stroke="#fff9ee" stroke-linejoin="round" stroke-width="1.3"></path></g><g transform="translate(103 132)"><circle cx="12" cy="12" fill="#556B5D" r="18"></circle><path d="M3 19V8l9-5 9 5v11H3Zm6 0v-7h6v7M3 8h18" fill="none" stroke="#fff9ee" stroke-linejoin="round" stroke-width="1.3"></path></g><g transform="translate(25 100)"><circle cx="12" cy="12" fill="#556B5D" r="18"></circle><path d="M3 19V8l9-5 9 5v11H3Zm6 0v-7h6v7M3 8h18" fill="none" stroke="#fff9ee" stroke-linejoin="round" stroke-width="1.3"></path></g></svg><h5>Aglomeração produtiva</h5>
+<p>Concentração de atividades em um território; a proximidade não demonstra, por si só, articulação entre agentes.</p>
+</section>
+<section class="territory-panel" style="--accent:#2F5D62">
+<div class="territory-top">Vínculos entre agentes</div><svg aria-hidden="true" class="territory-drawing" viewbox="0 0 230 180"><path d="M18 24 80 12 124 21 176 12 216 56 219 127 173 163 88 170 19 143 10 83Z" fill="currentColor" fill-opacity=".055" stroke="currentColor" stroke-dasharray="4 4" stroke-opacity=".55"></path><path d="M14 75Q78 52 117 95T214 119M78 16Q97 79 85 163" fill="none" stroke="currentColor" stroke-opacity=".13" stroke-width="6"></path><path d="M46 42 148 34" fill="none" opacity=".75" stroke="currentColor" stroke-width="2.6"></path><path d="M148 34 190 100" fill="none" opacity=".75" stroke="currentColor" stroke-width="2.6"></path><path d="M190 100 115 144" fill="none" opacity=".75" stroke="currentColor" stroke-width="2.6"></path><path d="M46 42 37 112" fill="none" opacity=".75" stroke="currentColor" stroke-width="2.6"></path><g transform="translate(34 30)"><circle cx="12" cy="12" fill="#2F5D62" r="18"></circle><path d="M3 19V8l9-5 9 5v11H3Zm6 0v-7h6v7M3 8h18" fill="none" stroke="#fff9ee" stroke-linejoin="round" stroke-width="1.3"></path></g><g transform="translate(136 22)"><circle cx="12" cy="12" fill="#2F5D62" r="18"></circle><path d="M3 19V8l9-5 9 5v11H3Zm6 0v-7h6v7M3 8h18" fill="none" stroke="#fff9ee" stroke-linejoin="round" stroke-width="1.3"></path></g><g transform="translate(178 88)"><circle cx="12" cy="12" fill="#2F5D62" r="18"></circle><path d="M3 19V8l9-5 9 5v11H3Zm6 0v-7h6v7M3 8h18" fill="none" stroke="#fff9ee" stroke-linejoin="round" stroke-width="1.3"></path></g><g transform="translate(103 132)"><circle cx="12" cy="12" fill="#2F5D62" r="18"></circle><path d="M3 19V8l9-5 9 5v11H3Zm6 0v-7h6v7M3 8h18" fill="none" stroke="#fff9ee" stroke-linejoin="round" stroke-width="1.3"></path></g><g transform="translate(25 100)"><circle cx="12" cy="12" fill="#2F5D62" r="18"></circle><path d="M3 19V8l9-5 9 5v11H3Zm6 0v-7h6v7M3 8h18" fill="none" stroke="#fff9ee" stroke-linejoin="round" stroke-width="1.3"></path></g></svg><h5>Arranjo produtivo local (APL)</h5>
+<p>Especialização territorial e vínculos produtivos ou institucionais, ainda que incipientes.</p>
+</section>
+<section class="territory-panel" style="--accent:#7A3E3A">
+<div class="territory-top">Articulação mais consistente</div><svg aria-hidden="true" class="territory-drawing" viewbox="0 0 230 180"><path d="M18 24 80 12 124 21 176 12 216 56 219 127 173 163 88 170 19 143 10 83Z" fill="currentColor" fill-opacity=".055" stroke="currentColor" stroke-dasharray="4 4" stroke-opacity=".55"></path><path d="M14 75Q78 52 117 95T214 119M78 16Q97 79 85 163" fill="none" stroke="currentColor" stroke-opacity=".13" stroke-width="6"></path><path d="M46 42 148 34" fill="none" opacity=".75" stroke="currentColor" stroke-width="2.6"></path><path d="M46 42 37 112" fill="none" opacity=".75" stroke="currentColor" stroke-width="2.6"></path><path d="M46 42 115 144" fill="none" opacity=".75" stroke="currentColor" stroke-width="2.6"></path><path d="M148 34 190 100" fill="none" opacity=".75" stroke="currentColor" stroke-width="2.6"></path><path d="M148 34 115 144" fill="none" opacity=".75" stroke="currentColor" stroke-width="2.6"></path><path d="M190 100 115 144" fill="none" opacity=".75" stroke="currentColor" stroke-width="2.6"></path><path d="M115 144 37 112" fill="none" opacity=".75" stroke="currentColor" stroke-width="2.6"></path><path d="M37 112 148 34" fill="none" opacity=".75" stroke="currentColor" stroke-width="2.6"></path><g transform="translate(34 30)"><circle cx="12" cy="12" fill="#7A3E3A" r="18"></circle><path d="M3 19V8l9-5 9 5v11H3Zm6 0v-7h6v7M3 8h18" fill="none" stroke="#fff9ee" stroke-linejoin="round" stroke-width="1.3"></path></g><g transform="translate(136 22)"><circle cx="12" cy="12" fill="#7A3E3A" r="18"></circle><path d="M3 19V8l9-5 9 5v11H3Zm6 0v-7h6v7M3 8h18" fill="none" stroke="#fff9ee" stroke-linejoin="round" stroke-width="1.3"></path></g><g transform="translate(178 88)"><circle cx="12" cy="12" fill="#7A3E3A" r="18"></circle><path d="M3 19V8l9-5 9 5v11H3Zm6 0v-7h6v7M3 8h18" fill="none" stroke="#fff9ee" stroke-linejoin="round" stroke-width="1.3"></path></g><g transform="translate(103 132)"><circle cx="12" cy="12" fill="#7A3E3A" r="18"></circle><path d="M3 19V8l9-5 9 5v11H3Zm6 0v-7h6v7M3 8h18" fill="none" stroke="#fff9ee" stroke-linejoin="round" stroke-width="1.3"></path></g><g transform="translate(25 100)"><circle cx="12" cy="12" fill="#7A3E3A" r="18"></circle><path d="M3 19V8l9-5 9 5v11H3Zm6 0v-7h6v7M3 8h18" fill="none" stroke="#fff9ee" stroke-linejoin="round" stroke-width="1.3"></path></g></svg><h5>Sistema produtivo e inovativo local (SPIL)</h5>
+<p>Interdependência, aprendizagem coletiva e capacidade de inovação mais articuladas.</p>
+</section>
+</div>
+<div class="territory-key"><span><i class="key-node"></i> Agente produtivo ou institucional</span><span><i class="key-line"></i> Vínculo ilustrativo</span><span><i class="key-boundary"></i> Território</span></div>
+<figcaption>Elaboração didática com base na RedeSist. As categorias não representam uma evolução obrigatória. Uma cadeia produtiva, por sua vez, articula etapas em um ou vários territórios.</figcaption>
+</figure>
+<div class="concept-grid concept-inline concept-expanded concept-pair">
+<!-- FLASHCARD conceito-07: título, O que é?, Como funciona?, dois exemplos. Manter sincronizado com a outra página. -->
+<details class="concept" id="conceito-07" style="--card-accent:#556B5D">
+<summary><span>Aglomeração produtiva</span></summary>
+<div class="concept-body">
+<p><b>O que é?</b> Concentração espacial de empreendimentos e atividades econômicas de um setor ou de setores relacionados em determinado território.</p>
+<p><b>Como funciona?</b> A proximidade pode favorecer o surgimento de fornecedores especializados, mercados de trabalho e serviços compartilhados. Entretanto, a existência de uma aglomeração não comprova, por si só, relações de cooperação ou articulação institucional características de um APL.</p>
+<p class="concept-examples-heading"><b>Exemplos</b></p>
+<div class="concept-examples">
+<div>
+<h5>Concentração de oficinas</h5>
+<p>Diversas oficinas mecânicas instalam-se na mesma avenida para aproveitar o fluxo de consumidores, sem necessariamente organizar atividades conjuntas.</p>
+</div>
+<div>
+<h5>Empreendimentos industriais</h5>
+<p>Fábricas de móveis concentram-se em uma região com acesso facilitado a fornecedores e transportes, embora possam permanecer economicamente pouco articuladas.</p>
+</div>
+</div>
+</div>
+</details>
+<!-- FLASHCARD conceito-08: título, O que é?, Como funciona?, dois exemplos. Manter sincronizado com a outra página. -->
+<details class="concept" id="conceito-08" style="--card-accent:#7A3E3A">
+<summary><span>Sistema produtivo e inovativo local (SPIL)</span></summary>
+<div class="concept-body">
+<p><b>O que é?</b> Organização territorial da produção caracterizada por relações mais consistentes de interdependência, cooperação, aprendizagem coletiva e desenvolvimento de capacidades inovativas entre seus agentes.</p>
+<p><b>Como funciona?</b> Na abordagem da RedeSist, empresas, trabalhadores e instituições estabelecem vínculos que favorecem a produção e o compartilhamento de conhecimentos, permitindo desenvolver soluções para problemas produtivos. A formação de um SPIL não constitui uma etapa obrigatória da trajetória de todo APL.</p>
+<p class="concept-examples-heading"><b>Exemplos</b></p>
+<div class="concept-examples">
+<div>
+<h5>Sistema produtivo apícola</h5>
+<p>Associações de apicultores, instituições de pesquisa e unidades de beneficiamento mantêm relações contínuas para desenvolver técnicas de manejo, melhorar a qualidade do mel e aperfeiçoar sua comercialização.</p>
+</div>
+<div>
+<h5>Sistema produtivo de confecções</h5>
+<p>Empresas, fornecedores e centros de pesquisa desenvolvem conjuntamente novos materiais, equipamentos e processos de fabricação, compartilhando conhecimentos de forma continuada.</p>
+</div>
+</div>
+</div>
+</details>
+</div>
+<div aria-label="Quadro de comparação" class="table-scroll" role="region" tabindex="0">
+<table data-plan="28">
+<thead>
+<tr>
+<th scope="col">Categoria</th>
+<th scope="col">O que permite observar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Aglomeração produtiva</th>
+<td>Concentração espacial de atividades; não demonstra por si só vínculos ou cooperação.</td>
+</tr>
+<tr>
+<th scope="row">Cadeia produtiva</th>
+<td>Etapas e relações da produção à comercialização e ao consumo, em um ou vários territórios.</td>
+</tr>
+<tr>
+<th scope="row">Arranjo produtivo local (APL)</th>
+<td>Aglomeração territorial de agentes relacionados à atividade produtiva, com algum grau de articulação.</td>
+</tr>
+<tr>
+<th scope="row">Sistema produtivo e inovativo local (SPIL)</th>
+<td>Articulação mais consistente, com interdependência, aprendizagem e capacidade de inovação.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- PRANCHA EDITORIAL: editar título, composição, dados e fonte. -->
+<figure class="plate plate-redesign new-evidence">
+<h4>Como investigar a existência de um APL?</h4>
+<ol class="evidence-criteria">
+<li><b>Concentração produtiva</b><p>Existe uma atividade econômica de destaque no território?</p></li>
+<li><b>Especialização</b><p>Existem conhecimentos, trabalhadores e serviços associados à atividade?</p></li>
+<li><b>Vínculos produtivos</b><p>Os agentes estabelecem relações comerciais, técnicas ou organizacionais?</p></li>
+<li><b>Cooperação</b><p>Existem iniciativas coletivas, associações ou equipamentos compartilhados?</p></li>
+<li><b>Articulação institucional</b><p>Existem instituições que apoiam ou coordenam a atividade?</p></li>
+</ol>
+<figcaption>Essas dimensões orientam a investigação. Não constituem uma classificação oficial rígida, nem precisam apresentar a mesma intensidade em todos os arranjos. Fonte: RedeSist; Cassiolato, Szapiro e Lastres (2004).</figcaption>
+</figure>
+<p class="prose" data-plan="29">A distinção entre <strong class="ed-concept">APL e SPIL</strong> é analítica. <u class="ed-thesis">Não significa que todos os arranjos percorram uma trajetória obrigatória até se tornarem sistemas inovativos.</u> Alguns podem consolidar vínculos, outros permanecer fragmentados ou perder dinamismo diante de mudanças nos mercados.</p>
+<h3>Agentes e funções</h3>
+<p class="prose" data-plan="31"><u class="ed-thesis">Os agentes não possuem a mesma função nem o mesmo poder.</u> Produtores realizam atividades econômicas; trabalhadores mobilizam conhecimentos e trabalho; fornecedores disponibilizam insumos; associações podem coordenar iniciativas; instituições públicas podem oferecer infraestrutura, crédito ou assistência. Compradores e distribuidores influenciam as condições de circulação. A configuração concreta varia de um arranjo para outro.</p>
+<!-- PRANCHA EDITORIAL: editar título, composição, dados e fonte. -->
+<figure class="plate plate-redesign"><span class="eyebrow">ENSAIO VISUAL CONCEITUAL</span><h4>Os agentes de um APL</h4>
+<!-- VIS-17: composição documental, fotografia integral e leitura sociológica. -->
+<aside aria-label="Agentes, instituições e mercado" class="visual-spread">
+<div class="visual-spread-text">
+<span class="eyebrow">DOCUMENTO FOTOGRÁFICO</span>
+<h4>Agentes, instituições e mercado</h4>
+<p>O espaço reúne comercialização e apoio institucional. Quais agentes aparecem na imagem? O registro não comprova, isoladamente, a existência de um APL.</p>
+</div>
+<figure class="photo visual-doc-photo" id="vis-17">
+<a class="photo-link" href="https://commons.wikimedia.org/wiki/File:Agricultura_familiar_ganha_mercado_exclusivo_na_Ceasa_%2817268876528%29.jpg" rel="noopener noreferrer" target="_blank">
+<img alt="Entrada do mercado, com bancas, consumidores e identificação institucional" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/3/3b/Agricultura_familiar_ganha_mercado_exclusivo_na_Ceasa_%2817268876528%29.jpg"/>
+<span class="image-fallback" hidden="">Consultar fotografia no acervo original ↗</span>
+</a>
+<figcaption>Mercado da Agricultura Familiar na Ceasa de Brasília (DF). Dênio Simões / Agência Brasília, 9 maio 2015. <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Agricultura_familiar_ganha_mercado_exclusivo_na_Ceasa_%2817268876528%29.jpg">Ficha original</a>. Sem alterações nesta página.</figcaption>
+</figure>
+</aside>
+<div class="agent-essay">
+<div class="agent-center"><svg aria-hidden="true" class="engraving" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 64 64"><path d="m13 13 38 0L32 50 13 13m0 0 38 0M13 13l19 37m19-37L32 50"></path><circle cx="13" cy="13" r="7"></circle><circle cx="51" cy="13" r="7"></circle><circle cx="32" cy="50" r="7"></circle></svg><h5>APL</h5>
+<p>Território</p>
+</div>
+<div class="agent-orbit">
+<div class="agent-item"><svg aria-hidden="true" class="engraving" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 64 64"><path d="M8 52h48v-9H40V15H16v12h13v16H8zM16 27v15m-6 0h12M40 22h12v21"></path><circle cx="50" cy="29" r="5"></circle></svg><div>
+<h5>Produtores</h5>
+<p>Atividades econômicas</p>
+</div>
+</div>
+<div class="agent-item"><svg aria-hidden="true" class="engraving" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 64 64"><path d="m8 21 24-12 24 12-24 12Zm0 0v26l24 10 24-10V21M32 33v24M20 15l24 12"></path></svg><div>
+<h5>Fornecedores</h5>
+<p>Insumos</p>
+</div>
+</div>
+<div class="agent-item"><svg aria-hidden="true" class="engraving" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 64 64"><circle cx="21" cy="18" r="7"></circle><circle cx="43" cy="18" r="7"></circle><path d="M7 48V38c0-7 6-12 14-12s14 5 14 12v10M35 28c2-1 5-2 8-2 8 0 14 5 14 12v10M14 48h36"></path></svg><div>
+<h5>Trabalhadores</h5>
+<p>Conhecimentos e trabalho</p>
+</div>
+</div>
+<div class="agent-item"><svg aria-hidden="true" class="engraving" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 64 64"><path d="m13 13 38 0L32 50 13 13m0 0 38 0M13 13l19 37m19-37L32 50"></path><circle cx="13" cy="13" r="7"></circle><circle cx="51" cy="13" r="7"></circle><circle cx="32" cy="50" r="7"></circle></svg><div>
+<h5>Associações</h5>
+<p>Coordenação</p>
+</div>
+</div>
+<div class="agent-item"><svg aria-hidden="true" class="engraving" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 64 64"><path d="m6 19 26-12 26 12ZM9 23h46M13 27v22M25 27v22M39 27v22M51 27v22M8 49h48v7H8z"></path></svg><div>
+<h5>Estado</h5>
+<p>Infraestrutura e apoio</p>
+</div>
+</div>
+<div class="agent-item"><svg aria-hidden="true" class="engraving" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 64 64"><path d="M9 25 16 11h32l7 14v7H9zM14 32v21h36V32M25 53V38h14v15M9 25h46M24 11l-4 14M40 11l4 14"></path></svg><div>
+<h5>Compradores</h5>
+<p>Circulação</p>
+</div>
+</div>
+</div>
+</div>
+<figcaption>Esquema original. As relações não implicam igualdade de poder.</figcaption>
+</figure>
+<p class="reflection">Questão de reflexão: se uma <strong class="term">cadeia produtiva</strong> atravessa vários estados, por que não podemos tratá-la automaticamente como um único <strong class="term">arranjo produtivo local</strong>?</p>
+</div>
+</details>
+</section><!-- TÓPICO 04: Como funcionam os APLs? -->
+<section class="chapter" id="topico-04" style="--section:#7A3E3A;--tint:#F0E3DF">
+<details class="chapter-toggle" open="">
+<summary><span class="chapter-no">04</span><h2>Como funcionam os APLs?</h2><span aria-hidden="true" class="chevron"></span></summary>
+<div class="chapter-body">
+<h3>4.1. Economias de aglomeração e eficiência coletiva</h3>
+<p class="prose" data-plan="36">As vantagens da proximidade territorial não são idênticas às vantagens da cooperação organizada. Schmitz (1995, discutido por Erber, 2008) denomina <strong class="term">eficiência coletiva</strong> a vantagem competitiva derivada das <em class="ed-relation">economias externas locais e das ações conjuntas</em>. A disponibilidade de fornecedores especializados pode beneficiar várias empresas sem que elas tenham planejado essa vantagem. Já a criação de um consórcio de comercialização é uma ação deliberada de cooperação.</p>
+<div class="concept-grid concept-inline concept-expanded">
+<!-- FLASHCARD conceito-09: título, O que é?, Como funciona?, dois exemplos. Manter sincronizado com a outra página. -->
+<details class="concept" id="conceito-09" style="--card-accent:#80663C">
+<summary><span>Eficiência coletiva</span></summary>
+<div class="concept-body">
+<p><b>O que é?</b> Conceito desenvolvido por Hubert Schmitz que designa as vantagens competitivas resultantes da combinação entre economias externas locais e ações conjuntas dos agentes produtivos.</p>
+<p><b>Como funciona?</b> A concentração territorial pode proporcionar vantagens econômicas independentemente de uma ação planejada. Os agentes também podem organizar iniciativas coletivas para reduzir custos, resolver problemas e ampliar o acesso a mercados. A combinação desses mecanismos pode melhorar o desempenho produtivo, sem garantir uma distribuição igualitária dos benefícios.</p>
+<p class="concept-examples-heading"><b>Exemplos</b></p>
+<div class="concept-examples">
+<div>
+<h5>Confecções</h5>
+<p>Empresas próximas beneficiam-se da existência de fornecedores especializados e, adicionalmente, organizam compras coletivas de tecidos para obter melhores condições comerciais.</p>
+</div>
+<div>
+<h5>Fruticultura</h5>
+<p>Produtores aproveitam a disponibilidade regional de serviços de transporte e organizam conjuntamente uma estrutura de armazenamento refrigerado, reduzindo custos e perdas de mercadorias.</p>
+</div>
+</div>
+</div>
+</details>
+</div>
+<!-- PRANCHA EDITORIAL: editar título, composição, dados e fonte. -->
+<figure class="plate plate-redesign"><span class="eyebrow">PRANCHA ANALÍTICA</span><h4>A construção da eficiência coletiva</h4>
+<div class="equation-spread">
+<div class="equation-side" style="--accent:#556B5D"><svg aria-hidden="true" class="engraving" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 64 64"><path d="m8 21 24-12 24 12-24 12Zm0 0v26l24 10 24-10V21M32 33v24M20 15l24 12"></path></svg><h5>Economias externas locais</h5>
+<p>Fornecedores especializados, trabalhadores experientes e circulação de conhecimentos.</p>
+</div>
+<div aria-hidden="true" class="equation-sign">+</div>
+<div class="equation-side" style="--accent:#7A3E3A"><svg aria-hidden="true" class="engraving" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 64 64"><circle cx="21" cy="18" r="7"></circle><circle cx="43" cy="18" r="7"></circle><path d="M7 48V38c0-7 6-12 14-12s14 5 14 12v10M35 28c2-1 5-2 8-2 8 0 14 5 14 12v10M14 48h36"></path></svg><h5>Ações conjuntas</h5>
+<p>Compras coletivas, equipamentos compartilhados e cooperação comercial.</p>
+</div>
+</div>
+<div class="equation-result"><span aria-hidden="true">=</span><div>
+<h5>Eficiência coletiva</h5>
+<p>Vantagens decorrentes da aglomeração e da cooperação organizada.</p>
+</div>
+</div>
+<figcaption>Elaboração didática com base em Schmitz (1995), discutido por Erber (2008).</figcaption>
+</figure>
+<div aria-label="Quadro de comparação" class="table-scroll" role="region" tabindex="0">
+<table data-plan="37">
+<thead>
+<tr>
+<th scope="col">Economias externas locais</th>
+<th scope="col">Ação conjunta deliberada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Disponibilidade de fornecedores e mão de obra especializada.</th>
+<td>Compra coletiva de insumos ou compartilhamento de equipamentos.</td>
+</tr>
+<tr>
+<th scope="row">Circulação de conhecimentos técnicos no território.</th>
+<td>Organização de feiras, serviços compartilhados ou pesquisa cooperativa.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="prose" data-plan="38">Os dois mecanismos podem coexistir, mas sua presença e intensidade precisam ser demonstradas. A <strong class="term">eficiência coletiva</strong>, portanto, <u class="ed-thesis">não deve ser confundida com uma suposta solidariedade espontânea entre todas as empresas ou com distribuição igualitária dos ganhos.</u></p>
+<h3>4.2. Cooperação, competição e aprendizagem</h3>
+<p class="prose" data-plan="40"><em class="ed-relation">Empresas concorrentes podem cooperar</em> em atividades nas quais identificam interesses comuns, como logística, formação de trabalhadores e acesso a mercados, sem deixar de disputar clientes. O intercâmbio de informações e experiências pode favorecer a <strong class="term">aprendizagem coletiva</strong> e a inovação, entendida aqui como mudanças em produtos, processos ou formas de organização. A circulação de conhecimentos não é necessariamente igualitária: empresas podem controlar informações ou deter recursos que outros agentes não possuem.</p>
+<div class="concept-grid concept-inline concept-expanded concept-pair">
+<!-- FLASHCARD conceito-10: título, O que é?, Como funciona?, dois exemplos. Manter sincronizado com a outra página. -->
+<details class="concept" id="conceito-10" style="--card-accent:#556B5D">
+<summary><span>Cooperação produtiva</span></summary>
+<div class="concept-body">
+<p><b>O que é?</b> Forma de articulação na qual agentes econômicos desenvolvem ações conjuntas para alcançar objetivos produtivos que seriam mais difíceis de atingir individualmente.</p>
+<p><b>Como funciona?</b> Os participantes podem compartilhar equipamentos, conhecimentos, custos e estratégias comerciais. A cooperação não exige o desaparecimento da competição: empresas concorrentes podem colaborar em determinadas atividades e continuar disputando consumidores.</p>
+<p class="concept-examples-heading"><b>Exemplos</b></p>
+<div class="concept-examples">
+<div>
+<h5>Equipamentos compartilhados</h5>
+<p>Pequenos apicultores organizam uma associação para adquirir equipamentos de extração e beneficiamento de mel que seriam difíceis de comprar individualmente.</p>
+</div>
+<div>
+<h5>Comercialização conjunta</h5>
+<p>Empresas de confecção participam coletivamente de uma feira comercial, dividindo despesas de divulgação e transporte, embora continuem vendendo produtos próprios.</p>
+</div>
+</div>
+</div>
+</details>
+<!-- FLASHCARD conceito-11: título, O que é?, Como funciona?, dois exemplos. Manter sincronizado com a outra página. -->
+<details class="concept" id="conceito-11" style="--card-accent:#2F5D62">
+<summary><span>Aprendizagem coletiva</span></summary>
+<div class="concept-body">
+<p><b>O que é?</b> Processo social de produção, circulação e compartilhamento de conhecimentos entre agentes que participam de determinadas atividades produtivas.</p>
+<p><b>Como funciona?</b> Trabalhadores, produtores e instituições aprendem mediante experiências compartilhadas, resolução de problemas e intercâmbio de informações. A aprendizagem coletiva pode ampliar as capacidades produtivas de um território, embora o acesso aos conhecimentos seja frequentemente desigual.</p>
+<p class="concept-examples-heading"><b>Exemplos</b></p>
+<div class="concept-examples">
+<div>
+<h5>Conhecimentos apícolas</h5>
+<p>Apicultores compartilham experiências sobre alimentação das abelhas, períodos de floração e manejo das colmeias, aperfeiçoando suas práticas produtivas.</p>
+</div>
+<div>
+<h5>Experiências na indústria</h5>
+<p>Trabalhadores de diferentes oficinas participam de encontros nos quais compartilham soluções para problemas de corte, costura e aproveitamento de tecidos.</p>
+</div>
+</div>
+</div>
+</details>
+<!-- FLASHCARD conceito-12: título, O que é?, Como funciona?, dois exemplos. Manter sincronizado com a outra página. -->
+<details class="concept" id="conceito-12" style="--card-accent:#A05A40">
+<summary><span>Inovação</span></summary>
+<div class="concept-body">
+<p><b>O que é?</b> Introdução efetiva de produtos, processos ou formas de organização novos ou substancialmente aprimorados em determinada atividade econômica.</p>
+<p><b>Como funciona?</b> A inovação pode resultar de pesquisas, experiências de trabalho, conhecimentos acumulados e cooperação entre agentes produtivos. Não se limita à aquisição de máquinas ou tecnologias digitais, podendo envolver mudanças na organização, no beneficiamento e na comercialização da produção.</p>
+<p class="concept-examples-heading"><b>Exemplos</b></p>
+<div class="concept-examples">
+<div>
+<h5>Aperfeiçoamento do beneficiamento</h5>
+<p>Uma associação de apicultores desenvolve e incorpora um novo procedimento de filtragem e armazenamento que melhora a conservação e a qualidade do mel.</p>
+</div>
+<div>
+<h5>Organização da distribuição</h5>
+<p>Produtores de frutas introduzem um sistema compartilhado de planejamento das entregas, reduzindo desperdícios e melhorando a distribuição das mercadorias.</p>
+</div>
+</div>
+</div>
+</details>
+</div>
+<!-- VIS-18: composição documental, fotografia integral e leitura sociológica. -->
+<aside aria-label="Trabalho e conhecimento" class="visual-spread">
+<div class="visual-spread-text">
+<span class="eyebrow">ENSAIO VISUAL CONCEITUAL</span>
+<h4>Trabalho e conhecimento</h4>
+<p>A formação profissional articula conhecimento, instrumentos e trabalho. O registro é do Distrito Federal, não de Nova Friburgo; não demonstra sozinho a ocorrência de aprendizagem coletiva.</p>
+</div>
+<figure class="photo visual-doc-photo" id="vis-18">
+<a class="photo-link" href="https://commons.wikimedia.org/wiki/File:Crise_e_oportunidade_F%C3%A1brica_Social_muda_a_vida_de_alunos_durante_a_pandemia_%2849942155528%29.jpg" rel="noopener noreferrer" target="_blank">
+<img alt="Participante da Fábrica Social junto a uma máquina de costura, segurando máscara de tecido" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Crise_e_oportunidade_F%C3%A1brica_Social_muda_a_vida_de_alunos_durante_a_pandemia_%2849942155528%29.jpg"/>
+<span class="image-fallback" hidden="">Consultar fotografia no acervo original ↗</span>
+</a>
+<figcaption>Atividade de confecção na Fábrica Social (DF). Paulo H. Carvalho / Agência Brasília, 27 maio 2020. <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Crise_e_oportunidade_F%C3%A1brica_Social_muda_a_vida_de_alunos_durante_a_pandemia_%2849942155528%29.jpg">Ficha original</a>. Sem alterações nesta página.</figcaption>
+</figure>
+</aside>
+<h3>4.3. Governança territorial e relações de poder</h3>
+<p class="prose" data-plan="42">A <strong class="term">governança territorial</strong> diz respeito à <em class="ed-relation">coordenação das ações e à distribuição da capacidade de decisão entre os agentes</em>. Uma associação pode ampliar o poder de negociação de pequenos produtores; um comprador dominante, por outro lado, pode impor condições de preço, prazo ou qualidade. Essas situações ilustram por que devemos perguntar quem participa das decisões, quais interesses são representados e como os custos e benefícios são distribuídos.</p>
+<div class="concept-grid concept-inline concept-expanded">
+<!-- FLASHCARD conceito-13: título, O que é?, Como funciona?, dois exemplos. Manter sincronizado com a outra página. -->
+<details class="concept" id="conceito-13" style="--card-accent:#7A3E3A">
+<summary><span>Governança territorial</span></summary>
+<div class="concept-body">
+<p><b>O que é?</b> Conjunto de mecanismos, relações e instituições por meio dos quais os agentes de um território coordenam atividades, negociam interesses e participam das decisões coletivas.</p>
+<p><b>Como funciona?</b> Empresas, associações, trabalhadores e instituições públicas podem participar da definição de prioridades, regras e estratégias produtivas. Entretanto, esses agentes possuem recursos e capacidades de influência desiguais. A governança permite analisar quem decide, quais interesses prevalecem e como os resultados são distribuídos.</p>
+<p class="concept-examples-heading"><b>Exemplos</b></p>
+<div class="concept-examples">
+<div>
+<h5>Gestão de equipamentos coletivos</h5>
+<p>Uma associação de apicultores estabelece regras de utilização, manutenção e financiamento de uma unidade de beneficiamento, negociadas entre seus integrantes.</p>
+</div>
+<div>
+<h5>Poder de compradores</h5>
+<p>Uma grande empresa compradora estabelece critérios de qualidade, preços e prazos que os pequenos produtores precisam cumprir, revelando uma relação desigual de poder na coordenação da atividade.</p>
+</div>
+</div>
+</div>
+</details>
+</div>
+<p class="prose" data-plan="43">A perspectiva do <strong class="ed-concept">enraizamento social da economia</strong> ajuda a compreender que as relações produtivas são também relações sociais. <u class="ed-thesis">Cooperação e conflito não são fenômenos mutuamente excludentes</u>; podem integrar a mesma organização territorial.</p>
+</div>
+</details>
+</section><!-- TÓPICO 05: Arranjos produtivos brasileiros -->
+<section class="chapter" id="topico-05" style="--section:#A05A40;--tint:#F3E4D9">
+<details class="chapter-toggle" open="">
+<summary><span class="chapter-no">05</span><h2>Arranjos produtivos brasileiros</h2><span aria-hidden="true" class="chevron"></span></summary>
+<div class="chapter-body">
+<h3>5.1. Apicultura no Alto Oeste Potiguar</h3>
+<p class="prose" data-plan="47">A apicultura constitui uma possibilidade de investigação das atividades produtivas regionais. O IFRN registra um projeto de caracterização do <strong class="ed-concept">APL do mel nos municípios de Encanto e São Miguel</strong>, com levantamento da produção entre 2000 e 2015. O registro documenta a existência da investigação, mas <u class="ed-thesis">não permite confirmar seus resultados</u>. Por isso, a existência, a intensidade e a qualidade dos vínculos locais devem permanecer questões empíricas (IFRN, s.d.).</p>
+<aside class="document"><span class="eyebrow">IFRN · PESQUISA</span><h4>Caracterização do APL do mel em Encanto e São Miguel</h4>
+<p>Registro institucional do projeto, <em class="ed-relation">não confirmação dos resultados</em>.</p><a href="https://portal.ifrn.edu.br/projetos-de-pesquisa/41/" rel="noopener noreferrer" target="_blank">Consultar fonte original ↗</a></aside>
+<p class="prose">As pesquisas realizadas no Alto Oeste Potiguar demonstram que as práticas de manejo não são uniformes entre os apicultores. Souza et al. (2014) identificaram diferenças nas práticas de manejo em três municípios da região. Brasil et al. (2017), por sua vez, observaram que produtores procuravam melhores condições para desenvolver suas atividades mediante formas de organização produtiva. As diferenças de manejo, por si sós, não comprovam desigualdade de acesso a recursos ou conhecimentos.</p>
+<p class="prose">A cooperação também foi investigada por Linhares et al. (2023), que identificaram práticas de compartilhamento de recursos entre agentes da cadeia apícola potiguar. Essas experiências permitem compreender que as potencialidades de um território não dependem apenas das condições ambientais, mas também da organização coletiva, da circulação de conhecimentos e da atuação de instituições.</p>
+<!-- PRANCHA EDITORIAL: editar título, composição, dados e fonte. -->
+<figure class="plate plate-redesign new-evidence"><span class="eyebrow">PESQUISA EMPÍRICA · IFRN E EMBRAPA · 2014</span><h4>Conhecimentos e condições produtivas na apicultura</h4>
+<div class="evidence-metrics">
+<div><strong>25</strong><span>Apicultores entrevistados</span></div>
+<div><strong>3</strong><span>Municípios estudados</span></div>
+</div>
+<p>Marcelino Vieira, Pau dos Ferros e Portalegre.</p>
+<div aria-label="Percentuais dos 25 participantes" class="evidence-bars" role="group">
+<div class="evidence-bar">
+<div><span>Utilizavam sombreamento nas colmeias</span><b>72%</b></div>
+<div class="evidence-track"><span style="width:72%;background:#556B5D"></span></div>
+</div>
+<div class="evidence-bar">
+<div><span>Forneciam água suplementar na estiagem</span><b>40%</b></div>
+<div class="evidence-track"><span style="width:40%;background:#2F5D62"></span></div>
+</div>
+<div class="evidence-bar">
+<div><span>Utilizavam suplementação alimentar</span><b>16%</b></div>
+<div class="evidence-track"><span style="width:16%;background:#A05A40"></span></div>
+</div>
+</div>
+<figcaption>Fonte: Souza et al. (2014). Questionários aplicados em março de 2014. Percentuais relativos exclusivamente aos 25 participantes; não representam toda a região nem comprovam cooperação. <a href="https://doi.org/10.18378/aab.v2i1.3158">Consultar artigo científico</a>.</figcaption>
+</figure>
+<aside class="document"><span class="eyebrow">PESQUISA EMPÍRICA · UFERSA E IFRN · 2017</span><h4>Apicultores e organização produtiva no Alto Oeste</h4>
+<p><strong>16 apicultores.</strong> Brasil et al. (2017) identificaram diferenças nas técnicas de processamento e registraram que a maioria dos entrevistados buscava nos arranjos produtivos melhores condições para desenvolver suas atividades.</p><a href="https://www.gvaa.com.br/revista/index.php/CVADS/article/view/5306" rel="noopener noreferrer" target="_blank">Consultar fonte original ↗</a><p class="source-note">Amostra reduzida; o resumo não identifica todos os municípios investigados.</p>
+</aside>
+<aside class="document"><span class="eyebrow">PESQUISA EMPÍRICA · 2023</span><h4>Cooperação na cadeia produtiva do mel no Rio Grande do Norte</h4>
+<p><strong>9 participantes.</strong> Linhares et al. (2023) investigaram relações de cooperação e identificaram práticas de compartilhamento de equipamentos e força de trabalho.</p><a href="https://doi.org/10.7769/gesec.v14i5.2186" rel="noopener noreferrer" target="_blank">Consultar fonte original ↗</a><p class="source-note">Investigação qualitativa, sem representatividade estatística estadual demonstrada.</p>
+</aside>
+<aside class="document"><span class="eyebrow">IFRN · CAMPUS PAU DOS FERROS · 2026</span><h4>Apiário demonstrativo de produção de mel</h4>
+<p>Projeto de extensão voltado à difusão de conhecimentos e técnicas de manejo entre produtores, associações e cooperativas do Alto Oeste Potiguar. Período previsto: 18/05 a 18/12/2026.</p><a href="https://portal.ifrn.edu.br/projetos-de-extensao/8422/" rel="noopener noreferrer" target="_blank">Consultar fonte original ↗</a><p class="source-note">O registro comprova a iniciativa, não a realização de todos os resultados esperados.</p>
+</aside>
+<p class="prose" data-plan="48">Para conhecer o funcionamento desse arranjo, seria necessário identificar onde os produtores obtêm equipamentos, como realizam o beneficiamento, quem comercializa o mel e quais instituições oferecem apoio. Também seria preciso observar <em class="ed-relation">como o preço é negociado e quanto do valor gerado permanece no território</em>. A disponibilidade de recursos naturais ou a produção em grande volume não responde a essas questões.</p>
+<!-- VIS-19: ficha documental; reprodução visual pendente da conferência do arquivo. -->
+<aside class="visual-archive" id="vis-19">
+<span class="eyebrow">ACERVO DOCUMENTAL · NATUREZA, TRABALHO E CONHECIMENTO</span>
+<h4>Flora melífera de Marcelino Vieira (RN)</h4>
+<p>O registro de pesquisa etnobotânica contextualiza a relação entre a apicultura e os recursos ambientais. Não integra a amostra de Souza et al. (2014).</p>
+<p class="visual-credit">Flora melífera de Marcelino Vieira (RN). Carlos Piffero Câmara, 24 jun. 2018. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Imagem_Merremia_aegyptia_e_Apis_Mellifera_by_Carlos_Piffero_C%C3%A2mara.jpg">Ficha original</a>. <span>Consulta à fotografia no acervo.</span></p>
+</aside>
+<div class="documentary-duo">
+<!-- FOTOGRAFIA DOCUMENTAL: editar fonte, texto alternativo, legenda, crédito e licença em conjunto. -->
+<figure class="photo" id="vis-13"><a class="photo-link" href="https://commons.wikimedia.org/wiki/File:Beekeepertractor.jpg" rel="noopener noreferrer" target="_blank"><img alt="Apicultor com trator entre colmeias" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/6/67/Beekeepertractor.jpg"/><span class="image-fallback" hidden="">Consultar fotografia no acervo original ↗</span></a><figcaption>Apicultor com trator entre colmeias. Ricardoramalho, Centro de Apicultura Tropical, Pindamonhangaba (SP), 2003. <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Beekeepertractor.jpg">Acervo e original</a>. Sem alterações nesta página.</figcaption>
+</figure>
+<!-- FOTOGRAFIA DOCUMENTAL: editar fonte, texto alternativo, legenda, crédito e licença em conjunto. -->
+<figure class="photo" id="vis-14"><a class="photo-link" href="https://commons.wikimedia.org/wiki/File:Colmeia_com_coletor_propolis.jpg" rel="noopener noreferrer" target="_blank"><img alt="Colmeia com coletor de própolis" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/0/0e/Colmeia_com_coletor_propolis.jpg"/><span class="image-fallback" hidden="">Consultar fotografia no acervo original ↗</span></a><figcaption>Colmeia com coletor de própolis. Natuflora, 13 dez. 2016; local não indicado. <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Colmeia_com_coletor_propolis.jpg">Acervo e original</a>. Sem alterações nesta página.</figcaption>
+</figure>
+</div>
+<p class="source-note">Registros ilustrativos de técnicas apícolas, <em class="ed-relation">não fotografias do arranjo de Encanto e São Miguel</em>.</p>
+<!-- PRANCHA EDITORIAL: editar título, composição, dados e fonte. -->
+<figure class="plate data-plate plate-redesign"><span class="eyebrow">INFOGRAFIA EDITORIAL DE DADOS · PPM 2024</span><h4>A produção brasileira de mel</h4>
+<div class="honey-spread">
+<div class="honey-metric"><svg aria-hidden="true" class="engraving" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 64 64"><ellipse cx="32" cy="35" rx="15" ry="10"></ellipse><path d="M23 27v16M33 25v20M43 29v12M17 35H9m36-6 6-6m-6 18 6 6"></path><ellipse cx="25" cy="19" rx="9" ry="7" transform="rotate(-30 25 19)"></ellipse><ellipse cx="39" cy="19" rx="9" ry="7" transform="rotate(30 39 19)"></ellipse></svg><span class="metric">67,3 milhões</span><small>de kg no Brasil</small><span class="honey-change">+4,9%</span><small>em relação a 2023</small></div>
+<div class="honey-share"><svg aria-label="Nordeste 39,4 por cento; demais regiões 60,6 por cento" role="img" viewbox="0 0 180 180"><circle cx="90" cy="90" fill="none" r="68" stroke="#CFC5B5" stroke-width="25"></circle><circle cx="90" cy="90" fill="none" pathlength="100" r="68" stroke="#556B5D" stroke-dasharray="39.4 60.6" stroke-width="25" transform="rotate(-90 90 90)"></circle><text fill="currentColor" font-size="30" font-weight="bold" text-anchor="middle" x="90" y="89">39,4%</text><text fill="currentColor" font-size="13" text-anchor="middle" x="90" y="108">Nordeste</text></svg><div class="share-legend"><span><i style="background:#556B5D"></i> Nordeste · 39,4%</span><span><i style="background:#CFC5B5"></i> Demais regiões · 60,6%</span></div>
+</div>
+</div>
+<figcaption>IBGE, Pesquisa da Pecuária Municipal, 2024. Participação na produção nacional, em volume físico.</figcaption>
+</figure>
+<div aria-label="Quadro de comparação" class="table-scroll" role="region" tabindex="0">
+<table data-plan="49">
+<thead>
+<tr>
+<th scope="col">Indicador (PPM 2024)</th>
+<th scope="col">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Produção brasileira de mel</th>
+<td>67.313.986 kg</td>
+</tr>
+<tr>
+<th scope="row">Variação do volume nacional em relação a 2023</th>
+<td>+4,9%</td>
+</tr>
+<tr>
+<th scope="row">Participação do Nordeste na produção nacional</th>
+<td>39,4%</td>
+</tr>
+<tr>
+<th scope="row">Produção nordestina aproximada (cálculo)</th>
+<td>26,5 milhões de kg</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="source-note">Fonte: IBGE, Pesquisa da Pecuária Municipal (PPM), 2024. <em class="ed-relation">O último valor é estimado a partir de uma participação arredondada.</em></p>
+<p class="prose" data-plan="51">A PPM fornece estimativas anuais municipais da produção pecuária. Os resultados nacionais e regionais contextualizam a atividade, mas <em class="ed-relation">não medem diretamente a renda líquida dos produtores, o número de empregos ou a cooperação entre agentes</em>. Em 2025, o painel do IBGE registrou R$ 17,787 milhões como valor nominal da produção de mel no RN, indicador diferente de renda líquida e de volume físico. <u class="ed-thesis">Os recortes não devem ser comparados como se fossem a mesma variável.</u></p>
+<h3>5.2. Fruticultura de Mossoró (RN)</h3>
+<p class="prose" data-plan="53">Em 2021, o governo federal anunciou a <strong class="ed-concept">Rota da Fruticultura de Mossoró</strong>. O caso permite investigar como produção, fornecimento de insumos, infraestrutura, comercialização e políticas públicas se articulam em torno de uma atividade. <u class="ed-thesis">A fonte comprova o anúncio da iniciativa, não seus impactos econômicos ou sociais.</u> A presença de mercados externos também suscita uma pergunta: quanto do valor gerado na cadeia permanece no território?</p>
+<!-- PRANCHA EDITORIAL: editar título, composição, dados e fonte. -->
+<figure class="plate plate-redesign"><span class="eyebrow">INFOGRAFIA NARRATIVA</span><h4>Da produção agrícola ao mercado consumidor</h4>
+<!-- VIS-21: composição documental, fotografia integral e leitura sociológica. -->
+<aside aria-label="Cultivo, infraestrutura e território" class="visual-spread">
+<div class="visual-spread-text">
+<span class="eyebrow">PAISAGEM PRODUTIVA · RIO GRANDE DO NORTE</span>
+<h4>Cultivo, infraestrutura e território</h4>
+<p>A paisagem evidencia a organização espacial do cultivo. O registro contextualiza a fruticultura potiguar: não mostra uma plantação de melão de Mossoró. A fotografia não permite avaliar a sustentabilidade do uso da água.</p>
+</div>
+<figure class="photo visual-doc-photo" id="vis-21">
+<a class="photo-link" href="https://commons.wikimedia.org/wiki/File:Fruticultura_Irrigada_no_RN.jpg" rel="noopener noreferrer" target="_blank">
+<img alt="Plantação de abacaxis em fileiras no interior do Rio Grande do Norte" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/c/c9/Fruticultura_Irrigada_no_RN.jpg"/>
+<span class="image-fallback" hidden="">Consultar fotografia no acervo original ↗</span>
+</a>
+<figcaption>Cultivo de abacaxi irrigado no interior do RN. Otávio Nogueira, 28 nov. 2009. <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Fruticultura_Irrigada_no_RN.jpg">Ficha original</a>. Sem alterações nesta página.</figcaption>
+</figure>
+</aside>
+<div class="editorial-flow" style="--stages:4">
+<div class="flow-stage" style="--accent:#556B5D"><span class="stage-index">01</span><svg aria-hidden="true" class="engraving" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 64 64"><path d="M10 51 45 16M39 10l9 9 7-7M10 13l41 41M8 8l10 3-7 7z"></path></svg><h5>Insumos</h5>
+<p>Equipamentos</p>
+</div>
+<div class="flow-stage" style="--accent:#2F5D62"><span class="stage-index">02</span><svg aria-hidden="true" class="engraving" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 64 64"><path d="M7 53h50M8 45c14-15 31-15 48 0M15 53c7-13 25-13 34 0M32 31V8m0 14c-12 0-17-6-17-12 9 0 15 3 17 12Zm0-4c10 0 16-5 16-11-8 0-14 4-16 11Z"></path></svg><h5>Produção</h5>
+<p>Cultivo e colheita</p>
+</div>
+<div class="flow-stage" style="--accent:#A05A40"><span class="stage-index">03</span><svg aria-hidden="true" class="engraving" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 64 64"><path d="m8 21 24-12 24 12-24 12Zm0 0v26l24 10 24-10V21M32 33v24M20 15l24 12"></path></svg><h5>Beneficiamento</h5>
+<p>Seleção e embalagem</p>
+</div>
+<div class="flow-stage" style="--accent:#7A3E3A"><span class="stage-index">04</span><svg aria-hidden="true" class="engraving" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 64 64"><path d="M5 16h33v29H5zM38 26h12l9 11v8H38M50 26v11h9M5 45h54"></path><circle cx="16" cy="47" r="6"></circle><circle cx="47" cy="47" r="6"></circle></svg><h5>Distribuição</h5>
+<p>Transporte e comércio</p>
+</div>
+</div>
+<figcaption>Representação didática de uma cadeia agrícola.</figcaption>
+</figure>
+<p class="prose">Em 2013, o melão de Mossoró obteve o reconhecimento de Indicação de Procedência pelo Instituto Nacional da Propriedade Industrial (INPI). Esse reconhecimento está associado à reputação construída pela região como produtora de melão.</p>
+<p class="prose">A iniciativa permite compreender como a especialização produtiva territorial também envolve instituições, estratégias de valorização comercial e formas coletivas de organização. Entretanto, o reconhecimento da procedência não garante que todos os produtores possuam as mesmas condições de participação no mercado ou recebam benefícios equivalentes.</p>
+<aside class="document"><span class="eyebrow">DOCUMENTO OFICIAL · INPI</span><h4>Melão de Mossoró: Indicação de Procedência</h4>
+<p>Registro IG201108, concedido em 17 de setembro de 2013. A organização requerente é o Comitê Executivo de Fruticultura do Rio Grande do Norte (COEX).</p><a href="https://www.gov.br/inpi/pt-br/projetos-estrategicos/combate-a-falsificacao/diretorio-igs/lista-de-igs/" rel="noopener noreferrer" target="_blank">Consultar fonte original ↗</a><p class="source-note">O reconhecimento institucional não comprova distribuição igualitária dos resultados econômicos.</p>
+</aside>
+<aside class="document"><span class="eyebrow">GOVERNO FEDERAL · 2021</span><h4>Lançamento da Rota da Fruticultura de Mossoró</h4>
+<p>Documento sobre a iniciativa de articulação produtiva territorial.</p><a href="https://www.gov.br/mdr/pt-br/noticias/no-rio-grande-do-norte-governo-federal-lanca-rota-da-fruticultura-de-mossoro" rel="noopener noreferrer" target="_blank">Consultar fonte original ↗</a></aside>
+<h3>5.3. Moda íntima de Nova Friburgo (RJ)</h3>
+<p class="prose" data-plan="56">A especialização do município de Nova Friburgo na <strong class="ed-concept">produção de moda íntima</strong> foi objeto de estudo acadêmico sobre a aglomeração têxtil-confecção (2011) e de uma questão do Vestibular Estadual 2012 da UERJ. O item apresenta a concentração de empreendimentos e menciona ações de cooperação, como consórcios exportadores. Essa experiência permite observar como atividades industriais também se organizam territorialmente e como <em class="ed-relation">iniciativas coletivas podem favorecer o acesso a mercados</em>.</p>
+<!-- PRANCHA EDITORIAL: editar título, composição, dados e fonte. -->
+<figure class="plate plate-redesign"><span class="eyebrow">ENSAIO VISUAL CONCEITUAL</span><h4>Especialização industrial e cooperação</h4>
+<div class="editorial-flow" style="--stages:3">
+<div class="flow-stage" style="--accent:#556B5D"><span class="stage-index">01</span><svg aria-hidden="true" class="engraving" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 64 64"><path d="m8 21 24-12 24 12-24 12Zm0 0v26l24 10 24-10V21M32 33v24M20 15l24 12"></path></svg><h5>Fornecedores</h5>
+<p>Insumos</p>
+</div>
+<div class="flow-stage" style="--accent:#2F5D62"><span class="stage-index">02</span><svg aria-hidden="true" class="engraving" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 64 64"><path d="M8 52h48v-9H40V15H16v12h13v16H8zM16 27v15m-6 0h12M40 22h12v21"></path><circle cx="50" cy="29" r="5"></circle></svg><h5>Confecção</h5>
+<p>Trabalho</p>
+</div>
+<div class="flow-stage" style="--accent:#A05A40"><span class="stage-index">03</span><svg aria-hidden="true" class="engraving" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 64 64"><path d="M9 25 16 11h32l7 14v7H9zM14 32v21h36V32M25 53V38h14v15M9 25h46M24 11l-4 14M40 11l4 14"></path></svg><h5>Comercialização</h5>
+<p>Compradores</p>
+</div>
+</div>
+<figcaption>Esquema de relações produtivas possíveis, não levantamento de todas as empresas.</figcaption>
+</figure>
+<div class="two-col">
+<aside class="document"><span class="eyebrow">ARTIGO CIENTÍFICO · 2011</span><h4>Aglomeração têxtil-confecção de Nova Friburgo</h4>
+<p>Estudo acadêmico sobre especialização industrial.</p><a href="https://doi.org/10.4025/actascihumansoc.v33i1.8376" rel="noopener noreferrer" target="_blank">Consultar fonte original ↗</a></aside>
+<aside class="document"><span class="eyebrow">UERJ · VESTIBULAR 2012</span><h4>Questão 47: arranjo produtivo local</h4>
+<p>Documento de avaliação sobre APLs.</p><a href="https://sistema.vestibular.uerj.br/portal_vestibular_uerj/2012/exame_de_qualificacao/eq_prova_e_gabarito.php" rel="noopener noreferrer" target="_blank">Consultar fonte original ↗</a></aside>
+</div>
+<p class="prose">A organização de um arranjo produtivo pode modificar tanto a estrutura econômica quanto as relações de trabalho de um território. Santos (2020) investiga, em Nova Friburgo, a fragmentação da produção industrial e as transformações do espaço urbano.</p>
+<p class="prose">Assim, a competitividade de um arranjo precisa ser analisada juntamente com as condições de trabalho, a distribuição dos rendimentos e as oportunidades oferecidas à população local.</p>
+<aside class="document"><span class="eyebrow">PESQUISA ACADÊMICA · USP · 2020</span><h4>Crise e reestruturação da indústria têxtil no município de Nova Friburgo</h4>
+<p>Tese de doutorado de Daniel Teixeira dos Santos sobre reestruturação produtiva, espaço urbano e organização do trabalho.</p><a href="https://teses.usp.br/teses/disponiveis/8/8136/tde-03092020-125906/pt-br.html" rel="noopener noreferrer" target="_blank">Consultar fonte original ↗</a></aside>
+<!-- VIS-27 e VIS-28: dados oficiais do INPI; composição original, sem reprodução de selos. -->
+<aside aria-label="Comparação de indicações de procedência" class="visual-ig">
+<span class="eyebrow">PRANCHA DOCUMENTAL COMPARATIVA · INPI</span>
+<h4>Território, reputação e organização coletiva</h4>
+<div class="visual-ig-grid">
+<section class="visual-ig-item" style="--ig-accent:#556B5D">
+<span class="visual-ig-year">2013</span>
+<h5>Melão de Mossoró</h5>
+<p>Indicação de Procedência · 17/09/2013</p>
+<dl><dt>Área reconhecida</dt><dd>13 municípios do RN</dd><dt>Requerente</dt><dd>Comitê Executivo de Fruticultura do RN (COEX)</dd><dt>Registro</dt><dd>IG201108</dd></dl>
+<a href="https://www.gov.br/inpi/pt-br/servicos/indicacoes-geograficas/fichas-tecnicas-de-indicacoes-geograficas">Consultar fichas técnicas do INPI</a>
+</section>
+<section class="visual-ig-item" style="--ig-accent:#745565">
+<span class="visual-ig-year">2026</span>
+<h5>Lingerie de Nova Friburgo</h5>
+<p>Indicação de Procedência · 27/10/2026</p>
+<dl><dt>Área reconhecida</dt><dd>12 municípios do RJ</dd><dt>Requerente</dt><dd>Sindicato das Indústrias do Vestuário de Nova Friburgo (SINDVEST)</dd><dt>Registro</dt><dd>BR402026000003-1</dd><dt>Publicação</dt><dd>RPI n.º 2.912</dd></dl>
+<a href="https://www.gov.br/inpi/pt-br/central-de-conteudo/noticias/inpi-reconhece-indicacao-geografica-para-a-lingerie-de-nova-friburgo-rj">Consultar notícia oficial do INPI</a>
+</section>
+</div>
+<p>Os registros associam a reputação dos produtos aos territórios e à organização de seus agentes. O reconhecimento institucional não demonstra, por si só, uma distribuição igualitária dos benefícios.</p>
+<p class="visual-credit">Fonte: INPI, registros de 2013 e 2026. Composição editorial própria a partir dos dados documentais; sem reprodução de selos.</p>
+</aside>
+<h3>Comparação entre as três experiências</h3>
+<div aria-label="Quadro de comparação" class="table-scroll" role="region" tabindex="0">
+<table data-plan="57">
+<thead>
+<tr>
+<th scope="col">Experiência</th>
+<th scope="col">Dimensão a comparar</th>
+<th scope="col">Limite da evidência</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Apicultura no Alto Oeste</th>
+<td>Beneficiamento, comercialização e vínculos entre produtores.</td>
+<td>Pesquisas de 2014, 2017 e 2023 têm recortes específicos; resultados do projeto Encanto e São Miguel ainda não confirmados.</td>
+</tr>
+<tr>
+<th scope="row">Fruticultura de Mossoró</th>
+<td>Infraestrutura, cadeias produtivas e articulação pública.</td>
+<td>Registro de procedência e anúncio da rota não demonstram distribuição dos benefícios ou eficácia da política.</td>
+</tr>
+<tr>
+<th scope="row">Moda íntima de Nova Friburgo</th>
+<td>Especialização industrial e cooperação comercial.</td>
+<td>Os estudos de 2011 e 2020 e o item de vestibular não descrevem toda a realidade atual.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="reflection">O que as experiências possuem em comum? Em cada uma, a análise sociológica deve ir além do produto, considerando <em class="ed-relation">a localização dos agentes, as relações entre eles e as condições de apropriação dos resultados</em>. As diferenças entre os setores exigem cautela: <u class="ed-thesis">mecanismos observados na indústria não podem ser transferidos automaticamente à agricultura.</u></p>
+</div>
+</details>
+</section><!-- TÓPICO 06: Estado, políticas públicas e APLs -->
+<section class="chapter" id="topico-06" style="--section:#56664B;--tint:#E8EBDD">
+<details class="chapter-toggle" open="">
+<summary><span class="chapter-no">06</span><h2>Estado, políticas públicas e APLs</h2><span aria-hidden="true" class="chevron"></span></summary>
+<div class="chapter-body">
+<p class="prose" data-plan="60">O desenvolvimento de uma atividade econômica depende também das <strong class="ed-concept">condições coletivas de produção</strong>. Estradas, serviços de transporte, energia, comunicação, crédito, assistência técnica e serviços públicos podem modificar as possibilidades de organização de um território. <em class="ed-relation">Tais condições não surgem exclusivamente das decisões de empresas individuais.</em></p>
+<!-- VIS-25: composição documental, fotografia integral e leitura sociológica. -->
+<aside aria-label="Instituições e capacidades locais" class="visual-spread">
+<div class="visual-spread-text">
+<span class="eyebrow">COLAGEM DOCUMENTAL · ALTO OESTE POTIGUAR</span>
+<h4>Instituições e capacidades locais</h4>
+<p>A presença da instituição no território permite discutir a articulação entre formação, pesquisa e extensão. Os efeitos econômicos dessas atividades exigem evidências adicionais.</p>
+</div>
+<figure class="photo visual-doc-photo" id="vis-25">
+<a class="photo-link" href="https://commons.wikimedia.org/wiki/File:IFRN_Pau_dos_Ferros.jpg" rel="noopener noreferrer" target="_blank">
+<img alt="Vista panorâmica das instalações do IFRN com vegetação e paisagem regional" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/f/f5/IFRN_Pau_dos_Ferros.jpg"/>
+<span class="image-fallback" hidden="">Consultar fotografia no acervo original ↗</span>
+</a>
+<figcaption>IFRN, Campus Pau dos Ferros (RN). Marcos Elias de Oliveira Júnior, 1 maio 2018. <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. <a href="https://commons.wikimedia.org/wiki/File:IFRN_Pau_dos_Ferros.jpg">Ficha original</a>. Sem alterações nesta página.</figcaption>
+</figure>
+</aside>
+<p class="prose" data-plan="61">O Decreto nº 11.962, de 22 de março de 2024, dispõe sobre a <strong class="ed-concept">Política Nacional de Desenvolvimento Regional (PNDR)</strong>. Sua finalidade inclui <em class="ed-relation">reduzir desigualdades econômicas e sociais entre as regiões brasileiras e no interior delas</em>. As Rotas de Integração Nacional constituem um instrumento de articulação produtiva territorial (Brasil, 2024; Brasil, MIDR, s.d.).</p>
+<aside class="document"><span class="eyebrow">DOCUMENTO JURÍDICO · 22 MAR. 2024</span><h4>Política Nacional de Desenvolvimento Regional</h4>
+<p>Decreto nº 11.962/2024, art. 1º. Finalidade: reduzir desigualdades econômicas e sociais entre regiões e no interior delas.</p><a href="https://legis.senado.gov.br/norma/38280708/publicacao/38280899" rel="noopener noreferrer" target="_blank">Consultar fonte original ↗</a></aside>
+<p class="prose" data-plan="62"><u class="ed-thesis">A existência de uma política pública, entretanto, não é prova de que seus objetivos tenham sido alcançados.</u> É necessário observar quais agentes foram atendidos, quais obstáculos foram reduzidos e quais resultados ocorreram. O <strong class="term">desenvolvimento endógeno</strong> envolve a mobilização das capacidades locais em articulação com recursos externos, e não a autossuficiência de um município.</p>
+<div class="concept-grid concept-inline concept-expanded">
+<!-- FLASHCARD conceito-14: título, O que é?, Como funciona?, dois exemplos. Manter sincronizado com a outra página. -->
+<details class="concept" id="conceito-14" style="--card-accent:#556B5D">
+<summary><span>Desenvolvimento endógeno</span></summary>
+<div class="concept-body">
+<p><b>O que é?</b> Perspectiva de desenvolvimento que enfatiza a mobilização das capacidades produtivas, sociais e institucionais existentes em determinado território, com participação dos agentes locais.</p>
+<p><b>Como funciona?</b> Os agentes locais podem mobilizar conhecimentos, recursos, associações e instituições para definir estratégias econômicas e sociais. Esse processo não implica isolamento ou autossuficiência, pois pode envolver financiamento público, tecnologias externas e relações com outros mercados.</p>
+<p class="concept-examples-heading"><b>Exemplos</b></p>
+<div class="concept-examples">
+<div>
+<h5>Fortalecimento da apicultura</h5>
+<p>Produtores organizados utilizam seus conhecimentos sobre as condições ambientais da região e acessam financiamento externo para instalar uma unidade local de beneficiamento.</p>
+</div>
+<div>
+<h5>Transformação da produção agrícola</h5>
+<p>Agricultores, associações e instituições municipais organizam uma iniciativa de processamento de frutas, aproveitando a produção regional e obtendo apoio técnico de instituições externas.</p>
+</div>
+</div>
+</div>
+</details>
+</div>
+<p class="prose">Embora os agentes locais possam organizar estratégias coletivas de desenvolvimento, suas possibilidades de atuação também são condicionadas por decisões externas ao território. Taxas de juros, condições de financiamento, preços de insumos, políticas econômicas e transformações nos mercados podem favorecer ou dificultar o funcionamento de um arranjo produtivo.</p>
+<p class="prose">O desenvolvimento endógeno, portanto, não elimina a necessidade de políticas públicas regionais e nacionais. Ele pressupõe a articulação das capacidades locais com condições econômicas e institucionais mais amplas (Erber, 2008).</p>
+<!-- PRANCHA EDITORIAL: editar título, composição, dados e fonte. -->
+<figure class="plate plate-redesign new-evidence">
+<h4>O território não é uma economia isolada</h4>
+<div class="scale-outer"><b>Escala nacional e internacional</b><p>Crédito, mercados e tecnologias</p>
+<div class="scale-middle"><b>Escala regional</b><p>Infraestrutura e instituições</p>
+<div class="scale-inner"><b>APL</b><p>Organização local</p>
+</div>
+<p>Cooperação e conhecimentos</p>
+</div>
+<p>Políticas econômicas, investimentos e relações com outros territórios</p>
+</div>
+<figcaption>Esquema original de articulação entre escalas econômicas. Fundamentação: Erber (2008).</figcaption>
+</figure>
+</div>
+</details>
+</section><!-- TÓPICO 07: Crescimento econômico ou desenvolvimento local? -->
+<section class="chapter" id="topico-07" style="--section:#745565;--tint:#EEE4EA">
+<details class="chapter-toggle" open="">
+<summary><span class="chapter-no">07</span><h2>Crescimento econômico ou desenvolvimento local?</h2><span aria-hidden="true" class="chevron"></span></summary>
+<div class="chapter-body">
+<p class="prose" data-plan="65">O <strong class="term">crescimento econômico</strong> corresponde à expansão da produção de bens e serviços de uma economia durante determinado período. Entretanto, o aumento da produção não demonstra, por si só, como a riqueza é distribuída ou se houve melhoria das condições de vida da população.</p>
+<div class="concept-grid concept-inline concept-expanded">
+<!-- FLASHCARD conceito-15: título, O que é?, Como funciona?, dois exemplos. Manter sincronizado com a outra página. -->
+<details class="concept" id="conceito-15" style="--card-accent:#2F5D62">
+<summary><span>Crescimento econômico</span></summary>
+<div class="concept-body">
+<p><b>O que é?</b> Aumento da produção de bens e serviços de uma economia durante determinado período, geralmente medido pela variação do Produto Interno Bruto em termos reais.</p>
+<p><b>Como funciona?</b> O crescimento pode decorrer da ampliação dos investimentos, do emprego, da capacidade produtiva ou da produtividade. Entretanto, a expansão econômica não informa, por si só, como a riqueza produzida é distribuída ou se houve melhoria das condições de vida.</p>
+<p class="concept-examples-heading"><b>Exemplos</b></p>
+<div class="concept-examples">
+<div>
+<h5>Expansão industrial</h5>
+<p>Um município registra aumento real do valor adicionado pela indústria após a ampliação de suas fábricas, sem que isso necessariamente represente aumento proporcional dos salários.</p>
+</div>
+<div>
+<h5>Produção agropecuária</h5>
+<p>Um território aumenta a quantidade de mercadorias agrícolas produzidas. Essa expansão pode contribuir para o crescimento econômico, embora seja necessário observar também as demais atividades e o valor adicionado.</p>
+</div>
+</div>
+</div>
+</details>
+</div>
+<p class="prose">O <strong class="term">desenvolvimento local</strong> é um processo mais abrangente, que envolve a ampliação das capacidades produtivas, sociais e institucionais, <em class="ed-relation">a melhoria das condições de vida e a participação da população nos resultados econômicos</em>. Essas dimensões podem avançar de maneira desigual.</p>
+<div class="concept-grid concept-inline concept-expanded">
+<!-- FLASHCARD conceito-16: título, O que é?, Como funciona?, dois exemplos. Manter sincronizado com a outra página. -->
+<details class="concept" id="conceito-16" style="--card-accent:#556B5D">
+<summary><span>Desenvolvimento local</span></summary>
+<div class="concept-body">
+<p><b>O que é?</b> Processo de transformação econômica e social de um território que envolve a ampliação das capacidades produtivas, a melhoria das condições de vida e a participação da população nos resultados e nas decisões econômicas.</p>
+<p><b>Como funciona?</b> O desenvolvimento local depende da articulação entre atividades produtivas, instituições, políticas públicas e organização social. Sua avaliação exige observar a geração de renda, as condições de trabalho, o acesso a serviços, a distribuição dos benefícios e a sustentabilidade das atividades econômicas.</p>
+<p class="concept-examples-heading"><b>Exemplos</b></p>
+<div class="concept-examples">
+<div>
+<h5>Desenvolvimento pela apicultura</h5>
+<p>A organização de produtores possibilita melhores rendimentos, amplia oportunidades de trabalho e fortalece a participação das famílias nas decisões sobre a atividade produtiva.</p>
+</div>
+<div>
+<h5>Diversificação econômica</h5>
+<p>Um município amplia suas atividades produtivas, melhora a infraestrutura pública e cria condições para que diferentes grupos sociais tenham acesso às oportunidades econômicas.</p>
+</div>
+</div>
+</div>
+</details>
+</div>
+<!-- PRANCHA EDITORIAL: editar título, composição, dados e fonte. -->
+<figure class="plate plate-redesign"><span class="eyebrow">PRANCHA ANALÍTICA COMPARATIVA</span><h4>Produzir mais é suficiente?</h4>
+<div class="development-spread">
+<div class="development-side" style="--accent:#2F5D62"><svg aria-hidden="true" class="engraving" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 64 64"><path d="M8 9v47h48M16 49V36h9v13M30 49V26h9v23M44 49V15h9v34M15 28 33 17 53 7"></path></svg><h5>Crescimento econômico</h5>
+<p>Produção, vendas e investimentos.</p>
+</div>
+<div class="development-bridge"><span aria-hidden="true">≠</span><small>Não equivale<br/>automaticamente a</small></div>
+<div class="development-side" style="--accent:#745565"><svg aria-hidden="true" class="engraving" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 64 64"><circle cx="21" cy="18" r="7"></circle><circle cx="43" cy="18" r="7"></circle><path d="M7 48V38c0-7 6-12 14-12s14 5 14 12v10M35 28c2-1 5-2 8-2 8 0 14 5 14 12v10M14 48h36"></path></svg><h5>Desenvolvimento local</h5>
+<p>Condições de vida, distribuição da riqueza e participação nas decisões.</p>
+</div>
+</div>
+<figcaption>Comparação conceitual, sem escala estatística. Crescimento não garante desenvolvimento.</figcaption>
+</figure>
+<div class="portrait-spread">
+<!-- FOTOGRAFIA DOCUMENTAL: editar fonte, texto alternativo, legenda, crédito e licença em conjunto. -->
+<figure class="photo portrait" id="vis-12"><a class="photo-link" href="https://commons.wikimedia.org/wiki/File:Celso_Furtado_2.png" rel="noopener noreferrer" target="_blank"><img alt="Retrato de Celso Furtado" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/8/83/Celso_Furtado_2.png"/><span class="image-fallback" hidden="">Consultar fotografia no acervo original ↗</span></a><figcaption>Retrato de Celso Furtado. Marcello Casal Jr. / Agência Brasil, Fortaleza, 2003; recorte existente no acervo, 2014. <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Celso_Furtado_2.png">Acervo e original</a>. Sem alterações nesta página.</figcaption>
+</figure>
+<div>
+<p class="prose" data-plan="66">A interpretação de Celso Furtado sobre o desenvolvimento regional, reconstruída por Diniz (2009), permite analisar as desigualdades territoriais como resultado de <em class="ed-relation">processos históricos e relações econômicas estruturais</em>. O <strong class="term">subdesenvolvimento</strong> não corresponde simplesmente à ausência de modernização. Uma região pode integrar mercados dinâmicos e ainda assim apresentar concentração da renda ou dependência de agentes externos.</p>
+<div class="concept-grid concept-inline concept-expanded concept-pair">
+<!-- FLASHCARD conceito-17: título, O que é?, Como funciona?, dois exemplos. Manter sincronizado com a outra página. -->
+<details class="concept" id="conceito-17" style="--card-accent:#7A3E3A">
+<summary><span>Subdesenvolvimento</span></summary>
+<div class="concept-body">
+<p><b>O que é?</b> Na interpretação de Celso Furtado, o subdesenvolvimento constitui uma formação econômica e social historicamente produzida, marcada por desigualdades estruturais, heterogeneidade produtiva e relações de dependência.</p>
+<p><b>Como funciona?</b> Economias integradas aos mercados capitalistas podem incorporar tecnologias modernas e ampliar sua produção sem superar a concentração da renda e as desigualdades sociais. O subdesenvolvimento não representa simplesmente uma etapa anterior ao desenvolvimento, nem resulta de uma suposta incapacidade cultural de suas populações.</p>
+<p class="concept-examples-heading"><b>Exemplos</b></p>
+<div class="concept-examples">
+<div>
+<h5>Economia exportadora dependente</h5>
+<p>Uma economia concentra sua produção na exportação de matérias-primas, depende de tecnologias importadas e apresenta forte concentração de renda, limitando a transformação de sua estrutura produtiva.</p>
+</div>
+<div>
+<h5>Modernização econômica seletiva</h5>
+<p>Atividades industriais tecnologicamente avançadas coexistem com setores de baixa produtividade e reduzidas oportunidades econômicas, sem que os ganhos da modernização alcancem amplamente a população.</p>
+</div>
+</div>
+</div>
+</details>
+<!-- FLASHCARD conceito-18: título, O que é?, Como funciona?, dois exemplos. Manter sincronizado com a outra página. -->
+<details class="concept" id="conceito-18" style="--card-accent:#745565">
+<summary><span>Desenvolvimento desigual</span></summary>
+<div class="concept-body">
+<p><b>O que é?</b> Processo pelo qual a expansão das atividades econômicas, dos investimentos, das infraestruturas e das oportunidades sociais ocorre de maneira assimétrica entre grupos e territórios.</p>
+<p><b>Como funciona?</b> As atividades econômicas podem estabelecer relações nas quais determinados territórios concentram empresas, tecnologias, decisões e rendimentos, enquanto outros desempenham funções menos remuneradas. Essas diferenças são produzidas historicamente e podem ser reforçadas pelas relações de mercado e pela distribuição desigual dos investimentos.</p>
+<p class="concept-examples-heading"><b>Exemplos</b></p>
+<div class="concept-examples">
+<div>
+<h5>Produção e apropriação da riqueza</h5>
+<p>Uma região produz matérias-primas agrícolas, enquanto empresas sediadas em outros territórios controlam seu beneficiamento e comercialização, apropriando-se de uma parcela maior dos rendimentos.</p>
+</div>
+<div>
+<h5>Concentração dos investimentos</h5>
+<p>Determinadas cidades concentram infraestrutura de transporte, crédito e serviços especializados, enquanto municípios vizinhos possuem menor capacidade de atrair atividades produtivas e gerar oportunidades econômicas.</p>
+</div>
+</div>
+</div>
+</details>
+</div>
+</div>
+</div>
+<p class="prose" data-plan="67">Um APL pode favorecer a geração de trabalho e renda, a circulação de conhecimentos e a ampliação do poder de negociação dos produtores. Entretanto, a especialização pode aumentar a exposição do território a crises de mercado, e <em class="ed-relation">o crescimento da produtividade pode coexistir com assimetrias na distribuição dos ganhos ou com custos ambientais.</em> A revisão de Oliveira e Martinelli (2014) sobre APLs e <strong class="term">desenvolvimento local</strong> identifica resultados não uniformes na literatura. <u class="ed-thesis">Logo, a relação não pode ser considerada automática.</u></p>
+<p class="prose">A especialização produtiva pode favorecer a geração de renda e a acumulação de conhecimentos, mas também tornar um território vulnerável a crises econômicas e ambientais. Na apicultura, períodos prolongados de estiagem podem afetar a disponibilidade de recursos necessários à produção. Na agricultura irrigada, o acesso à água constitui uma condição fundamental da atividade econômica.</p>
+<p class="prose">Por isso, avaliar o desenvolvimento local implica considerar a continuidade das atividades produtivas, a conservação dos recursos ambientais, a diversificação econômica e a capacidade de adaptação das organizações locais.</p>
+<h3>Como investigar se houve desenvolvimento?</h3>
+<div aria-label="Quadro de comparação" class="table-scroll" role="region" tabindex="0">
+<table data-plan="69">
+<thead>
+<tr>
+<th scope="col">Dimensão</th>
+<th scope="col">Indicadores ou evidências</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Produção</th>
+<td>Volume físico, valor da produção e diversidade de atividades (PPM, PAM, PIB municipal).</td>
+</tr>
+<tr>
+<th scope="row">Trabalho</th>
+<td>Vínculos formais (RAIS), admissões e desligamentos formais (Novo Caged), complementados por outras fontes sobre informalidade.</td>
+</tr>
+<tr>
+<th scope="row">Condições de vida</th>
+<td>Renda domiciliar e condições de moradia (Censo Demográfico).</td>
+</tr>
+<tr>
+<th scope="row">Coordenação e distribuição</th>
+<td>Participação em associações, condições de negociação, acesso a recursos e destino do valor gerado (pesquisa documental e de campo).</td>
+</tr>
+<tr>
+<td>Sustentabilidade</td>
+<td>Disponibilidade e utilização de recursos naturais, impactos ambientais, diversidade produtiva e capacidade de adaptação a crises.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="prose" data-plan="70">Indicadores devem ser interpretados em conjunto. <u class="ed-thesis">PIB per capita não é salário médio; valor de produção não é lucro</u>; crescimento de vínculos formais não descreve todo o mercado de trabalho. Mesmo a melhoria simultânea de indicadores <em class="ed-relation">não demonstra, isoladamente, que o APL tenha causado essa mudança.</em></p>
+</div>
+</details>
+</section><!-- TÓPICO 08: Caderno de conceitos -->
+<section class="chapter" id="topico-10" style="--section:#556B5D;--tint:#E6ECE4">
+<details class="chapter-toggle" open="">
+<summary><span class="chapter-no">08</span><h2>Síntese</h2><span aria-hidden="true" class="chevron"></span></summary>
+<div class="chapter-body">
+<p class="prose" data-plan="72">Um <strong class="term">arranjo produtivo local</strong> é uma forma territorial de organização da produção, sustentada por vínculos entre agentes. Sua capacidade de promover desenvolvimento depende da qualidade dessas relações, da articulação institucional, do acesso a recursos e da distribuição dos benefícios. <u class="ed-thesis">Produzir mais é relevante, mas não suficiente</u>: o problema sociológico é compreender <em class="ed-relation">quem decide, quem trabalha, quem se apropria da riqueza e quais condições de vida se transformam.</em></p>
+<figure aria-labelledby="mapa-titulo" class="concept-map" id="mapa-conceitual-geral">
+<h3 id="mapa-titulo">Mapa conceitual geral</h3>
+<div class="map-node map-root"><strong>Território e atividade produtiva</strong><span>Recursos, infraestrutura, história e conhecimentos</span></div>
+<div class="map-relation">condicionam a formação da <span aria-hidden="true">↓</span></div>
+<div class="map-node"><strong>Especialização e aglomeração produtiva</strong><span>Proximidade territorial e economias externas</span></div>
+<div class="map-relation">quando existem vínculos produtivos e institucionais, pode constituir um <span aria-hidden="true">↓</span></div>
+<div class="map-node map-root"><strong>Arranjo produtivo local (APL)</strong><span>Trabalhadores, empresas, associações, instituições públicas e mercados</span></div>
+<div class="map-relation">organiza-se por meio de relações entre agentes <span aria-hidden="true">↓</span></div>
+<div class="map-branches">
+<div class="map-node"><strong>Eficiência coletiva</strong><span>Economias externas e ações conjuntas</span></div>
+<div class="map-node"><strong>Aprendizagem e inovação</strong><span>Circulação de conhecimentos; vínculos consistentes podem caracterizar um SPIL</span></div>
+<div class="map-node"><strong>Governança territorial</strong><span>Coordenação, cooperação, competição e relações de poder</span></div>
+</div>
+<div class="map-relation">articulam-se às <span aria-hidden="true">↓</span></div>
+<div class="map-node"><strong>Políticas públicas e capacidades locais</strong><span>Infraestrutura, crédito, assistência técnica e instituições; articulação com recursos externos</span></div>
+<div class="map-relation">podem favorecer, sem garantir <span aria-hidden="true">↓</span></div>
+<div class="map-branches map-outcomes">
+<div class="map-node"><strong>Crescimento econômico</strong><span>Expansão da produção</span></div>
+<div class="map-node map-root"><strong>Desenvolvimento local</strong><span>Capacidades, condições de vida, distribuição dos benefícios e sustentabilidade</span></div>
+</div>
+<figcaption>Elaboração própria, com base nos conceitos e nas relações discutidos ao longo da aula. O crescimento produtivo, isoladamente, não comprova desenvolvimento local.</figcaption>
+</figure></div>
+</details>
+</section><section class="chapter chapter-persistent" id="topico-08" style="--section:#2F5D62;--tint:#E1EBEB">
+
+<div class="persistent-heading"><span class="chapter-no">09</span><h2>Caderno de conceitos</h2></div>
+<div class="chapter-body"><!-- PASSO 13: acesso ao caderno independente. -->
+<div aria-labelledby="concept-resource-title" class="concept-resource">
+<div class="concept-resource__intro">
+<!-- Ícone vetorial original: três cadernos sobrepostos. -->
+<div aria-hidden="true" class="concept-resource__icon">
+<svg viewBox="0 0 100 110" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <rect x="22" y="14" width="59" height="80" rx="5" fill="#556B5D" transform="rotate(-17 50 55)" stroke="#F4F0E6"/>
+  <rect x="25" y="14" width="59" height="80" rx="5" fill="#2F5D62" transform="rotate(13 54 54)" stroke="#F4F0E6"/>
+  <rect x="20" y="26" width="60" height="80" rx="5" fill="#7A3E3A" stroke="#F4F0E6" stroke-width="1.5"/>
+  <path d="M31 27V105" stroke="#CFC5B5" stroke-width="1.2"/>
+  <rect x="40" y="41" width="29" height="22" rx="2" fill="#F4F0E6"/>
+  <path d="M45 48H64M45 54H60" stroke="#7A3E3A" stroke-width="2"/>
+  <path d="M17 36H26M17 49H26M17 62H26M17 75H26M17 88H26M17 101H26" stroke="#CFC5B5" stroke-width="3" stroke-linecap="round"/>
+</svg>
+</div>
+<div class="concept-resource__text">
+<span class="concept-resource__label">APROFUNDAMENTO CONCEITUAL</span>
+<h3 class="concept-resource__title" id="concept-resource-title">Caderno de conceitos</h3>
+<p class="concept-resource__description">Revise os conceitos, suas explicações e exemplos.</p>
+</div>
+</div>
+<a class="concept-access" href="S-T-4-1-arranjos-produtivos-desenvolvimento-local-flashcards.html">Acessar flashcards <span aria-hidden="true">→</span></a>
+</div>
+</div>
+
+</section><!-- TÓPICO 09: Revisão -->
+<section class="chapter chapter-persistent" id="topico-09" style="--section:#7A3E3A;--tint:#F0E3DF">
+
+<div class="persistent-heading"><span class="chapter-no">10</span><h2>Revisão da aprendizagem</h2></div>
+<div class="chapter-body"><!-- PASSO 24: revisão formativa, Modelo C. Banco de questões no JavaScript. -->
+<div class="rev24" id="rev24">
+<p>Leia cada questão e selecione uma alternativa. Após responder às dez questões, confira suas respostas e consulte o gabarito comentado.</p>
+<div class="rev24-panel">
+<p id="rev24-progress-text" role="status">0 de 10 questões respondidas | 0% concluído.</p>
+<progress aria-label="Progresso da revisão" id="rev24-progress" max="10" value="0"></progress>
+<div class="rev24-actions"><button id="rev24-expand" type="button">Expandir todas</button><button id="rev24-collapse" type="button">Recolher todas</button></div>
+</div>
+<div id="rev24-questions"></div>
+<noscript><p>Ative o JavaScript para utilizar a revisão interativa.</p></noscript>
+<div class="rev24-actions">
+<button class="rev24-primary" id="rev24-check" type="button">Conferir respostas</button>
+<button disabled="" id="rev24-key" type="button">Gerar gabarito</button>
+<button id="rev24-reset" type="button">Refazer questões</button>
+</div>
+<p hidden="" id="rev24-notice" role="status" tabindex="-1"></p>
+<section aria-label="Resultado da revisão" class="rev24-panel" hidden="" id="rev24-result" tabindex="-1">
+<h3>Resultado geral</h3><p id="rev24-score" role="status"></p><progress aria-label="Aproveitamento" id="rev24-performance" max="10" value="0"></progress><p id="rev24-advice"></p>
+</section>
+<details class="rev24-panel" hidden="" id="rev24-key-panel">
+<summary>Gabarito comentado</summary><div id="rev24-key-content"></div>
+<div class="rev24-actions"><button id="rev24-copy" type="button">Copiar gabarito</button><button id="rev24-hide" type="button">Ocultar gabarito</button></div><p id="rev24-copy-status" role="status"></p>
+</details>
+</div>
+</div>
+
+</section><!-- TÓPICO 10: Síntese -->
+<!-- TÓPICO 11: Referências -->
+<section class="chapter" id="topico-11" style="--section:#4D5550;--tint:#E5E7E3">
+<details class="chapter-toggle" open="">
+<summary><span class="chapter-no">11</span><h2>Referências</h2><span aria-hidden="true" class="chevron"></span></summary>
+<div class="chapter-body">
+<!-- REFERÊNCIAS OU CRÉDITOS: editar metadados e endereços das fontes. -->
+<ol class="refs">
+<li>BRASIL, D. F. et al. Identificação preliminar do nível tecnológico dos apicultores do Alto Oeste Potiguar, Rio Grande do Norte. Caderno Verde de Agroecologia e Desenvolvimento Sustentável, v. 7, n. 1, p. 16-19, 2017. <a href="https://www.gvaa.com.br/revista/index.php/CVADS/article/view/5306" rel="noopener noreferrer" target="_blank">Consultar fonte</a></li>
+<li data-plan="75">BRASIL. Decreto nº 11.962, de 22 de março de 2024. Dispõe sobre a Política Nacional de Desenvolvimento Regional. <a href="https://legis.senado.gov.br/norma/38280708/publicacao/38280899" rel="noopener noreferrer" target="_blank">Consultar fonte</a></li>
+<li data-plan="77">BRASIL. Ministério da Integração e do Desenvolvimento Regional. Rotas de Integração Nacional. [s.d.]. <a href="https://www.gov.br/mdr/pt-br/assuntos/desenvolvimento-regional/rotas-de-integracao-nacional" rel="noopener noreferrer" target="_blank">Consultar fonte</a></li>
+<li data-plan="76">BRASIL. Ministério do Desenvolvimento Regional. No Rio Grande do Norte, Governo Federal lança Rota da Fruticultura de Mossoró. 2021. <a href="https://www.gov.br/mdr/pt-br/noticias/no-rio-grande-do-norte-governo-federal-lanca-rota-da-fruticultura-de-mossoro" rel="noopener noreferrer" target="_blank">Consultar fonte</a></li>
+<li>CASSIOLATO, J. E.; LASTRES, H. M. M. O foco em arranjos produtivos e inovativos locais de micro e pequenas empresas. RedeSist, [s.d.]. <a href="https://www.redesist.ie.ufrj.br/cursol-p6/mp-curso-p6" rel="noopener noreferrer" target="_blank">Consultar fonte</a></li>
+<li data-plan="78">CASSIOLATO, J. E.; SZAPIRO, M.; LASTRES, H. M. M. Caracterização e taxonomias de arranjos e sistemas produtivos locais de micro e pequenas empresas. RedeSist, 2004. <a href="https://www.redesist.ie.ufrj.br/nts/nt6_2/Cassiolato%20Szapiro%20Lastres.pdf" rel="noopener noreferrer" target="_blank">Consultar fonte</a></li>
+<li data-plan="79">DINIZ, C. C. Celso Furtado e o desenvolvimento regional. Nova Economia, v. 19, n. 2, 2009. DOI: 10.1590/S0103-63512009000200001. <a href="https://doi.org/10.1590/S0103-63512009000200001" rel="noopener noreferrer" target="_blank">Consultar fonte</a></li>
+<li data-plan="80">ERBER, F. S. Eficiência coletiva em arranjos produtivos locais industriais: comentando o conceito. Nova Economia, 2008. <a href="https://www.scielo.br/j/neco/a/N9yM4qLqhg5tg9Bfd8s9S6d/" rel="noopener noreferrer" target="_blank">Consultar fonte</a></li>
+<li data-plan="81">IBGE. Pesquisa da Pecuária Municipal: resultados de 2024. Rio de Janeiro: IBGE. <a href="https://www.ibge.gov.br/estatisticas/economicas/agricultura-e-pecuaria/9107-producao-da-pecuaria-municipal.html" rel="noopener noreferrer" target="_blank">Consultar fonte</a></li>
+<li data-plan="82">IBGE. Produção de mel de abelha no Brasil. Painel de produção agropecuária, 2025. <a href="https://www.ibge.gov.br/explica/producao-agropecuaria/mel-de-abelha/br" rel="noopener noreferrer" target="_blank">Consultar fonte</a></li>
+<li>IFRN. Apiário demonstrativo de produção de mel: do IFRN para a comunidade de apicultores do Alto Oeste Potiguar. 2026. <a href="https://portal.ifrn.edu.br/projetos-de-extensao/8422/" rel="noopener noreferrer" target="_blank">Consultar fonte</a></li>
+<li data-plan="83">IFRN. Caracterização do arranjo produtivo local (APL do mel) nos municípios de Encanto e São Miguel, Rio Grande do Norte, Brasil. Registro de projeto, [s.d.]. <a href="https://portal.ifrn.edu.br/projetos-de-pesquisa/41/" rel="noopener noreferrer" target="_blank">Consultar fonte</a></li>
+<li>INPI. Indicação de Procedência Mossoró: melão. Registro IG201108, 2013. <a href="https://www.gov.br/inpi/pt-br/projetos-estrategicos/combate-a-falsificacao/diretorio-igs/lista-de-igs/" rel="noopener noreferrer" target="_blank">Consultar fonte</a></li>
+<li>LINHARES, J. A. B. et al. Cooperação: como promotor do desenvolvimento rural na cadeia produtiva de mel no Rio Grande do Norte. Revista de Gestão e Secretariado, v. 14, n. 5, p. 8150-8179, 2023. <a href="https://doi.org/10.7769/gesec.v14i5.2186" rel="noopener noreferrer" target="_blank">Consultar fonte</a></li>
+<li data-plan="85">MONTENEGRO, R. L. G. Padrões concorrenciais têxtil-confecção sob o enfoque da aglomeração local de Nova Friburgo. Acta Scientiarum. Human and Social Sciences, v. 33, n. 1, 2011. DOI: 10.4025/actascihumansoc.v33i1.8376. <a href="https://doi.org/10.4025/actascihumansoc.v33i1.8376" rel="noopener noreferrer" target="_blank">Consultar fonte</a></li>
+<li data-plan="84">OLIVEIRA, M. F.; MARTINELLI, D. P. Desenvolvimento local e arranjos produtivos locais: uma revisão sistemática da literatura. Interações, 2014. <a href="https://www.scielo.br/j/inter/a/S6ScyKnWbhmnr9FtL3K4DPL/" rel="noopener noreferrer" target="_blank">Consultar fonte</a></li>
+<li data-plan="86">REDESIST. Textos para aprofundamento de abordagem metodológica em APLs. UFRJ, [s.d.]. <a href="https://www.redesist.ie.ufrj.br/cursol-p6/mp-curso-p6" rel="noopener noreferrer" target="_blank">Consultar fonte</a></li>
+<li>SANTOS, D. T. Crise e reestruturação da indústria têxtil no município de Nova Friburgo, estado do Rio de Janeiro. Tese (Doutorado em Geografia Humana), Universidade de São Paulo, São Paulo, 2020. <a href="https://doi.org/10.11606/T.8.2020.tde-03092020-125906" rel="noopener noreferrer" target="_blank">Consultar fonte</a></li>
+<li>SOUZA, E. A. et al. Nível tecnológico empregado no manejo para produção de mel de Apis mellifera L. em três municípios do Alto Oeste Potiguar. Acta Apicola Brasilica, v. 2, n. 1, p. 16-23, 2014. <a href="https://doi.org/10.18378/aab.v2i1.3158" rel="noopener noreferrer" target="_blank">Consultar fonte</a></li>
+<li data-plan="87">UERJ. Vestibular Estadual 2012: 1º Exame de Qualificação, questão 47. <a href="https://sistema.vestibular.uerj.br/portal_vestibular_uerj/2012/exame_de_qualificacao/eq_prova_e_gabarito.php" rel="noopener noreferrer" target="_blank">Consultar fonte</a></li>
+</ol>
+<p class="source-note">Obras primárias mobilizadas indiretamente: MARSHALL, A. Principles of economics. 1890; GRANOVETTER, M. Economic action and social structure: the problem of embeddedness. American Journal of Sociology, 1985; SCHMITZ, H. Collective efficiency: growth path for small-scale industry. Journal of Development Studies, 1995; FURTADO, C. Desenvolvimento e subdesenvolvimento. 1961.</p>
+<h3>Créditos iconográficos</h3>
+<!-- REFERÊNCIAS OU CRÉDITOS: editar metadados e endereços das fontes. -->
+<ul class="credits">
+<li>Pote de mel com colher e favo. Alabama Extension / Devontae Lindsey, 22 jul. 2021. <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Small_Honey_Jar_with_Honeycomb_-_51330849013.jpg">Ficha original</a>.</li>
+<li>Retrato de Alfred Marshall. Emery Walker, 1921. <a href="https://creativecommons.org/publicdomain/mark/1.0/">Domínio público</a>. <a href="https://commons.wikimedia.org/wiki/File:Alfred_Marshall.jpg">Ficha original</a>.</li>
+<li>Retrato de Celso Furtado. Marcello Casal Jr. / Agência Brasil, Fortaleza, 2003; recorte existente no acervo, 2014. <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Celso_Furtado_2.png">Ficha original</a>.</li>
+<li>Apicultor com trator entre colmeias. Ricardoramalho, Centro de Apicultura Tropical, Pindamonhangaba (SP), 2003. <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Beekeepertractor.jpg">Ficha original</a>.</li>
+<li>Colmeia com coletor de própolis. Natuflora, 13 dez. 2016; local não indicado. <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Colmeia_com_coletor_propolis.jpg">Ficha original</a>.</li>
+<li>Mercado Público de São Miguel (RN). Marcos Elias de Oliveira Júnior, 13 jul. 2015. <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Mercado_P%C3%BAblico_de_S%C3%A3o_Miguel_%28RN%29.JPG">Ficha original</a>. Consulta documental por link; arquivo visual não incorporado.</li>
+<li>Rodovia RN-177, próxima à divisa RN–CE. Marcos Elias de Oliveira Júnior, 21 jul. 2015. <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. <a href="https://commons.wikimedia.org/wiki/File:RN-177%2C_S%C3%A3o_Miguel_%28RN%29.jpg">Ficha original</a>. Consulta documental por link; arquivo visual não incorporado.</li>
+<li>Mercado da Agricultura Familiar na Ceasa de Brasília (DF). Dênio Simões / Agência Brasília, 9 maio 2015. <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Agricultura_familiar_ganha_mercado_exclusivo_na_Ceasa_%2817268876528%29.jpg">Ficha original</a>. Imagem incorporada por vínculo externo.</li>
+<li>Atividade de confecção na Fábrica Social (DF). Paulo H. Carvalho / Agência Brasília, 27 maio 2020. <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Crise_e_oportunidade_F%C3%A1brica_Social_muda_a_vida_de_alunos_durante_a_pandemia_%2849942155528%29.jpg">Ficha original</a>. Imagem incorporada por vínculo externo.</li>
+<li>Flora melífera de Marcelino Vieira (RN). Carlos Piffero Câmara, 24 jun. 2018. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Imagem_Merremia_aegyptia_e_Apis_Mellifera_by_Carlos_Piffero_C%C3%A2mara.jpg">Ficha original</a>. Consulta documental por link; arquivo visual não incorporado.</li>
+<li>Cultivo de abacaxi irrigado no interior do RN. Otávio Nogueira, 28 nov. 2009. <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Fruticultura_Irrigada_no_RN.jpg">Ficha original</a>. Imagem incorporada por vínculo externo.</li>
+<li>IFRN, Campus Pau dos Ferros (RN). Marcos Elias de Oliveira Júnior, 1 maio 2018. <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. <a href="https://commons.wikimedia.org/wiki/File:IFRN_Pau_dos_Ferros.jpg">Ficha original</a>. Imagem incorporada por vínculo externo.</li>
+<li>INPI. Indicações de Procedência de Mossoró (2013) e Nova Friburgo (2026). <a href="https://www.gov.br/inpi/pt-br/servicos/indicacoes-geograficas/fichas-tecnicas-de-indicacoes-geograficas">Fichas técnicas</a>; <a href="https://www.gov.br/inpi/pt-br/central-de-conteudo/noticias/inpi-reconhece-indicacao-geografica-para-a-lingerie-de-nova-friburgo-rj">notícia oficial de 27 out. 2026</a>. Dados utilizados em composição própria, sem reprodução de selos.</li>
+</ul>
+</div>
+</details>
+</section>
+</main>
+<!-- 05. RODAPÉ E RETORNO AO TOPO. -->
+<footer class="footer">Sociologia do Trabalho · Aula 4.1 · Dicionário para não ser trouxa</footer><a class="back-top" href="#topo">Voltar ao topo ↑</a>
+<!-- JS. INTERATIVIDADE: tema, navegação, recursos e impressão. -->
+<script>
+/* 01. Tema: preferência persistida apenas quando disponível */
+const root = document.documentElement;
+const themeBtn = document.getElementById('theme-toggle');
+function setTheme(mode) { root.dataset.theme = mode; themeBtn.setAttribute('aria-pressed', String(mode === 'dark')); themeBtn.textContent = mode === 'dark' ? 'Modo claro' : 'Modo escuro'; try {
+    localStorage.setItem('st41-theme', mode);
+}
+catch (e) { } }
+let initial = 'light';
+try {
+    initial = localStorage.getItem('st41-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+}
+catch (e) { }
+setTheme(initial === 'dark' ? 'dark' : 'light');
+themeBtn.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+/* 02. Expansão dos tópicos e navegação */
+const chapters = [...document.querySelectorAll('.chapter-toggle')];
+document.getElementById('expand').addEventListener('click', () => chapters.forEach(d => d.open = true));
+document.getElementById('collapse').addEventListener('click', () => chapters.forEach(d => d.open = false));
+function openTarget(hash) { if (!hash)
+    return; let target; try {
+    target = document.querySelector(hash);
+}
+catch (e) {
+    return;
+} if (target) {
+    let chapter = target.closest('.chapter');
+    if (chapter) {
+        const toggle = chapter.querySelector('.chapter-toggle');
+        if (toggle) toggle.open = true;
+    }
+} }
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', () => openTarget(a.hash)));
+window.addEventListener('hashchange', () => openTarget(location.hash));
+openTarget(location.hash);
+/* 03. Recursos remotos: preservar acesso à ficha em caso de falha */
+for (const img of document.querySelectorAll('.photo img')) {
+    const fallback = () => { img.hidden = true; img.style.display = 'none'; img.nextElementSibling.hidden = false; };
+    img.addEventListener('error', fallback);
+    if (img.complete && !img.naturalWidth)
+        fallback();
+}
+/* 04. Impressão: expandir conteúdo sem modificar preferências de leitura */
+let printState = [];
+window.addEventListener('beforeprint', () => { printState = [...document.querySelectorAll('details')].map(d => [d, d.open]); printState.forEach(([d]) => d.open = true); });
+window.addEventListener('afterprint', () => printState.forEach(([d, open]) => d.open = open));
+
+/* PASSO 24. Revisão formativa: banco centralizado e controle de estado. */
+(() => {
+  const bank = [
+  [
+    "O mel é produzido em um município, beneficiado em outro e vendido em um terceiro. Que conceito explica a distribuição espacial dessas funções?",
+    [
+      "Economias de aglomeração",
+      "Divisão territorial do trabalho",
+      "Aprendizagem coletiva",
+      "Governança territorial"
+    ],
+    1,
+    "A divisão territorial do trabalho explica a distribuição interdependente das atividades entre diferentes lugares, inclusive quando integram a mesma cadeia produtiva.",
+    2
+  ],
+  [
+    "Vários estabelecimentos próximos atuam no mesmo setor. Qual evidência adicional permite caracterizar um APL?",
+    [
+      "A ampliação do volume produzido por cada estabelecimento.",
+      "A instalação de empresas em uma área com acesso rodoviário.",
+      "A utilização de equipamentos semelhantes pelas empresas.",
+      "A existência de vínculos produtivos e institucionais entre agentes."
+    ],
+    3,
+    "Na abordagem da RedeSist, a concentração territorial precisa estar associada a vínculos entre agentes, mesmo que ainda incipientes.",
+    3
+  ],
+  [
+    "Um produtor prefere negociar com um fornecedor conhecido, apesar de encontrar preços semelhantes em outros locais. Qual conceito explica essa decisão?",
+    [
+      "Enraizamento social da economia",
+      "Especialização produtiva territorial",
+      "Eficiência coletiva",
+      "Desenvolvimento endógeno"
+    ],
+    0,
+    "Granovetter destaca que decisões econômicas são influenciadas por relações sociais, como confiança e reputação.",
+    2
+  ],
+  [
+    "Confecções próximas utilizam fornecedores especializados e organizam compras conjuntas. Como Schmitz interpreta essa combinação?",
+    [
+      "Como resultado de economias internas de cada empresa.",
+      "Como especialização que dispensa a cooperação.",
+      "Como eficiência coletiva, reunindo economias externas e ações conjuntas.",
+      "Como governança que garante a distribuição igualitária dos ganhos."
+    ],
+    2,
+    "A eficiência coletiva combina vantagens do ambiente produtivo local com benefícios de ações deliberadas de cooperação.",
+    4
+  ],
+  [
+    "Empresas e instituições mantêm intercâmbio contínuo de conhecimentos e desenvolvem novos processos em conjunto. Qual característica distingue essa situação de uma simples aglomeração?",
+    [
+      "A presença de concorrentes em um mesmo mercado.",
+      "A aprendizagem coletiva associada à inovação e à interdependência.",
+      "O aumento da quantidade de empresas de um mesmo setor.",
+      "A concentração da comercialização em uma única empresa."
+    ],
+    1,
+    "Os vínculos consistentes de aprendizagem, cooperação e inovação são característicos da abordagem dos sistemas produtivos e inovativos locais (SPIL).",
+    3
+  ],
+  [
+    "Uma associação negocia condições de venda, mas um grande comprador continua impondo preços e prazos. O que essa situação evidencia?",
+    [
+      "A distribuição desigual do poder na governança territorial.",
+      "A incompatibilidade entre cooperação e concorrência.",
+      "A independência comercial conquistada pelos produtores associados.",
+      "A distribuição equilibrada dos ganhos da produção."
+    ],
+    0,
+    "A governança analisa a coordenação das atividades e a capacidade desigual de decisão dos agentes, inclusive em arranjos com cooperação.",
+    4
+  ],
+  [
+    "Pesquisas sobre a apicultura potiguar identificaram diferenças de manejo e práticas de compartilhamento de recursos. Qual conclusão é sustentada por essas evidências?",
+    [
+      "As diferenças de manejo comprovam desigualdade de acesso ao crédito.",
+      "Os resultados demonstram que a cooperação cresceu entre 2014 e 2023.",
+      "As práticas compartilhadas comprovam que todos os municípios formam um SPIL.",
+      "As evidências permitem investigar a relação entre organização coletiva e práticas produtivas."
+    ],
+    3,
+    "As pesquisas registram práticas diferentes e experiências cooperativas; não demonstram, isoladamente, causalidade, evolução temporal ou a classificação de todos os territórios como SPIL.",
+    5
+  ],
+  [
+    "Produtores locais utilizam conhecimentos da região e recebem assistência técnica e financiamento de instituições externas. Que interpretação é adequada?",
+    [
+      "A dependência de recursos externos impede o desenvolvimento endógeno.",
+      "A assistência técnica substitui a organização dos agentes locais.",
+      "O desenvolvimento endógeno pode articular capacidades locais e recursos externos.",
+      "O financiamento externo comprova que houve desenvolvimento local."
+    ],
+    2,
+    "O desenvolvimento endógeno envolve mobilizar capacidades locais em articulação com recursos e instituições de outras escalas, sem pressupor autossuficiência.",
+    6
+  ],
+  [
+    "O registro de Indicação de Procedência do melão de Mossoró, concedido em 2013, permite reconhecer qual dimensão da atividade produtiva?",
+    [
+      "A valorização institucional da reputação territorial.",
+      "A distribuição equivalente dos rendimentos entre produtores.",
+      "A superação das relações de dependência comercial.",
+      "A comprovação de melhoria das condições de trabalho."
+    ],
+    0,
+    "A Indicação de Procedência reconhece a reputação produtiva do território; o registro não demonstra, por si só, distribuição de benefícios ou melhoria social.",
+    5
+  ],
+  [
+    "Um território amplia a produção de frutas, mas mantém concentração de renda e vulnerabilidade ambiental. Qual avaliação é mais coerente com a aula?",
+    [
+      "O crescimento da produção comprova a superação do subdesenvolvimento.",
+      "A expansão produtiva deve ser analisada junto à distribuição da riqueza e à sustentabilidade.",
+      "A especialização territorial torna dispensável a diversificação econômica.",
+      "A ampliação da produção permite inferir melhoria proporcional da renda local."
+    ],
+    1,
+    "Crescimento econômico não equivale a desenvolvimento local. A avaliação exige observar condições de vida, apropriação dos rendimentos, participação e sustentabilidade.",
+    7
+  ]
+];
+  const root = document.getElementById('rev24');
+  const el = id => document.getElementById('rev24-' + id);
+  const letters = 'ABCD';
+  const num = i => String(i+1).padStart(2, '0');
+  let corrected = false;
+  const answers = Array(bank.length).fill(null);
+  const make = (tag, text, cls) => { const node = document.createElement(tag); if(text != null) node.textContent = text; if(cls) node.className=cls; return node; };
+  // Renderização: elementos nativos, rótulos e agrupamento acessível.
+  const cards = bank.map(([question, opts, correct, why, topic], i) => {
+    const card = make('details', null, 'rev24-question'); card.open = i===0; card.id='rev24-q'+num(i);
+    const summary = make('summary'); const heading=make('span',question,'rev24-heading');
+    const state=make('span','Não respondida','rev24-state'); heading.append(state);
+    summary.append(make('span',num(i),'rev24-num'),heading); card.append(summary);
+    const options=make('fieldset',null,'rev24-options'); options.setAttribute('aria-label','Alternativas da questão '+num(i));
+    opts.forEach((opt,j)=>{
+      const label=make('label',null,'rev24-option'); const input=make('input'); input.type='radio'; input.name='rev24-answer-'+i; input.value=j;
+      const text=make('span',letters[j]+') '+opt); const mark=make('span',null,'rev24-mark'); mark.hidden=true; text.append(mark); label.append(input,text); options.append(label);
+      input.addEventListener('change',()=>{ if(corrected) return; answers[i]=j; card.classList.remove('rev24-pending'); update(); });
+    });
+    const feedback=make('p',null,'rev24-feedback'); feedback.hidden=true; card.append(options,feedback); el('questions').append(card); return card;
+  });
+  // Progresso e estados dos cabeçalhos, sem revelar o resultado antes da correção.
+  function update(){
+    const count=answers.filter(a=>a!==null).length; el('progress').value=count;
+    el('progress-text').textContent=`${count} de 10 questões respondidas | ${count*10}% concluído.`;
+    cards.forEach((c,i)=>{ const st=c.querySelector('.rev24-state'); st.textContent=corrected?(answers[i]===bank[i][2]?'Resposta correta':'Resposta incorreta'):(answers[i]===null?'Não respondida':'Respondida'); st.dataset.state=corrected?(answers[i]===bank[i][2]?'correct':'wrong'):''; });
+  }
+  function expandAll(open){cards.forEach(c=>c.open=open);}
+  el('expand').addEventListener('click',()=>expandAll(true)); el('collapse').addEventListener('click',()=>expandAll(false));
+  // Validação, correção e desempenho.
+  el('check').addEventListener('click',()=>{
+    if(corrected) return;
+    const missing=answers.map((a,i)=>a===null?i:-1).filter(i=>i>=0);
+    if(missing.length){el('notice').hidden=false; el('notice').textContent=`${missing.length} questão(ões) pendente(s): ${missing.map(num).join(', ')}. Responda antes de conferir.`; cards.forEach((c,i)=>c.classList.toggle('rev24-pending',missing.includes(i))); const first=cards[missing[0]];first.open=true;first.querySelector('summary').focus();return;}
+    corrected=true; el('notice').hidden=true; expandAll(true);
+    let score=0;
+    cards.forEach((c,i)=>{const right=bank[i][2];if(answers[i]===right) score++;c.querySelectorAll('.rev24-option').forEach((label,j)=>{label.querySelector('input').disabled=true;const mark=label.querySelector('.rev24-mark'); if(j===right){label.dataset.state='correct';mark.textContent='Resposta correta';mark.hidden=false;}else if(j===answers[i]){label.dataset.state='wrong';mark.textContent='Resposta incorreta selecionada';mark.hidden=false;}});const fb=c.querySelector('.rev24-feedback');fb.textContent=bank[i][3]+' (Tópico '+bank[i][4]+'.)';fb.hidden=false;});
+    update(); el('check').disabled=true;el('key').disabled=false;el('result').hidden=false;el('score').textContent=`Total: 10 | Acertos: ${score} | Erros: ${10-score} | Aproveitamento: ${score*10}%`;el('performance').value=score;
+    el('advice').textContent=score<=3?'Retome os conceitos fundamentais e refaça a atividade.':score<=6?'Revise os tópicos relacionados às questões incorretas.':score<=8?'Boa compreensão geral. Retome os conteúdos que ainda apresentam dificuldades.':'Excelente compreensão do conteúdo. Utilize o gabarito para consolidar a aprendizagem.';el('result').focus();
+  });
+  // Gabarito derivado do banco único, com link para a seção correspondente.
+  const keyText=()=>bank.map(([q,opts,right,why,topic],i)=>`${num(i)}. ${letters[right]}) ${opts[right]}\n${why} (Tópico ${topic}.)`).join('\n\n');
+  el('key').addEventListener('click',()=>{if(!corrected)return;const content=el('key-content');content.replaceChildren();bank.forEach(([q,opts,right,why,topic],i)=>{const item=make('div',null,'rev24-key-item');item.append(make('strong',`${num(i)}. ${letters[right]}) ${opts[right]}`),make('p',why));const link=make('a','Retomar tópico '+topic);link.href='#topico-'+String(topic).padStart(2,'0');link.addEventListener('click',()=>{const target=document.querySelector(link.hash);if(target)target.querySelector('.chapter-toggle').open=true;});item.append(link);content.append(item);});el('key-panel').hidden=false;el('key-panel').open=true;el('key-panel').querySelector('summary').focus();});
+  el('hide').addEventListener('click',()=>{el('key-panel').hidden=true;el('key-panel').open=false;el('key').focus();});
+  el('copy').addEventListener('click',async()=>{const text=keyText();let copied=false;try{if(navigator.clipboard){await navigator.clipboard.writeText(text);copied=true;}}catch(e){}if(!copied){const area=make('textarea');area.value=text;area.setAttribute('readonly','');area.style.position='fixed';area.style.opacity='0';root.append(area);area.select();try{copied=document.execCommand('copy');}catch(e){}area.remove();}el('copy-status').textContent=copied?'Gabarito copiado.':'Não foi possível copiar automaticamente. Selecione o texto do gabarito para copiar.';});
+  // Reinício integral, inclusive estado dos controles e painéis.
+  el('reset').addEventListener('click',()=>{corrected=false;answers.fill(null);cards.forEach((c,i)=>{c.open=i===0;c.classList.remove('rev24-pending');c.querySelectorAll('.rev24-option').forEach(label=>{delete label.dataset.state;const input=label.querySelector('input');input.checked=false;input.disabled=false;const mark=label.querySelector('.rev24-mark');mark.hidden=true;mark.textContent='';});const fb=c.querySelector('.rev24-feedback');fb.hidden=true;fb.textContent='';});el('result').hidden=true;el('performance').value=0;el('score').textContent='';el('advice').textContent='';el('key-panel').hidden=true;el('key-panel').open=false;el('key-content').replaceChildren();el('copy-status').textContent='';el('notice').hidden=true;el('notice').textContent='';el('check').disabled=false;el('key').disabled=true;update();cards[0].querySelector('summary').focus();});
+  update();
+})();
+
+</script>
+</body>
+</html>

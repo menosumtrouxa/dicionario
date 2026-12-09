@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html data-theme="light" lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="Sociologia do Trabalho 4.2: trabalho, território, conhecimentos e autonomia produtiva." name="description"/><title>4.2 | Dinâmicas produtivas dos povos e comunidades tradicionais</title><style>
+/* 01. IDENTIDADE EDITORIAL B + A */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+  
+:root {
+  color-scheme:light;
+  --paper:#FAF6ED;
+  --ink:#352C29;
+  --muted:#675B4C;
+  --wine:#713B43;
+  --olive:#596451;
+  --river:#3F6571;
+  --earth:#887452;
+  --line:#C8BBA7;
+  --panel:#F2EBDF;
+  --soft:#E8DED1;
+  --green:#E4E7D9;
+  --blue:#DCE6E7;
+  --white:#fff;
+  --title:'Cormorant Garamond',Georgia,serif;
+  --body:'EB Garamond',Georgia,serif;
+  --ui:'IBM Plex Sans',Arial,sans-serif
+}
+
+html[data-theme=dark] {
+  color-scheme:dark;
+  --paper:#272322;
+  --ink:#EFE4D5;
+  --muted:#C9BBA9;
+  --wine:#D39A9F;
+  --olive:#C0CEA9;
+  --river:#ADD0DA;
+  --earth:#CAB38D;
+  --line:#62564A;
+  --panel:#332E2B;
+  --soft:#443535;
+  --green:#333E32;
+  --blue:#304148;
+  --white:#252322
+}
+
+[hidden] {
+  display:none!important
+}
+* {
+  box-sizing:border-box
+}
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:1rem
+}
+body {
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font:1.23rem/1.72 var(--body)
+}
+a {
+  color:var(--river);
+  text-underline-offset:.18em;
+  overflow-wrap:anywhere
+}
+a:hover {
+  color:var(--wine)
+}
+button,summary {
+  cursor:pointer
+}
+button {
+  font:500 .86rem/1.4 var(--ui);
+  border:1px solid var(--line);
+  background:var(--panel);
+  color:var(--ink);
+  padding:.65rem .85rem;
+  border-radius:3px
+}
+button:hover {
+  border-color:var(--wine)
+}
+:focus-visible {
+  outline:3px solid var(--river);
+  outline-offset:4px
+}
+h1,h2,h3,h4 {
+  font-family:var(--title);
+  line-height:1.15;
+  font-weight:700;
+  margin:0 0 .7rem;
+  color:var(--ink)
+}
+h1 {
+  font-size:clamp(2.45rem,5.6vw,4.8rem);
+  letter-spacing:-.025em;
+  max-width:850px;
+  margin:1.2rem auto
+}
+h3 {
+  font-size:clamp(1.55rem,2.8vw,2rem);
+  color:var(--wine);
+  margin:2rem 0 .75rem
+}
+h4 {
+  font-size:1.45rem
+}
+p {
+  margin:.7rem 0
+}
+small,.eyebrow,.source-note,.meta,.bar-key,figcaption,.reserved {
+  font-family:var(--ui);
+  font-size:.8rem;
+  line-height:1.5;
+  color:var(--muted)
+}
+.eyebrow {
+  display:block;
+  text-transform:uppercase;
+  letter-spacing:.13em;
+  font-weight:600;
+  margin-bottom:.65rem
+}
+.skip {
+  position:absolute;
+  top:-100px;
+  left:1rem;
+  background:var(--paper);
+  padding:1rem;
+  z-index:10
+}
+.skip:focus {
+  top:0
+}
+
+/* 02. CABEÇALHO E SUMÁRIO */
+.masthead {
+  max-width:1180px;
+  margin:auto;
+  padding:1.15rem 1.8rem 0
+}
+.brand {
+  font:500 .79rem/1.5 var(--ui);
+  text-align:center;
+  border-block:1px solid var(--wine);
+  padding:.65rem;
+  color:var(--wine);
+  letter-spacing:.035em
+}
+.hero {
+  text-align:center;
+  padding:3.5rem 0 2rem
+}
+.hero .subtitle {
+  font-size:1.5rem;
+  color:var(--olive);
+  margin:.5rem auto 1.5rem
+}
+.hero .meta {
+  letter-spacing:.09em
+}
+.orient {
+  background:var(--soft);
+  border-left:4px solid var(--wine);
+  max-width:850px;
+  margin:2rem auto 0;
+  padding:1.25rem 1.75rem;
+  text-align:center
+}
+.orient p {
+  font:600 clamp(1.5rem,3vw,2rem)/1.2 var(--title);
+  margin:0
+}
+.shell {
+  max-width:1180px;
+  margin:auto;
+  padding:0 1.8rem 3rem;
+  display:grid;
+  grid-template-columns:230px minmax(0,1fr);
+  gap:2.5rem;
+  align-items:start
+}
+.sidebar {
+  position:sticky;
+  top:1rem;
+  max-height:calc(100vh - 2rem);
+  overflow:auto;
+  border-top:3px solid var(--wine);
+  padding:1rem 0
+}
+.sidebar nav ol {
+  list-style:none;
+  margin:0;
+  padding:0
+}
+.sidebar nav a {
+  display:block;
+  text-decoration:none;
+  color:var(--ink);
+  font:400 .86rem/1.45 var(--ui);
+  padding:.62rem 0;
+  border-bottom:1px solid var(--line)
+}
+.sidebar nav a:hover {
+  color:var(--wine)
+}
+.sidebar nav b {
+  color:var(--wine);
+  margin-right:.5rem
+}
+.tools {
+  display:flex;
+  flex-wrap:wrap;
+  gap:.45rem;
+  margin:0 0 1.25rem
+}
+.objectives {
+  background:var(--green);
+  border-left:3px solid var(--olive);
+  padding:1.2rem 1.4rem;
+  margin-bottom:1.8rem
+}
+.objectives p {
+  margin:0
+}
+.topic {
+  border-top:1px solid var(--line);
+  margin:0 0 1.05rem;
+  scroll-margin-top:1rem
+}
+.topic:last-child {
+  border-bottom:1px solid var(--line)
+}
+.topic>summary {
+  list-style:none;
+  display:flex;
+  gap:1rem;
+  align-items:baseline;
+  padding:1.15rem 0
+}
+.topic>summary::-webkit-details-marker,.flash>summary::-webkit-details-marker {
+  display:none
+}
+.topic>summary .num {
+  font:600 1.1rem var(--ui);
+  color:var(--wine)
+}
+.topic>summary h2 {
+  font-size:clamp(1.65rem,3.3vw,2.3rem);
+  flex:1;
+  margin:0
+}
+.topic>summary::after {
+  content:'+';
+  color:var(--wine);
+  font:400 1.5rem var(--ui)
+}
+.topic[open]>summary::after {
+  content:'−'
+}
+.topic-content {
+  padding:0 0 1.8rem
+}
+.prose {
+  text-align:justify;
+  hyphens:auto;
+  margin:.75rem 0;
+  background:var(--panel);
+  padding:.9rem 1.25rem;
+  border-radius:3px
+}
+.source-note {
+  border-left:2px solid var(--line);
+  padding:.35rem .7rem;
+  margin:1rem 0
+}
+.question {
+  font-size:1.28rem;
+  color:var(--wine);
+  font-weight:600
+}
+.panel,.big-number {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-top:3px solid var(--olive);
+  padding:1.3rem;
+  margin:1.3rem 0;
+  border-radius:3px
+}
+.comparison,.metrics {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:1rem
+}
+.comparison>div,.metrics>div {
+  padding:1rem;
+  background:var(--green);
+  border-radius:3px
+}
+.comparison>div:nth-child(2),.metrics>div:nth-child(2) {
+  background:var(--soft)
+}
+.comparison p {
+  margin:0
+}
+.cycle,.flow {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.6rem;
+  flex-wrap:wrap;
+  margin:1rem 0
+}
+.cycle span,.flow div {
+  flex:1 1 100px;
+  padding:.85rem;
+  text-align:center;
+  background:var(--green);
+  border:1px solid var(--line);
+  font-weight:600;
+  border-radius:3px
+}
+.cycle span:nth-of-type(2),.flow div:nth-of-type(2) {
+  background:var(--soft)
+}
+.cycle span:nth-of-type(3),.flow div:nth-of-type(3) {
+  background:var(--blue)
+}
+.arrow,.cycle b {
+  color:var(--wine)
+}
+
+/* 03. FOTOGRAFIAS, ACERVOS E DADOS */
+.document-grid,.photo-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:1rem;
+  margin:1.2rem 0
+}
+.doc-link {
+  padding:1rem;
+  border:1px solid var(--line);
+  border-top:3px solid var(--river);
+  background:var(--paper);
+  border-radius:3px
+}
+.doc-link h4 {
+  font-size:1.25rem
+}
+.doc-link p {
+  font-size:1.05rem;
+  line-height:1.5;
+  margin:.3rem 0 .6rem
+}
+.doc-link a {
+  font:500 .85rem var(--ui)
+}
+.portrait-layout,.feature {
+  display:grid;
+  grid-template-columns:minmax(130px,1fr) minmax(0,2.6fr);
+  gap:1.15rem;
+  align-items:start;
+  margin:1.1rem 0
+}
+.feature {
+  grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)
+}
+.feature .document-grid {
+  display:grid;
+  grid-template-columns:1fr;
+  margin:0
+}
+.portrait-layout .prose:first-child {
+  margin-top:0
+}
+.document-photo {
+  margin:0;
+  border-bottom:1px solid var(--line);
+  padding:0 0 .65rem;
+  min-width:0
+}
+.image-link {
+  display:block;
+  background:var(--soft);
+  border-radius:3px;
+  overflow:hidden
+}
+.document-photo img {
+  display:block;
+  width:100%;
+  max-height:470px;
+  object-fit:contain;
+  height:auto
+}
+.portrait img {
+  max-height:300px
+}
+.document-photo figcaption {
+  padding:.55rem 0
+}
+.document-photo figcaption small {
+  display:block;
+  margin:.35rem 0 0;
+  font-size:.72rem
+}
+.image-fallback {
+  padding:1rem;
+  background:var(--soft);
+  font:400 .85rem/1.5 var(--ui);
+  border:1px solid var(--line)
+}
+.metrics strong,.big-number strong {
+  display:block;
+  font:600 clamp(1.55rem,4vw,2.8rem)/1.15 var(--title);
+  color:var(--wine);
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere
+}
+.metrics span {
+  display:block;
+  font:400 .85rem var(--ui);
+  margin:.35rem 0
+}
+.bar {
+  display:flex;
+  height:26px;
+  overflow:hidden;
+  border-radius:3px;
+  border:1px solid var(--line);
+  margin:.5rem 0
+}
+.bar span {
+  display:block
+}
+.wine {
+  background:#713B43
+}
+.sand {
+  background:#D6CCB9
+}
+.olive {
+  background:#596451
+}
+.river {
+  background:#527C88
+}
+.bar-key {
+  display:flex;
+  flex-wrap:wrap;
+  gap:.7rem 1.3rem;
+  margin:.4rem 0 1.3rem
+}
+.bar-key i {
+  display:inline-block;
+  width:.8rem;
+  height:.8rem;
+  margin-right:.4rem;
+  border:1px solid var(--line)
+}
+.stats h4:not(:first-of-type) {
+  margin:1.25rem 0 .4rem
+}
+.table-wrap {
+  overflow-x:auto;
+  border:1px solid var(--line);
+  margin:1rem 0
+}
+table {
+  border-collapse:collapse;
+  width:100%;
+  font-size:1.02rem;
+  line-height:1.5
+}
+th,td {
+  padding:.75rem;
+  text-align:left;
+  border-bottom:1px solid var(--line);
+  vertical-align:top
+}
+thead th {
+  background:#596451;
+  color:#fff;
+  font:500 .85rem/1.4 var(--ui)
+}
+tbody th {
+  font-weight:600
+}
+tbody tr:nth-child(even) {
+  background:var(--panel)
+}
+
+/* 04. FLASHCARDS PRELIMINARES */
+.flash-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));
+  gap:.7rem;
+  margin:1.1rem 0;
+  align-items:start
+}
+.flash {
+  border:1px solid var(--line);
+  border-radius:4px;
+  overflow:hidden
+}
+.flash summary {
+  list-style:none;
+  background:#713B43;
+  color:white;
+  min-height:106px;
+  padding:1rem;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  line-height:1.22;
+  font:600 1.45rem/1.2 var(--title)
+}
+.flash.oliva summary {
+  background:#596451
+}
+.flash.azul summary {
+  background:#3F6571
+}
+.flash.terra summary {
+  background:#786448
+}
+.flash summary small {
+  display:block;
+  color:#fff;
+  font:400 .73rem var(--ui);
+  margin:.55rem 0 0
+}
+.flash summary::after {
+  content:'+';
+  font:400 1rem var(--ui);
+  margin-top:.25rem
+}
+.flash[open] summary::after {
+  content:'−'
+}
+.flash-answer {
+  background:var(--panel);
+  padding:1rem;
+  font-size:1.1rem;
+  line-height:1.55
+}
+.flash-answer h4 {
+  font:600 .82rem var(--ui);
+  color:var(--wine);
+  margin:.5rem 0
+}
+.flash-answer p {
+  margin:.25rem 0 .7rem
+}
+.reference {
+  font-size:1.03rem;
+  line-height:1.55;
+  overflow-wrap:anywhere;
+  padding:.5rem 0;
+  border-bottom:1px solid var(--line)
+}
+.reserved {
+  padding:1rem;
+  border-left:3px solid var(--line);
+  background:var(--panel)
+}
+.footer {
+  text-align:center;
+  border-top:1px solid var(--line);
+  padding:2rem;
+  font:400 .8rem var(--ui);
+  color:var(--muted)
+}
+.toplink {
+  display:inline-block;
+  font:500 .8rem var(--ui);
+  margin-top:1rem
+}
+
+/* 05. RESPONSIVIDADE, IMPRESSÃO E ACESSIBILIDADE */
+@media(max-width:850px) {
+  .shell {
+  grid-template-columns:minmax(0,1fr);
+  gap:1rem
+}
+.sidebar {
+  position:static;
+  max-height:none
+}
+.sidebar nav ol {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 1rem
+}
+.hero {
+  padding-top:2rem
+}
+.shell,.masthead {
+  padding-inline:1rem
+}
+
+}
+@media(max-width:560px) {
+  body {
+  font-size:1.12rem
+}
+.hero {
+  padding:1.5rem 0
+}
+.hero .subtitle {
+  font-size:1.2rem
+}
+.sidebar nav ol,.portrait-layout,.feature,.photo-grid,.document-grid {
+  grid-template-columns:1fr
+}
+.portrait {
+  max-width:240px;
+  margin:auto
+}
+.prose {
+  text-align:left;
+  padding:.8rem
+}
+.panel {
+  padding:.85rem
+}
+.topic>summary {
+  gap:.6rem
+}
+.comparison,.metrics {
+  gap:.5rem
+}
+.comparison>div,.metrics>div {
+  padding:.6rem
+}
+.flow {
+  flex-direction:column;
+  align-items:stretch
+}
+.flow div {
+  flex:auto
+}
+.flow .arrow {
+  text-align:center;
+  transform:rotate(90deg)
+}
+.orient {
+  padding:1rem
+}
+.cycle {
+  gap:.3rem
+}
+.cycle span {
+  flex:1 1 65px;
+  padding:.5rem
+}
+.bar-key {
+  font-size:.75rem
+}
+.table-wrap table {
+  min-width:440px
+}
+
+}
+@media(prefers-reduced-motion:reduce) {
+  html {
+  scroll-behavior:auto
+}
+
+}
+@media print {
+  .sidebar,.tools,.toplink,.skip {
+  display:none!important
+}
+.shell {
+  display:block;
+  max-width:none;
+  padding:0
+}
+.hero {
+  padding:0
+}
+.masthead {
+  padding:0
+}
+.topic>summary::after,.flash summary::after {
+  display:none
+}
+.topic-content,.flash-answer {
+  display:block!important
+}
+.topic:not([open])>*:not(summary),.flash:not([open])>*:not(summary) {
+  display:block!important
+}
+.prose,.panel,.doc-link {
+  background:none!important
+}
+.topic>summary,.document-photo,.panel {
+  break-inside:avoid
+}
+.reference {
+  font-size:10pt
+}
+body {
+  font-size:12pt;
+  color:#111;
+  background:#fff
+}
+a {
+  color:#111
+}
+
+}
+
+
+/* 06. AUDITORIA TIPOGRÁFICA E EDITORIAL — destaques semânticos (Passo 08)
+   Conceitos: bordô; relações interpretativas: verde-oliva;
+   argumentos: azul fluvial. As variáveis mudam com o tema. */
+.ed-conceito {
+  color:var(--wine);
+  font-weight:700;
+}
+.ed-relacao {
+  color:var(--olive);
+  font-style:italic;
+}
+.ed-argumento {
+  color:var(--river);
+  text-decoration-line:underline;
+  text-decoration-thickness:0.065em;
+  text-underline-offset:0.18em;
+  text-decoration-skip-ink:auto;
+}
+@media print {
+  .ed-conceito,.ed-relacao,.ed-argumento { color:#222; }
+}
+
+
+/* 12. Consolidação científica: infografias e exemplos dos flashcards. */
+/* 12A. Representação da dádiva e da circulação de sementes. */
+.gift-composition { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:1rem; margin:1.2rem 0; }
+.gift-card { margin:0; }
+.gift-card h4 { margin-bottom:.35rem; }
+.gift-figure { margin:.75rem 0 0; }
+.gift-figure svg { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:12px; background:linear-gradient(180deg,var(--paper),var(--panel)); }
+.gift-figure figcaption { margin-top:.65rem; font-size:1rem; line-height:1.5; color:var(--muted); }
+.gift-example-card { border-top-color:var(--river); }
+@media(max-width:700px){ .gift-composition { grid-template-columns:1fr; } }
+@media print { .gift-figure svg { break-inside:avoid; } }
+
+.flash-examples { margin:.3rem 0 .7rem; padding-inline-start:1.4rem; }
+.flash-examples li + li { margin-top:.55rem; }
+.consolidation-panel { margin:1.2rem 0; }
+.integration-grid,.comparison-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr)); gap:.75rem; }
+.integration-grid > div { display:flex; flex-direction:column; align-items:center; text-align:center; gap:.65rem; padding:1rem .6rem; border:1px solid var(--line); border-radius:4px; background:var(--panel); }
+.integration-grid strong { color:var(--wine); }
+.integration-symbol { font:600 1.35rem var(--ui); color:var(--ink); }
+.comparison-grid > div { margin:0; }
+.comparison-grid ul { padding-inline-start:1.25rem; }
+.consolidation-flow { list-style:none; padding:0; margin:.8rem 0; display:grid; gap:1.35rem; }
+.consolidation-flow li { position:relative; display:flex; flex-direction:column; padding:.9rem; border:1px solid var(--line); border-radius:4px; background:var(--panel); text-align:center; }
+.consolidation-flow li strong { color:var(--wine); }
+.consolidation-flow li:not(:last-child)::after { content:'↓'; position:absolute; top:100%; left:50%; transform:translateX(-50%); height:1.35rem; color:var(--ink); }
+
+/* 09. Continue a investigação: cartão editorial de aprofundamento conceitual */
+.study-resource {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:clamp(1rem,3vw,1.65rem);
+  display:grid;
+  gap:1.15rem;
+}
+.study-resource-heading {
+  display:grid;
+  grid-template-columns:clamp(76px,17vw,112px) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(.85rem,2.5vw,1.4rem);
+}
+.study-resource-icon {
+  display:grid;
+  place-items:center;
+  aspect-ratio:1;
+  background:var(--soft);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:.45rem;
+}
+.study-resource-icon svg { display:block; width:100%; height:auto; }
+.study-resource .eyebrow {
+  display:block;
+  color:var(--wine);
+  font:600 .67rem/1.4 var(--ui);
+  letter-spacing:.085em;
+  overflow-wrap:anywhere;
+}
+.study-resource h3 { margin:.35rem 0 .35rem; color:var(--ink); }
+.study-resource p { margin:0; color:var(--muted); font-size:1.12rem; line-height:1.5; }
+.study-resource .study-link {
+  display:block;
+  width:100%;
+  background:#713B43;
+  color:#fff;
+  padding:.85rem 1rem;
+  border:1px solid transparent;
+  border-radius:9px;
+  font:600 .93rem/1.5 var(--ui);
+  text-decoration:none;
+  text-align:center;
+}
+.study-resource .study-link:hover { background:#596451; color:#fff; }
+html[data-theme=dark] .study-resource .study-link { background:#D39A9F; color:#272322; }
+html[data-theme=dark] .study-resource .study-link:hover { background:#C0CEA9; color:#272322; }
+@media(max-width:360px) { .study-resource-heading { grid-template-columns:65px minmax(0,1fr); gap:.65rem; } .study-resource .eyebrow { font-size:.61rem; } }
+@media print { .study-resource .study-link { background:none; color:#222; border:1px solid #888; } }
+
+/* 24. Revisão da aprendizagem — Modelo C: estilos exclusivos. */
+.review24 { --rv-ok:var(--olive); --rv-bad:var(--wine); min-width:0; }
+.review24 p { margin:.5rem 0; }
+.rv24-progress { padding:1rem; background:var(--panel); border:1px solid var(--line); border-radius:8px; margin:1rem 0; }
+.rv24-progress label { font:600 .9rem/1.5 var(--ui); display:block; margin-bottom:.5rem; }
+.review24 progress { display:block; width:100%; height:14px; border:0; border-radius:12px; overflow:hidden; background:var(--soft); accent-color:var(--olive); }
+.review24 progress::-webkit-progress-bar { background:var(--soft); border-radius:12px; }
+.review24 progress::-webkit-progress-value { background:var(--olive); border-radius:12px; }
+.review24 progress::-moz-progress-bar { background:var(--olive); border-radius:12px; }
+.rv24-controls { display:flex; flex-wrap:wrap; gap:.6rem; margin:1rem 0; }
+.rv24-controls button { min-height:44px; border-radius:6px; }
+.review24 button:disabled { opacity:.55; cursor:not-allowed; }
+.rv24-primary { background:#713B43; border-color:#713B43; color:#fff; }
+html[data-theme=dark] .rv24-primary { background:#D39A9F; color:#272322; border-color:#D39A9F; }
+.rv24-question { border:1px solid var(--line); border-left:4px solid var(--olive); border-radius:8px; background:var(--panel); margin:.75rem 0; overflow:visible; }
+.rv24-question:nth-child(3n+2) { border-left-color:var(--river); }
+.rv24-question:nth-child(3n) { border-left-color:var(--earth); }
+.rv24-question > summary { list-style:none; padding:1rem; display:grid; grid-template-columns:2.1rem minmax(0,1fr) 1.25rem; gap:.65rem; align-items:start; }
+.rv24-question > summary::-webkit-details-marker { display:none; }
+.rv24-num { font:600 1rem/1.6 var(--ui); color:var(--wine); }
+.rv24-prompt { display:block; font-weight:600; line-height:1.4; }
+.rv24-status { display:block; font:500 .76rem/1.5 var(--ui); color:var(--muted); margin-top:.3rem; }
+.rv24-chevron::before { content:'+'; color:var(--wine); font:600 1.3rem var(--ui); }
+.rv24-question[open] > summary .rv24-chevron::before { content:'−'; }
+.rv24-body { padding:0 1rem 1rem; }
+.rv24-options { border:0; padding:0; margin:0; min-width:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; }
+.rv24-option { display:flex; align-items:flex-start; gap:.5rem; min-height:52px; padding:.8rem; background:var(--paper); border:1px solid var(--line); border-radius:6px; cursor:pointer; font-size:1.06rem; line-height:1.45; overflow-wrap:anywhere; }
+.rv24-option input { flex:0 0 auto; margin:.3rem .1rem 0 0; width:18px; height:18px; accent-color:var(--wine); }
+.rv24-option:focus-within { outline:2px solid var(--river); outline-offset:2px; }
+.rv24-option.is-selected { border:2px solid var(--river); padding:calc(.8rem - 1px); background:var(--blue); }
+.rv24-option.is-right { border:2px solid var(--rv-ok); background:var(--green); padding:calc(.8rem - 1px); }
+.rv24-option.is-wrong { border:2px solid var(--rv-bad); background:var(--soft); padding:calc(.8rem - 1px); }
+.rv24-mark { display:block; font:600 .76rem/1.5 var(--ui); margin-top:.3rem; }
+.rv24-question[data-result="right"] .rv24-status,.is-right .rv24-mark { color:var(--rv-ok); }
+.rv24-question[data-result="wrong"] .rv24-status,.is-wrong .rv24-mark { color:var(--rv-bad); }
+.rv24-question[data-pending="true"] { border:2px solid var(--wine); }
+.rv24-feedback { background:var(--paper); border-left:3px solid var(--river); padding:.7rem .9rem; margin-top:.75rem; font-size:1.04rem; }
+.rv24-results,.rv24-key { margin:1rem 0; padding:1rem; border:1px solid var(--line); border-top:3px solid var(--olive); border-radius:8px; background:var(--panel); }
+.rv24-results h4,.rv24-key h4 { margin:0 0 .6rem; }
+.rv24-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(100px,1fr)); gap:.5rem; margin:.8rem 0; }
+.rv24-stats div { background:var(--paper); padding:.65rem; border:1px solid var(--line); border-radius:5px; text-align:center; font:500 .8rem/1.5 var(--ui); }
+.rv24-stats strong { font:700 1.6rem/1.3 var(--title); display:block; }
+.rv24-key ol { padding-left:1.5rem; margin:.7rem 0; }
+.rv24-key li { border-bottom:1px solid var(--line); padding:.65rem 0; }
+.rv24-key li p { font-size:1.04rem; margin:.3rem 0; }
+.rv24-message { font:500 .85rem/1.5 var(--ui); color:var(--wine); }
+.rv24-visually-hidden { position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap; }
+@media(max-width:760px) { .rv24-options { grid-template-columns:1fr; } }
+@media(max-width:420px) { .rv24-question > summary { padding:.8rem;gap:.45rem;grid-template-columns:1.6rem minmax(0,1fr) 1rem; } .rv24-body { padding:0 .65rem .75rem; } .rv24-controls button { flex:1 1 auto; } }
+@media print { .rv24-controls,.rv24-progress,.rv24-chevron,.rv24-message { display:none!important; } .rv24-question { break-inside:avoid; } }
+
+/* 25. Cabeçalho editorial compartilhado | aula 4.2 e caderno de conceitos */
+.editorial-header{background:var(--white);border:1px solid var(--line);border-top:4px solid #713B43;border-radius:12px;overflow:hidden;}
+.editorial-mast{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 1.4rem;}
+.editorial-brand{display:flex;align-items:center;gap:1rem;min-width:0;color:var(--ink);text-align:left;}
+.editorial-brand svg{flex:none;color:var(--wine);}
+.editorial-name{font:700 clamp(1.15rem,2.4vw,1.55rem)/1.22 var(--title);}
+.editorial-name span{color:var(--wine);}
+.editorial-discipline{font:500 .79rem/1.5 var(--ui);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-top:.4rem;}
+.editorial-actions{display:flex;gap:.6rem;flex-wrap:wrap;flex:none;}
+.editorial-actions button{min-height:44px;border-radius:7px;background:var(--white);font:700 1rem/1.25 var(--title);}
+.editorial-nav{display:flex;flex-wrap:wrap;gap:.3rem;background:#3F6571;padding:.55rem .8rem;}
+.editorial-nav a{display:inline-flex;align-items:center;min-height:40px;padding:.45rem .8rem;border-radius:5px;color:#FAF6ED;text-decoration:none;font:700 1.05rem/1.25 var(--title);}
+.editorial-nav a[aria-current=page]{background:#713B43;color:#fff;}
+.editorial-nav a:hover{background:#596451;color:#fff;text-decoration:underline;}
+.editorial-nav a:focus-visible{outline-color:#FAF6ED;outline-offset:1px;}
+.editorial-title{background:#3F6571;border-left:6px solid #713B43;border-radius:12px;padding:clamp(1.2rem,3vw,2rem);color:#FAF6ED;text-align:left;}
+.editorial-title .eyebrow,.editorial-title .meta{color:#FAF6ED;letter-spacing:.13em;font:600 .77rem/1.5 var(--ui);}
+.editorial-title h1{color:#FAF6ED;text-align:left;max-width:none;margin:.7rem 0 0;font:700 clamp(2rem,4.4vw,3.5rem)/1.13 var(--title);letter-spacing:-.015em;}
+.editorial-title .subtitle{color:#FAF6ED;text-align:left;max-width:none;margin:.7rem 0 0;font-size:clamp(1.1rem,2.2vw,1.45rem);}
+.editorial-title p{color:#FAF6ED;text-align:left;max-width:none;margin:.6rem 0 0;}
+html[data-theme=dark] .editorial-title,html[data-theme=dark] .editorial-nav{background:#304148;}
+html[data-theme=dark] .editorial-header,html[data-theme=dark] .editorial-title{border-top-color:#D39A9F;}
+@media(max-width:760px){.editorial-mast{flex-wrap:wrap;padding:1rem;}.editorial-actions{flex:1 1 100%;}.editorial-actions button{flex:1 1 auto;}.editorial-nav{gap:.2rem;padding:.45rem;}.editorial-nav a{font-size:1rem;padding:.45rem .6rem;}}
+@media(max-width:420px){.editorial-brand{gap:.65rem;}.editorial-brand svg{width:28px;height:28px;}.editorial-name{font-size:1.15rem;}.editorial-actions button{font-size:.95rem;}}
+@media print{.editorial-header{display:none!important;}.editorial-title{background:none!important;color:#111!important;border:0;padding:.2rem 0;}.editorial-title h1,.editorial-title .subtitle,.editorial-title .meta,.editorial-title .eyebrow,.editorial-title p{color:#111!important;}}
+
+/* 26. Sumário central retrátil e cartão de acesso ao caderno */
+.masthead{max-width:1180px;padding-top:.65rem;}
+.masthead .hero{padding:1.4rem 0 1.35rem;text-align:left;}
+.masthead .orient{max-width:960px;margin:1.25rem auto 0;}
+.shell{display:block;max-width:1180px;}
+.shell>main{max-width:960px;margin:0 auto;min-width:0;}
+.sidebar{position:static;max-height:none;overflow:visible;border:0;padding:0;margin:0 auto 1.15rem;max-width:960px;}
+.lesson-toc{background:var(--white);border:1px solid var(--line);border-radius:9px;overflow:hidden;}
+.lesson-toc>summary{list-style:none;display:flex;justify-content:center;align-items:center;position:relative;min-height:48px;padding:.8rem 2.8rem;background:#3F6571;color:#FAF6ED;font:700 1.2rem/1.3 var(--title);}
+.lesson-toc>summary::-webkit-details-marker{display:none;}
+.lesson-toc>summary::after{content:'+';position:absolute;right:1.1rem;font:600 1.2rem var(--ui);}
+.lesson-toc[open]>summary::after{content:'−';}
+.lesson-toc>summary:focus-visible{outline-color:#FAF6ED;outline-offset:-4px;}
+.sidebar nav ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.5rem;padding:.5rem 1.1rem 1rem;}
+.sidebar nav a{display:flex;gap:.4rem;align-items:baseline;}
+.sidebar nav b{margin-right:.2rem;flex:none;}
+.tools{justify-content:center;}
+.study-resource{border:0;border-radius:0;padding:clamp(.85rem,2.5vw,1.35rem);background:var(--panel);gap:1.3rem;}
+.study-resource-heading{grid-template-columns:clamp(78px,17vw,130px) minmax(0,1fr);gap:clamp(.85rem,3vw,1.65rem);}
+.study-resource-icon{border-radius:13px;padding:.55rem;}
+.study-resource h3{font-size:clamp(1.65rem,3vw,2.2rem);line-height:1.15;}
+.study-resource .eyebrow{font-size:.77rem;letter-spacing:.12em;}
+.study-resource .study-link{border-radius:10px;padding:1rem;min-height:52px;font:600 1rem/1.5 var(--ui);}
+@media(max-width:600px){.sidebar nav ol{grid-template-columns:1fr;}.masthead .hero{padding-top:1rem;}.study-resource .eyebrow{font-size:.66rem;}.study-resource p{font-size:1rem;}}
+@media print{.sidebar{display:none!important;}.shell>main{max-width:none;}.masthead .hero{padding:0;}}
+</style></head><body><a class="skip" href="#conteudo">Ir ao conteúdo</a><!-- CABEÇALHO -->
+<header class="masthead" id="inicio">
+<div class="editorial-header"><div class="editorial-mast"><div class="editorial-brand"><svg aria-hidden="true" focusable="false" width="36" height="36" viewBox="0 0 48 48" fill="none"><path d="M4 10 24 4 44 10 24 17Z M4 20 24 27 44 20 M4 30 24 37 44 30" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg><div><div class="editorial-name">Dicionário para não ser trouxa <span>| Prof. Dr. Eliaquim Timóteo</span></div><div class="editorial-discipline">Sociologia do Trabalho</div></div></div><div class="editorial-actions"><button id="theme" type="button" aria-pressed="false">Modo escuro</button><button type="button" onclick="window.print()">Imprimir página</button></div></div><nav class="editorial-nav" aria-label="Navegação principal"><a href="#inicio" aria-current="page">Aula 4.2</a><a href="#topico-01">Conteúdo</a><a href="#topico-07">Caderno de conceitos</a><a href="#topico-08">Revisão</a><a href="#topico-09">Síntese</a><a href="#topico-10">Referências</a></nav></div>
+<div class="hero">
+<div class="editorial-title"><div class="meta">SOCIOLOGIA DO TRABALHO · UNIDADE IV · AULA 4.2</div>
+<h1>Dinâmicas produtivas dos povos e comunidades tradicionais</h1>
+<p class="subtitle">Trabalho, território, conhecimentos e autonomia produtiva</p></div>
+<div class="orient"><span class="eyebrow">Questão orientadora</span>
+<p data-source="5">Todas as sociedades organizam o trabalho e a produção segundo a lógica da acumulação capitalista?</p></div></div></header>
+<div class="shell">
+<aside class="sidebar"><details class="lesson-toc"><summary>Sumário da aula</summary>
+<nav aria-label="Sumário">
+<ol>
+<li><a href="#topico-01"><b>01</b>A economia existe para quê?</a></li>
+<li><a href="#topico-02"><b>02</b>Trabalho, reciprocidade e reprodução social</a></li>
+<li><a href="#topico-03"><b>03</b>Território, recursos e condições de trabalho</a></li>
+<li><a href="#topico-04"><b>04</b>Conhecimentos, tecnologias e sistemas produtivos</a></li>
+<li><a href="#topico-05"><b>05</b>O trabalho nas comunidades pesqueiras potiguares</a></li>
+<li><a href="#topico-06"><b>06</b>Mercado, direitos e autonomia produtiva</a></li>
+<li><a href="#topico-07"><b>07</b>Continue a investigação</a></li>
+<li><a href="#topico-08"><b>08</b>Revisão da aprendizagem</a></li>
+<li><a href="#topico-09"><b>09</b>Síntese final</a></li>
+<li><a href="#topico-10"><b>10</b>Referências</a></li></ol></nav></details></aside>
+<main id="conteudo">
+<div aria-label="Controles de leitura" class="tools" role="group"><button id="expand" type="button">Expandir tópicos</button><button id="collapse" type="button">Recolher tópicos</button></div>
+<div class="objectives">
+<h3 style="margin:0 0 .5rem">Objetivos de aprendizagem</h3>
+<p data-source="7">Compreender a diversidade das formas de organização econômica; analisar as relações entre território, trabalho e conhecimentos; interpretar experiências produtivas indígenas, quilombolas e extrativistas; <em class="ed-relacao">distinguir participação no mercado de subordinação econômica</em> e reconhecer os limites dos dados disponíveis.</p></div>
+<!-- TÓPICO 01 | A economia existe para quê? -->
+<details class="topic" id="topico-01" open="">
+<summary><span class="num">01</span>
+<h2>A economia existe para quê?</h2></summary>
+<div class="topic-content"><!-- Passo 12: complementações aprovadas e/ou flashcards consolidados neste tópico. -->
+<p class="prose" data-source="9">Em 2022, o ENEM propôs como tema da redação os desafios para a valorização de comunidades e povos tradicionais no Brasil. Entre os materiais motivadores estava uma adaptação da Carta da Amazônia de 2021. A questão ultrapassa o reconhecimento de manifestações culturais: envolve as <strong class="ed-conceito">condições materiais</strong> que permitem a <em class="ed-relacao">continuidade de diferentes modos de viver, produzir e transmitir conhecimentos</em>. Uma comunidade pode ter seu patrimônio celebrado publicamente e, ao mesmo tempo, encontrar obstáculos para cultivar a terra, pescar ou acessar recursos florestais.</p>
+<div class="document-grid">
+<aside class="doc-link"><span class="eyebrow">Documento / acervo</span>
+<h4>ENEM 2022</h4>
+<p>Proposta de redação e textos motivadores, na cartilha do participante de 2023.</p><a href="https://download.inep.gov.br/publicacoes/institucionais/avaliacoes_e_exames_da_educacao_basica/a_redacao_no_enem_2023_cartilha_do_participante.pdf#page=14" rel="noopener noreferrer" target="_blank">Consultar fonte original ↗</a></aside>
+<aside class="doc-link"><span class="eyebrow">Documento / acervo</span>
+<h4>Feira de sementes e mudas tradicionais</h4>
+<p>Registro documental do Vale do Ribeira, ISA.</p><a href="https://www.socioambiental.org/noticias-socioambientais/16a-feira-de-sementes-e-mudas-tradicionais-celebra-resistencia-quilombola" rel="noopener noreferrer" target="_blank">Consultar fonte original ↗</a></aside></div>
+<p class="prose" data-source="10">Imaginemos famílias que cultivem alimentos, compartilhem parte da colheita com parentes e comercializem outra parte na feira. Uma empresa também poderia cultivar os mesmos alimentos, organizando a atividade prioritariamente em função da <strong class="ed-conceito">rentabilidade do capital investido</strong>. As duas produzem bens e podem participar de mercados; entretanto, <em class="ed-relacao">as finalidades da produção, as relações entre os trabalhadores e a distribuição dos resultados não são necessariamente iguais.</em> O que diferencia essas formas de organização?</p>
+<div class="panel"><span class="eyebrow">Exemplo</span>
+<h4>Finalidades da produção</h4>
+<div class="comparison">
+<div>
+<h4>Produção familiar</h4>
+<p>Alimentação, partilha e comercialização.</p></div>
+<div>
+<h4>Produção empresarial</h4>
+<p>Rentabilidade do capital investido.</p></div></div>
+<p class="question">Produzir os mesmos bens significa organizar a economia da mesma maneira?</p></div>
+<div class="portrait-layout">
+<figure class="document-photo portrait" data-visual="polanyi"><a class="image-link" href="https://upload.wikimedia.org/wikipedia/commons/8/8b/Pol%C3%A1nyi_K%C3%A1roly.jpg" rel="noopener noreferrer" target="_blank"><img alt="Karl Polanyi, retrato de aproximadamente 1918." decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/8/8b/Pol%C3%A1nyi_K%C3%A1roly.jpg"/></a>
+<div class="image-fallback" hidden="">Fotografia disponível na <a href="https://commons.wikimedia.org/wiki/File:Pol%C3%A1nyi_K%C3%A1roly.jpg" rel="noopener noreferrer" target="_blank">ficha original do acervo</a>.</div>
+<figcaption>Karl Polanyi, retrato de aproximadamente 1918.<small>Fotógrafo desconhecido · Domínio público · <a href="https://commons.wikimedia.org/wiki/File:Pol%C3%A1nyi_K%C3%A1roly.jpg" rel="noopener noreferrer" target="_blank">Ficha e arquivo original</a>. Sem alteração da imagem.</small></figcaption></figure>
+<div>
+<p class="prose" data-source="11">A antropologia econômica ajuda a deslocar a ideia de que todas as pessoas agem exclusivamente como agentes interessados em maximizar ganhos monetários. Polanyi (1944) distingue <em class="ed-relacao">a existência de mercados da organização de uma sociedade subordinada ao mecanismo de mercado</em>. <strong class="ed-conceito">A economia é socialmente instituída:</strong> suas formas dependem de normas, instituições e relações históricas. Assim, a análise do trabalho requer examinar <u class="ed-argumento">quem decide o que produzir, de que maneira e para quais finalidades.</u></p></div></div><p class="prose">Polanyi (1957) identifica diferentes formas de integração econômica: a <strong class="ed-conceito">reciprocidade, a redistribuição e a troca mercantil</strong>. Na reciprocidade, a circulação de bens e serviços está organizada por relações sociais entre pessoas e grupos. Na redistribuição, os recursos são reunidos em uma instância central e posteriormente distribuídos. Na troca mercantil, os bens circulam mediante relações de compra e venda organizadas por mercados.</p>
+<p class="prose">Essas formas podem coexistir numa mesma sociedade. <span class="ed-argumento">O que distingue as organizações econômicas não é simplesmente a presença ou ausência do comércio, mas o lugar ocupado por essas relações na organização da vida coletiva.</span></p><div class="panel consolidation-panel"><h4>Formas de integração econômica</h4><div class="integration-grid"><div><strong>Reciprocidade</strong><span aria-hidden="true" class="integration-symbol">A ↔ B</span><span>Prestações e retribuições</span></div><div><strong>Redistribuição</strong><span aria-hidden="true" class="integration-symbol">↘ ● ↗</span><span>Concentração e distribuição</span></div><div><strong>Trocas mercantis</strong><span aria-hidden="true" class="integration-symbol">Bem ⇄ Preço</span><span>Compra e venda</span></div></div><p class="source-note">Fonte: Polanyi (1957). Elaboração própria. As três formas podem coexistir.</p></div>
+<div class="flash-grid">
+<details class="flash vinho" data-card="1"><summary><span>Economia socialmente instituída</span><small>Consultar conceito e exemplos</small></summary><div class="flash-answer"><h4>O que é?</h4><p>Na perspectiva de Karl Polanyi, a economia é um processo organizado por instituições, normas e relações sociais mediante o qual as pessoas obtêm os recursos necessários à sua existência.</p><h4>Como funciona?</h4><p>As atividades de produção, distribuição e consumo são orientadas por diferentes princípios, como a reciprocidade, a redistribuição e as trocas mercantis. A existência de mercados não significa que todas as relações sociais estejam subordinadas à busca de lucro.</p><h4>Exemplos</h4><ul class="flash-examples"><li>Uma família pode cultivar mandioca para sua alimentação, compartilhar parte da colheita com parentes e vender o excedente na feira.</li><li>Uma associação de pescadores pode estabelecer coletivamente regras de utilização de equipamentos e comercialização do pescado, orientando suas decisões por necessidades compartilhadas.</li></ul></div></details></div>
+<p class="source-note" data-source="12">Fonte: INEP, cartilha da redação de 2023, proposta de 2022, p. 12. A Carta da Amazônia é citada a partir da adaptação reproduzida na cartilha.</p><a class="toplink" href="#inicio">Voltar ao topo ↑</a></div></details>
+<!-- TÓPICO 02 | Trabalho, reciprocidade e reprodução social -->
+<details class="topic" id="topico-02">
+<summary><span class="num">02</span>
+<h2>Trabalho, reciprocidade e reprodução social</h2></summary>
+<div class="topic-content"><!-- Passo 12: complementações aprovadas e/ou flashcards consolidados neste tópico. -->
+<div class="portrait-layout">
+<figure class="document-photo portrait" data-visual="mauss"><a class="image-link" href="https://upload.wikimedia.org/wikipedia/commons/8/8c/M.Mauss_1872-1950.jpg" rel="noopener noreferrer" target="_blank"><img alt="Marcel Mauss, retrato anterior a 1950." decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/8/8c/M.Mauss_1872-1950.jpg"/></a>
+<div class="image-fallback" hidden="">Fotografia disponível na <a href="https://commons.wikimedia.org/wiki/File:M.Mauss_1872-1950.jpg" rel="noopener noreferrer" target="_blank">ficha original do acervo</a>.</div>
+<figcaption>Marcel Mauss, retrato anterior a 1950.<small>Coleção SACES, Biblioteca Descartes/CNRS; fotógrafo não identificado · <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener noreferrer" target="_blank">CC0 1.0</a> · <a href="https://commons.wikimedia.org/wiki/File:M.Mauss_1872-1950.jpg" rel="noopener noreferrer" target="_blank">Ficha e arquivo original</a>. Sem alteração da imagem.</small></figcaption></figure>
+<div>
+<p class="prose" data-source="15">Mauss (1925), em seu estudo sobre a dádiva, examina como a circulação de bens estabelece <strong class="ed-conceito">obrigações de dar, receber e retribuir</strong>. A troca não se reduz, portanto, à transferência de objetos ou ao cálculo de seus preços. Pode produzir vínculos, compromissos, prestígio e dependências. <u class="ed-argumento">Reciprocidade não significa ausência de obrigações ou igualdade automática:</u> as relações de troca também podem expressar hierarquias e conflitos.</p></div></div>
+<div class="gift-composition">
+<article class="panel consolidation-panel gift-card">
+<span class="eyebrow">Dádiva e reciprocidade</span>
+<h4>Circulação de bens e relações sociais</h4>
+<figure class="gift-figure">
+<svg aria-labelledby="giftTheoryTitle giftTheoryDesc" role="img" viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg">
+<title id="giftTheoryTitle">Dádiva e reciprocidade</title>
+<desc id="giftTheoryDesc">Esquema circular com as obrigações de dar, receber e retribuir conectadas ao núcleo relações sociais.</desc>
+<defs>
+<marker id="giftArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--wine)"/></marker>
+</defs>
+<rect x="14" y="14" width="692" height="332" rx="18" fill="var(--paper)" stroke="var(--line)"/>
+<circle cx="360" cy="178" r="74" fill="var(--soft)" stroke="var(--line)" stroke-width="2"/>
+<text x="360" y="170" text-anchor="middle" font-family="IBM Plex Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="var(--ink)">Relações</text>
+<text x="360" y="200" text-anchor="middle" font-family="IBM Plex Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="var(--ink)">sociais</text>
+<circle cx="360" cy="66" r="50" fill="var(--green)" stroke="var(--line)" stroke-width="2"/>
+<text x="360" y="74" text-anchor="middle" font-family="IBM Plex Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="var(--ink)">Dar</text>
+<circle cx="533" cy="245" r="54" fill="var(--blue)" stroke="var(--line)" stroke-width="2"/>
+<text x="533" y="253" text-anchor="middle" font-family="IBM Plex Sans, Arial, sans-serif" font-size="23" font-weight="700" fill="var(--ink)">Receber</text>
+<circle cx="187" cy="245" r="58" fill="var(--soft)" stroke="var(--line)" stroke-width="2"/>
+<text x="187" y="253" text-anchor="middle" font-family="IBM Plex Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="var(--ink)">Retribuir</text>
+<path d="M404 84 C455 104, 502 145, 522 192" fill="none" stroke="var(--wine)" stroke-width="4" marker-end="url(#giftArrow)"/>
+<path d="M483 279 C420 309, 301 309, 236 279" fill="none" stroke="var(--wine)" stroke-width="4" marker-end="url(#giftArrow)"/>
+<path d="M160 198 C187 145, 247 102, 317 83" fill="none" stroke="var(--wine)" stroke-width="4" marker-end="url(#giftArrow)"/>
+<path d="M360 116 V102" stroke="var(--olive)" stroke-width="3"/>
+<path d="M470 220 L430 208" stroke="var(--olive)" stroke-width="3"/>
+<path d="M250 220 L291 208" stroke="var(--olive)" stroke-width="3"/>
+<text x="360" y="327" text-anchor="middle" font-family="IBM Plex Sans, Arial, sans-serif" font-size="18" fill="var(--muted)">Vínculos, obrigações, prestígio e expectativas de retribuição</text>
+</svg>
+<figcaption>A circulação de bens produz vínculos, obrigações e expectativas de retribuição.</figcaption>
+</figure>
+</article>
+<article class="panel consolidation-panel gift-card gift-example-card">
+<span class="eyebrow">Exemplo</span>
+<h4>Circulação de sementes entre famílias</h4>
+<figure class="gift-figure">
+<svg aria-labelledby="giftExampleTitle giftExampleDesc" role="img" viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg">
+<title id="giftExampleTitle">Circulação de sementes entre famílias</title>
+<desc id="giftExampleDesc">Três núcleos domésticos conectados por setas, ilustrando a oferta, o cultivo e a retribuição de sementes.</desc>
+<defs>
+<marker id="seedArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--olive)"/></marker>
+</defs>
+<rect x="14" y="14" width="692" height="352" rx="18" fill="var(--paper)" stroke="var(--line)"/>
+<g transform="translate(36,58)">
+<ellipse cx="88" cy="175" rx="92" ry="16" fill="rgba(89,100,81,.16)"/>
+<path d="M24 92 L88 38 L152 92" fill="var(--wine)"/>
+<rect x="39" y="92" width="98" height="78" rx="10" fill="var(--soft)" stroke="var(--line)" stroke-width="2"/>
+<rect x="78" y="121" width="21" height="49" rx="4" fill="var(--paper)" stroke="var(--line)"/>
+<rect x="52" y="113" width="18" height="18" rx="3" fill="var(--paper)" stroke="var(--line)"/>
+<rect x="107" y="113" width="18" height="18" rx="3" fill="var(--paper)" stroke="var(--line)"/>
+<path d="M54 168 C59 146, 117 146, 122 168" fill="var(--green)" stroke="var(--line)" stroke-width="1.5"/>
+<path d="M59 168 C63 155, 113 155, 117 168" fill="none" stroke="var(--line)" stroke-width="1.2"/>
+<ellipse cx="88" cy="155" rx="28" ry="7" fill="var(--green)" stroke="var(--line)" stroke-width="1.5"/>
+<path d="M88 138 C84 132, 82 126, 82 121 C89 124, 92 130, 93 137" fill="var(--olive)"/>
+<path d="M95 140 C100 135, 104 128, 104 122 C96 124, 93 131, 92 139" fill="var(--olive)"/>
+<text x="88" y="208" text-anchor="middle" font-family="IBM Plex Sans, Arial, sans-serif" font-size="18" font-weight="700" fill="var(--ink)">Família A</text>
+<text x="88" y="232" text-anchor="middle" font-family="IBM Plex Sans, Arial, sans-serif" font-size="16" fill="var(--muted)">oferece sementes crioulas</text>
+</g>
+<g transform="translate(274,48)">
+<ellipse cx="88" cy="185" rx="92" ry="16" fill="rgba(82,124,136,.16)"/>
+<path d="M24 102 L88 48 L152 102" fill="var(--river)"/>
+<rect x="39" y="102" width="98" height="82" rx="10" fill="var(--green)" stroke="var(--line)" stroke-width="2"/>
+<rect x="78" y="132" width="21" height="52" rx="4" fill="var(--paper)" stroke="var(--line)"/>
+<path d="M48 178 C56 164, 67 151, 78 142" fill="none" stroke="var(--olive)" stroke-width="3"/>
+<path d="M129 178 C121 164, 110 151, 99 142" fill="none" stroke="var(--olive)" stroke-width="3"/>
+<circle cx="62" cy="151" r="9" fill="var(--olive)"/>
+<circle cx="114" cy="151" r="9" fill="var(--olive)"/>
+<circle cx="88" cy="138" r="10" fill="var(--olive)"/>
+<text x="88" y="218" text-anchor="middle" font-family="IBM Plex Sans, Arial, sans-serif" font-size="18" font-weight="700" fill="var(--ink)">Família B</text>
+<text x="88" y="242" text-anchor="middle" font-family="IBM Plex Sans, Arial, sans-serif" font-size="16" fill="var(--muted)">recebe e cultiva</text>
+</g>
+<g transform="translate(512,58)">
+<ellipse cx="88" cy="175" rx="92" ry="16" fill="rgba(113,59,67,.14)"/>
+<path d="M24 92 L88 38 L152 92" fill="var(--olive)"/>
+<rect x="39" y="92" width="98" height="78" rx="10" fill="var(--soft)" stroke="var(--line)" stroke-width="2"/>
+<rect x="78" y="121" width="21" height="49" rx="4" fill="var(--paper)" stroke="var(--line)"/>
+<path d="M58 166 L72 147 L88 166" fill="none" stroke="var(--wine)" stroke-width="3"/>
+<path d="M88 166 L102 147 L118 166" fill="none" stroke="var(--wine)" stroke-width="3"/>
+<circle cx="72" cy="145" r="3.4" fill="var(--wine)"/>
+<circle cx="88" cy="140" r="3.4" fill="var(--wine)"/>
+<circle cx="102" cy="145" r="3.4" fill="var(--wine)"/>
+<text x="88" y="208" text-anchor="middle" font-family="IBM Plex Sans, Arial, sans-serif" font-size="18" font-weight="700" fill="var(--ink)">Família C</text>
+<text x="88" y="232" text-anchor="middle" font-family="IBM Plex Sans, Arial, sans-serif" font-size="16" fill="var(--muted)">retribui com mudas, alimentos</text>
+<text x="88" y="252" text-anchor="middle" font-family="IBM Plex Sans, Arial, sans-serif" font-size="16" fill="var(--muted)">ou ajuda no trabalho</text>
+</g>
+<path d="M198 104 C232 84, 254 83, 286 99" fill="none" stroke="var(--olive)" stroke-width="4" marker-end="url(#seedArrow)"/>
+<path d="M438 99 C470 83, 492 84, 522 104" fill="none" stroke="var(--olive)" stroke-width="4" marker-end="url(#seedArrow)"/>
+<path d="M546 296 C415 332, 282 332, 171 294" fill="none" stroke="var(--wine)" stroke-width="4" marker-end="url(#seedArrow)"/>
+<text x="360" y="325" text-anchor="middle" font-family="IBM Plex Sans, Arial, sans-serif" font-size="18" fill="var(--muted)">A retribuição pode ocorrer depois e assumir outra forma.</text>
+</svg>
+<figcaption>A retribuição não precisa ser imediata nem assumir a mesma forma da oferta inicial.</figcaption>
+</figure>
+</article>
+</div>
+<div class="flash-grid"><details class="flash oliva" data-card="2"><summary><span>Dádiva</span><small>Consultar conceito e exemplos</small></summary><div class="flash-answer"><h4>O que é?</h4><p>Na antropologia de Marcel Mauss, a dádiva é uma forma de circulação de bens e prestações que estabelece vínculos sociais por meio das obrigações de dar, receber e retribuir.</p><h4>Como funciona?</h4><p>Ao oferecer algo, uma pessoa ou coletividade pode estabelecer compromissos que ultrapassam o valor monetário do que foi oferecido. A retribuição pode ocorrer posteriormente e assumir outra forma. Essas relações também podem produzir prestígio, dependência e hierarquias.</p><h4>Exemplos</h4><ul class="flash-examples"><li>Uma família pode oferecer sementes a outra, estabelecendo um compromisso social que será retribuído posteriormente com outras variedades agrícolas.</li><li>Uma pessoa pode oferecer alimentos durante uma celebração comunitária e receber, em outra ocasião, contribuições dos participantes para uma festividade organizada por sua família.</li></ul></div></details></div><div class="flash-grid">
+<details class="flash azul" data-card="3"><summary><span>Reciprocidade</span><small>Consultar conceito e exemplos</small></summary><div class="flash-answer"><h4>O que é?</h4><p>Princípio de organização das relações sociais pelo qual bens, serviços, cuidados ou outras prestações circulam entre pessoas e grupos vinculados por expectativas de retribuição.</p><h4>Como funciona?</h4><p>As prestações são orientadas por vínculos sociais e expectativas de retorno, que não precisam ocorrer imediatamente nem possuir valores monetários equivalentes. A reciprocidade pode coexistir com relações comerciais e não garante, por si mesma, igualdade entre os participantes.</p><h4>Exemplos</h4><ul class="flash-examples"><li>Em um mutirão, famílias podem ajudar na preparação da roça de um vizinho e contar posteriormente com sua colaboração.</li><li>Entre famílias de pescadores, a partilha de pescado pode ser retribuída em outras ocasiões mediante alimentos, serviços ou auxílio na manutenção dos instrumentos de trabalho.</li></ul></div></details></div>
+<p class="prose" data-source="16">Em um <strong class="ed-conceito">mutirão</strong>, famílias podem contribuir com seu trabalho para preparar uma roça e posteriormente receber ajuda em suas próprias atividades. O retorno não precisa assumir a forma de salário nem ocorrer no mesmo dia. Outra situação seria a distribuição de parte do pescado entre pessoas da rede familiar, enquanto a parcela restante é comercializada. <em class="ed-relacao">A reciprocidade e a venda podem integrar uma mesma organização econômica, sem que sejam relações equivalentes.</em></p>
+<div class="photo-grid">
+<figure class="document-photo" data-visual="vis04"><a class="image-link" href="https://upload.wikimedia.org/wikipedia/commons/e/e2/Pescadores_artesanais_em_Tibau_-_RN.jpg" rel="noopener noreferrer" target="_blank"><img alt="Pescadores trabalhando junto a uma embarcação a vela em Tibau (RN), 2018." decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/e/e2/Pescadores_artesanais_em_Tibau_-_RN.jpg"/></a>
+<div class="image-fallback" hidden="">Fotografia disponível na <a href="https://commons.wikimedia.org/wiki/File:Pescadores_artesanais_em_Tibau_-_RN.jpg" rel="noopener noreferrer" target="_blank">ficha original do acervo</a>.</div>
+<figcaption>Pescadores trabalhando junto a uma embarcação a vela em Tibau (RN), 2018.<small>Tibau (Wikimedia Commons, Luiznazareno) · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Pescadores_artesanais_em_Tibau_-_RN.jpg" rel="noopener noreferrer" target="_blank">Ficha e arquivo original</a>. Sem alteração da imagem.</small></figcaption></figure>
+<figure class="document-photo" data-visual="vis05"><a class="image-link" href="https://upload.wikimedia.org/wikipedia/commons/8/87/Mandioca_01.jpg" rel="noopener noreferrer" target="_blank"><img alt="Mandioca colhida pela cooperativa do povo Gavião, aldeia Cacoal, TI Igarapé Lourdes (RO), 2021." decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/8/87/Mandioca_01.jpg"/></a>
+<div class="image-fallback" hidden="">Fotografia disponível na <a href="https://commons.wikimedia.org/wiki/File:Mandioca_01.jpg" rel="noopener noreferrer" target="_blank">ficha original do acervo</a>.</div>
+<figcaption>Mandioca colhida pela cooperativa do povo Gavião, aldeia Cacoal, TI Igarapé Lourdes (RO), 2021.<small>José Palahv Gavião · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Mandioca_01.jpg" rel="noopener noreferrer" target="_blank">Ficha e arquivo original</a>. Sem alteração da imagem.</small></figcaption></figure></div>
+<p class="source-note">Os registros mostram atividades produtivas; isoladamente, não demonstram regras de reciprocidade ou remuneração.</p>
+<p class="prose" data-source="17"><strong class="ed-conceito">A reprodução social compreende os processos pelos quais a vida coletiva se sustenta e se renova:</strong> obtenção de alimentos, cuidado, aprendizagem, formação de novas gerações e manutenção das condições materiais de existência. A produção que assegura esses processos não é economicamente irrelevante por não gerar pagamento em dinheiro. Ao mesmo tempo, é preciso perguntar como o trabalho é distribuído, quem participa das decisões e quem controla o resultado. <u class="ed-argumento">A organização comunitária não elimina por si só desigualdades de gênero, geração ou poder.</u></p>
+<div class="flash-grid">
+<details class="flash terra" data-card="4"><summary><span>Reprodução social</span><small>Consultar conceito e exemplos</small></summary><div class="flash-answer"><h4>O que é?</h4><p>Conjunto de processos materiais, sociais e culturais pelos quais a vida coletiva é sustentada, renovada e transformada ao longo do tempo.</p><h4>Como funciona?</h4><p>A reprodução social envolve alimentação, cuidado, trabalho, aprendizagem e transmissão de conhecimentos entre gerações. Essas atividades asseguram a continuidade das coletividades, embora possam também reproduzir desigualdades e relações de poder.</p><h4>Exemplos</h4><ul class="flash-examples"><li>No Rio Negro, o cultivo e o processamento da mandioca articulam alimentação, trabalho e transmissão de conhecimentos agrícolas.</li><li>Uma família de pescadores pode combinar a venda do pescado, a preparação dos alimentos, o cuidado das crianças e o ensino das técnicas de pesca às novas gerações.</li></ul></div></details></div>
+<h3 data-source="18">2.1 Quem são os povos e comunidades tradicionais?</h3>
+<p class="prose" data-source="19">No Brasil, o Decreto nº 6.040/2007 reconhece como <strong class="ed-conceito">povos e comunidades tradicionais</strong> grupos culturalmente diferenciados que se reconhecem como tais, possuem <em class="ed-relacao">formas próprias de organização social</em> e utilizam territórios e recursos naturais para a continuidade de sua vida cultural, social, religiosa, ancestral e econômica. <u class="ed-argumento">A autodefinição é central.</u> A categoria reúne coletividades diversas, entre elas povos indígenas, comunidades quilombolas, grupos extrativistas e comunidades pesqueiras, sem convertê-las em uma única identidade ou organização econômica.</p>
+<div class="flash-grid">
+<details class="flash vinho" data-card="5"><summary><span>Povos e comunidades tradicionais</span><small>Consultar conceito e exemplos</small></summary><div class="flash-answer"><h4>O que é?</h4><p>Coletividades culturalmente diferenciadas que se reconhecem como tais, possuem formas próprias de organização social e mantêm relações com territórios, recursos naturais e conhecimentos necessários à continuidade de seus modos de vida.</p><h4>Como funciona?</h4><p>Essas coletividades constroem suas identidades por meio de processos históricos, experiências compartilhadas e formas próprias de organização. Seus conhecimentos e práticas podem ser transformados ao longo do tempo, inclusive mediante o uso de novas tecnologias e a participação em mercados.</p><h4>Exemplos</h4><ul class="flash-examples"><li>Comunidades quilombolas do Vale do Ribeira mantêm práticas agrícolas vinculadas à sua história territorial e à transmissão de conhecimentos.</li><li>Quebradeiras de coco babaçu organizam-se coletivamente em defesa do acesso aos recursos florestais necessários ao seu trabalho.</li></ul></div></details></div>
+<p class="prose" data-source="20"><u class="ed-argumento">O termo tradicional não designa uma etapa anterior à modernidade.</u> As coletividades possuem histórias particulares, entram em relações com instituições estatais, mercados e técnicas diversas, e transformam suas práticas. <em class="ed-relacao">A continuidade de um modo de vida não exige que ele permaneça imutável.</em> Tampouco se pode presumir que toda pessoa indígena ou quilombola exerça atividades agrícolas, viva em área rural ou compartilhe as mesmas crenças.</p>
+<h3 data-source="21">Conceitos para a leitura</h3>
+<div aria-label="Conceito" class="table-wrap" role="region" tabindex="0">
+<table data-source="22">
+<thead>
+<tr><th scope="col">Conceito</th><th scope="col">Chave de interpretação</th></tr></thead>
+<tbody>
+<tr><th scope="row">Economia socialmente instituída</th><td>Normas e relações sociais organizam a produção e a circulação.</td></tr>
+<tr><th scope="row">Reciprocidade</th><td>A troca cria obrigações e vínculos, não apenas equivalências monetárias.</td></tr>
+<tr><th scope="row">Reprodução social</th><td>Continuidade das condições materiais e sociais da vida coletiva.</td></tr></tbody></table></div><a class="toplink" href="#inicio">Voltar ao topo ↑</a></div></details>
+<!-- TÓPICO 03 | Território, recursos e condições de trabalho -->
+<details class="topic" id="topico-03">
+<summary><span class="num">03</span>
+<h2>Território, recursos e condições de trabalho</h2></summary>
+<div class="topic-content"><!-- Passo 12: complementações aprovadas e/ou flashcards consolidados neste tópico. -->
+<p class="prose" data-source="25">Little (2004) propõe compreender os <strong class="ed-conceito">territórios sociais</strong> a partir da história das coletividades, de seus modos de apropriação do espaço, de suas memórias e relações de pertencimento. Território, nessa perspectiva, não é apenas uma área desenhada no mapa. É também o espaço no qual se estabelecem relações de trabalho, acesso a recursos, vínculos sociais e formas de identificação coletiva. <strong class="ed-conceito">A territorialidade corresponde às práticas pelas quais esses espaços são constituídos, utilizados e defendidos.</strong></p>
+<div class="flash-grid">
+<details class="flash oliva" data-card="6"><summary><span>Territorialidade</span><small>Consultar conceito e exemplos</small></summary><div class="flash-answer"><h4>O que é?</h4><p>Conjunto de práticas, relações sociais e sentidos de pertencimento pelos quais uma coletividade estabelece, utiliza, organiza e defende sua relação com determinado espaço.</p><h4>Como funciona?</h4><p>A territorialidade manifesta-se nas formas de circulação, nas regras de acesso aos recursos, nas memórias coletivas e nas atividades produtivas. Um território social não se limita às fronteiras administrativas ou aos limites de uma propriedade formal.</p><h4>Exemplos</h4><ul class="flash-examples"><li>Em Maxaranguape (RN), o território pesqueiro compreende os lugares de captura, os ranchos de pesca e os espaços costeiros necessários ao trabalho.</li><li>Entre as quebradeiras de coco babaçu, o acesso aos babaçuais estabelece relações entre espaços florestais, atividades produtivas e organização coletiva.</li></ul></div></details></div>
+<p class="prose" data-source="26">Almeida (2004) analisa <strong class="ed-conceito">processos de territorialização</strong> que articulam organização coletiva, identidades e reivindicações de acesso aos recursos. As terras tradicionalmente ocupadas não correspondem a uma modalidade fundiária uniforme. Podem envolver formas diversas de <strong class="ed-conceito">uso compartilhado e regras de pertencimento</strong>. <u class="ed-argumento">O uso comum não significa que qualquer pessoa possa retirar qualquer quantidade de recursos:</u> a utilização pode depender de direitos e normas estabelecidos coletivamente.</p><p class="prose">A territorialidade expressa as relações estabelecidas entre as coletividades e os espaços em que vivem e trabalham. A <strong class="ed-conceito">territorialização</strong>, por sua vez, permite compreender os processos históricos pelos quais essas relações são constituídas, transformadas e reivindicadas.</p>
+<p class="prose">As mobilizações pelo reconhecimento de terras quilombolas e pelo acesso aos babaçuais demonstram que os territórios também são constituídos por processos políticos de organização coletiva. Não se trata apenas de ocupar um espaço, mas de construir condições para a continuidade das atividades produtivas e dos modos de vida.</p><div class="flash-grid"><details class="flash azul" data-card="7"><summary><span>Territorialização</span><small>Consultar conceito e exemplos</small></summary><div class="flash-answer"><h4>O que é?</h4><p>Processo histórico, social e político pelo qual uma coletividade constitui ou reorganiza seu território, estabelecendo relações de pertencimento, formas de organização e reivindicações sobre o espaço.</p><h4>Como funciona?</h4><p>Transformações econômicas, conflitos, deslocamentos, mobilizações coletivas e políticas estatais podem modificar as relações de um grupo com o território. A territorialização não se restringe à demarcação oficial, pois envolve processos sociais de constituição e reconhecimento territorial.</p><h4>Exemplos</h4><ul class="flash-examples"><li>As mobilizações das quebradeiras de coco babaçu pelo acesso às palmeiras articulam identidade coletiva, organização política e reivindicações territoriais.</li><li>Uma comunidade quilombola pode organizar-se para recuperar áreas de cultivo, documentar sua ocupação histórica e reivindicar o reconhecimento jurídico de seu território.</li></ul></div></details></div>
+<div class="flash-grid">
+<details class="flash terra" data-card="8"><summary><span>Uso comum dos recursos</span><small>Consultar conceito e exemplos</small></summary><div class="flash-answer"><h4>O que é?</h4><p>Forma de organização do acesso e da utilização de recursos naturais ou produtivos compartilhados por uma coletividade, segundo determinados direitos, normas e relações de pertencimento.</p><h4>Como funciona?</h4><p>Os participantes podem estabelecer regras sobre quem utiliza os recursos, em quais períodos e sob quais condições. O uso comum não exige que todos os recursos possuam propriedade coletiva formal, nem significa acesso ilimitado ou ausência de normas.</p><h4>Exemplos</h4><ul class="flash-examples"><li>Uma comunidade rural pode estabelecer regras coletivas para utilizar uma área de pastagem compartilhada, evitando que apenas algumas famílias concentrem seus benefícios.</li><li>Uma comunidade pesqueira pode organizar o acesso a determinados espaços de captura mediante acordos sobre os períodos de utilização e as práticas permitidas, respeitando a legislação aplicável.</li></ul></div></details></div>
+<p class="prose" data-source="27">A relação entre território e produção é material. Se uma família perde o acesso à área de cultivo ou um grupo pesqueiro perde os espaços necessários ao embarque, à captura e à conservação do pescado, <em class="ed-relacao">a continuidade do trabalho pode ser comprometida mesmo que os instrumentos e conhecimentos permaneçam disponíveis.</em> <u class="ed-argumento">O controle territorial é, portanto, também uma questão de controle das condições de produção.</u></p>
+<h3 data-source="28">3.1 O que os dados demográficos permitem compreender?</h3>
+<div class="panel stats"><span class="eyebrow">Brasil | Censo Demográfico 2022</span>
+<h4>População, território e reconhecimento</h4>
+<div class="metrics">
+<div><strong>1.694.836</strong><span>Pessoas indígenas</span></div>
+<div><strong>1.330.186</strong><span>Pessoas quilombolas</span></div></div>
+<h4>Residência em territórios oficialmente delimitados</h4>
+<div aria-label="12,61% dentro dos territórios oficialmente delimitados e 87,39% fora" class="bar" role="img"><span class="wine" style="width:12.61%"></span><span class="sand" style="width:87.39%"></span></div>
+<div class="bar-key"><span><i class="wine"></i>12,61% dentro (167.769 pessoas)</span><span><i class="sand"></i>87,39% fora</span></div>
+<h4>Localização do domicílio da população quilombola</h4>
+<div aria-label="61,7% rural, 38,3% urbana" class="bar" role="img"><span class="olive" style="width:61.7%"></span><span class="river" style="width:38.3%"></span></div>
+<div class="bar-key"><span><i class="olive"></i>61,7% rural</span><span><i class="river"></i>38,3% urbana</span></div>
+<p class="source-note">IBGE, Censo Demográfico 2022, divulgação consolidada. Elaboração gráfica própria. As duas distribuições não são cruzamentos entre si.</p></div>
+<div aria-label="Indicador (Censo 2022)" class="table-wrap" role="region" tabindex="0">
+<table data-source="29">
+<thead>
+<tr><th scope="col">Indicador (Censo 2022)</th><th scope="col">Resultado</th><th scope="col">Leitura sociológica</th></tr></thead>
+<tbody>
+<tr><th scope="row">Pessoas indígenas residentes</th><td>1.694.836</td><td>Contagem populacional, não de trabalhadores.</td></tr>
+<tr><th scope="row">Pessoas quilombolas residentes</th><td>1.330.186</td><td>Resultado consolidado divulgado em 2025.</td></tr>
+<tr><th scope="row">Quilombolas em territórios oficialmente delimitados</th><td>12,61%</td><td>Residência em área com delimitação formal; não mede todos os vínculos territoriais.</td></tr>
+<tr><th scope="row">Quilombolas em áreas rurais</th><td>61,7%</td><td>Situação do domicílio, não ocupação profissional.</td></tr></tbody></table></div>
+<p class="source-note" data-source="30">Fonte: IBGE, Censo Demográfico 2022, Brasil Indígena e Brasil Quilombola; divulgação por situação urbana ou rural de maio de 2025. Percentual territorial: 167.769 de 1.330.186 pessoas, arredondado. A delimitação considerada na coleta corresponde à situação formal de 31/07/2022.</p>
+<p class="prose" data-source="31">Os dados revelam diversidade de localização e tornam visível uma população historicamente pouco representada nas estatísticas oficiais. Não autorizam concluir que todas as pessoas residentes fora de territórios delimitados perderam seus direitos, nem que morar em área rural seja sinônimo de exercer trabalho agrícola. <em class="ed-relacao">O reconhecimento estatal de um território e os vínculos sociais que constituem esse território são dimensões relacionadas, mas distintas.</em></p><a class="toplink" href="#inicio">Voltar ao topo ↑</a></div></details>
+<!-- TÓPICO 04 | Conhecimentos, tecnologias e sistemas produtivos -->
+<details class="topic" id="topico-04">
+<summary><span class="num">04</span>
+<h2>Conhecimentos, tecnologias e sistemas produtivos</h2></summary>
+<div class="topic-content"><!-- Passo 12: complementações aprovadas e/ou flashcards consolidados neste tópico. -->
+<p class="prose" data-source="34">Os <strong class="ed-conceito">conhecimentos tradicionais</strong> não são apenas informações preservadas do passado. São <strong class="ed-conceito">saberes transmitidos e recriados nas práticas de trabalho e nas relações entre gerações</strong>. Incluem competências de identificação de recursos, escolha de materiais, cultivo, processamento, navegação e manejo, cuja eficácia depende da experiência e das condições locais. Por isso, <u class="ed-argumento">distinguir tradição de inovação como se fossem necessariamente opostas impede compreender a dinâmica dessas atividades.</u></p>
+<div class="flash-grid">
+<details class="flash vinho" data-card="9"><summary><span>Conhecimentos tradicionais</span><small>Consultar conceito e exemplos</small></summary><div class="flash-answer"><h4>O que é?</h4><p>Conjunto de saberes, técnicas, práticas e interpretações produzidos, transmitidos e recriados por coletividades ao longo de suas experiências históricas.</p><h4>Como funciona?</h4><p>Esses conhecimentos são desenvolvidos mediante a observação, a experimentação, a memória, a aprendizagem coletiva e as relações com o território. Podem incorporar novas técnicas e instrumentos sem perder sua vinculação às experiências sociais que os constituem.</p><h4>Exemplos</h4><ul class="flash-examples"><li>Povos indígenas do Rio Negro desenvolvem conhecimentos relacionados às variedades de mandioca, ao cultivo e aos procedimentos necessários à transformação da mandioca brava em alimentos.</li><li>Em Baía Formosa (RN), conhecimentos dos pescadores sobre os espaços utilizados na pesca artesanal foram incorporados a uma experiência de mapeamento participativo com tecnologias digitais.</li></ul></div></details></div>
+<h3 data-source="35">4.1 O sistema agrícola indígena do Rio Negro (AM)</h3>
+<p class="prose" data-source="36">O <strong class="ed-conceito">Sistema Agrícola Tradicional do Rio Negro</strong> foi registrado pelo Iphan em 2010, por solicitação da Associação das Comunidades Indígenas do Médio Rio Negro. O registro e o dossiê institucional articulam cultivos, manejo, instrumentos, alimentação e conhecimentos. A mandioca brava permite compreender essa articulação: a produção de alimentos envolve <em class="ed-relacao">o conhecimento de variedades, o trabalho na roça e procedimentos de transformação</em>, e não somente a obtenção de uma matéria-prima (Iphan, 2019).</p>
+<div class="panel">
+<h4>Do cultivo à circulação de alimentos</h4>
+<div class="flow">
+<div>Roça e cultivo</div><span aria-hidden="true" class="arrow">→</span>
+<div>Colheita</div><span aria-hidden="true" class="arrow">→</span>
+<div>Transformação</div><span aria-hidden="true" class="arrow">→</span>
+<div>Circulação</div></div>
+<p class="source-note">Fonte: Iphan (2019). Elaboração própria.</p></div>
+<div class="document-grid">
+<aside class="doc-link"><span class="eyebrow">Documento / acervo</span>
+<h4>Rio Negro: roça e floresta</h4>
+<p>Ensaio fotográfico de Fellipe Abreu/National Geographic, publicado pelo ISA.</p><a href="https://www.socioambiental.org/noticias-socioambientais/rio-negro-expedicao-registra-roca-floresta-indigena-e-efeitos-da" rel="noopener noreferrer" target="_blank">Consultar fonte original ↗</a></aside>
+<aside class="doc-link"><span class="eyebrow">Documento / acervo</span>
+<h4>Sistema Agrícola Tradicional do Rio Negro</h4>
+<p>Dossiê Iphan 19: instrumentos, práticas e conhecimentos.</p><a href="https://bibliotecadigital.iphan.gov.br/items/137f5cab-ae0b-4ebf-b345-49c75ceb7518" rel="noopener noreferrer" target="_blank">Consultar fonte original ↗</a></aside>
+<aside class="doc-link"><span class="eyebrow">Documento / acervo</span>
+<h4>Trabalho agrícola e paisagem florestal</h4>
+<p>Fotografia de Laure Emperaire, acervo Iphan.</p><a href="https://bcr.iphan.gov.br/midias-registro/fotografia-sistema-agricola-tradicional-do-rio-negro-am/" rel="noopener noreferrer" target="_blank">Consultar fonte original ↗</a></aside></div>
+<p class="prose" data-source="37">O que se transmite, nesse sistema, não é apenas um conjunto de técnicas isoladas, mas <em class="ed-relacao">conhecimentos ligados a relações sociais e ambientais</em>. A manutenção da agricultura exige condições para cultivar, compartilhar e aprender. <u class="ed-argumento">A diversidade de povos e lugares abrangidos pelo sistema impede tratá-lo como um modo de produção indígena universal.</u></p>
+<h3 data-source="38">4.2 Comunidades quilombolas do Vale do Ribeira (SP/PR)</h3>
+<p class="prose" data-source="39">O <strong class="ed-conceito">Sistema Agrícola Tradicional das Comunidades Quilombolas do Vale do Ribeira</strong>, registrado em 2018, oferece um segundo caso para compreender a relação entre agricultura, memória, história territorial e conhecimentos. A produção não pode ser separada da trajetória histórica das comunidades e dos espaços onde as práticas são realizadas. Os dois sistemas agrícolas reconhecidos pelo Iphan permitem <em class="ed-relacao">comparar formas de continuidade dos saberes sem apagar diferenças entre as histórias indígenas e quilombolas.</em></p>
+<div class="feature">
+<figure class="document-photo" data-visual="vis14"><a class="image-link" href="https://upload.wikimedia.org/wikipedia/commons/c/c2/Capela_de_Nossa_Senhora_do_Ros%C3%A1rio_dos_Homens_Pretos_de_Ivaporunduva_%2820698009460%29.jpg" rel="noopener noreferrer" target="_blank"><img alt="Comunidade de Ivaporunduva, em frente à capela, 2005. Contextualização da organização comunitária, não registro de técnica agrícola." decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/c/c2/Capela_de_Nossa_Senhora_do_Ros%C3%A1rio_dos_Homens_Pretos_de_Ivaporunduva_%2820698009460%29.jpg"/></a>
+<div class="image-fallback" hidden="">Fotografia disponível na <a href="https://commons.wikimedia.org/wiki/File:Capela_de_Nossa_Senhora_do_Ros%C3%A1rio_dos_Homens_Pretos_de_Ivaporunduva_%2820698009460%29.jpg" rel="noopener noreferrer" target="_blank">ficha original do acervo</a>.</div>
+<figcaption>Comunidade de Ivaporunduva, em frente à capela, 2005. Contextualização da organização comunitária, não registro de técnica agrícola.<small>Bruno Dias Weis/ISA · <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener noreferrer" target="_blank">CC BY-SA 2.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Capela_de_Nossa_Senhora_do_Ros%C3%A1rio_dos_Homens_Pretos_de_Ivaporunduva_%2820698009460%29.jpg" rel="noopener noreferrer" target="_blank">Ficha e arquivo original</a>. Sem alteração da imagem.</small></figcaption></figure>
+<div class="document-grid">
+<aside class="doc-link"><span class="eyebrow">Documento / acervo</span>
+<h4>Variedades na feira de trocas, 2017</h4>
+<p>Fotografia de Alexandre Kishimoto/ISA, acervo Iphan.</p><a href="https://bcr.iphan.gov.br/wp-content/uploads/tainacan-items/65998/69870/VARIEDADES-EXPOSTAS-NA-FEIRA-DE-TROCAS-DE-MUDAS-E-SEMENTES-QUILOMBOLAS-Foto-ALEXANDRE-KISHIMOTO_ISA-scaled-1-1.jpg" rel="noopener noreferrer" target="_blank">Consultar fonte original ↗</a></aside>
+<aside class="doc-link"><span class="eyebrow">Documento / acervo</span>
+<h4>Cestaria de cipós e taquara</h4>
+<p>Fotografia de Anna Maria Andrade/ISA, acervo Iphan.</p><a href="https://bcr.iphan.gov.br/midias-registro/fotografia-sistema-agricola-de-comunidades-quilombolas-do-vale-do-ribeira-2/" rel="noopener noreferrer" target="_blank">Consultar fonte original ↗</a></aside></div></div>
+<h3 data-source="40">4.3 Contracolonização, pensamento orgânico e sociobiodiversidade</h3>
+<div class="portrait-layout">
+<figure class="document-photo portrait" data-visual="bispo"><a class="image-link" href="https://upload.wikimedia.org/wikipedia/commons/b/bd/Nego_Bispo.jpg" rel="noopener noreferrer" target="_blank"><img alt="Antônio Bispo dos Santos, registro audiovisual de 2015." decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/b/bd/Nego_Bispo.jpg"/></a>
+<div class="image-fallback" hidden="">Fotografia disponível na <a href="https://commons.wikimedia.org/wiki/File:Nego_Bispo.jpg" rel="noopener noreferrer" target="_blank">ficha original do acervo</a>.</div>
+<figcaption>Antônio Bispo dos Santos, registro audiovisual de 2015.<small>Coletivo Catarse · <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer" target="_blank">CC BY 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Nego_Bispo.jpg" rel="noopener noreferrer" target="_blank">Ficha e arquivo original</a>. Sem alteração da imagem.</small></figcaption></figure>
+<div>
+<p class="prose">Antônio Bispo dos Santos (2015) denomina <strong class="ed-conceito">contracolonização</strong> os processos de resistência e defesa dos territórios, dos conhecimentos, dos símbolos e dos modos de vida dos povos que enfrentam a dominação colonial.</p>
+<p class="prose">A contracolonização não se limita à oposição direta aos colonizadores. Manifesta-se também na continuidade e na recriação de formas próprias de produzir, compartilhar conhecimentos e organizar a vida coletiva. Defender uma área de cultivo comunitário ou assegurar o acesso aos recursos necessários ao extrativismo pode constituir, em determinados contextos, uma forma de enfrentar processos de expropriação e imposição de modelos econômicos externos.</p>
+<p class="prose">Essa perspectiva permite compreender os povos indígenas e quilombolas não apenas como populações atingidas pela expansão colonial e capitalista, mas como sujeitos produtores de conhecimentos, projetos políticos e alternativas de organização social.</p>
+</div></div><div class="flash-grid"><details class="flash vinho" data-card="10"><summary><span>Contracolonização</span><small>Consultar conceito e exemplos</small></summary><div class="flash-answer"><h4>O que é?</h4><p>Conceito desenvolvido por Antônio Bispo dos Santos para compreender os processos de resistência e luta dos povos em defesa de seus territórios, conhecimentos, símbolos e modos de vida diante da dominação colonial.</p><h4>Como funciona?</h4><p>A contracolonização manifesta-se tanto no enfrentamento da expropriação territorial quanto na continuidade e na recriação de formas próprias de produzir, compartilhar conhecimentos e organizar a existência. Essas práticas contestam a imposição de modelos econômicos e culturais que procuram substituir ou subordinar os modos de vida desses povos.</p><h4>Exemplos</h4><ul class="flash-examples"><li>A campanha Babaçu Livre, organizada pelas quebradeiras de coco babaçu, defende o acesso aos recursos florestais e a continuidade de seus modos de vida diante das restrições territoriais.</li><li>Uma comunidade indígena pode enfrentar a imposição de monoculturas comerciais em seu território, defendendo seus sistemas agrícolas, suas variedades cultivadas e suas formas coletivas de organização do trabalho.</li></ul></div></details></div><p class="prose">Bispo dos Santos distingue os <strong class="ed-conceito">saberes orgânicos dos saberes sintéticos</strong>. Os primeiros estão associados às experiências que constituem o ser, às relações comunitárias e à interação entre diferentes formas de vida. Os segundos são relacionados, em sua crítica, aos processos de acumulação, domínio e transformação da natureza em recursos apropriáveis.</p>
+<p class="prose">Essa distinção questiona as finalidades do conhecimento. Conhecer uma floresta para estabelecer relações que assegurem a continuidade da vida não corresponde necessariamente a conhecê-la para ampliar a extração de matérias-primas e a acumulação de riqueza.</p>
+<p class="prose">A crítica de Bispo dos Santos não implica rejeitar todos os instrumentos científicos ou tecnológicos. O problema reside nas relações de poder que orientam sua utilização e na imposição de conhecimentos que desqualificam ou subordinam outras formas de compreender o mundo. Não se trata de atribuir um único pensamento a todas as comunidades.</p><div class="panel consolidation-panel"><h4>Conhecimento e finalidades da existência</h4><div class="comparison-grid"><div class="panel"><h4>Pensamento orgânico</h4><ul><li>Ênfase no ser</li><li>Relações comunitárias</li><li>Conhecimento vinculado à vida</li><li>Continuidade das relações territoriais</li></ul></div><div class="panel"><h4>Pensamento sintético</h4><ul><li>Ênfase no ter</li><li>Acumulação</li><li>Conhecimento voltado ao domínio</li><li>Apropriação dos recursos</li></ul></div></div><p class="source-note">Fonte: Bispo dos Santos, entrevista à revista Coletiva. Distinção baseada em sua elaboração crítica; não constitui uma classificação universal de todos os conhecimentos científicos ou comunitários.</p></div><div class="flash-grid">
+<details class="flash oliva" data-card="11"><summary><span>Pensamento orgânico</span><small>Consultar conceito e exemplos</small></summary><div class="flash-answer"><h4>O que é?</h4><p>Na perspectiva contracolonial de Antônio Bispo dos Santos, o pensamento orgânico é uma forma de produzir conhecimentos vinculada à existência, às experiências coletivas e às relações entre os seres humanos e as demais formas de vida.</p><h4>Como funciona?</h4><p>O conhecimento constitui-se na participação nas práticas comunitárias e nas relações estabelecidas com o território. Bispo dos Santos contrapõe essa perspectiva aos saberes que denomina sintéticos, associados à primazia do ter sobre o ser. Sua reflexão questiona as hierarquias coloniais que desqualificam os conhecimentos produzidos pelos povos tradicionais.</p><h4>Exemplos</h4><ul class="flash-examples"><li>Uma agricultora quilombola pode orientar o cultivo a partir dos conhecimentos compartilhados sobre o solo, as plantas, os ciclos das chuvas e as necessidades da coletividade.</li><li>Uma comunidade pode organizar a coleta de frutos considerando não apenas sua comercialização, mas também a continuidade das plantas, a alimentação das famílias e a reprodução das relações comunitárias.</li></ul></div></details></div>
+<div class="portrait-layout">
+<figure class="document-photo portrait" data-visual="krenak"><a class="image-link" href="https://upload.wikimedia.org/wikipedia/commons/4/41/Ailton_Krenak_%285269420566%29.jpg" rel="noopener noreferrer" target="_blank"><img alt="Ailton Krenak, 24 de junho de 2010." decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/4/41/Ailton_Krenak_%285269420566%29.jpg"/></a>
+<div class="image-fallback" hidden="">Fotografia disponível na <a href="https://commons.wikimedia.org/wiki/File:Ailton_Krenak_%285269420566%29.jpg" rel="noopener noreferrer" target="_blank">ficha original do acervo</a>.</div>
+<figcaption>Ailton Krenak, 24 de junho de 2010.<small>Garapa/Produção Cultural no Brasil · <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener noreferrer" target="_blank">CC BY-SA 2.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Ailton_Krenak_%285269420566%29.jpg" rel="noopener noreferrer" target="_blank">Ficha e arquivo original</a>. Sem alteração da imagem.</small></figcaption></figure>
+<div>
+<p class="prose" data-source="42"><strong class="ed-conceito">Sociobiodiversidade é uma categoria útil para investigar a articulação entre diversidade biológica, conhecimentos e modos de vida.</strong> Ailton Krenak (2020), por sua vez, critica ideais de progresso que separam humanidade e natureza. Uma floresta ou um rio pode possuir importância para a vida coletiva que não se esgota no preço de seus produtos. <u class="ed-argumento">Essa perspectiva questiona a redução do território a estoque de matérias-primas</u>, sem presumir que todos os grupos tenham uma relação idêntica com o ambiente.</p>
+<div class="flash-grid">
+<details class="flash azul" data-card="12"><summary><span>Sociobiodiversidade</span><small>Consultar conceito e exemplos</small></summary><div class="flash-answer"><h4>O que é?</h4><p>Categoria que expressa as relações entre a diversidade biológica e a diversidade sociocultural, considerando os conhecimentos, as práticas produtivas e os modos de vida associados aos ambientes.</p><h4>Como funciona?</h4><p>As coletividades desenvolvem conhecimentos e práticas relacionados à utilização, ao manejo e à transformação dos recursos naturais. Essas relações podem contribuir para a manutenção de variedades agrícolas, paisagens e recursos, dependendo das condições sociais e ambientais em que ocorrem.</p><h4>Exemplos</h4><ul class="flash-examples"><li>O Sistema Agrícola Tradicional do Rio Negro articula variedades cultivadas, conhecimentos indígenas, instrumentos de trabalho e práticas alimentares.</li><li>As feiras de troca de sementes e mudas das comunidades quilombolas do Vale do Ribeira possibilitam a circulação de variedades agrícolas e dos conhecimentos associados ao seu cultivo.</li></ul></div></details></div></div></div>
+<p class="source-note" data-source="43">Fontes documentais: dossiê do Rio Negro (Iphan, 2019) e ficha de registro do Vale do Ribeira (Iphan, 2018).</p><a class="toplink" href="#inicio">Voltar ao topo ↑</a></div></details>
+<!-- TÓPICO 05 | O trabalho nas comunidades pesqueiras potiguares -->
+<details class="topic" id="topico-05">
+<summary><span class="num">05</span>
+<h2>O trabalho nas comunidades pesqueiras potiguares</h2></summary>
+<div class="topic-content"><!-- Passo 12: complementações aprovadas e/ou flashcards consolidados neste tópico. -->
+<p class="prose" data-source="46">A <strong class="ed-conceito">pesca artesanal</strong> permite aproximar a discussão da realidade do Rio Grande do Norte. Para compreender uma atividade pesqueira não basta observar o momento da captura. É necessário considerar <em class="ed-relacao">os conhecimentos das águas, os espaços de apoio, a conservação do produto, as formas de comercialização</em> e as relações entre as pessoas que participam do trabalho.</p>
+<h3 data-source="47">5.1 Maxaranguape: a cartografia do território pesqueiro</h3>
+<p class="prose" data-source="48">Bonfá Neto e Santos (2024) analisaram <strong class="ed-conceito">territorialidades pesqueiras</strong> por meio de observação participante, entrevistas e cartografia social. Uma oficina realizada em Caraúbas, em janeiro de 2021, integrou o processo de elaboração de mapas que identificam lugares de pesca, ranchos e elementos da infraestrutura necessária à atividade. Os mapas mostram que <u class="ed-argumento">o território pesqueiro não se limita ao mar: abrange também espaços costeiros indispensáveis ao trabalho.</u></p>
+<div class="document-grid">
+<aside class="doc-link"><span class="eyebrow">Documento / acervo</span>
+<h4>Mapas 2 e 3: território pesqueiro</h4>
+<p>Desenho participativo e representação digital; consultar figuras e fotografia da oficina no artigo original.</p><a href="https://doi.org/10.11606/issn.2179-0892.geousp.2024.221533pt" rel="noopener noreferrer" target="_blank">Consultar fonte original ↗</a></aside></div>
+<p class="prose" data-source="49"><strong class="ed-conceito">A cartografia social participativa permite representar informações e relações espaciais a partir das experiências dos sujeitos envolvidos.</strong> A comparação entre mapas oficiais e mapas produzidos com pescadores pode tornar visíveis usos do espaço que não aparecem em representações administrativas. <em class="ed-relacao">O estudo é localizado e qualitativo; não mede toda a produção nem a renda de pescadores do estado.</em></p>
+<div class="flash-grid">
+<details class="flash terra" data-card="13"><summary><span>Cartografia social participativa</span><small>Consultar conceito e exemplos</small></summary><div class="flash-answer"><h4>O que é?</h4><p>Procedimento de produção de mapas que incorpora os conhecimentos, as experiências e as interpretações das coletividades sobre os territórios em que vivem e trabalham.</p><h4>Como funciona?</h4><p>Os participantes identificam lugares, recursos, trajetos e conflitos relevantes para suas atividades. Essas informações podem ser representadas em desenhos, mapas impressos ou sistemas digitais, permitindo tornar visíveis relações territoriais pouco registradas nos mapas convencionais. O mapeamento participativo não equivale à demarcação jurídica de um território.</p><h4>Exemplos</h4><ul class="flash-examples"><li>Em Caraúbas, município de Maxaranguape (RN), uma oficina realizada em 2021 contribuiu para a elaboração de mapas que identificaram lugares de pesca e estruturas de apoio à atividade.</li><li>Em Baía Formosa (RN), pesquisadores articularam informações fornecidas pelos pescadores, sistemas de informação geográfica e validação comunitária para representar conhecimentos relacionados à pesca artesanal.</li></ul></div></details></div>
+<p class="source-note" data-source="50">Recurso documental: mapas 2 e 3 do artigo de Bonfá Neto e Santos (2024). A leitura deve associar pontos de captura e infraestrutura, não confundir mapa participativo com demarcação oficial.</p>
+<h3 data-source="51">5.2 Baía Formosa: conhecimentos tradicionais e tecnologia digital</h3>
+<p class="prose" data-source="52">Soares e Farias (2024) descrevem uma experiência de <strong class="ed-conceito">mapeamento participativo</strong> que articula informações fornecidas por pescadores, tratamento digital em sistemas de informação geográfica e validação comunitária. O caso ajuda a compreender que <em class="ed-relacao">o conhecimento dos pescadores pode orientar o emprego de ferramentas digitais, e não ser simplesmente substituído por elas.</em> Um mapa só consegue representar adequadamente certos usos do espaço quando os sujeitos que os conhecem participam da produção e da interpretação das informações.</p>
+<div class="panel">
+<h4>Conhecimentos tradicionais e tecnologia digital</h4>
+<div class="flow">
+<div>Conhecimentos dos pescadores</div><span aria-hidden="true" class="arrow">→</span>
+<div>Sistemas de informação geográfica</div><span aria-hidden="true" class="arrow">→</span>
+<div>Validação comunitária</div></div>
+<p class="source-note">Fonte: Soares e Farias (2024). Elaboração própria.</p></div>
+<div class="document-grid">
+<aside class="doc-link"><span class="eyebrow">Documento / acervo</span>
+<h4>Mapeamento de Baía Formosa</h4>
+<p>Estudo de Soares e Farias (2024).</p><a href="https://www.periodicos.unimontes.br/verdegrande/article/view/7729" rel="noopener noreferrer" target="_blank">Consultar fonte original ↗</a></aside></div>
+<h3 data-source="53">5.3 Grossos: mariscagem, trabalho e reconhecimento</h3>
+<p class="prose" data-source="54">Maia et al. (2024) relatam uma experiência de extensão com marisqueiras da Costa Branca do Rio Grande do Norte. A pesquisa aborda dificuldades relacionadas à <strong class="ed-conceito">renda e à saúde ocupacional</strong> das participantes. O trabalho das marisqueiras evidencia que <u class="ed-argumento">uma atividade economicamente relevante para as famílias pode permanecer insuficientemente reconhecida.</u> A análise deve considerar a organização da atividade, os recursos acessados e a posição das trabalhadoras na circulação dos produtos, sem generalizar os resultados para todas as mulheres da pesca artesanal.</p><aside class="big-number"><span class="eyebrow">Pesquisa empírica | Grossos (RN)</span><strong>Mais de 30 anos</strong><p>Tempo de atuação na mariscagem da maioria das participantes da pesquisa.</p><p>O resultado evidencia a continuidade dessa atividade na trajetória profissional das entrevistadas e sua importância para a manutenção econômica das famílias.</p><p class="source-note">Fonte: <a href="https://doi.org/10.59776/2318-2350.2024.7075" rel="noopener noreferrer" target="_blank">Maia et al. (2024)</a>. Resultado restrito às participantes do estudo.</p></aside>
+<div class="document-grid">
+<aside class="doc-link"><span class="eyebrow">Documento / acervo</span>
+<h4>Gente da Maré</h4>
+<p>Pesquisa e extensão, Editora UFERSA.</p><a href="https://edufersa.ufersa.edu.br/gente-da-mare/" rel="noopener noreferrer" target="_blank">Consultar fonte original ↗</a></aside>
+<aside class="doc-link"><span class="eyebrow">Documento / acervo</span>
+<h4>Mariscagem em Grossos</h4>
+<p>Registro da associação de pescadoras e artesãs, TV Areia Branca.</p><a href="https://tvareiabranca.com.br/detalhes/associacao-de-pescadoras-de-grossos-fortalece-mariscagem-e-a-pesca-artesanal/" rel="noopener noreferrer" target="_blank">Consultar fonte original ↗</a></aside>
+<aside class="doc-link"><span class="eyebrow">Documento / acervo</span>
+<h4>Reconhecimento da área de extração</h4>
+<p>Galeria documental da Prefeitura de Grossos.</p><a href="https://grossos.rn.gov.br/grossos-e-a-primeira-area-apta-a-extracao-de-moluscos-do-norte-e-nordeste/" rel="noopener noreferrer" target="_blank">Consultar fonte original ↗</a></aside></div>
+<p class="prose" data-source="55">Nos três casos, <u class="ed-argumento">os conhecimentos são recursos produtivos, mas sua existência não garante autonomia.</u> Esta depende também das condições territoriais, do reconhecimento das atividades e da capacidade de participar das decisões que afetam o trabalho.</p><a class="toplink" href="#inicio">Voltar ao topo ↑</a></div></details>
+<!-- TÓPICO 06 | Mercado, direitos e autonomia produtiva -->
+<details class="topic" id="topico-06">
+<summary><span class="num">06</span>
+<h2>Mercado, direitos e autonomia produtiva</h2></summary>
+<div class="topic-content"><!-- Passo 12: complementações aprovadas e/ou flashcards consolidados neste tópico. -->
+<p class="prose" data-source="58"><em class="ed-relacao">A participação no mercado não é incompatível com práticas comunitárias.</em> A questão é identificar em que condições se realiza a comercialização. Uma comunidade pode ampliar suas possibilidades de decisão ao organizar a venda de produtos; também pode ficar subordinada a compradores, intermediários ou agentes que controlam recursos necessários à produção. <strong class="ed-conceito">Autonomia produtiva significa capacidade relativa de decidir como, para quem e em quais condições produzir, não isolamento econômico.</strong></p>
+<div class="flash-grid">
+<details class="flash vinho" data-card="14"><summary><span>Autonomia produtiva</span><small>Consultar conceito e exemplos</small></summary><div class="flash-answer"><h4>O que é?</h4><p>Capacidade relativa de indivíduos ou coletividades decidirem sobre as finalidades, os recursos, a organização e as condições de realização de suas atividades produtivas.</p><h4>Como funciona?</h4><p>A autonomia depende do acesso ao território, aos instrumentos de trabalho, aos conhecimentos, aos canais de comercialização e às possibilidades de organização coletiva. Participar do mercado não elimina necessariamente a autonomia, assim como produzir coletivamente não garante independência econômica.</p><h4>Exemplos</h4><ul class="flash-examples"><li>Agricultores podem organizar uma cooperativa para negociar coletivamente a venda da produção e reduzir sua dependência de compradores individuais.</li><li>A organização política das quebradeiras de coco babaçu busca assegurar o acesso às palmeiras, condição necessária para ampliar sua capacidade de decisão sobre o trabalho.</li></ul></div></details></div><p class="prose">A <strong class="ed-conceito">subordinação econômica</strong> não exige que os trabalhadores sejam empregados assalariados de uma empresa. Ela pode ocorrer quando outros agentes controlam os recursos, o financiamento ou os canais de comercialização necessários à atividade produtiva.</p>
+<p class="prose">Pescadores que possuem suas embarcações, por exemplo, podem depender de compradores que antecipam recursos para a realização da pesca e condicionam o financiamento à venda exclusiva da produção. Nessa situação, os trabalhadores organizam diretamente a atividade, mas possuem menor capacidade de decidir sobre os preços e a comercialização.</p>
+<p class="prose">Por isso, compreender a autonomia exige investigar tanto a organização interna do trabalho quanto as relações econômicas estabelecidas com outros agentes.</p><div class="flash-grid"><details class="flash oliva" data-card="15"><summary><span>Subordinação econômica</span><small>Consultar conceito e exemplos</small></summary><div class="flash-answer"><h4>O que é?</h4><p>Relação de dependência na qual indivíduos ou coletividades possuem sua capacidade de decisão econômica limitada pelo poder de outros agentes que controlam recursos, crédito, preços ou canais de comercialização.</p><h4>Como funciona?</h4><p>Mesmo quando os trabalhadores possuem seus instrumentos e organizam diretamente suas atividades, podem depender de compradores, proprietários ou intermediários que estabelecem condições desfavoráveis de produção e venda. Essa dependência pode restringir sua autonomia e a parcela dos resultados econômicos que conseguem obter.</p><h4>Exemplos</h4><ul class="flash-examples"><li>Pescadores artesanais podem depender de um único comprador que fornece gelo e combustível em troca da venda exclusiva do pescado por preços definidos por ele.</li><li>Quebradeiras de coco babaçu podem ter sua capacidade de produção limitada quando proprietários de terras controlam o acesso às palmeiras e impõem condições para a retirada dos frutos.</li></ul></div></details></div>
+<h3 data-source="59">6.1 As quebradeiras de coco babaçu</h3>
+<p class="prose" data-source="60">O Movimento Interestadual das Quebradeiras de Coco Babaçu (MIQCB) articula reivindicações relacionadas ao <strong class="ed-conceito">acesso às palmeiras, à defesa territorial e à autonomia econômica e política das trabalhadoras</strong>. A Reserva Extrativista Chapada Limpa, no Maranhão, exemplifica institucionalmente atividades de coleta de babaçu e outros frutos. O trabalho envolve recursos florestais, conhecimentos de extração e processamento, relações de comercialização e organização coletiva. <em class="ed-relacao">A perda de acesso aos babaçuais pode comprometer as condições de realização desse trabalho.</em></p><div class="panel consolidation-panel"><h4>Babaçu Livre: vida, território e luta</h4><p class="prose">A campanha Babaçu Livre articula reivindicações pelo acesso aos babaçuais e pela proteção das palmeiras diante de práticas que ameaçam a continuidade do extrativismo. Essas reivindicações demonstram que o controle da terra e dos recursos florestais também determina as possibilidades de realização do trabalho.</p><p class="source-note">Fonte: <a href="https://miqcb.org.br/lancamento-da-campanha-babacu-livre-vida-territorio-e-luta/" rel="noopener noreferrer" target="_blank">MIQCB, campanha Babaçu Livre</a>. Documento de reivindicação política das trabalhadoras.</p></div>
+<div class="photo-grid">
+<figure class="document-photo" data-visual="vis19"><a class="image-link" href="https://upload.wikimedia.org/wikipedia/commons/e/e0/Quebradeira_de_C%C3%B4co_Baba%C3%A7u1_-_Brasil_-_Tocantins_-_Pequizeiro.jpg" rel="noopener noreferrer" target="_blank"><img alt="Quebradeira de coco babaçu em Pequizeiro (TO), 2006." decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/e/e0/Quebradeira_de_C%C3%B4co_Baba%C3%A7u1_-_Brasil_-_Tocantins_-_Pequizeiro.jpg"/></a>
+<div class="image-fallback" hidden="">Fotografia disponível na <a href="https://commons.wikimedia.org/wiki/File:Quebradeira_de_C%C3%B4co_Baba%C3%A7u1_-_Brasil_-_Tocantins_-_Pequizeiro.jpg" rel="noopener noreferrer" target="_blank">ficha original do acervo</a>.</div>
+<figcaption>Quebradeira de coco babaçu em Pequizeiro (TO), 2006.<small>JcPietro · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Quebradeira_de_C%C3%B4co_Baba%C3%A7u1_-_Brasil_-_Tocantins_-_Pequizeiro.jpg" rel="noopener noreferrer" target="_blank">Ficha e arquivo original</a>. Sem alteração da imagem.</small></figcaption></figure>
+<figure class="document-photo" data-visual="vis18"><a class="image-link" href="https://upload.wikimedia.org/wikipedia/commons/4/4a/Breking_babassu.jpg" rel="noopener noreferrer" target="_blank"><img alt="Amêndoas de babaçu em Itapecuru-Mirim (MA), data não confirmada." decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Breking_babassu.jpg"/></a>
+<div class="image-fallback" hidden="">Fotografia disponível na <a href="https://commons.wikimedia.org/wiki/File:Breking_babassu.jpg" rel="noopener noreferrer" target="_blank">ficha original do acervo</a>.</div>
+<figcaption>Amêndoas de babaçu em Itapecuru-Mirim (MA), data não confirmada.<small>Marcelo Cavallari · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Breking_babassu.jpg" rel="noopener noreferrer" target="_blank">Ficha e arquivo original</a>. Sem alteração da imagem.</small></figcaption></figure></div>
+<div class="panel">
+<h4>Cadeia produtiva do babaçu</h4>
+<div class="flow">
+<div>Acesso aos babaçuais</div><span aria-hidden="true" class="arrow">→</span>
+<div>Coleta e quebra</div><span aria-hidden="true" class="arrow">→</span>
+<div>Processamento</div><span aria-hidden="true" class="arrow">→</span>
+<div>Consumo e comercialização</div></div>
+<p class="source-note">Esquema de elaboração própria.</p></div>
+<aside class="big-number"><span class="eyebrow">IBGE | PEVS 2024</span><strong>R$ 77.647.000</strong>
+<p>Valor da produção extrativa de babaçu no Brasil. Não equivale à renda líquida das trabalhadoras.</p></aside>
+<p class="prose" data-source="61">Segundo a PEVS do IBGE, o valor da produção brasileira de babaçu em 2024 foi de R$ 77.647.000. <u class="ed-argumento">Esse montante expressa valor da produção extrativa, e não lucro, salários ou renda líquida das quebradeiras.</u> O indicador também não identifica o pertencimento comunitário de cada produtor. A dimensão monetária é uma parte da análise; é igualmente necessário perguntar <em class="ed-relacao">quem controla o acesso ao recurso e como se distribuem os resultados da produção.</em></p>
+<div class="document-grid">
+<aside class="doc-link"><span class="eyebrow">Documento / acervo</span>
+<h4>Cartografia Social dos Babaçuais</h4>
+<p>Mapa divulgado pelo MIQCB em 2015.</p><a href="https://site-antigo.socioambiental.org/pt-br/noticias-socioambientais/mapa-revela-aumento-da-incidencia-de-babacuais-no-pi-to-ma-e-pa" rel="noopener noreferrer" target="_blank">Consultar fonte original ↗</a></aside>
+<aside class="doc-link"><span class="eyebrow">Documento / acervo</span>
+<h4>Audiência pública sobre os babaçuais</h4>
+<p>Fotografia de Marcos Oliveira/Agência Senado, 2016, CC BY 2.0.</p><a href="https://commons.wikimedia.org/wiki/File:CMA_-_Comiss%C3%A3o_de_Meio_Ambiente,_Defesa_do_Consumidor_e_Fiscaliza%C3%A7%C3%A3o_e_Controle_(30532502924).jpg" rel="noopener noreferrer" target="_blank">Consultar fonte original ↗</a></aside></div>
+<h3 data-source="62">6.2 Direitos territoriais, conhecimentos e etnodesenvolvimento</h3>
+<p class="prose" data-source="63">A Constituição de 1988 reconhece <strong class="ed-conceito">direitos originários indígenas</strong> sobre terras tradicionalmente ocupadas (art. 231) e a <strong class="ed-conceito">propriedade definitiva das terras ocupadas pelos remanescentes das comunidades dos quilombos</strong> (art. 68 do ADCT). <u class="ed-argumento">São regimes jurídicos distintos.</u> O Decreto nº 6.040/2007 estabelece uma política nacional para povos e comunidades tradicionais, enquanto a Convenção nº 169 da OIT, consolidada no Decreto nº 10.088/2019, prevê participação e consulta nos casos abrangidos por suas disposições.</p><div class="flash-grid"><details class="flash azul" data-card="16"><summary><span>Direitos territoriais</span><small>Consultar conceito e exemplos</small></summary><div class="flash-answer"><h4>O que é?</h4><p>Conjunto de garantias jurídicas relacionadas à ocupação, à proteção, à utilização e, conforme o regime legal aplicável, à propriedade dos territórios necessários à continuidade dos modos de vida de determinadas coletividades.</p><h4>Como funciona?</h4><p>Esses direitos estabelecem condições jurídicas para a proteção das relações territoriais e das atividades sociais, culturais e econômicas dos povos. No Brasil, os direitos territoriais indígenas e quilombolas possuem fundamentos constitucionais e regimes jurídicos distintos. Seu reconhecimento legal não garante automaticamente sua efetivação.</p><h4>Exemplos</h4><ul class="flash-examples"><li>O artigo 231 da Constituição Federal reconhece os direitos originários dos povos indígenas sobre as terras que tradicionalmente ocupam.</li><li>O artigo 68 do Ato das Disposições Constitucionais Transitórias reconhece a propriedade definitiva das terras ocupadas pelas comunidades quilombolas abrangidas por esse dispositivo.</li></ul></div></details></div>
+<p class="prose" data-source="64">Cunha (1999) problematiza a apropriação de saberes locais e a <strong class="ed-conceito">repartição de benefícios</strong>. A Lei nº 13.123/2015 disciplina, em hipóteses específicas, o acesso ao patrimônio genético e ao <strong class="ed-conceito">conhecimento tradicional associado</strong>. <u class="ed-argumento">Vender um produto não equivale necessariamente a autorizar a exploração comercial do conhecimento que permitiu desenvolvê-lo.</u> A legislação não abrange indistintamente todos os saberes nem garante pagamento automático por qualquer uso cultural.</p><p class="prose">Os conhecimentos tradicionais podem possuir valor econômico para empresas que desenvolvem medicamentos, cosméticos, alimentos e outros produtos. Entretanto, os benefícios da exploração comercial desses conhecimentos nem sempre são apropriados pelas coletividades que os produziram e conservaram.</p>
+<p class="prose">No Brasil, a Lei nº 13.123/2015 estabelece mecanismos de proteção do conhecimento tradicional associado ao patrimônio genético. Nas situações abrangidas pela legislação, o acesso a conhecimentos de origem identificável depende do consentimento prévio informado de seus provedores.</p>
+<p class="prose">A <strong class="ed-conceito">repartição de benefícios</strong> consiste na distribuição dos benefícios econômicos ou de outra natureza resultantes da exploração comercial de produtos abrangidos pela legislação. Conforme o caso, pode envolver pagamentos, acordos com os provedores do conhecimento ou outras modalidades legalmente previstas.</p>
+<p class="prose">A compra de uma matéria-prima e a repartição de benefícios são relações distintas. A primeira remunera a aquisição do produto; a segunda está relacionada à exploração econômica resultante do acesso ao patrimônio genético ou ao conhecimento tradicional associado, observadas as condições e exceções legais.</p><div class="panel consolidation-panel"><h4>Da produção do conhecimento à repartição de benefícios</h4><ol class="consolidation-flow"><li><strong>Conhecimentos coletivos</strong><span>Produção, transmissão e conservação dos saberes</span></li><li><strong>Acesso ao conhecimento</strong><span>Consentimento prévio informado quando a origem é identificável</span></li><li><strong>Desenvolvimento de produto</strong><span>Pesquisa e desenvolvimento econômico</span></li><li><strong>Exploração econômica</strong><span>Produto enquadrado nas hipóteses legais</span></li><li><strong>Repartição de benefícios</strong><span>Distribuição conforme o regime jurídico aplicável</span></li></ol><p class="source-note">Fonte: Lei nº 13.123/2015 e Decreto nº 8.772/2016. Nem todo acesso gera exploração comercial ou obrigação de repartição.</p></div><div class="flash-grid"><details class="flash azul" data-card="17"><summary><span>Repartição de benefícios</span><small>Consultar conceito e exemplos</small></summary><div class="flash-answer"><h4>O que é?</h4><p>Mecanismo jurídico e econômico destinado à distribuição justa e equitativa dos benefícios resultantes da exploração econômica de produtos desenvolvidos a partir do acesso ao patrimônio genético ou aos conhecimentos tradicionais associados, nas situações previstas em lei.</p><h4>Como funciona?</h4><p>Quando a exploração econômica de um produto se enquadra nas condições legais, seu fabricante ou produtor pode estar obrigado a repartir benefícios. No caso de conhecimentos tradicionais de origem identificável, seus provedores possuem direito à repartição mediante acordo, observadas as regras e exceções legais. Os benefícios podem assumir modalidades monetárias ou não monetárias, conforme o regime aplicável.</p><h4>Exemplos</h4><ul class="flash-examples"><li>Uma empresa de cosméticos que desenvolva um creme a partir de conhecimentos de uma comunidade quilombola sobre as propriedades de determinada planta poderá ter de negociar a repartição dos benefícios econômicos com seus provedores.</li><li>Uma indústria farmacêutica que desenvolva um medicamento a partir de conhecimentos fornecidos por uma comunidade indígena poderá estabelecer, nas condições previstas em lei, um acordo que inclua transferência de tecnologias ou capacitação técnica, além de outras obrigações aplicáveis.</li></ul></div></details></div><div class="panel consolidation-panel"><h4>Quem pode autorizar o acesso aos conhecimentos tradicionais?</h4><p class="prose">Um artigo publicado na Revista Fitos, em 2010, examinou uma experiência envolvendo a Universidade Federal do Rio de Janeiro e a Associação das Comunidades Remanescentes de Quilombos de Oriximiná. O estudo discutiu as dificuldades relacionadas à autorização de acesso aos conhecimentos tradicionais e à elaboração de um contrato de repartição de benefícios.</p>
+<p class="prose">O caso permite compreender que os conhecimentos comunitários envolvem relações de direito, negociação e reconhecimento de seus provedores.</p><p class="source-note">Fonte: <a href="https://doi.org/10.32712/2446-4775.2010.104" rel="noopener noreferrer" target="_blank">Revista Fitos (2010)</a>. O estudo antecede a Lei nº 13.123/2015 e deve ser interpretado no contexto da legislação então vigente.</p></div>
+<p class="prose" data-source="65"><strong class="ed-conceito">O etnodesenvolvimento procura orientar processos de desenvolvimento pelas prioridades e formas de organização dos próprios povos.</strong> O PAFE, instituído em 2024, e o Programa Povos da Pesca Artesanal exemplificam instrumentos de apoio à organização produtiva. <em class="ed-relacao">Sua existência não comprova a realização das metas.</em> O critério analítico permanece: em que medida as coletividades participam das decisões e preservam ou ampliam suas condições de existência?</p>
+<div class="flash-grid">
+<details class="flash terra" data-card="18"><summary><span>Etnodesenvolvimento</span><small>Consultar conceito e exemplos</small></summary><div class="flash-answer"><h4>O que é?</h4><p>Perspectiva de desenvolvimento orientada pela capacidade dos povos e comunidades de definir suas próprias prioridades econômicas, sociais, culturais e territoriais.</p><h4>Como funciona?</h4><p>As iniciativas de desenvolvimento devem considerar os conhecimentos, as formas de organização e as decisões das coletividades envolvidas. O objetivo não é impor um modelo econômico externo, mas ampliar as condições de existência e a capacidade de decisão dos próprios povos.</p><h4>Exemplos</h4><ul class="flash-examples"><li>Uma comunidade indígena pode decidir investir no beneficiamento de produtos agrícolas, escolhendo tecnologias e formas de comercialização compatíveis com suas prioridades territoriais e coletivas.</li><li>Uma comunidade quilombola pode elaborar um projeto de fortalecimento de seu sistema agrícola, definindo quais cultivos, instrumentos, conhecimentos e canais de comercialização devem receber investimentos.</li></ul></div></details></div><a class="toplink" href="#inicio">Voltar ao topo ↑</a></div></details>
+<!-- TÓPICO 07 | Continue a investigação -->
+<details class="topic" id="topico-07">
+<summary><span class="num">07</span>
+<h2>Continue a investigação</h2></summary>
+<div class="topic-content"><!-- Acesso ao caderno independente: caminho relativo real. -->
+<aside class="study-resource" aria-labelledby="study-resource-title">
+  <div class="study-resource-heading">
+    <!-- Ícone vetorial original: três cadernos sobrepostos, sem dependência externa. -->
+    <div class="study-resource-icon" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 104" focusable="false" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+        <g transform="rotate(-17 49 50)">
+          <rect x="21" y="13" width="51" height="69" rx="4" fill="#596451" stroke="var(--line)" stroke-width="1.3"/>
+          <path d="M28 15V80" stroke="#E4E7D9" stroke-width="1.4" opacity=".8"/>
+          <path d="M33 82h35" stroke="#E4E7D9" stroke-width="2"/>
+        </g>
+        <g transform="rotate(12 56 52)">
+          <rect x="33" y="19" width="51" height="69" rx="4" fill="#3F6571" stroke="var(--line)" stroke-width="1.3"/>
+          <path d="M40 21V86" stroke="#DCE6E7" stroke-width="1.4" opacity=".8"/>
+          <path d="M45 88h35" stroke="#DCE6E7" stroke-width="2"/>
+        </g>
+        <g transform="rotate(-4 53 56)">
+          <rect x="25" y="27" width="54" height="69" rx="4" fill="#713B43" stroke="var(--line)" stroke-width="1.3"/>
+          <path d="M34 29V94" stroke="#E7DDD0" stroke-width="1.5"/>
+          <rect x="42" y="41" width="28" height="18" rx="2" fill="#FAF6ED"/>
+          <path d="M47 47h18M47 53h13" stroke="#713B43" stroke-width="1.5"/>
+          <path d="M41 95h34" stroke="#E7DDD0" stroke-width="2"/>
+          <path d="M22 37h7m-7 13h7m-7 13h7m-7 13h7m-7 13h7" stroke="#CAB38D" stroke-width="2.4"/>
+        </g>
+      </svg>
+    </div>
+    <div class="study-resource-copy">
+      <span class="eyebrow">APROFUNDAMENTO CONCEITUAL</span>
+      <h3 id="study-resource-title">Caderno de conceitos</h3>
+      <p>Revise os conceitos, suas explicações e exemplos.</p>
+    </div>
+  </div>
+  <a class="study-link" href="S-T-4-2-dinamicas-produtivas-flashcards.html" target="_blank" rel="noopener noreferrer" aria-label="Acessar flashcards (abre em nova aba)">Acessar flashcards →</a>
+</aside><a class="toplink" href="#inicio">Voltar ao topo ↑</a></div></details>
+<!-- TÓPICO 08 | Revisão da aprendizagem -->
+<details class="topic" id="topico-08">
+<summary><span class="num">08</span>
+<h2>Revisão da aprendizagem</h2></summary>
+<div class="topic-content"><!-- PASSO 24 | Revisão interativa, Modelo C -->
+<div id="review24" class="review24">
+<p>Leia cada questão e selecione a alternativa que melhor corresponde ao conteúdo estudado. Após responder às dez questões, confira suas respostas e consulte o gabarito comentado.</p>
+<noscript><p>Ative o JavaScript para responder e conferir as questões interativas.</p></noscript>
+<div class="rv24-progress"><label for="rv24-progress" id="rv24-progress-text" aria-live="polite">0 de 10 questões respondidas | 0% concluído.</label><progress id="rv24-progress" value="0" max="10"></progress></div>
+<div class="rv24-controls"><button type="button" id="rv24-expand">Expandir todas</button><button type="button" id="rv24-collapse">Recolher todas</button></div>
+<div id="rv24-questions"></div>
+<div class="rv24-controls"><button type="button" class="rv24-primary" id="rv24-check">Conferir respostas</button><button type="button" id="rv24-generate" disabled>Gerar gabarito</button><button type="button" id="rv24-reset">Refazer questões</button></div>
+<p id="rv24-message" class="rv24-message" role="status" aria-live="polite"></p>
+<section id="rv24-results" class="rv24-results" hidden aria-labelledby="rv24-results-title" tabindex="-1"><h4 id="rv24-results-title">Resultado da revisão</h4><div id="rv24-stats" class="rv24-stats"></div><label for="rv24-performance">Aproveitamento</label><progress id="rv24-performance" value="0" max="100"></progress><p id="rv24-guidance" aria-live="polite"></p></section>
+<details id="rv24-key" class="rv24-key" hidden><summary>Gabarito comentado</summary><ol id="rv24-key-list"></ol><div class="rv24-controls"><button type="button" id="rv24-copy">Copiar gabarito</button><button type="button" id="rv24-hide">Ocultar gabarito</button></div><p id="rv24-copy-status" role="status"></p></details>
+</div><a class="toplink" href="#inicio">Voltar ao topo ↑</a></div></details>
+<!-- TÓPICO 09 | Síntese final -->
+<details class="topic" id="topico-09">
+<summary><span class="num">09</span>
+<h2>Síntese final</h2></summary>
+<div class="topic-content">
+<p class="prose" data-source="68"><u class="ed-argumento">As práticas produtivas examinadas não constituem sobrevivências de uma etapa inferior da história econômica.</u> Elas expressam formas historicamente construídas de organizar o trabalho, mobilizar conhecimentos, utilizar recursos e estabelecer relações sociais. Podem incorporar instrumentos digitais, participar de mercados e interagir com políticas públicas. O que precisa ser investigado são as condições em que essas relações ocorrem, <em class="ed-relacao">quem delas se beneficia e quais possibilidades de decisão permanecem com as coletividades.</em></p>
+<p class="prose" data-source="69">A reprodução dos modos de vida depende da articulação entre <strong class="ed-conceito">território, trabalho, conhecimentos e relações sociais</strong>. <u class="ed-argumento">A autonomia não é uma característica fixa nem uma ausência de conflitos: resulta de condições materiais, organização e relações de poder.</u> Reconhecer a diversidade produtiva implica reconhecer a diversidade das finalidades da economia e a capacidade dos povos de definir suas próprias prioridades.</p>
+<h3 data-source="70">Quadro comparativo de experiências</h3>
+<div aria-label="Experiência" class="table-wrap" role="region" tabindex="0">
+<table data-source="71">
+<thead>
+<tr><th scope="col">Experiência</th><th scope="col">Condição produtiva central</th><th scope="col">Questão analítica</th></tr></thead>
+<tbody>
+<tr><th scope="row">Rio Negro</th><td>Roça, diversidade de cultivos e saberes</td><td>Como conhecimentos e recursos sustentam a produção?</td></tr>
+<tr><th scope="row">Vale do Ribeira</th><td>Agricultura e história territorial</td><td>Como a memória e o território se articulam ao trabalho?</td></tr>
+<tr><th scope="row">Maxaranguape e Baía Formosa</th><td>Território pesqueiro e cartografia participativa</td><td>Como reconhecer usos e conhecimentos do espaço?</td></tr>
+<tr><th scope="row">Grossos</th><td>Mariscagem e trabalho das mulheres</td><td>Como se relacionam produção e reconhecimento?</td></tr>
+<tr><th scope="row">Babaçuais</th><td>Acesso às palmeiras e organização coletiva</td><td>Quem controla os recursos e as condições da venda?</td></tr></tbody></table></div>
+<h3 data-source="72">Síntese conceitual</h3>
+<p class="prose" data-source="73">Território e recursos possibilitam práticas produtivas; conhecimentos e tecnologias orientam o trabalho; reciprocidade e relações de mercado organizam a circulação; <em class="ed-relacao">direitos e organização coletiva condicionam a autonomia.</em> Essas relações sustentam ou podem ameaçar a reprodução social dos modos de vida. <u class="ed-argumento">Nenhum desses elementos, isoladamente, explica todas as experiências.</u></p>
+<h3 data-source="74">Retomada da questão inicial</h3>
+<p class="prose" data-source="75"><u class="ed-argumento">A existência de comércio não torna todas as formas de produção equivalentes.</u> Para compreender sociologicamente uma economia, devemos investigar <em class="ed-relacao">suas finalidades, suas instituições, o controle das condições de trabalho e a distribuição de seus resultados.</em></p><!-- Reserva para mapa conceitual definitivo, se aprovado. --><a class="toplink" href="#inicio">Voltar ao topo ↑</a></div></details>
+<!-- TÓPICO 10 | Referências -->
+<details class="topic" id="topico-10">
+<summary><span class="num">10</span>
+<h2>Referências</h2></summary>
+<div class="topic-content"><!-- Passo 12: complementações aprovadas e/ou flashcards consolidados neste tópico. -->
+<h3>Referências bibliográficas e documentais</h3>
+<p class="reference" data-source="78">ALMEIDA, Alfredo Wagner Berno de. Terras tradicionalmente ocupadas: processos de territorialização e movimentos sociais. Revista Brasileira de Estudos Urbanos e Regionais, v. 6, n. 1, 2004. DOI: 10.22296/2317-1529.2004v6n1p9. <a href="https://doi.org/10.22296/2317-1529.2004v6n1p9" rel="noopener noreferrer" target="_blank">Acesso ↗</a></p>
+<p class="reference" data-source="79">BONFÁ NETO, Dorival; SANTOS, Jully Kalyanny Silva. A cartografia social participativa desvelando territorialidades pesqueiras em Maxaranguape (Rio Grande do Norte, Brasil). Geousp, v. 28, n. 2, e221533, 2024. DOI: 10.11606/issn.2179-0892.geousp.2024.221533pt. <a href="https://doi.org/10.11606/issn.2179-0892.geousp.2024.221533pt" rel="noopener noreferrer" target="_blank">Acesso ↗</a></p>
+<p class="reference" data-source="80">CUNHA, Manuela Carneiro da. Populações tradicionais e a Convenção da Diversidade Biológica. Estudos Avançados, v. 13, n. 36, p. 147–163, 1999. DOI: 10.1590/S0103-40141999000200008. <a href="https://doi.org/10.1590/S0103-40141999000200008" rel="noopener noreferrer" target="_blank">Acesso ↗</a></p>
+<p class="reference" data-source="81">KRENAK, Ailton. Ideias para adiar o fim do mundo. Nova edição. São Paulo: Companhia das Letras, 2020. <a href="https://www.companhiadasletras.com.br/livro/9788535933581/" rel="noopener noreferrer" target="_blank">Acesso ↗</a></p>
+<p class="reference" data-source="82">LITTLE, Paul E. Territórios sociais e povos tradicionais no Brasil: por uma antropologia da territorialidade. Anuário Antropológico, 2002–2003, p. 251–290, 2004. <a href="https://periodicos.unb.br/index.php/anuarioantropologico/article/view/6871/" rel="noopener noreferrer" target="_blank">Acesso ↗</a></p>
+<p class="reference" data-source="83">SOARES, Larícia Gomes; FARIAS, Juliana Felipe. Identificação e valorização de conhecimentos tradicionais por meio do mapeamento participativo da pesca artesanal no município de Baía Formosa (RN). Revista Verde Grande, 2024. DOI: 10.46551/rvg2675239520242521547. <a href="https://doi.org/10.46551/rvg2675239520242521547" rel="noopener noreferrer" target="_blank">Acesso ↗</a></p>
+<p class="reference" data-source="84">SANTOS, Antônio Bispo dos. Colonização, quilombos: modos e significações. Brasília: INCT/UnB, 2015. Registro e discussão na Enciclopédia de Antropologia (USP). <a href="https://ea.fflch.usp.br/autor/antonio-bispo-dos-santos" rel="noopener noreferrer" target="_blank">Acesso ↗</a></p>
+<p class="reference" data-source="85">IPHAN. Sistema agrícola tradicional do Rio Negro. Brasília: Iphan, 2019. Dossiê Iphan, 19. <a href="https://bibliotecadigital.iphan.gov.br/items/137f5cab-ae0b-4ebf-b345-49c75ceb7518" rel="noopener noreferrer" target="_blank">Acesso ↗</a></p>
+<p class="reference" data-source="86">IPHAN. Sistema agrícola tradicional das comunidades quilombolas do Vale do Ribeira. Registro de 2018. <a href="https://bcr.iphan.gov.br/bens-culturais/sistema-agricola-de-comunidades-quilombolas-do-vale-do-ribeira/" rel="noopener noreferrer" target="_blank">Acesso ↗</a></p>
+<p class="reference" data-source="87">MIQCB. Sobre nós. Fonte de autodefinição e reivindicações do movimento. <a href="https://miqcb.org.br/sobre-nos/" rel="noopener noreferrer" target="_blank">Acesso ↗</a></p>
+<p class="reference" data-source="88">ICMBio. Reserva Extrativista Chapada Limpa. Fonte institucional sobre atividades extrativistas. <a href="https://www.gov.br/icmbio/pt-br/assuntos/populacoes-tradicionais/producao-e-uso-sustentavel/uso-sustentavel-em-ucs/reserva-extrativista-chapada-limpa/reserva-extrativista-chapada-limpa" rel="noopener noreferrer" target="_blank">Acesso ↗</a></p>
+<p class="reference" data-source="89">MAIA, Allyssandra Maria Lima Rodrigues et al. Prospecção da saúde ocupacional: um estudo do projeto de extensão Melhorando as condições de trabalho, renda e saúde das marisqueiras de uma região da Costa Branca do Rio Grande do Norte. Revista Extendere, v. 10, n. 2, 2024. DOI: 10.59776/2318-2350.2024.7075. <a href="https://doi.org/10.59776/2318-2350.2024.7075" rel="noopener noreferrer" target="_blank">Acesso ↗</a></p>
+<p class="reference" data-source="90">MAUSS, Marcel. Essai sur le don: forme et raison de l’échange dans les sociétés archaïques. 1925. Edição digital da coleção Les classiques des sciences sociales, UQAC. <a href="https://classiques.uqam.ca/classiques/mauss_marcel/socio_et_anthropo/2_essai_sur_le_don/essai_sur_le_don.html" rel="noopener noreferrer" target="_blank">Acesso ↗</a></p>
+<p class="reference" data-source="91">POLANYI, Karl. The great transformation. New York: Farrar &amp; Rinehart, 1944. Registro bibliográfico da edição de 2001 na Library of Congress. <a href="https://www.loc.gov/item/00064156/" rel="noopener noreferrer" target="_blank">Acesso ↗</a></p>
+<p class="reference">POLANYI, Karl. The economy as instituted process. In: POLANYI, Karl; ARENSBERG, Conrad M.; PEARSON, Harry W. (org.). Trade and market in the early empires: economies in history and theory. Glencoe: Free Press, 1957. p. 243-270. <a href="https://www.cambridge.org/core/books/abs/organization-of-ancient-economies/bibliography/96E5EEE9D1C697074A648EB8558E108D" rel="noopener noreferrer" target="_blank">Acesso ↗</a></p><p class="reference">Entrevista “Estamos no começo do replantio das palavras”: uma conversa com Antônio Bispo dos Santos (Nego Bispo). PerCursos, Florianópolis, v. 24, e0601, 2023. <a href="https://www.revistas.udesc.br/index.php/percursos/pt_BR/article/view/24544" rel="noopener noreferrer" target="_blank">Acesso ↗</a></p><p class="reference">SANTOS, Antônio Bispo dos. Somos da terra. Entrevista. Coletiva, dossiê Emergência Climática, n. 27. <a href="https://www.coletiva.org/dossie-emergencia-climatica-n27-entrevista-com-antonio-bispo" rel="noopener noreferrer" target="_blank">Acesso ↗</a></p><p class="reference">MIQCB. Lançamento da campanha Babaçu Livre: Vida, Território e Luta. 2021. <a href="https://miqcb.org.br/lancamento-da-campanha-babacu-livre-vida-territorio-e-luta/" rel="noopener noreferrer" target="_blank">Acesso ↗</a></p><p class="reference">Autorização de acesso ao conhecimento tradicional associado com fins de bioprospecção: o caso da UFRJ e da Associação de Comunidades Quilombolas de Oriximiná (ARQMO). Revista Fitos, 2010. DOI: 10.32712/2446-4775.2010.104. <a href="https://doi.org/10.32712/2446-4775.2010.104" rel="noopener noreferrer" target="_blank">Acesso ↗</a></p><h3>Referências institucionais e legislação</h3>
+<p class="reference" data-source="95">BRASIL. Constituição da República Federativa do Brasil de 1988. Art. 231 e art. 68 do ADCT. <a href="https://www4.planalto.gov.br/legislacao/portal-legis/legislacao-1/constituicao" rel="noopener noreferrer" target="_blank">Acesso ↗</a></p>
+<p class="reference" data-source="96">BRASIL. Decreto nº 6.040, de 7 de fevereiro de 2007. Texto oficial. <a href="https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/decreto/d6040.htm" rel="noopener noreferrer" target="_blank">Acesso ↗</a></p>
+<p class="reference" data-source="97">BRASIL. Decreto nº 10.088, de 5 de novembro de 2019. Anexo LXXII, Convenção nº 169 da OIT. <a href="https://planalto.gov.br/ccivil_03/_ato2019-2022/2019/decreto/d10088.htm" rel="noopener noreferrer" target="_blank">Acesso ↗</a></p>
+<p class="reference" data-source="98">BRASIL. Lei nº 13.123, de 20 de maio de 2015. Texto oficial. <a href="https://planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13123.htm" rel="noopener noreferrer" target="_blank">Acesso ↗</a></p>
+<p class="reference" data-source="99">MDA. Programa de Apoio e Fortalecimento ao Etnodesenvolvimento (PAFE). <a href="https://www.gov.br/mda/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/programa-de-apoio-e-fortalecimento-ao-etnodesenvolvimento-pafe" rel="noopener noreferrer" target="_blank">Acesso ↗</a></p>
+<p class="reference" data-source="100">MPA. Programa Povos da Pesca Artesanal. <a href="https://www.gov.br/mpa/pt-br/assuntos/pesca-artesanal/programa-povos-da-pesca-artesanal" rel="noopener noreferrer" target="_blank">Acesso ↗</a></p>
+<p class="reference" data-source="101">IBGE. Censo Demográfico 2022: Brasil indígena. <a href="https://www.ibge.gov.br/brasil-indigena/" rel="noopener noreferrer" target="_blank">Acesso ↗</a></p>
+<p class="reference" data-source="102">IBGE. O Brasil Quilombola. Censo Demográfico 2022. Rio de Janeiro: IBGE, 2025. <a href="https://www.ibge.gov.br/brasil-quilombola/" rel="noopener noreferrer" target="_blank">Acesso ↗</a></p>
+<p class="reference" data-source="103">IBGE. O Brasil Quilombola. Divulgação de 27 mar. 2025. Resultados de localização em territórios oficialmente delimitados. <a href="https://educa.ibge.gov.br/jovens/materias-especiais/22608-o-brasil-quilombola.html" rel="noopener noreferrer" target="_blank">Acesso ↗</a></p>
+<p class="reference" data-source="104">IBGE. Quilombolas por situação urbana ou rural, divulgação de 2025. <a href="https://educa.ibge.gov.br/jovens/materias-especiais/22676-61-7-da-populacao-quilombola-vive-em-areas-rurais.html" rel="noopener noreferrer" target="_blank">Acesso ↗</a></p>
+<p class="reference" data-source="105">IBGE. Produção de babaçu no Brasil. Pesquisa da Produção da Extração Vegetal e da Silvicultura, 2024. <a href="https://www.ibge.gov.br/explica/producao-agropecuaria/babacu/br" rel="noopener noreferrer" target="_blank">Acesso ↗</a></p>
+<p class="reference" data-source="106">IBGE. Pesquisa da Produção da Extração Vegetal e da Silvicultura: metodologia e tabelas. <a href="https://www.ibge.gov.br/estatisticas/economicas/agricultura-e-pecuaria/9105-producao-da-extracao-vegetal-e-da-silvicultura.html" rel="noopener noreferrer" target="_blank">Acesso ↗</a></p>
+<p class="reference" data-source="107">INEP. A redação no ENEM 2023: cartilha do participante. Brasília, 2023. p. 12 (proposta de 2022). <a href="https://download.inep.gov.br/publicacoes/institucionais/avaliacoes_e_exames_da_educacao_basica/a_redacao_no_enem_2023_cartilha_do_participante.pdf#page=14" rel="noopener noreferrer" target="_blank">Acesso ↗</a></p>
+<p class="reference" data-source="108">INEP. ENEM 2024. Caderno 2, amarelo, primeiro dia, p. 27. <a href="https://download.inep.gov.br/enem/provas_e_gabaritos/2024_PV_impresso_D1_CD2.pdf#page=27" rel="noopener noreferrer" target="_blank">Acesso ↗</a></p>
+<p class="reference" data-source="109">COMVEST. Vestibular Unicamp 2024. Provas Q e Y, questão 27, p. 9. <a href="https://www.comvest.unicamp.br/vest2024/F1/f12024Q_Y.pdf" rel="noopener noreferrer" target="_blank">Acesso ↗</a></p><p class="reference">BRASIL. Decreto nº 8.772, de 11 de maio de 2016. Regulamenta a Lei nº 13.123/2015. <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8772.htm" rel="noopener noreferrer" target="_blank">Acesso ↗</a></p><p class="reference">BRASIL. Ministério do Meio Ambiente e Mudança do Clima. Repartição de benefícios. <a href="https://www.gov.br/mma/pt-br/assuntos/bioeconomia/patrimonio-genetico/reparticao-de-beneficios/reparticao-de-beneficios/" rel="noopener noreferrer" target="_blank">Acesso ↗</a></p><a class="toplink" href="#inicio">Voltar ao topo ↑</a></div></details></main></div>
+<footer class="footer">Sociologia do Trabalho · Aula 4.2 · Dicionário para não ser trouxa</footer><script>// 01. Tema, com preferência local opcional.
+const root=document.documentElement; const themeButton=document.getElementById('theme');
+function applyTheme(mode){root.dataset.theme=mode;themeButton.textContent=mode==='dark'?'Modo claro':'Modo escuro';themeButton.setAttribute('aria-pressed',String(mode==='dark'));}
+let pref='light';try{pref=localStorage.getItem('st42-theme')||'light'}catch(e){} applyTheme(pref==='dark'?'dark':'light');
+themeButton.addEventListener('click',()=>{let next=root.dataset.theme==='dark'?'light':'dark';applyTheme(next);try{localStorage.setItem('st42-theme',next)}catch(e){}});
+// 02. Navegação interna e abertura/recolhimento dos tópicos; cartões independentes.
+const topics=[...document.querySelectorAll('details.topic')];
+document.getElementById('expand').addEventListener('click',()=>topics.forEach(t=>t.open=true));document.getElementById('collapse').addEventListener('click',()=>topics.forEach(t=>t.open=false));
+function revealHash(){const el=document.getElementById(location.hash.slice(1));if(el&&el.matches('details.topic'))el.open=true;}
+window.addEventListener('hashchange',revealHash);document.querySelectorAll('nav a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{const t=document.getElementById(a.hash.slice(1));if(t)t.open=true;}));revealHash();
+// 03. Fotografias remotas: acesso à ficha documental quando o arquivo não carrega.
+function failed(img){const fig=img.closest('figure');if(!fig)return;img.parentElement.hidden=true;fig.querySelector('.image-fallback').hidden=false;}
+document.querySelectorAll('figure img').forEach(img=>{img.addEventListener('error',()=>failed(img));if(img.complete&&img.naturalWidth===0)failed(img);});
+// 04. Impressão: abre temporariamente todos os tópicos e flashcards.
+let printState=[];window.addEventListener('beforeprint',()=>{printState=[...document.querySelectorAll('details')].map(x=>[x,x.open]);printState.forEach(([x])=>x.open=true)});window.addEventListener('afterprint',()=>{printState.forEach(([x,v])=>x.open=v);printState=[]});
+</script>
+<script>
+// PASSO 24 | Revisão interativa — banco único e funções isoladas.
+(()=>{
+'use strict';
+const bank = [
+  {
+    "topic": 1,
+    "question": "Uma associação reúne parte da colheita de seus membros e depois a distribui conforme necessidades coletivas. Qual forma de integração econômica predomina nessa operação?",
+    "options": [
+      "Troca mercantil, baseada na negociação de preços.",
+      "Reciprocidade, baseada na retribuição entre parceiros.",
+      "Redistribuição, baseada na reunião e distribuição de recursos.",
+      "Acumulação, baseada na reinversão de excedentes."
+    ],
+    "correct": 2,
+    "explanation": "Para Polanyi, a redistribuição envolve a concentração de recursos em uma instância central e sua posterior distribuição. Outras formas de integração podem coexistir com ela."
+  },
+  {
+    "topic": 2,
+    "question": "Uma família oferece sementes a outra, que posteriormente contribui com mudas. Como Mauss permite interpretar essa relação?",
+    "options": [
+      "Como uma dádiva que estabelece obrigações e vínculos sociais.",
+      "Como uma venda cujo pagamento foi adiado.",
+      "Como uma redistribuição coordenada por uma autoridade central.",
+      "Como uma doação necessariamente livre de expectativas de retorno."
+    ],
+    "correct": 0,
+    "explanation": "A dádiva envolve as obrigações de dar, receber e retribuir. O retorno pode ocorrer em outro momento e assumir uma forma diferente."
+  },
+  {
+    "topic": 2,
+    "question": "Cultivar alimentos, cuidar das crianças e ensinar técnicas de cultivo às novas gerações são atividades relacionadas a qual processo?",
+    "options": [
+      "Formação de preços de mercado.",
+      "Concentração de capital produtivo.",
+      "Formalização das relações de emprego.",
+      "Reprodução social da vida coletiva."
+    ],
+    "correct": 3,
+    "explanation": "A reprodução social compreende os processos materiais, sociais e culturais que sustentam e renovam a vida coletiva, mesmo quando não são remunerados."
+  },
+  {
+    "topic": 2,
+    "question": "Uma comunidade quilombola incorpora novas tecnologias ao trabalho. O que a aula permite concluir sobre seu reconhecimento como comunidade tradicional?",
+    "options": [
+      "A adoção de tecnologias altera necessariamente sua identidade coletiva.",
+      "A inovação pode coexistir com a autodefinição e as formas próprias de organização.",
+      "A identidade tradicional depende da manutenção de técnicas antigas de produção.",
+      "A comercialização passa a ser o critério principal de reconhecimento comunitário."
+    ],
+    "correct": 1,
+    "explanation": "A autodefinição e as formas próprias de organização são centrais. A continuidade dos modos de vida não exige práticas imutáveis nem isolamento tecnológico."
+  },
+  {
+    "topic": 3,
+    "question": "Uma comunidade estabelece regras coletivas para o acesso a uma área de coleta. Que interpretação é compatível com o conceito de uso comum?",
+    "options": [
+      "O compartilhamento pode ser regulado por normas e direitos de acesso.",
+      "O compartilhamento equivale ao livre acesso de qualquer pessoa ao recurso.",
+      "A utilização coletiva exige necessariamente um título de propriedade comum.",
+      "A existência de regras indica que os recursos são usados individualmente."
+    ],
+    "correct": 0,
+    "explanation": "Uso comum não é acesso irrestrito: as coletividades podem organizar o compartilhamento conforme normas e relações de pertencimento, sem que exista necessariamente propriedade coletiva formal."
+  },
+  {
+    "topic": 3,
+    "question": "No Censo 2022, parte da população quilombola vivia fora de territórios oficialmente delimitados. Qual conclusão é sustentada por esse indicador?",
+    "options": [
+      "O percentual mede diretamente a demanda por titulação fundiária.",
+      "A residência fora desses territórios comprova a perda de direitos territoriais.",
+      "A localização do domicílio não determina, por si só, a existência de territorialidade.",
+      "O percentual identifica a parcela da população que deixou o trabalho agrícola."
+    ],
+    "correct": 2,
+    "explanation": "Os dados registram a localização dos domicílios em relação à delimitação oficial. Territorialidade envolve práticas, pertencimento e vínculos sociais; o indicador não mede ocupação ou reivindicações fundiárias."
+  },
+  {
+    "topic": 4,
+    "question": "Na perspectiva de Bispo dos Santos, a defesa de conhecimentos e formas próprias de produção diante da expropriação colonial expressa qual conceito?",
+    "options": [
+      "Redistribuição de recursos.",
+      "Contracolonização.",
+      "Subordinação econômica.",
+      "Delimitação administrativa."
+    ],
+    "correct": 1,
+    "explanation": "A contracolonização designa processos de resistência e defesa de territórios, conhecimentos e modos de vida diante da dominação colonial. Não pressupõe rejeição de tecnologias."
+  },
+  {
+    "topic": 5,
+    "question": "Pescadores identificam locais de pesca e validam mapas produzidos com ferramentas digitais. Qual é a função da cartografia social participativa nesse caso?",
+    "options": [
+      "Substituir a experiência dos pescadores por dados técnicos.",
+      "Estimar a renda total dos trabalhadores da pesca artesanal.",
+      "Conferir automaticamente reconhecimento jurídico ao território.",
+      "Representar usos do espaço com a participação dos sujeitos que os conhecem."
+    ],
+    "correct": 3,
+    "explanation": "A cartografia social participativa incorpora os saberes dos pescadores à representação do território. O mapeamento não equivale à demarcação jurídica nem mede a renda."
+  },
+  {
+    "topic": 6,
+    "question": "Pescadores possuem barcos próprios, mas dependem de um comprador que financia a atividade e determina os preços. Qual interpretação é adequada?",
+    "options": [
+      "A posse dos barcos garante independência econômica.",
+      "A ausência de contrato assalariado impede relações de dependência.",
+      "A organização do próprio trabalho pode coexistir com subordinação econômica.",
+      "O financiamento caracteriza necessariamente uma forma de redistribuição."
+    ],
+    "correct": 2,
+    "explanation": "A autonomia produtiva é relativa. O controle do crédito, dos preços ou da comercialização por outros agentes pode restringir as decisões dos trabalhadores."
+  },
+  {
+    "topic": 6,
+    "question": "Uma empresa compra uma planta e explora comercialmente um produto desenvolvido a partir de conhecimento tradicional associado. Nas hipóteses legais aplicáveis, o que distingue a repartição de benefícios da compra?",
+    "options": [
+      "A repartição trata dos benefícios da exploração econômica, além da aquisição da matéria-prima.",
+      "A repartição corresponde ao preço pago pela matéria-prima fornecida.",
+      "A repartição equivale à autorização de acesso ao conhecimento tradicional.",
+      "A repartição substitui as condições legais de consentimento prévio informado."
+    ],
+    "correct": 0,
+    "explanation": "Comprar a matéria-prima, obter autorização de acesso e repartir benefícios são relações distintas. A Lei nº 13.123/2015 estabelece condições e exceções para essas obrigações."
+  }
+];
+const root24=document.getElementById('review24');
+const $=id=>document.getElementById('rv24-'+id);
+const letters='ABCD'; let selected=Array(bank.length).fill(null), graded=false;
+const create=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;};
+const cards=[];
+// Renderização e seleção. Os enunciados permanecem visíveis mesmo recolhidos.
+bank.forEach((q,i)=>{
+ const card=create('details','rv24-question');card.open=i===0;card.id='rv24-q'+(i+1);
+ const summary=create('summary');const num=create('span','rv24-num',String(i+1).padStart(2,'0'));
+ const wrap=create('span');wrap.append(create('span','rv24-prompt',q.question));const status=create('span','rv24-status','Não respondida');wrap.append(status);
+ const chev=create('span','rv24-chevron');chev.setAttribute('aria-hidden','true');summary.append(num,wrap,chev);card.append(summary);
+ const body=create('div','rv24-body');const options=create('fieldset','rv24-options');options.append(create('legend','rv24-visually-hidden','Alternativas da questão '+(i+1)));
+ q.options.forEach((opt,j)=>{const label=create('label','rv24-option');const radio=create('input');radio.type='radio';radio.name='rv24-answer-'+i;radio.value=String(j);const text=create('span');text.append(create('span','',letters[j]+') '+opt));text.append(create('span','rv24-mark',''));label.append(radio,text);options.append(label);radio.addEventListener('change',()=>{if(!graded){selected[i]=j;card.removeAttribute('data-pending');$('message').textContent='';update();}});});
+ const feedback=create('div','rv24-feedback');feedback.hidden=true;body.append(options,feedback);card.append(body);$('questions').append(card);cards.push(card);
+});
+function update(){const done=selected.filter(v=>v!==null).length;$('progress').value=done;$('progress-text').textContent=`${done} de 10 questões respondidas | ${done*10}% concluído.`;cards.forEach((card,i)=>{if(!graded)card.querySelector('.rv24-status').textContent=selected[i]===null?'Não respondida':'Respondida';card.querySelectorAll('.rv24-option').forEach((el,j)=>el.classList.toggle('is-selected',selected[i]===j));});}
+$('expand').addEventListener('click',()=>cards.forEach(c=>c.open=true));$('collapse').addEventListener('click',()=>cards.forEach(c=>c.open=false));
+// Correção, pendências, resultados e orientações formativas.
+$('check').addEventListener('click',()=>{
+ if(graded)return;const pending=selected.map((v,i)=>v===null?i:-1).filter(i=>i>=0);if(pending.length){cards.forEach((c,i)=>{if(pending.includes(i)){c.dataset.pending='true';c.querySelector('.rv24-status').textContent='Pendente';}else c.removeAttribute('data-pending');});$('message').textContent=`${pending.length} questão(ões) pendente(s): ${pending.map(i=>String(i+1).padStart(2,'0')).join(', ')}.`;const first=cards[pending[0]];first.open=true;first.querySelector('summary').focus();return;}
+ graded=true;let score=0;cards.forEach((card,i)=>{const q=bank[i],ok=selected[i]===q.correct;score+=Number(ok);card.open=true;card.removeAttribute('data-pending');card.dataset.result=ok?'right':'wrong';card.querySelector('.rv24-status').textContent=ok?'Resposta correta':'Resposta incorreta';card.querySelectorAll('.rv24-option').forEach((el,j)=>{el.querySelector('input').disabled=true;const mark=el.querySelector('.rv24-mark');if(j===q.correct){el.classList.add('is-right');mark.textContent='Resposta correta'+(selected[i]===j?' · sua escolha':'');}else if(j===selected[i]){el.classList.add('is-wrong');mark.textContent='Sua escolha · incorreta';}});const f=card.querySelector('.rv24-feedback');f.textContent=q.explanation;f.append(document.createElement('br'),create('span','',`Retome o tópico ${String(q.topic).padStart(2,'0')}.`));f.hidden=false;});
+ $('stats').replaceChildren();[['Total',10],['Acertos',score],['Erros',10-score],['Aproveitamento',score*10+'%']].forEach(([label,value])=>{const d=create('div');d.append(create('strong','',String(value)),create('span','',label));$('stats').append(d);});$('performance').value=score*10;
+ $('guidance').textContent=score<=3?'Retome os conceitos fundamentais e refaça a atividade.':score<=6?'Revise os tópicos relacionados às questões incorretas.':score<=8?'Boa compreensão geral. Retome os conteúdos que ainda apresentam dificuldades.':'Excelente compreensão do conteúdo. Utilize o gabarito para consolidar a aprendizagem.';
+ $('results').hidden=false;$('generate').disabled=false;$('check').disabled=true;$('message').textContent='Correção concluída.';$('results').focus();
+});
+// Gabarito gerado a partir do banco, sem duplicação de respostas.
+function keyText(){return bank.map((q,i)=>`${String(i+1).padStart(2,'0')}. ${letters[q.correct]}) ${q.options[q.correct]}\n${q.explanation}\nTópico ${String(q.topic).padStart(2,'0')}`).join('\n\n');}
+$('generate').addEventListener('click',()=>{if(!graded)return;$('key-list').replaceChildren();bank.forEach((q,i)=>{const li=create('li');li.append(create('strong','',letters[q.correct]+') '+q.options[q.correct]),create('p','',q.explanation));const a=create('a','',`Retomar tópico ${String(q.topic).padStart(2,'0')}`);a.href='#topico-'+String(q.topic).padStart(2,'0');li.append(a);$('key-list').append(li);});$('key').hidden=false;$('key').open=true;$('copy-status').textContent='';$('key').querySelector('summary').focus();});
+$('hide').addEventListener('click',()=>{$('key').hidden=true;$('key').open=false;$('generate').focus();});
+$('copy').addEventListener('click',async()=>{const value=keyText();try{if(!navigator.clipboard)throw Error('clipboard');await navigator.clipboard.writeText(value);$('copy-status').textContent='Gabarito copiado.';}catch(e){const temp=create('textarea');temp.value=value;temp.setAttribute('aria-label','Gabarito em texto');$('copy-status').replaceChildren(temp);temp.style.width='100%';temp.rows=8;temp.focus();temp.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}if(ok){$('copy-status').textContent='Gabarito copiado.';}else{$('copy-status').prepend(create('span','','Selecione e copie o texto abaixo (Ctrl+C ou copiar pelo menu do dispositivo).'));}}});
+// Reinício integral sem recarregar a página.
+$('reset').addEventListener('click',()=>{graded=false;selected=Array(bank.length).fill(null);cards.forEach((card,i)=>{card.open=i===0;card.removeAttribute('data-pending');card.removeAttribute('data-result');card.querySelectorAll('.rv24-option').forEach(el=>{el.classList.remove('is-selected','is-right','is-wrong');const input=el.querySelector('input');input.checked=false;input.disabled=false;el.querySelector('.rv24-mark').textContent='';});const f=card.querySelector('.rv24-feedback');f.hidden=true;f.replaceChildren();});$('results').hidden=true;$('stats').replaceChildren();$('performance').value=0;$('guidance').textContent='';$('key').hidden=true;$('key').open=false;$('key-list').replaceChildren();$('copy-status').textContent='';$('generate').disabled=true;$('check').disabled=false;$('message').textContent='';update();cards[0].querySelector('summary').focus();});
+update();
+})();
+</script></body></html>

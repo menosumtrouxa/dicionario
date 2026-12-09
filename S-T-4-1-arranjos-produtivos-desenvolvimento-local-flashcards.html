@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+  <head>
+<!-- 00. METADADOS E TÍTULO: editar descrição, título e configurações do documento aqui. -->
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Caderno de conceitos da aula 4.1 de Sociologia do Trabalho.">
+    <title>Caderno de conceitos | 4.1 Arranjos produtivos e desenvolvimento local</title><!-- CSS: variáveis do tema, componentes e ajustes responsivos. A ordem das regras é intencional. -->
+
+    <style>
+/* 01. Identidade editorial, tipografia e tema */
+:root {
+  color-scheme: light;
+  --paper: #F4F0E6;
+  --ink: #2f2f2f;
+  --muted: #555b55;
+  --line: #cfc5b5;
+  --surface: #fffcf5;
+  --green: #556b5d;
+  --petrol: #2f5d62;
+  --serif: "Source Serif 4",Georgia,"Times New Roman",serif;
+  --display: "Cormorant Garamond",Georgia,serif;
+  --sans: "Source Sans 3",Arial,sans-serif;
+  --shadow: 0 6px 20px #4033240b;
+  --gap-medium: .8rem;
+  --gap-standard: 1rem;
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --paper: #202421;
+  --ink: #eee9de;
+  --muted: #c2c5b9;
+  --line: #515a50;
+  --surface: #2b312d;
+  --green: #b8cfb8;
+  --petrol: #b4d9d9;
+  --shadow: none;
+}
+/* 02. Documento, navegação e filtros */
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none!important;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 17px/1.65 var(--serif);
+}
+a {
+  color: var(--petrol);
+  text-underline-offset: 3px;
+}
+button,input,select {
+  font: 600 .95rem var(--sans);
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: .7rem .9rem;
+  min-width: 0;
+}
+button,summary {
+  cursor: pointer;
+}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible {
+  outline: 3px solid #B56A4C;
+  outline-offset: 4px;
+}
+h1,h2,h3,h4,h5 {
+  font-family: var(--display);
+  line-height: 1.15;
+  margin: 0;
+}
+p {
+  margin: .5rem 0 1rem;
+}
+.brand {
+  background: #263e38;
+  color: #fff9e9;
+  padding: .85rem max(1.1rem,calc((100vw - 1100px)/2));
+  font: .86rem var(--sans);
+  letter-spacing: .04em;
+}
+.topbar {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.nav {
+  max-width: 1100px;
+  margin: auto;
+  padding: .7rem 1.2rem;
+  display: flex;
+  justify-content: space-between;
+  gap: .75rem;
+  align-items: center;
+  flex-wrap: wrap;
+  font: 600 .9rem var(--sans);
+}
+.nav a {
+  text-decoration: none;
+}
+.nav a:hover {
+  text-decoration: underline;
+}
+.hero,main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 2.5rem 1.2rem;
+}
+.hero {
+  padding-bottom: 1.5rem;
+}
+.hero:before {
+  content: "";
+  display: block;
+  background: #B56A4C;
+  width: 78px;
+  height: 5px;
+  margin-bottom: 1rem;
+}
+.kicker {
+  font: 700 .77rem var(--sans);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+h1 {
+  font-size: clamp(2.5rem,6vw,4.7rem);
+  letter-spacing: -.04em;
+  margin: .5rem 0;
+}
+.subtitle {
+  font: clamp(1.1rem,2vw,1.4rem) var(--serif);
+  color: var(--petrol);
+  margin: .5rem 0;
+}
+.filters {
+  display: grid;
+  grid-template-columns: minmax(0,1.3fr) minmax(0,1fr) auto;
+  align-items: end;
+  gap: var(--gap-medium);
+  padding: 1.1rem;
+  border: 1px solid var(--line);
+  border-top: 3px solid #556B5D;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.filters label {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  font: 600 .85rem var(--sans);
+}
+.filters input,.filters select {
+  width: 100%;
+  font-weight: 400;
+}
+.hint,.footer,.card-cue {
+  font: .85rem/1.5 var(--sans);
+  color: var(--muted);
+}
+.hint {
+  margin: .7rem 0 1.5rem;
+}
+.skip {
+  position: absolute;
+  left: 10px;
+  top: -100px;
+  background: var(--surface);
+  padding: 8px;
+  z-index: 5;
+}
+.skip:focus {
+  top: 8px;
+}
+.deck-section {
+  margin: 2rem 0 2.6rem;
+}
+.deck-section h2 {
+  font-size: clamp(1.35rem,3vw,2rem);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: .7rem;
+  position: relative;
+  padding-left: 1rem;
+  overflow-wrap: anywhere;
+}
+.deck-section h2:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .12rem;
+  bottom: .7rem;
+  width: 4px;
+  background: var(--section);
+}
+main {
+  padding-top: 0;
+}
+/* 03. Fichas de arquivo editorial: a resposta fica oculta até a interação */
+.deck-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: var(--gap-standard);
+  margin-top: 1rem;
+  align-items: start;
+}
+.deck-card {
+  min-width: 0;
+  border-radius: 5px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+}
+.deck-card summary {
+  list-style: none;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.1rem;
+  padding: 1.3rem 1.15rem;
+  min-height: 174px;
+  background: var(--card-accent);
+  color: #fff;
+  border-radius: 4px;
+  isolation: isolate;
+}
+.deck-card summary::-webkit-details-marker {
+  display: none;
+}
+.deck-card summary:before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid #ffffff50;
+  pointer-events: none;
+  z-index: -1;
+  border-radius: 2px;
+}
+.card-title {
+  font: 700 1.32rem/1.18 var(--display);
+  overflow-wrap: anywhere;
+}
+.card-cue {
+  color: #fff;
+  font-size: .78rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .3rem;
+}
+.card-cue:after {
+  content: "+";
+  font-size: 1.2rem;
+}
+.deck-card summary:hover {
+  filter: brightness(.94);
+}
+.deck-card[open] .card-cue:after {
+  content: "−";
+}
+.deck-card[open] {
+  grid-column: 1/-1;
+}
+.concept-body {
+  padding: 1.25rem;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+.concept-body p {
+  margin: 0 0 1rem;
+}
+.concept-body>p>b {
+  display: block;
+  font: 700 1.15rem var(--display);
+  color: var(--petrol);
+  margin: 0 0 .4rem;
+}
+.concept-examples {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: var(--gap-medium);
+}
+.concept-examples>div {
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--card-accent,var(--green));
+  border-radius: 3px;
+  padding: 1rem;
+  background: var(--paper);
+  min-width: 0;
+}
+.concept-examples h5 {
+  font-size: 1.08rem;
+  color: var(--petrol);
+  margin: 0 0 .5rem;
+}
+.concept-examples p {
+  margin: 0;
+}
+.empty {
+  padding: 1.5rem;
+  border: 1px dashed var(--line);
+  background: var(--surface);
+  text-align: center;
+}
+.footer {
+  padding: 1.5rem 1rem;
+  text-align: center;
+  border-top: 1px solid var(--line);
+}
+.footer a {
+  display: inline-block;
+  margin-top: .4rem;
+}
+/* 04. Janela de leitura: clonagem do conteúdo original, sem duplicação manual */
+dialog {
+  width: min(820px,calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 20px 80px #0004;
+  overflow: auto;
+}
+dialog::backdrop {
+  background: #17241dd1;
+}
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.dialog-head {
+  display: flex;
+  gap: var(--gap-standard);
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 1.2rem 1.4rem;
+  background: var(--card-accent,#2F5D62);
+  color: white;
+  flex: none;
+}
+.dialog-head h2 {
+  font-size: clamp(1.4rem,4vw,2.1rem);
+  overflow-wrap: anywhere;
+}
+.dialog-head button {
+  background: transparent;
+  border-color: #ffffffa0;
+  color: white;
+  flex: none;
+}
+.dialog-scroll {
+  overflow: auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+.dialog-scroll .concept-body {
+  padding: 1.5rem;
+}
+body.modal-open {
+  overflow: hidden;
+}
+/* 05. Responsividade, movimento reduzido e impressão */
+@media(max-width:1000px) {
+  .deck-grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+}
+@media(max-width:750px) {
+  .deck-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .filters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .filters button {
+    grid-column: 1/-1;
+    justify-self: start;
+  }
+}
+@media(max-width:490px) {
+  .deck-grid,.filters,.concept-examples {
+    grid-template-columns: 1fr;
+  }
+  .deck-card summary {
+    min-height: 126px;
+  }
+  .hero {
+    padding-top: 1.7rem;
+  }
+  .dialog-scroll .concept-body {
+    padding: 1rem;
+  }
+  .dialog-head {
+    padding: 1rem;
+  }
+  .nav {
+    padding: .65rem 1rem;
+  }
+  body {
+    font-size: 16px;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+@media print {
+  body {
+    background: white;
+    color: black;
+    font-size: 11pt;
+    overflow: visible!important;
+  }
+  .topbar,.filters,.hint,.skip,.card-cue,dialog,.empty,.footer a {
+    display: none!important;
+  }
+  .hero,main {
+    max-width: none;
+    padding: .4rem;
+  }
+  .deck-grid {
+    display: block;
+  }
+  .deck-card,.deck-section[hidden],.deck-card[hidden] {
+    display: block!important;
+    box-shadow: none;
+    border: 1px solid #aaa;
+    margin: .6rem 0;
+    break-inside: avoid;
+  }
+  .deck-card summary {
+    min-height: 0;
+    padding: .6rem;
+    background: white!important;
+    color: black!important;
+    border-bottom: 1px solid #aaa;
+  }
+  .deck-card summary:before {
+    display: none;
+  }
+  .deck-card::details-content {
+    content-visibility: visible!important;
+    display: block!important;
+  }
+  .deck-card>.concept-body {
+    display: block!important;
+    color: black;
+  }
+  .concept-examples>div {
+    background: white!important;
+  }
+  .concept-body b,.concept-examples h5,.subtitle {
+    color: black!important;
+  }
+  .deck-section h2 {
+    color: black;
+  }
+  .brand {
+    background: white;
+    color: black;
+    padding: .4rem;
+  }
+}
+
+/* 16. Sistema editorial V1.1 | assinatura, navegação e capa compartilhadas.
+   Cores da aula 4.1: petróleo, musgo, terracota, bordô e marfim. */
+:root {
+  --editorial-nav: #2F5D62;
+  --editorial-hero: #2F5D62;
+  --editorial-accent: #B56A4C;
+  --editorial-wine: #7A3E3A;
+  --editorial-on-dark: #FFFCF5;
+  --editorial-kicker: #E8DCC7;
+  --editorial-radius: 14px;
+}
+:root[data-theme=dark] {
+  --editorial-nav: #29484C;
+  --editorial-hero: #29484C;
+  --editorial-accent: #C98E72;
+  --editorial-wine: #7A3E3A;
+}
+.institutional-header {
+  background: var(--surface);
+  border-top: 4px solid var(--editorial-accent);
+  border-bottom: 1px solid var(--line);
+  border-radius: 12px 12px 0 0;
+}
+.institutional-inner {
+  max-width: 1100px;
+  margin: auto;
+  padding: 1rem clamp(1rem,3vw,2.3rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.institutional-signature {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  min-width: 0;
+}
+.institutional-mark { flex: 0 0 35px; color: var(--editorial-accent); }
+.institutional-mark svg { display: block; width: 35px; height: auto; }
+.institutional-name { font: 700 clamp(1.05rem,2vw,1.32rem)/1.35 var(--display); color: var(--ink); }
+.institutional-byline { color: #7A3E3A; }
+[data-theme=dark] .institutional-byline { color: #E6B7B2; }
+.institutional-discipline { display: block; font: 600 .72rem/1.5 var(--sans); letter-spacing: .13em; text-transform: uppercase; color: var(--muted); margin-top: .25rem; }
+.institutional-header #theme-toggle { flex: none; min-height: 44px; padding: .65rem .85rem; border-radius: 8px; }
+.editorial-nav {
+  background: var(--editorial-nav);
+  border-bottom: 0;
+  border-radius: 0 0 12px 12px;
+  box-shadow: var(--shadow);
+  position: static;
+}
+.editorial-nav .editorial-nav-inner {
+  max-width: 1100px;
+  margin: auto;
+  padding: .55rem clamp(.65rem,3vw,2.3rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem .45rem;
+}
+.editorial-nav .editorial-nav-inner a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .55rem .75rem;
+  border-radius: 7px;
+  color: var(--editorial-on-dark);
+  text-decoration: none;
+  font: 700 .95rem/1.3 var(--serif);
+}
+.editorial-nav .editorial-nav-inner a[aria-current=page] { background: var(--editorial-wine); }
+.editorial-nav .editorial-nav-inner a:hover { background: #ffffff20; text-decoration: underline; }
+.editorial-nav .editorial-nav-inner a[aria-current=page]:hover { background: #6B3431; }
+.hero { padding-top: clamp(1.15rem,3vw,2rem); padding-bottom: 1.5rem; }
+.hero:before { display: none; }
+.editorial-title {
+  background: var(--editorial-hero);
+  color: var(--editorial-on-dark);
+  border-left: 6px solid var(--editorial-accent);
+  border-radius: var(--editorial-radius);
+  padding: clamp(1.1rem,3.3vw,2.1rem);
+  box-shadow: var(--shadow);
+}
+.editorial-title :is(.eyebrow,.kicker,.meta) { color: var(--editorial-kicker); }
+.editorial-title .meta { margin: .55rem 0 0; line-height: 1.5; }
+.hero .editorial-title h1 { color: var(--editorial-on-dark); font: 700 clamp(1.95rem,4.8vw,3.65rem)/1.13 var(--display); letter-spacing: -.025em; margin: .65rem 0 0; max-width: 100%; overflow-wrap: break-word; }
+@media(max-width:540px) {
+  .institutional-inner { gap: .65rem; align-items: flex-start; }
+  .institutional-signature { gap: .5rem; }
+  .institutional-mark { display: none; }
+  .institutional-name { font-size: 1rem; }
+  .institutional-discipline { font-size: .65rem; letter-spacing: .07em; }
+  .institutional-header #theme-toggle { font-size: .77rem; padding: .55rem .65rem; }
+  .editorial-nav .editorial-nav-inner { gap: .15rem; }
+  .editorial-nav .editorial-nav-inner a { font-size: .83rem; padding: .5rem .55rem; }
+}
+@media print {
+  .editorial-nav, .institutional-header #theme-toggle { display: none!important; }
+  .institutional-header { border: 0; }
+  .editorial-title { color: #111!important; background: white!important; border: 0; box-shadow: none; padding: .4rem 0; }
+  .hero .editorial-title h1, .editorial-title :is(.eyebrow,.kicker,.meta) { color: #111!important; }
+  .institutional-name,.institutional-byline,.institutional-discipline { color: #111!important; }
+}
+
+</style>
+  </head>
+
+  <body id="topo">
+<a class="skip" href="#conteudo">Ir ao conteúdo</a>
+
+<!-- 01. CABEÇALHO: título, identificação e link de retorno à aula. -->
+
+    <header class="institutional-header">
+  <div class="institutional-inner">
+    <div class="institutional-signature">
+      <span class="institutional-mark" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M5 11L20 4L35 11L20 18Z M5 20L20 13L35 20L20 27Z M5 29L20 22L35 29L20 36Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+      <div><div class="institutional-name">Dicionário para não ser trouxa <span class="institutional-byline">| Prof. Dr. Eliaquim Timóteo</span></div><small class="institutional-discipline">Sociologia do Trabalho</small></div>
+    </div>
+    <button aria-pressed="false" id="theme-toggle" type="button">Modo escuro</button>
+  </div>
+</header>
+<nav class="editorial-nav" aria-label="Navegação do caderno"><div class="editorial-nav-inner">
+    <a href="#topo" aria-current="page">Caderno de conceitos</a><a href="S-T-4-1-arranjos-produtivos-desenvolvimento-local-aula(1).html#topico-08">Aula principal</a><a href="#conteudo">Núcleos conceituais</a><a href="#creditos">Créditos</a>
+  </div></nav>
+<div class="hero"><div class="editorial-title">
+  <div class="kicker">Caderno de conceitos</div>
+  <p class="meta">Sociologia do Trabalho · Aula 4.1</p>
+  <h1>Arranjos produtivos e desenvolvimento local</h1>
+</div></div>
+
+<!-- 02. PESQUISA E FILTROS: controles e seções temáticas. -->
+
+    <main id="conteudo">
+      <div class="filters" role="search" aria-label="Pesquisar conceitos"><label for="search">Pesquisar<input id="search" type="search" placeholder="Nome, definição ou exemplo" autocomplete="off"></label><label for="section-filter">Seção<select id="section-filter"><option value="">Todas as seções</option><option value="topico-01">Abertura: o que existe por trás de um pote de mel?</option><option value="topico-02">Economia, sociedade e território</option><option value="topico-03">O que são arranjos produtivos locais?</option><option value="topico-04">Como funcionam os APLs?</option><option value="topico-06">Estado, políticas públicas e APLs</option><option value="topico-07">Crescimento econômico ou desenvolvimento local?</option></select></label><button id="clear" type="button">Limpar filtros</button></div>
+      <p class="hint">Selecione uma ficha para consultar seu conteúdo completo.</p>
+
+<!-- 03. SEÇÃO TEMÁTICA topico-01: cartões, definições, explicações e exemplos. -->
+
+      <section class="deck-section" data-section="topico-01" style="--section:#80663C;--tint:#F0E6D1">
+
+        <h2>Abertura: o que existe por trás de um pote de mel?</h2>
+
+        <div class="deck-grid">
+
+<!-- FLASHCARD conceito-01: título, O que é?, Como funciona?, dois exemplos. Manter sincronizado com a outra página. -->
+
+          <details class="concept deck-card" data-search-card="" id="conceito-01" style="--card-accent:#80663C">
+ <summary>
+  <span class="card-title">
+   Cadeia produtiva
+  </span>
+  <span class="card-cue">
+   Consultar conceito e exemplos
+  </span>
+ </summary>
+ <div class="concept-body">
+  <p>
+   <b>
+    O que é?
+   </b>
+   Conjunto de atividades e relações econômicas que articulam as diferentes etapas de produção, transformação, distribuição e consumo de uma mercadoria ou serviço.
+  </p>
+  <p>
+   <b>
+    Como funciona?
+   </b>
+   Cada etapa depende de atividades realizadas por diferentes agentes, como produtores, fornecedores, transportadores e comerciantes. Essas atividades podem ocorrer em territórios distintos, e os agentes não necessariamente recebem parcelas equivalentes da riqueza produzida.
+  </p>
+  <p class="concept-examples-heading">
+   <b>
+    Exemplos
+   </b>
+  </p>
+  <div class="concept-examples">
+   <div>
+    <h5>
+     Produção de mel
+    </h5>
+    <p>
+     Apicultores produzem o mel, unidades de beneficiamento realizam sua preparação e embalagem, transportadores fazem a distribuição e comerciantes vendem o produto.
+    </p>
+   </div>
+   <div>
+    <h5>
+     Produção de roupas
+    </h5>
+    <p>
+     A fabricação de uma camiseta envolve produção de fibras, fabricação de tecidos, corte, costura, transporte e comercialização.
+    </p>
+   </div>
+  </div>
+ </div>
+
+          </details>
+
+</div>
+
+      </section>
+<!-- 04. SEÇÃO TEMÁTICA topico-02: cartões, definições, explicações e exemplos. -->
+
+      <section class="deck-section" data-section="topico-02" style="--section:#556B5D;--tint:#E6ECE4">
+
+        <h2>Economia, sociedade e território</h2>
+
+        <div class="deck-grid">
+
+<!-- FLASHCARD conceito-02: título, O que é?, Como funciona?, dois exemplos. Manter sincronizado com a outra página. -->
+
+          <details class="concept deck-card" data-search-card="" id="conceito-02" style="--card-accent:#556B5D">
+ <summary>
+  <span class="card-title">
+   Economias de aglomeração
+  </span>
+  <span class="card-cue">
+   Consultar conceito e exemplos
+  </span>
+ </summary>
+ <div class="concept-body">
+  <p>
+   <b>
+    O que é?
+   </b>
+   Vantagens econômicas que podem resultar da concentração espacial de atividades produtivas. Marshall identificou benefícios associados à presença de fornecedores, trabalhadores especializados e conhecimentos técnicos em uma mesma localidade.
+  </p>
+  <p>
+   <b>
+    Como funciona?
+   </b>
+   A proximidade entre atividades econômicas pode reduzir custos de transporte e facilitar o acesso a serviços, equipamentos e mão de obra especializada. Parte dessas vantagens resulta do ambiente produtivo compartilhado, mesmo quando as empresas não organizam ações conjuntas.
+  </p>
+  <p class="concept-examples-heading">
+   <b>
+    Exemplos
+   </b>
+  </p>
+  <div class="concept-examples">
+   <div>
+    <h5>
+     Oficinas de confecção
+    </h5>
+    <p>
+     A concentração de confecções em um município pode favorecer a instalação de fornecedores de tecidos, máquinas de costura e serviços de manutenção.
+    </p>
+   </div>
+   <div>
+    <h5>
+     Produção de frutas
+    </h5>
+    <p>
+     Uma região especializada na fruticultura pode atrair serviços de transporte refrigerado, fornecedores de embalagens e profissionais com experiência agrícola.
+    </p>
+   </div>
+  </div>
+ </div>
+
+          </details>
+
+
+<!-- FLASHCARD conceito-03: título, O que é?, Como funciona?, dois exemplos. Manter sincronizado com a outra página. -->
+
+          <details class="concept deck-card" data-search-card="" id="conceito-03" style="--card-accent:#2F5D62">
+ <summary>
+  <span class="card-title">
+   Enraizamento social da economia
+  </span>
+  <span class="card-cue">
+   Consultar conceito e exemplos
+  </span>
+ </summary>
+ <div class="concept-body">
+  <p>
+   <b>
+    O que é?
+   </b>
+   Conceito associado a Granovetter que compreende as ações econômicas como inseridas em redes de relações sociais, e não como decisões de indivíduos completamente isolados.
+  </p>
+  <p>
+   <b>
+    Como funciona?
+   </b>
+   Relações de confiança, reputação, parentesco, amizade e poder influenciam escolhas econômicas, negociações e acesso a oportunidades. Essas redes podem facilitar transações e cooperação, mas também favorecer determinados grupos e excluir outros.
+  </p>
+  <p class="concept-examples-heading">
+   <b>
+    Exemplos
+   </b>
+  </p>
+  <div class="concept-examples">
+   <div>
+    <h5>
+     Escolha de fornecedores
+    </h5>
+    <p>
+     Um pequeno comerciante prefere comprar de um fornecedor conhecido, considerando sua reputação e o histórico de cumprimento dos acordos, além do preço.
+    </p>
+   </div>
+   <div>
+    <h5>
+     Acesso desigual às oportunidades
+    </h5>
+    <p>
+     Uma rede de empresários pode compartilhar informações sobre novos compradores apenas entre seus integrantes, dificultando o acesso de produtores que não participam dessas relações.
+    </p>
+   </div>
+  </div>
+ </div>
+
+          </details>
+
+
+<!-- FLASHCARD conceito-04: título, O que é?, Como funciona?, dois exemplos. Manter sincronizado com a outra página. -->
+
+          <details class="concept deck-card" data-search-card="" id="conceito-04" style="--card-accent:#A05A40">
+ <summary>
+  <span class="card-title">
+   Especialização produtiva territorial
+  </span>
+  <span class="card-cue">
+   Consultar conceito e exemplos
+  </span>
+ </summary>
+ <div class="concept-body">
+  <p>
+   <b>
+    O que é?
+   </b>
+   Processo pelo qual determinada atividade econômica assume importância particular na estrutura produtiva de um território.
+  </p>
+  <p>
+   <b>
+    Como funciona?
+   </b>
+   A especialização pode resultar da combinação histórica de recursos naturais, conhecimentos técnicos, investimentos, infraestrutura e relações comerciais. Ela favorece a acumulação de experiências e capacidades produtivas, mas pode aumentar a dependência do território em relação a uma atividade ou mercado.
+  </p>
+  <p class="concept-examples-heading">
+   <b>
+    Exemplos
+   </b>
+  </p>
+  <div class="concept-examples">
+   <div>
+    <h5>
+     Moda íntima em Nova Friburgo (RJ)
+    </h5>
+    <p>
+     A concentração de empreendimentos de confecção de moda íntima constitui uma especialização territorial documentada nos estudos sobre a economia do município.
+    </p>
+   </div>
+   <div>
+    <h5>
+     Especialização na produção de mel
+    </h5>
+    <p>
+     Um município no qual a apicultura adquire importância econômica pode desenvolver conhecimentos, serviços e atividades comerciais relacionados à produção de mel.
+    </p>
+   </div>
+  </div>
+ </div>
+
+          </details>
+
+
+<!-- FLASHCARD conceito-05: título, O que é?, Como funciona?, dois exemplos. Manter sincronizado com a outra página. -->
+
+          <details class="concept deck-card" data-search-card="" id="conceito-05" style="--card-accent:#7A3E3A">
+ <summary>
+  <span class="card-title">
+   Divisão territorial do trabalho
+  </span>
+  <span class="card-cue">
+   Consultar conceito e exemplos
+  </span>
+ </summary>
+ <div class="concept-body">
+  <p>
+   <b>
+    O que é?
+   </b>
+   Distribuição espacial das atividades econômicas, pela qual diferentes territórios desempenham funções distintas e interdependentes na organização da produção.
+  </p>
+  <p>
+   <b>
+    Como funciona?
+   </b>
+   Alguns territórios concentram a produção de matérias-primas, enquanto outros realizam sua transformação, distribuição ou comercialização. Essa divisão estabelece relações de dependência econômica e pode produzir desigualdades na apropriação da riqueza.
+  </p>
+  <p class="concept-examples-heading">
+   <b>
+    Exemplos
+   </b>
+  </p>
+  <div class="concept-examples">
+   <div>
+    <h5>
+     Produção e beneficiamento de mel
+    </h5>
+    <p>
+     Um município concentra a produção apícola, outro possui as unidades de beneficiamento e um terceiro concentra as empresas responsáveis pela comercialização.
+    </p>
+   </div>
+   <div>
+    <h5>
+     Indústria de vestuário
+    </h5>
+    <p>
+     Uma região produz algodão, outra fabrica tecidos e uma terceira concentra a confecção e as sedes das empresas responsáveis pelas vendas.
+    </p>
+   </div>
+  </div>
+ </div>
+
+          </details>
+
+</div>
+
+      </section>
+<!-- 05. SEÇÃO TEMÁTICA topico-03: cartões, definições, explicações e exemplos. -->
+
+      <section class="deck-section" data-section="topico-03" style="--section:#2F5D62;--tint:#E1EBEB">
+
+        <h2>O que são arranjos produtivos locais?</h2>
+
+        <div class="deck-grid">
+
+<!-- FLASHCARD conceito-06: título, O que é?, Como funciona?, dois exemplos. Manter sincronizado com a outra página. -->
+
+          <details class="concept deck-card" data-search-card="" id="conceito-06" style="--card-accent:#2F5D62">
+ <summary>
+  <span class="card-title">
+   Arranjo produtivo local (APL)
+  </span>
+  <span class="card-cue">
+   Consultar conceito e exemplos
+  </span>
+ </summary>
+ <div class="concept-body">
+  <p>
+   <b>
+    O que é?
+   </b>
+   Concentração territorial de agentes econômicos, sociais e institucionais relacionados a determinada atividade produtiva, entre os quais existem vínculos de articulação, ainda que pouco desenvolvidos.
+  </p>
+  <p>
+   <b>
+    Como funciona?
+   </b>
+   Segundo a abordagem da RedeSist, os APLs podem reunir produtores, trabalhadores, fornecedores, associações e instituições públicas. Esses agentes estabelecem relações comerciais, produtivas e institucionais que podem favorecer a circulação de conhecimentos, a cooperação e o acesso a mercados.
+  </p>
+  <p class="concept-examples-heading">
+   <b>
+    Exemplos
+   </b>
+  </p>
+  <div class="concept-examples">
+   <div>
+    <h5>
+     Moda íntima de Nova Friburgo
+    </h5>
+    <p>
+     A concentração de confecções e a existência de iniciativas de cooperação comercial, como os consórcios exportadores mencionados na questão da UERJ estudada na aula, exemplificam relações características de um APL.
+    </p>
+   </div>
+   <div>
+    <h5>
+     Arranjo apícola
+    </h5>
+    <p>
+     Apicultores de municípios próximos estabelecem vínculos com fornecedores, associações, unidades de beneficiamento e instituições de assistência técnica, organizando territorialmente a atividade.
+    </p>
+   </div>
+  </div>
+ </div>
+
+          </details>
+
+
+<!-- FLASHCARD conceito-07: título, O que é?, Como funciona?, dois exemplos. Manter sincronizado com a outra página. -->
+
+          <details class="concept deck-card" data-search-card="" id="conceito-07" style="--card-accent:#556B5D">
+ <summary>
+  <span class="card-title">
+   Aglomeração produtiva
+  </span>
+  <span class="card-cue">
+   Consultar conceito e exemplos
+  </span>
+ </summary>
+ <div class="concept-body">
+  <p>
+   <b>
+    O que é?
+   </b>
+   Concentração espacial de empreendimentos e atividades econômicas de um setor ou de setores relacionados em determinado território.
+  </p>
+  <p>
+   <b>
+    Como funciona?
+   </b>
+   A proximidade pode favorecer o surgimento de fornecedores especializados, mercados de trabalho e serviços compartilhados. Entretanto, a existência de uma aglomeração não comprova, por si só, relações de cooperação ou articulação institucional características de um APL.
+  </p>
+  <p class="concept-examples-heading">
+   <b>
+    Exemplos
+   </b>
+  </p>
+  <div class="concept-examples">
+   <div>
+    <h5>
+     Concentração de oficinas
+    </h5>
+    <p>
+     Diversas oficinas mecânicas instalam-se na mesma avenida para aproveitar o fluxo de consumidores, sem necessariamente organizar atividades conjuntas.
+    </p>
+   </div>
+   <div>
+    <h5>
+     Empreendimentos industriais
+    </h5>
+    <p>
+     Fábricas de móveis concentram-se em uma região com acesso facilitado a fornecedores e transportes, embora possam permanecer economicamente pouco articuladas.
+    </p>
+   </div>
+  </div>
+ </div>
+
+          </details>
+
+
+<!-- FLASHCARD conceito-08: título, O que é?, Como funciona?, dois exemplos. Manter sincronizado com a outra página. -->
+
+          <details class="concept deck-card" data-search-card="" id="conceito-08" style="--card-accent:#7A3E3A">
+ <summary>
+  <span class="card-title">
+   Sistema produtivo e inovativo local (SPIL)
+  </span>
+  <span class="card-cue">
+   Consultar conceito e exemplos
+  </span>
+ </summary>
+ <div class="concept-body">
+  <p>
+   <b>
+    O que é?
+   </b>
+   Organização territorial da produção caracterizada por relações mais consistentes de interdependência, cooperação, aprendizagem coletiva e desenvolvimento de capacidades inovativas entre seus agentes.
+  </p>
+  <p>
+   <b>
+    Como funciona?
+   </b>
+   Na abordagem da RedeSist, empresas, trabalhadores e instituições estabelecem vínculos que favorecem a produção e o compartilhamento de conhecimentos, permitindo desenvolver soluções para problemas produtivos. A formação de um SPIL não constitui uma etapa obrigatória da trajetória de todo APL.
+  </p>
+  <p class="concept-examples-heading">
+   <b>
+    Exemplos
+   </b>
+  </p>
+  <div class="concept-examples">
+   <div>
+    <h5>
+     Sistema produtivo apícola
+    </h5>
+    <p>
+     Associações de apicultores, instituições de pesquisa e unidades de beneficiamento mantêm relações contínuas para desenvolver técnicas de manejo, melhorar a qualidade do mel e aperfeiçoar sua comercialização.
+    </p>
+   </div>
+   <div>
+    <h5>
+     Sistema produtivo de confecções
+    </h5>
+    <p>
+     Empresas, fornecedores e centros de pesquisa desenvolvem conjuntamente novos materiais, equipamentos e processos de fabricação, compartilhando conhecimentos de forma continuada.
+    </p>
+   </div>
+  </div>
+ </div>
+
+          </details>
+
+</div>
+
+      </section>
+<!-- 06. SEÇÃO TEMÁTICA topico-04: cartões, definições, explicações e exemplos. -->
+
+      <section class="deck-section" data-section="topico-04" style="--section:#7A3E3A;--tint:#F0E3DF">
+
+        <h2>Como funcionam os APLs?</h2>
+
+        <div class="deck-grid">
+
+<!-- FLASHCARD conceito-09: título, O que é?, Como funciona?, dois exemplos. Manter sincronizado com a outra página. -->
+
+          <details class="concept deck-card" data-search-card="" id="conceito-09" style="--card-accent:#80663C">
+ <summary>
+  <span class="card-title">
+   Eficiência coletiva
+  </span>
+  <span class="card-cue">
+   Consultar conceito e exemplos
+  </span>
+ </summary>
+ <div class="concept-body">
+  <p>
+   <b>
+    O que é?
+   </b>
+   Conceito desenvolvido por Hubert Schmitz que designa as vantagens competitivas resultantes da combinação entre economias externas locais e ações conjuntas dos agentes produtivos.
+  </p>
+  <p>
+   <b>
+    Como funciona?
+   </b>
+   A concentração territorial pode proporcionar vantagens econômicas independentemente de uma ação planejada. Os agentes também podem organizar iniciativas coletivas para reduzir custos, resolver problemas e ampliar o acesso a mercados. A combinação desses mecanismos pode melhorar o desempenho produtivo, sem garantir uma distribuição igualitária dos benefícios.
+  </p>
+  <p class="concept-examples-heading">
+   <b>
+    Exemplos
+   </b>
+  </p>
+  <div class="concept-examples">
+   <div>
+    <h5>
+     Confecções
+    </h5>
+    <p>
+     Empresas próximas beneficiam-se da existência de fornecedores especializados e, adicionalmente, organizam compras coletivas de tecidos para obter melhores condições comerciais.
+    </p>
+   </div>
+   <div>
+    <h5>
+     Fruticultura
+    </h5>
+    <p>
+     Produtores aproveitam a disponibilidade regional de serviços de transporte e organizam conjuntamente uma estrutura de armazenamento refrigerado, reduzindo custos e perdas de mercadorias.
+    </p>
+   </div>
+  </div>
+ </div>
+
+          </details>
+
+
+<!-- FLASHCARD conceito-10: título, O que é?, Como funciona?, dois exemplos. Manter sincronizado com a outra página. -->
+
+          <details class="concept deck-card" data-search-card="" id="conceito-10" style="--card-accent:#556B5D">
+ <summary>
+  <span class="card-title">
+   Cooperação produtiva
+  </span>
+  <span class="card-cue">
+   Consultar conceito e exemplos
+  </span>
+ </summary>
+ <div class="concept-body">
+  <p>
+   <b>
+    O que é?
+   </b>
+   Forma de articulação na qual agentes econômicos desenvolvem ações conjuntas para alcançar objetivos produtivos que seriam mais difíceis de atingir individualmente.
+  </p>
+  <p>
+   <b>
+    Como funciona?
+   </b>
+   Os participantes podem compartilhar equipamentos, conhecimentos, custos e estratégias comerciais. A cooperação não exige o desaparecimento da competição: empresas concorrentes podem colaborar em determinadas atividades e continuar disputando consumidores.
+  </p>
+  <p class="concept-examples-heading">
+   <b>
+    Exemplos
+   </b>
+  </p>
+  <div class="concept-examples">
+   <div>
+    <h5>
+     Equipamentos compartilhados
+    </h5>
+    <p>
+     Pequenos apicultores organizam uma associação para adquirir equipamentos de extração e beneficiamento de mel que seriam difíceis de comprar individualmente.
+    </p>
+   </div>
+   <div>
+    <h5>
+     Comercialização conjunta
+    </h5>
+    <p>
+     Empresas de confecção participam coletivamente de uma feira comercial, dividindo despesas de divulgação e transporte, embora continuem vendendo produtos próprios.
+    </p>
+   </div>
+  </div>
+ </div>
+
+          </details>
+
+
+<!-- FLASHCARD conceito-11: título, O que é?, Como funciona?, dois exemplos. Manter sincronizado com a outra página. -->
+
+          <details class="concept deck-card" data-search-card="" id="conceito-11" style="--card-accent:#2F5D62">
+ <summary>
+  <span class="card-title">
+   Aprendizagem coletiva
+  </span>
+  <span class="card-cue">
+   Consultar conceito e exemplos
+  </span>
+ </summary>
+ <div class="concept-body">
+  <p>
+   <b>
+    O que é?
+   </b>
+   Processo social de produção, circulação e compartilhamento de conhecimentos entre agentes que participam de determinadas atividades produtivas.
+  </p>
+  <p>
+   <b>
+    Como funciona?
+   </b>
+   Trabalhadores, produtores e instituições aprendem mediante experiências compartilhadas, resolução de problemas e intercâmbio de informações. A aprendizagem coletiva pode ampliar as capacidades produtivas de um território, embora o acesso aos conhecimentos seja frequentemente desigual.
+  </p>
+  <p class="concept-examples-heading">
+   <b>
+    Exemplos
+   </b>
+  </p>
+  <div class="concept-examples">
+   <div>
+    <h5>
+     Conhecimentos apícolas
+    </h5>
+    <p>
+     Apicultores compartilham experiências sobre alimentação das abelhas, períodos de floração e manejo das colmeias, aperfeiçoando suas práticas produtivas.
+    </p>
+   </div>
+   <div>
+    <h5>
+     Experiências na indústria
+    </h5>
+    <p>
+     Trabalhadores de diferentes oficinas participam de encontros nos quais compartilham soluções para problemas de corte, costura e aproveitamento de tecidos.
+    </p>
+   </div>
+  </div>
+ </div>
+
+          </details>
+
+
+<!-- FLASHCARD conceito-12: título, O que é?, Como funciona?, dois exemplos. Manter sincronizado com a outra página. -->
+
+          <details class="concept deck-card" data-search-card="" id="conceito-12" style="--card-accent:#A05A40">
+ <summary>
+  <span class="card-title">
+   Inovação
+  </span>
+  <span class="card-cue">
+   Consultar conceito e exemplos
+  </span>
+ </summary>
+ <div class="concept-body">
+  <p>
+   <b>
+    O que é?
+   </b>
+   Introdução efetiva de produtos, processos ou formas de organização novos ou substancialmente aprimorados em determinada atividade econômica.
+  </p>
+  <p>
+   <b>
+    Como funciona?
+   </b>
+   A inovação pode resultar de pesquisas, experiências de trabalho, conhecimentos acumulados e cooperação entre agentes produtivos. Não se limita à aquisição de máquinas ou tecnologias digitais, podendo envolver mudanças na organização, no beneficiamento e na comercialização da produção.
+  </p>
+  <p class="concept-examples-heading">
+   <b>
+    Exemplos
+   </b>
+  </p>
+  <div class="concept-examples">
+   <div>
+    <h5>
+     Aperfeiçoamento do beneficiamento
+    </h5>
+    <p>
+     Uma associação de apicultores desenvolve e incorpora um novo procedimento de filtragem e armazenamento que melhora a conservação e a qualidade do mel.
+    </p>
+   </div>
+   <div>
+    <h5>
+     Organização da distribuição
+    </h5>
+    <p>
+     Produtores de frutas introduzem um sistema compartilhado de planejamento das entregas, reduzindo desperdícios e melhorando a distribuição das mercadorias.
+    </p>
+   </div>
+  </div>
+ </div>
+
+          </details>
+
+
+<!-- FLASHCARD conceito-13: título, O que é?, Como funciona?, dois exemplos. Manter sincronizado com a outra página. -->
+
+          <details class="concept deck-card" data-search-card="" id="conceito-13" style="--card-accent:#7A3E3A">
+ <summary>
+  <span class="card-title">
+   Governança territorial
+  </span>
+  <span class="card-cue">
+   Consultar conceito e exemplos
+  </span>
+ </summary>
+ <div class="concept-body">
+  <p>
+   <b>
+    O que é?
+   </b>
+   Conjunto de mecanismos, relações e instituições por meio dos quais os agentes de um território coordenam atividades, negociam interesses e participam das decisões coletivas.
+  </p>
+  <p>
+   <b>
+    Como funciona?
+   </b>
+   Empresas, associações, trabalhadores e instituições públicas podem participar da definição de prioridades, regras e estratégias produtivas. Entretanto, esses agentes possuem recursos e capacidades de influência desiguais. A governança permite analisar quem decide, quais interesses prevalecem e como os resultados são distribuídos.
+  </p>
+  <p class="concept-examples-heading">
+   <b>
+    Exemplos
+   </b>
+  </p>
+  <div class="concept-examples">
+   <div>
+    <h5>
+     Gestão de equipamentos coletivos
+    </h5>
+    <p>
+     Uma associação de apicultores estabelece regras de utilização, manutenção e financiamento de uma unidade de beneficiamento, negociadas entre seus integrantes.
+    </p>
+   </div>
+   <div>
+    <h5>
+     Poder de compradores
+    </h5>
+    <p>
+     Uma grande empresa compradora estabelece critérios de qualidade, preços e prazos que os pequenos produtores precisam cumprir, revelando uma relação desigual de poder na coordenação da atividade.
+    </p>
+   </div>
+  </div>
+ </div>
+
+          </details>
+
+</div>
+
+      </section>
+<!-- 07. SEÇÃO TEMÁTICA topico-06: cartões, definições, explicações e exemplos. -->
+
+      <section class="deck-section" data-section="topico-06" style="--section:#56664B;--tint:#E8EBDD">
+
+        <h2>Estado, políticas públicas e APLs</h2>
+
+        <div class="deck-grid">
+
+<!-- FLASHCARD conceito-14: título, O que é?, Como funciona?, dois exemplos. Manter sincronizado com a outra página. -->
+
+          <details class="concept deck-card" data-search-card="" id="conceito-14" style="--card-accent:#556B5D">
+ <summary>
+  <span class="card-title">
+   Desenvolvimento endógeno
+  </span>
+  <span class="card-cue">
+   Consultar conceito e exemplos
+  </span>
+ </summary>
+ <div class="concept-body">
+  <p>
+   <b>
+    O que é?
+   </b>
+   Perspectiva de desenvolvimento que enfatiza a mobilização das capacidades produtivas, sociais e institucionais existentes em determinado território, com participação dos agentes locais.
+  </p>
+  <p>
+   <b>
+    Como funciona?
+   </b>
+   Os agentes locais podem mobilizar conhecimentos, recursos, associações e instituições para definir estratégias econômicas e sociais. Esse processo não implica isolamento ou autossuficiência, pois pode envolver financiamento público, tecnologias externas e relações com outros mercados.
+  </p>
+  <p class="concept-examples-heading">
+   <b>
+    Exemplos
+   </b>
+  </p>
+  <div class="concept-examples">
+   <div>
+    <h5>
+     Fortalecimento da apicultura
+    </h5>
+    <p>
+     Produtores organizados utilizam seus conhecimentos sobre as condições ambientais da região e acessam financiamento externo para instalar uma unidade local de beneficiamento.
+    </p>
+   </div>
+   <div>
+    <h5>
+     Transformação da produção agrícola
+    </h5>
+    <p>
+     Agricultores, associações e instituições municipais organizam uma iniciativa de processamento de frutas, aproveitando a produção regional e obtendo apoio técnico de instituições externas.
+    </p>
+   </div>
+  </div>
+ </div>
+
+          </details>
+
+</div>
+
+      </section>
+<!-- 08. SEÇÃO TEMÁTICA topico-07: cartões, definições, explicações e exemplos. -->
+
+      <section class="deck-section" data-section="topico-07" style="--section:#745565;--tint:#EEE4EA">
+
+        <h2>Crescimento econômico ou desenvolvimento local?</h2>
+
+        <div class="deck-grid">
+
+<!-- FLASHCARD conceito-15: título, O que é?, Como funciona?, dois exemplos. Manter sincronizado com a outra página. -->
+
+          <details class="concept deck-card" data-search-card="" id="conceito-15" style="--card-accent:#2F5D62">
+ <summary>
+  <span class="card-title">
+   Crescimento econômico
+  </span>
+  <span class="card-cue">
+   Consultar conceito e exemplos
+  </span>
+ </summary>
+ <div class="concept-body">
+  <p>
+   <b>
+    O que é?
+   </b>
+   Aumento da produção de bens e serviços de uma economia durante determinado período, geralmente medido pela variação do Produto Interno Bruto em termos reais.
+  </p>
+  <p>
+   <b>
+    Como funciona?
+   </b>
+   O crescimento pode decorrer da ampliação dos investimentos, do emprego, da capacidade produtiva ou da produtividade. Entretanto, a expansão econômica não informa, por si só, como a riqueza produzida é distribuída ou se houve melhoria das condições de vida.
+  </p>
+  <p class="concept-examples-heading">
+   <b>
+    Exemplos
+   </b>
+  </p>
+  <div class="concept-examples">
+   <div>
+    <h5>
+     Expansão industrial
+    </h5>
+    <p>
+     Um município registra aumento real do valor adicionado pela indústria após a ampliação de suas fábricas, sem que isso necessariamente represente aumento proporcional dos salários.
+    </p>
+   </div>
+   <div>
+    <h5>
+     Produção agropecuária
+    </h5>
+    <p>
+     Um território aumenta a quantidade de mercadorias agrícolas produzidas. Essa expansão pode contribuir para o crescimento econômico, embora seja necessário observar também as demais atividades e o valor adicionado.
+    </p>
+   </div>
+  </div>
+ </div>
+
+          </details>
+
+
+<!-- FLASHCARD conceito-16: título, O que é?, Como funciona?, dois exemplos. Manter sincronizado com a outra página. -->
+
+          <details class="concept deck-card" data-search-card="" id="conceito-16" style="--card-accent:#556B5D">
+ <summary>
+  <span class="card-title">
+   Desenvolvimento local
+  </span>
+  <span class="card-cue">
+   Consultar conceito e exemplos
+  </span>
+ </summary>
+ <div class="concept-body">
+  <p>
+   <b>
+    O que é?
+   </b>
+   Processo de transformação econômica e social de um território que envolve a ampliação das capacidades produtivas, a melhoria das condições de vida e a participação da população nos resultados e nas decisões econômicas.
+  </p>
+  <p>
+   <b>
+    Como funciona?
+   </b>
+   O desenvolvimento local depende da articulação entre atividades produtivas, instituições, políticas públicas e organização social. Sua avaliação exige observar a geração de renda, as condições de trabalho, o acesso a serviços, a distribuição dos benefícios e a sustentabilidade das atividades econômicas.
+  </p>
+  <p class="concept-examples-heading">
+   <b>
+    Exemplos
+   </b>
+  </p>
+  <div class="concept-examples">
+   <div>
+    <h5>
+     Desenvolvimento pela apicultura
+    </h5>
+    <p>
+     A organização de produtores possibilita melhores rendimentos, amplia oportunidades de trabalho e fortalece a participação das famílias nas decisões sobre a atividade produtiva.
+    </p>
+   </div>
+   <div>
+    <h5>
+     Diversificação econômica
+    </h5>
+    <p>
+     Um município amplia suas atividades produtivas, melhora a infraestrutura pública e cria condições para que diferentes grupos sociais tenham acesso às oportunidades econômicas.
+    </p>
+   </div>
+  </div>
+ </div>
+
+          </details>
+
+
+<!-- FLASHCARD conceito-17: título, O que é?, Como funciona?, dois exemplos. Manter sincronizado com a outra página. -->
+
+          <details class="concept deck-card" data-search-card="" id="conceito-17" style="--card-accent:#7A3E3A">
+ <summary>
+  <span class="card-title">
+   Subdesenvolvimento
+  </span>
+  <span class="card-cue">
+   Consultar conceito e exemplos
+  </span>
+ </summary>
+ <div class="concept-body">
+  <p>
+   <b>
+    O que é?
+   </b>
+   Na interpretação de Celso Furtado, o subdesenvolvimento constitui uma formação econômica e social historicamente produzida, marcada por desigualdades estruturais, heterogeneidade produtiva e relações de dependência.
+  </p>
+  <p>
+   <b>
+    Como funciona?
+   </b>
+   Economias integradas aos mercados capitalistas podem incorporar tecnologias modernas e ampliar sua produção sem superar a concentração da renda e as desigualdades sociais. O subdesenvolvimento não representa simplesmente uma etapa anterior ao desenvolvimento, nem resulta de uma suposta incapacidade cultural de suas populações.
+  </p>
+  <p class="concept-examples-heading">
+   <b>
+    Exemplos
+   </b>
+  </p>
+  <div class="concept-examples">
+   <div>
+    <h5>
+     Economia exportadora dependente
+    </h5>
+    <p>
+     Uma economia concentra sua produção na exportação de matérias-primas, depende de tecnologias importadas e apresenta forte concentração de renda, limitando a transformação de sua estrutura produtiva.
+    </p>
+   </div>
+   <div>
+    <h5>
+     Modernização econômica seletiva
+    </h5>
+    <p>
+     Atividades industriais tecnologicamente avançadas coexistem com setores de baixa produtividade e reduzidas oportunidades econômicas, sem que os ganhos da modernização alcancem amplamente a população.
+    </p>
+   </div>
+  </div>
+ </div>
+
+          </details>
+
+
+<!-- FLASHCARD conceito-18: título, O que é?, Como funciona?, dois exemplos. Manter sincronizado com a outra página. -->
+
+          <details class="concept deck-card" data-search-card="" id="conceito-18" style="--card-accent:#745565">
+ <summary>
+  <span class="card-title">
+   Desenvolvimento desigual
+  </span>
+  <span class="card-cue">
+   Consultar conceito e exemplos
+  </span>
+ </summary>
+ <div class="concept-body">
+  <p>
+   <b>
+    O que é?
+   </b>
+   Processo pelo qual a expansão das atividades econômicas, dos investimentos, das infraestruturas e das oportunidades sociais ocorre de maneira assimétrica entre grupos e territórios.
+  </p>
+  <p>
+   <b>
+    Como funciona?
+   </b>
+   As atividades econômicas podem estabelecer relações nas quais determinados territórios concentram empresas, tecnologias, decisões e rendimentos, enquanto outros desempenham funções menos remuneradas. Essas diferenças são produzidas historicamente e podem ser reforçadas pelas relações de mercado e pela distribuição desigual dos investimentos.
+  </p>
+  <p class="concept-examples-heading">
+   <b>
+    Exemplos
+   </b>
+  </p>
+  <div class="concept-examples">
+   <div>
+    <h5>
+     Produção e apropriação da riqueza
+    </h5>
+    <p>
+     Uma região produz matérias-primas agrícolas, enquanto empresas sediadas em outros territórios controlam seu beneficiamento e comercialização, apropriando-se de uma parcela maior dos rendimentos.
+    </p>
+   </div>
+   <div>
+    <h5>
+     Concentração dos investimentos
+    </h5>
+    <p>
+     Determinadas cidades concentram infraestrutura de transporte, crédito e serviços especializados, enquanto municípios vizinhos possuem menor capacidade de atrair atividades produtivas e gerar oportunidades econômicas.
+    </p>
+   </div>
+  </div>
+ </div>
+
+          </details>
+
+</div>
+
+      </section>
+
+      <p id="empty" class="empty" role="status" hidden>Nenhum conceito corresponde à pesquisa. Experimente outro termo ou seção.</p>
+
+    </main>
+<!-- 09. RODAPÉ: identificação e link de retorno. -->
+
+    <footer class="footer" id="creditos">Sociologia do Trabalho · Aula 4.1 · Dicionário para não ser trouxa<br><a href="S-T-4-1-arranjos-produtivos-desenvolvimento-local-aula(1).html#topico-08">Voltar à aula</a></footer>
+
+<!-- 10. LEITOR: janela que recebe o conteúdo do cartão selecionado. -->
+
+    <dialog id="reader" aria-labelledby="reader-title">
+      <div class="dialog-head">
+        <h2 id="reader-title"></h2><button id="close-reader" type="button" autofocus>Fechar</button></div>
+      <div class="dialog-scroll" id="reader-content">
+      </div>
+    </dialog>
+
+<!-- JS. INTERATIVIDADE: tema, navegação, recursos e impressão. -->
+
+    <script>
+/* 01. Tema: mesma chave da aula; funcionamento sem armazenamento */
+const root = document.documentElement, themeBtn = document.getElementById('theme-toggle');
+function setTheme(mode) { root.dataset.theme = mode; themeBtn.setAttribute('aria-pressed', String(mode === 'dark')); themeBtn.textContent = mode === 'dark' ? 'Modo claro' : 'Modo escuro'; try {
+    localStorage.setItem('st41-theme', mode);
+}
+catch (e) { } }
+let initial = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+try {
+    initial = localStorage.getItem('st41-theme') || initial;
+}
+catch (e) { }
+setTheme(initial === 'dark' ? 'dark' : 'light');
+themeBtn.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+window.addEventListener('storage', event => { if (event.key === 'st41-theme' && ['light', 'dark'].includes(event.newValue) && root.dataset.theme !== event.newValue)
+    setTheme(event.newValue); });
+/* 02. Busca por todo o conteúdo, combinada ao filtro temático */
+const search = document.getElementById('search'), filter = document.getElementById('section-filter'), empty = document.getElementById('empty'), sections = [...document.querySelectorAll('.deck-section')], cards = [...document.querySelectorAll('.deck-card')];
+const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR').replace(/\s+/g, ' ').trim();
+const index = new Map(cards.map(card => [card, normalize(card.textContent)]));
+function applyFilters() { const terms = normalize(search.value).split(' ').filter(Boolean); let any = false; for (const section of sections) {
+    let visible = false;
+    for (const card of section.querySelectorAll('.deck-card')) {
+        const match = (filter.value === '' || section.dataset.section === filter.value) && terms.every(term => index.get(card).includes(term));
+        card.hidden = !match;
+        visible = visible || match;
+    }
+    section.hidden = !visible;
+    any = any || visible;
+} empty.hidden = any; }
+search.addEventListener('input', applyFilters);
+filter.addEventListener('change', applyFilters);
+document.getElementById('clear').addEventListener('click', () => { search.value = ''; filter.value = ''; applyFilters(); search.focus(); });
+applyFilters();
+/* 03. Janela de leitura acessível, com expansão nativa como alternativa */
+const dialog = document.getElementById('reader'), dialogTitle = document.getElementById('reader-title'), readerContent = document.getElementById('reader-content'), closeButton = document.getElementById('close-reader');
+let origin = null;
+if (typeof dialog.showModal === 'function') {
+    for (const card of cards) {
+        const summary = card.querySelector('summary');
+        summary.setAttribute('aria-haspopup', 'dialog');
+        summary.addEventListener('click', event => { event.preventDefault(); origin = summary; dialogTitle.textContent = summary.querySelector('.card-title').textContent; readerContent.replaceChildren(card.querySelector('.concept-body').cloneNode(true)); dialog.style.setProperty('--card-accent', card.style.getPropertyValue('--card-accent')); dialog.showModal(); document.body.classList.add('modal-open'); readerContent.scrollTop = 0; closeButton.focus(); });
+    }
+    closeButton.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => { if (event.target !== dialog)
+        return; const b = dialog.getBoundingClientRect(); if (event.clientX < b.left || event.clientX > b.right || event.clientY < b.top || event.clientY > b.bottom)
+        dialog.close(); });
+    dialog.addEventListener('close', () => { document.body.classList.remove('modal-open'); readerContent.replaceChildren(); if (origin)
+        origin.focus(); origin = null; });
+}
+/* 04. Impressão: todas as fichas e seções, independentemente dos filtros */
+let printState = [];
+window.addEventListener('beforeprint', () => { if (dialog.open)
+    dialog.close(); printState = cards.map(card => [card, card.open]); cards.forEach(card => card.open = true); });
+window.addEventListener('afterprint', () => printState.forEach(([card, open]) => card.open = open));
+</script>
+  </body>
+</html>
